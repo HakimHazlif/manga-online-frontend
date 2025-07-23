@@ -1,0 +1,32 @@
+import AuthInfo from '@/components/AuthInfo';
+import LoginForm from '@/components/forms/LoginForm';
+import Link from 'next/link';
+
+const LoginPage = () => {
+  return (
+    <main className="h-screen w-full flex justify-center items-center">
+      <section className="xl:[550px] lg:w-[500px] w-[450px] rounded-xl bg-slate-100 text-black">
+        <div className="py-8 sm:px-16 xs:px-8 px-4">
+          <AuthInfo isLogin={true} />
+
+          <LoginForm />
+
+          <div className="text-center">
+            <p>
+              <span>أليس لديك حساب بعد؟</span>{' '}
+              <Link
+                href="/signup"
+                className="text-primary-500 font-medium cursor-pointer hover:text-primary-600"
+              >
+                أنشيء حسابا
+              </Link>{' '}
+              <span>الآن</span>
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+  );
+};
+
+export default LoginPage;
