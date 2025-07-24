@@ -1,16 +1,17 @@
 'use client';
 
-import { signupSchema, SignupSchemaType } from '@/lib/schemas/signup.schema';
 import { useState } from 'react';
-import { zodResolver } from '@hookform/resolvers/zod';
-import { FieldError, useForm } from 'react-hook-form';
+
 import { FiEye, FiEyeOff } from 'react-icons/fi';
 import { IconType } from 'react-icons';
+import { ErrorMessage, Field, useFormikContext } from 'formik';
+import { LoginFormData } from '@/lib/schemas/login.schema';
+import { SignupFormData } from '@/lib/schemas/signup.schema';
 
-type FieldName = keyof SignupSchemaType;
+type FormId = keyof (LoginFormData & SignupFormData);
 
 type Props = {
-  id: FieldName;
+  id: FormId;
   label: string;
   type: string;
   placeholder: string;
@@ -26,40 +27,43 @@ const InputField = ({
   Icon = null,
   forPassword = false,
 }: Props) => {
+  const [isFocused, setIsFocused] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
-  const {
-    register,
-    formState: { errors },
-  } = useForm<SignupSchemaType>({
-    resolver: zodResolver(signupSchema),
-  });
 
-  const error: FieldError | undefined = errors[id];
+  const { errors, touched } = useFormikContext<
+    LoginFormData & SignupFormData
+  >();
+
+  const error = errors[id];
+  const touchedField = touched[id];
 
   return (
     <div>
-      <label htmlFor={id} className="block text-sm font-medium">
+      <label htmlFor={id} className="block text-sm font-medium text-gray-600">
         {label}
       </label>
-      <div className="mt-1 relative rounded-md shadow-sm">
+      <div
+        className={`direction-ltr mt-1 rounded-md shadow-sm py-0.5 px-2 flex items-center border ${
+          error && touchedField ? 'border-red-500' : 'border-gray-300'
+        } ${isFocused ? 'outline-primary-500' : 'outline-0'}`}
+      >
         {Icon && (
-          <div className="absolute inset-y-0 left-0 pl-2 flex items-center pointer-events-none text-gray-400">
+          <div className="flex items-center pointer-events-none text-gray-400">
             <Icon className="h-5 w-5 text-gray-400" />
           </div>
         )}
-        <input
-          type={showPassword ? 'text' : type}
-          {...register(id)}
+        <Field
           id={id}
-          className={`block w-full ${
-            Icon ? 'pl-10' : 'pl-3'
-          } pr-3 py-2 border ${
-            error ? 'border-red-500' : 'border-gray-300 dark:border-grayish-700'
-          } rounded-md focus:outline-none focus:ring-neon-500 focus:border-neon-500 sm:text-sm`}
+          name={id}
+          type={showPassword ? 'text' : type}
           placeholder={placeholder}
+          className="block w-full pl-3 py-2 sm:text-sm outline-0"
+          onFocus={() => setIsFocused(true)}
+          onBlur={() => setIsFocused(false)}
         />
+
         {forPassword && (
-          <div className="absolute inset-y-0 right-0 pr-3 flex items-center">
+          <div className="flex items-center ml-2">
             <button
               type="button"
               onClick={() => setShowPassword((prev: boolean) => !prev)}
@@ -74,7 +78,11 @@ const InputField = ({
           </div>
         )}
       </div>
-      {error && <p className="mt-1 text-sm text-red-600">{error.message}</p>}
+      <ErrorMessage
+        name={id}
+        component="p"
+        className="mt-1 text-sm text-red-600"
+      />
     </div>
   );
 };

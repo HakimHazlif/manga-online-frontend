@@ -5,49 +5,71 @@ import { MdAlternateEmail, MdOutlineLockOpen } from 'react-icons/md';
 import SubmitionButton from '../buttons/SubmitionButton';
 import AuthError from '../errors/AuthError';
 import { useAppDispatch, useAppSelector } from '@/hooks/stateHooks';
-import { useForm } from 'react-hook-form';
-import { zodResolver } from '@hookform/resolvers/zod';
 import { login } from '@/lib/actions/auth.action';
-import { loginSchema, LoginSchemaType } from '@/lib/schemas/login.schema';
+import { LoginFormData, loginSchema } from '@/lib/schemas/login.schema';
 import { authError } from '@/lib/features/user.slice';
+import { Formik, Form } from 'formik';
+import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 
 const LoginForm = () => {
+  const router = useRouter();
   const dispatch = useAppDispatch();
   const error = useAppSelector(authError);
 
-  const { handleSubmit } = useForm<LoginSchemaType>({
-    resolver: zodResolver(loginSchema),
-  });
-
-  const onSubmit = (data: LoginSchemaType) => {
-    dispatch(login(data));
-  };
-
   return (
-    <form
-      onSubmit={handleSubmit(onSubmit)}
-      className="text-sm flex flex-col gap-3"
+    <Formik
+      initialValues={{
+        email: '',
+        password: '',
+      }}
+      validationSchema={loginSchema}
+      onSubmit={(user: LoginFormData, { setSubmitting, resetForm }) => {
+        console.log(user);
+        dispatch(login(user))
+          .unwrap()
+          .then(() => {
+            resetForm();
+            router.push('/');
+          });
+        setSubmitting(false);
+      }}
     >
-      <InputField
-        id="email"
-        label="Email Address"
-        Icon={MdAlternateEmail}
-        type="email"
-        placeholder="Your Email"
-      />
-      <InputField
-        id="password"
-        label="Password"
-        Icon={MdOutlineLockOpen}
-        type="password"
-        placeholder="Your Password"
-        forPassword={true}
-      />
+      {() => {
+        return (
+          <Form className="text-sm flex flex-col gap-3">
+            <InputField
+              id="email"
+              label="البريد الالكتروني"
+              Icon={MdAlternateEmail}
+              type="text"
+              placeholder="Your Email"
+            />
+            <InputField
+              id="password"
+              label="كلمة المرور"
+              Icon={MdOutlineLockOpen}
+              type="password"
+              placeholder="Your Password"
+              forPassword={true}
+            />
 
-      {error && <AuthError />}
+            {typeof error === 'string' && <AuthError />}
 
-      <SubmitionButton>تسجيل الدخول</SubmitionButton>
-    </form>
+            <div className="flex justify-center">
+              <Link
+                href="/reset-password"
+                className="text-primary-500 font-medium hover:text-primary-600 text-center -mb-4"
+              >
+                نسيت كلمة السر؟
+              </Link>
+            </div>
+
+            <SubmitionButton>تسجيل الدخول</SubmitionButton>
+          </Form>
+        );
+      }}
+    </Formik>
   );
 };
 

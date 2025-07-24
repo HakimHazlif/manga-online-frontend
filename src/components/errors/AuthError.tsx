@@ -7,7 +7,8 @@ const AuthError = () => {
   return (
     <div className="w-full bg-red-200 py-4 px-5 rounded">
       <p className="text-red-700 text-center">
-        {error}. رجاء تأكد من معلوماتك وأعد المحاولة
+        {typeof error === 'string' && error}. رجاء تأكد من معلوماتك وأعد
+        المحاولة
       </p>
     </div>
   );

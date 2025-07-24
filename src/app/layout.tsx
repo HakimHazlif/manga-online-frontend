@@ -32,7 +32,7 @@ export default function RootLayout({
   return (
     <html lang="ar">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${geistSans.variable} ${geistMono.variable} bg-dark-mode antialiased`}
       >
         <Providers>{children}</Providers>
       </body>

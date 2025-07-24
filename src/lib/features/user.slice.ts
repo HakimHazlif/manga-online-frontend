@@ -36,8 +36,11 @@ const authSlice = createSlice({
   reducers: {},
   extraReducers: (builder) => {
     builder.addCase(signup.fulfilled, (state, action) => {
-      state.status = 'email-confermation';
-      state.user.email = action.payload;
+      state.status = 'succeeded';
+      state.user = {
+        ...state.user,
+        email: action.payload,
+      };
       state.error = null;
     });
     builder
@@ -68,7 +71,7 @@ const authSlice = createSlice({
 
 const user = (state: RootState) => state.user.user;
 const authStatus = (state: RootState) => state.user.status;
-const authError = (state: RootState) => state.user.status;
+const authError = (state: RootState) => state.user.error;
 const isLoggedIn = (state: RootState) => state.user.isLoggedIn;
 const theme = (state: RootState) => state.user.theme;
 const isSignupConfirmed = (state: RootState) => state.user.isSignupConfirmed;

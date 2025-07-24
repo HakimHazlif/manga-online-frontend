@@ -1,11 +1,14 @@
-import { z } from 'zod';
+import * as yup from 'yup';
 
-export const loginSchema = z.object({
-  email: z
-    .email('بريدك الالكتروني غير صالح')
-    .min(1, 'مطلوب: رجاء أدخل البريد الالكتروني')
-    .trim(),
-  password: z.string().min(1, 'مطلوب: رجاء أدخل كلمة المرور'),
+export const loginSchema = yup.object({
+  email: yup
+    .string()
+    .email('بريدك الإلكتروني غير صالح')
+    .required('البريد الإلكتروني مطلوب'),
+  password: yup
+    .string()
+    .min(6, 'كلمة المرور يجب أن تقل على 6 أحرف')
+    .required('كلمة المرور مطلوبة'),
 });
 
-export type LoginSchemaType = z.infer<typeof loginSchema>;
+export type LoginFormData = yup.InferType<typeof loginSchema>;

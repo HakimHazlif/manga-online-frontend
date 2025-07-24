@@ -1,7 +1,7 @@
 import { configureStore } from '@reduxjs/toolkit';
 import userReducer from '@/lib/features/user.slice';
 
-export const makeStore = (): ReturnType<typeof configureStore> => {
+export const makeStore = () => {
   return configureStore({
     reducer: {
       user: userReducer,
