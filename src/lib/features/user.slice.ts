@@ -10,6 +10,7 @@ type InitialState = {
   isSignupConfirmed: boolean;
   theme: string;
   error: string | null | unknown;
+  email: string;
 };
 
 export const initialState: InitialState = {
@@ -23,6 +24,7 @@ export const initialState: InitialState = {
     updatedAt: '',
     lastLogin: '',
   },
+  email: '',
   status: 'idle',
   isLoggedIn: false,
   isSignupConfirmed: false,
@@ -37,10 +39,7 @@ const authSlice = createSlice({
   extraReducers: (builder) => {
     builder.addCase(signup.fulfilled, (state, action) => {
       state.status = 'succeeded';
-      state.user = {
-        ...state.user,
-        email: action.payload,
-      };
+      state.email = action.payload;
       state.error = null;
     });
     builder
