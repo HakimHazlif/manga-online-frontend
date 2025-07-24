@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { useParams, useRouter } from 'next/navigation';
-import { useAppDispatch, useAppSelector } from '@/lib/store/stateHooks';
+import { useAppDispatch, useAppSelector } from '@/hooks/stateHooks';
 import { confirmEmail } from '@/lib/actions/auth.action';
 import Spinner from '@/components/ui/Spinner';
 
@@ -13,8 +13,9 @@ const ConfirmEmailPage = () => {
   const { status, error } = useAppSelector((state) => state.user);
   const [count, setCount] = useState(5);
 
+
   useEffect(() => {
-    if (token && status === 'email-confermation') dispatch(confirmEmail(token));
+    if (token && status === 'idle') dispatch(confirmEmail(token));
   }, [token]);
 
   useEffect(() => {
@@ -50,7 +51,7 @@ const ConfirmEmailPage = () => {
         <div className="mt-6">
           <p>أعد إرسال بريد الكتروني لتأكيد حسابك</p>
           <button
-            className="mt-3 py-2.5 px-5 bg-primary-500 hove:bg-primary-600 duration-200 transition-colors"
+            className="mt-3 py-2.5 px-5 rounded bg-primary-500 hove:bg-primary-600 duration-200 transition-colors cursor-pointer"
             onClick={() => router.push('/')}
             // don't foreget to add another API to resend other token
           >
@@ -72,7 +73,7 @@ const ConfirmEmailPage = () => {
       <div className="mt-6">
         <p>أو توجه حالا إلى الصفحة الرئيسية</p>
         <button
-          className="mt-3 py-2.5 px-5 bg-primary-500 hove:bg-primary-600 duration-200 transition-colors"
+          className="mt-3 py-2.5 px-5 rounded bg-primary-500 hove:bg-primary-600 duration-200 transition-colors cursor-pointer"
           onClick={() => router.push('/')}
         >
           الصفحة الرئيسية

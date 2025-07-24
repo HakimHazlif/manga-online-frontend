@@ -1,3 +1,5 @@
+'use client';
+
 import { user } from '@/lib/features/user.slice';
 import { useAppSelector } from '@/hooks/stateHooks';
 
