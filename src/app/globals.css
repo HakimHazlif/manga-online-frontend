@@ -54,3 +54,7 @@ body {
 .direction-ltr {
   direction: ltr;
 }
+
+.an-spin {
+  animation: spin 1.6s linear infinite;
+}
