@@ -59,6 +59,7 @@ body {
   color: var(--foreground);
   font-family: var(--font-cairo), sans-serif;
   direction: rtl;
+  box-sizing: border-box;
 }
 
 .padding-x {
