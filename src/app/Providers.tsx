@@ -3,7 +3,6 @@
 import { AppStore, makeStore } from '@/lib/store/store';
 import { ReactNode, useRef } from 'react';
 import { Provider } from 'react-redux';
-import { UiProvider } from '@/components/ui/provider';
 
 // redux
 let store: AppStore;
@@ -19,11 +18,7 @@ function Providers({ children }: { children: ReactNode }) {
     storeRef.current = store;
   }
 
-  return (
-    <Provider store={storeRef.current}>
-      <UiProvider>{children}</UiProvider>
-    </Provider>
-  );
+  return <Provider store={storeRef.current}>{children}</Provider>;
 }
 
 export default Providers;

@@ -1,7 +1,13 @@
-import { Image } from '@chakra-ui/react';
+import ImageContainer from './ImageContainer';
 
 const Logo = () => {
-  return <Image src="/logo-dark.png" alt="Logo" className="w-40 h-auto" />;
+  return (
+    <ImageContainer
+      imgPath="/logo-dark.png"
+      alt="Logo"
+      className="w-40 h-auto"
+    />
+  );
 };
 
 export default Logo;
