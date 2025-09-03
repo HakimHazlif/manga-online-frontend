@@ -19,7 +19,6 @@ export const signup = createAsyncThunk(
       });
 
       const data = await res.json();
-      console.log(data, user);
 
       if (!res.ok) return rejectWithValue(data.message);
 
@@ -33,7 +32,6 @@ export const signup = createAsyncThunk(
 export const confirmEmail = createAsyncThunk(
   'user/confirmSignup',
   async (token: string, { rejectWithValue }) => {
-    console.log(token);
     try {
       const res = await fetch(`${URL_API}/auth/confirm-signup/${token}`, {
         method: 'PATCH',
@@ -41,7 +39,6 @@ export const confirmEmail = createAsyncThunk(
 
       const data = await res.json();
 
-      console.log(data);
       if (!res.ok) return rejectWithValue(data.message);
 
       const userData = data.data.user;

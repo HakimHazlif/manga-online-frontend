@@ -25,7 +25,6 @@ const LoginForm = () => {
       }}
       validationSchema={loginSchema}
       onSubmit={(user: LoginFormData, { setSubmitting, resetForm }) => {
-        console.log(user);
         dispatch(login(user))
           .unwrap()
           .then(() => {
