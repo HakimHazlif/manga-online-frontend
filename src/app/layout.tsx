@@ -1,16 +1,21 @@
 import type { Metadata } from 'next';
-import { Geist, Geist_Mono } from 'next/font/google';
+import { Almarai, Cairo } from 'next/font/google';
 import './globals.css';
 import Providers from './Providers';
 
-const geistSans = Geist({
-  variable: '--font-geist-sans',
-  subsets: ['latin'],
+// const geistSans = Geist({
+//   variable: '--font-geist-sans',
+//   subsets: ['latin'],
+// });
+const almarai = Almarai({
+  variable: '--font-almarai',
+  weight: '700',
+  subsets: ['arabic'],
 });
 
-const geistMono = Geist_Mono({
-  variable: '--font-geist-mono',
-  subsets: ['latin'],
+const cairo = Cairo({
+  variable: '--font-cairo',
+  subsets: ['arabic', 'latin'],
 });
 
 export const metadata: Metadata = {
@@ -32,7 +37,7 @@ export default function RootLayout({
   return (
     <html lang="ar">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} bg-dark-mode antialiased`}
+        className={`${cairo.variable} ${almarai.variable} bg-dark-mode antialiased`}
       >
         <Providers>{children}</Providers>
       </body>
