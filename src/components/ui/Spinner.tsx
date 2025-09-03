@@ -1,5 +1,4 @@
-import { FaSpinner } from 'react-icons/fa';
-import { ImSpinner, ImSpinner9 } from 'react-icons/im';
+import { ImSpinner9 } from 'react-icons/im';
 
 const Spinner = ({ size = 80 }: { size?: number }) => {
   return (

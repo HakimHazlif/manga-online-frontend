@@ -3,13 +3,15 @@ import Image from 'next/image';
 const ImageContainer = ({
   imgPath,
   alt,
-  size = 128,
+  width = 128,
+  height = 128,
 }: {
   imgPath: string;
   alt: string;
-  size?: number;
+  width?: number;
+  height?: number;
 }) => {
-  const widthAndWeight = `w-[${size}px] h-[${size}px]`;
+  const widthAndWeight = `w-[${width}px] h-[${height}px]`;
 
   return (
     <div className={`relative ${widthAndWeight}`}>

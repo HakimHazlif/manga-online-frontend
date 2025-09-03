@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { Almarai, Cairo } from 'next/font/google';
 import './globals.css';
 import Providers from './Providers';
+import Header from '@/components/Header';
 
 // const geistSans = Geist({
 //   variable: '--font-geist-sans',
@@ -39,7 +40,11 @@ export default function RootLayout({
       <body
         className={`${cairo.variable} ${almarai.variable} bg-dark-mode antialiased`}
       >
-        <Providers>{children}</Providers>
+        <Providers>
+          <Header />
+          {children}
+          <footer></footer>
+        </Providers>
       </body>
     </html>
   );
