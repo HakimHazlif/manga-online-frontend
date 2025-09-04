@@ -33,9 +33,9 @@ const ThemeToggle = () => {
 
   const content =
     theme === ThemeStatus.Dark ? (
-      <MdOutlineDarkMode size={24} />
+      <MdOutlineDarkMode size={24} className="text-white" />
     ) : (
-      <MdOutlineLightMode size={24} />
+      <MdOutlineLightMode size={24} className="text-black" />
     );
 
   return (

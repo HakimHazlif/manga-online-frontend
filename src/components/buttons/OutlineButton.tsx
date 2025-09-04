@@ -5,7 +5,7 @@ const OutlineButton = ({ children, ...props }: { children: ReactNode }) => {
   return (
     <BaseButton
       {...props}
-      className="border border-primary-400 hover:bg-primary-300/10"
+      className="border dark:text-white text-black border-primary-400  hover:border-primary-300/20 hover:bg-primary-300/20"
     >
       {children}
     </BaseButton>

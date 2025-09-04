@@ -6,8 +6,7 @@
 :root {
   --background: #ffffee;
   --foreground: black;
-
-  --color-primary-50: #ffdcdf;
+  --color-subtext: #d1d5dc --color-primary-50: #ffdcdf;
   --color-primary-100: #feaab1;
   --color-primary-200: #ff848e;
   --color-primary-300: #f35f6c;
@@ -30,12 +29,14 @@
   .dark {
     --background: #111e27;
     --foreground: white;
+    --color-subtext: #d1d5dc;
   }
 }
 
 @theme inline {
   --color-dark-mode: #111e27;
   --color-light-mode: #ffffee;
+  --color-subtext-color: var(--color-subtext);
 
   --color-primary-50: #ffdcdf;
   --color-primary-100: #feaab1;
@@ -60,10 +61,20 @@
 
 body {
   background-color: var(--background);
-  color: var(--foreground);
   font-family: var(--font-cairo), sans-serif;
   direction: rtl;
   box-sizing: border-box;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+li {
+  color: var(--foreground);
 }
 
 .padding-x {
