@@ -5,7 +5,7 @@ const Logo = () => {
     <ImageContainer
       imgPath="/logo-dark.png"
       alt="Logo"
-      className="w-40 h-auto"
+      containerClassName="w-full h-10"
     />
   );
 };

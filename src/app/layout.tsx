@@ -3,6 +3,7 @@ import { Almarai, Cairo } from 'next/font/google';
 import './globals.css';
 import Providers from './Providers';
 import Header from '@/components/Header';
+import { Theme } from '@radix-ui/themes';
 
 // const geistSans = Geist({
 //   variable: '--font-geist-sans',
@@ -38,11 +39,13 @@ export default function RootLayout({
   return (
     <html lang="ar" suppressHydrationWarning>
       <body className={`${cairo.variable} ${almarai.variable} antialiased`}>
-        <Providers>
-          <Header />
-          {children}
-          <footer></footer>
-        </Providers>
+        <Theme>
+          <Providers>
+            <Header />
+            {children}
+            <footer></footer>
+          </Providers>
+        </Theme>
       </body>
     </html>
   );
