@@ -3,19 +3,15 @@ import Image from 'next/image';
 const ImageContainer = ({
   imgPath,
   alt,
-  width = 128,
-  height = 128,
+  containerClassName = '',
 }: {
   imgPath: string;
   alt: string;
-  width?: number;
-  height?: number;
+  containerClassName?: string;
 }) => {
-  const widthAndWeight = `w-[${width}px] h-[${height}px]`;
-
   return (
-    <div className={`relative ${widthAndWeight}`}>
-      <Image src={imgPath} alt={alt} fill className="object-cover" />
+    <div className={`relative ${containerClassName}`}>
+      <Image src={imgPath} alt={alt} fill className="object-contain" />
     </div>
   );
 };

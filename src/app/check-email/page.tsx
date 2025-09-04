@@ -10,7 +10,11 @@ const CheckEmailPage = () => {
   return (
     <main className="flex justify-center items-center h-screen">
       <Wrapper>
-        <ImageContainer imgPath="/img/check-email.png" alt="check email" />
+        <ImageContainer
+          imgPath="/img/check-email.png"
+          alt="check email"
+          containerClassName="w-[128px] h-[128px]"
+        />
 
         <h1 className="text-3xl font-semibold mb-4">
           تحقق من بريدك الإلكتروني
