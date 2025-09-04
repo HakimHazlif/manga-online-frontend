@@ -8,3 +8,8 @@ export type User = {
   updatedAt: string;
   lastLogin: string;
 };
+
+export enum ThemeStatus {
+  Light = 'light',
+  Dark = 'dark',
+}
