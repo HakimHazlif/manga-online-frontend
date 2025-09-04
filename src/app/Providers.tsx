@@ -1,5 +1,6 @@
 'use client';
 
+import { ThemeProvider } from '@/context/ThemeProvider';
 import { AppStore, makeStore } from '@/lib/store/store';
 import { ReactNode, useRef } from 'react';
 import { Provider } from 'react-redux';
@@ -18,7 +19,11 @@ function Providers({ children }: { children: ReactNode }) {
     storeRef.current = store;
   }
 
-  return <Provider store={storeRef.current}>{children}</Provider>;
+  return (
+    <Provider store={storeRef.current}>
+      <ThemeProvider>{children}</ThemeProvider>
+    </Provider>
+  );
 }
 
 export default Providers;
