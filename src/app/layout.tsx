@@ -37,8 +37,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="ar" suppressHydrationWarning>
-      <body className={`${cairo.variable} ${almarai.variable} antialiased`}>
+    <html className="dark" lang="ar" suppressHydrationWarning>
+      <body className={`${cairo.variable} ${almarai.variable}  antialiased`}>
         <Theme>
           <Providers>
             <Header />

@@ -1,9 +1,11 @@
 @import 'tailwindcss';
-@import '@radix-ui/themes/styles.css';
+/* @import '@radix-ui/themes/styles.css'; */
+
+@custom-variant dark (&:where(.dark, .dark *));
 
 :root {
   --background: #ffffee;
-  --foreground: #111e27;
+  --foreground: black;
 
   --color-primary-50: #ffdcdf;
   --color-primary-100: #feaab1;
@@ -19,8 +21,16 @@
 
   --color-seconday-100: #111e27;
   --color-seconday-200: #f9f5df10;
+
   --font-almanai: var(--font-almarai);
   --font-cairo: var(--font-cairo);
+}
+
+@media (prefers-color-scheme: dark) {
+  .dark {
+    --background: #111e27;
+    --foreground: white;
+  }
 }
 
 @theme inline {
@@ -48,15 +58,8 @@
   --font-cairo: var(--font-cairo);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #111e27;
-    --foreground: #ededed;
-  }
-}
-
 body {
-  background: var(--background);
+  background-color: var(--background);
   color: var(--foreground);
   font-family: var(--font-cairo), sans-serif;
   direction: rtl;
