@@ -3,8 +3,7 @@
 import { SignupFormData } from '@/lib/schemas/signup.schema';
 import { createAsyncThunk } from '@reduxjs/toolkit';
 import { LoginFormData } from '../schemas/login.schema';
-
-const URL_API = 'http://localhost:8500/api/v4';
+import { URL_API } from '@/constants/url';
 
 export const signup = createAsyncThunk(
   'user/signup',
@@ -43,14 +42,17 @@ export const confirmEmail = createAsyncThunk(
 
       const userData = data.data.user;
       return {
-        id: userData.id,
-        username: userData.username,
-        email: userData.email,
-        bio: userData.bio,
-        avatar: userData.avatar,
-        createdAt: userData.created_at,
-        updatedAt: userData.created_at,
-        lastLogin: userData.created_at,
+        user: {
+          id: userData.id,
+          username: userData.username,
+          email: userData.email,
+          bio: userData.bio,
+          avatar: userData.avatar,
+          createdAt: userData.created_at,
+          updatedAt: userData.updated_at,
+          lastLogin: userData.last_login,
+        },
+        theme: userData.theme,
       };
     } catch (err) {
       return rejectWithValue((err as Error)?.message || 'فشل إنشاء حساب');
@@ -76,14 +78,17 @@ export const login = createAsyncThunk(
 
       const userData = data.data.user;
       return {
-        id: userData.id,
-        username: userData.username,
-        email: userData.email,
-        bio: userData.bio,
-        avatar: userData.avatar,
-        createdAt: userData.created_at,
-        updatedAt: userData.updated_at,
-        lastLogin: userData.last_login,
+        user: {
+          id: userData.id,
+          username: userData.username,
+          email: userData.email,
+          bio: userData.bio,
+          avatar: userData.avatar,
+          createdAt: userData.created_at,
+          updatedAt: userData.updated_at,
+          lastLogin: userData.last_login,
+        },
+        theme: userData.theme,
       };
     } catch (err) {
       return rejectWithValue((err as Error)?.message || 'فشل تسجيل الدخول');
