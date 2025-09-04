@@ -1,7 +1,8 @@
-import { User } from '@/types/user.types';
+import { ThemeStatus, User } from '@/types/user.types';
 import { createSlice, isAnyOf } from '@reduxjs/toolkit';
 import { confirmEmail, login, signup } from '../actions/auth.action';
 import { RootState } from '../store/store';
+import { updateUserData } from '../actions/user.action';
 
 type InitialState = {
   user: User;
@@ -28,14 +29,19 @@ export const initialState: InitialState = {
   status: 'idle',
   isLoggedIn: false,
   isSignupConfirmed: false,
-  theme: 'dark',
+  theme: (localStorage.getItem('theme') as ThemeStatus | null) ?? 'dark',
   error: null,
 };
 
 const authSlice = createSlice({
   name: 'user',
   initialState,
-  reducers: {},
+  reducers: {
+    themeToggleByGuest: (state, action) => {
+      state.theme = action.payload as ThemeStatus;
+      localStorage.setItem('theme', action.payload);
+    },
+  },
   extraReducers: (builder) => {
     builder.addCase(signup.fulfilled, (state, action) => {
       state.status = 'succeeded';
@@ -44,22 +50,38 @@ const authSlice = createSlice({
     });
     builder
       .addMatcher(
-        isAnyOf(signup.pending, login.pending, confirmEmail.pending),
+        isAnyOf(
+          signup.pending,
+          login.pending,
+          confirmEmail.pending,
+          updateUserData.pending,
+        ),
         (state) => {
           state.status = 'loading';
           state.error = null;
         },
       )
       .addMatcher(
-        isAnyOf(login.fulfilled, confirmEmail.fulfilled),
+        isAnyOf(
+          login.fulfilled,
+          confirmEmail.fulfilled,
+          updateUserData.fulfilled,
+        ),
         (state, action) => {
           state.status = 'succeeded';
-          state.user = action.payload;
+          state.user = action.payload.user;
           state.error = null;
+          state.theme = action.payload.theme;
+          localStorage.setItem('theme', action.payload.theme);
         },
       )
       .addMatcher(
-        isAnyOf(signup.rejected, login.rejected, confirmEmail.rejected),
+        isAnyOf(
+          signup.rejected,
+          login.rejected,
+          confirmEmail.rejected,
+          updateUserData.rejected,
+        ),
         (state, action) => {
           state.status = 'failed';
           state.error = action.payload;
@@ -76,4 +98,5 @@ const theme = (state: RootState) => state.user.theme;
 const isSignupConfirmed = (state: RootState) => state.user.isSignupConfirmed;
 
 export { user, authError, authStatus, isLoggedIn, theme, isSignupConfirmed };
+export const { themeToggleByGuest } = authSlice.actions;
 export default authSlice.reducer;
