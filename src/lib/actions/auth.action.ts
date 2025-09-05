@@ -4,6 +4,7 @@ import { SignupFormData } from '@/lib/schemas/signup.schema';
 import { createAsyncThunk } from '@reduxjs/toolkit';
 import { LoginFormData } from '../schemas/login.schema';
 import { URL_API } from '@/constants/url';
+import { UserResponse } from '@/utils/userResponse.class';
 
 export const signup = createAsyncThunk(
   'user/signup',
@@ -41,19 +42,8 @@ export const confirmEmail = createAsyncThunk(
       if (!res.ok) return rejectWithValue(data.message);
 
       const userData = data.data.user;
-      return {
-        user: {
-          id: userData.id,
-          username: userData.username,
-          email: userData.email,
-          bio: userData.bio,
-          avatar: userData.avatar,
-          createdAt: userData.created_at,
-          updatedAt: userData.updated_at,
-          lastLogin: userData.last_login,
-        },
-        theme: userData.theme,
-      };
+
+      return new UserResponse(userData);
     } catch (err) {
       return rejectWithValue((err as Error)?.message || 'فشل إنشاء حساب');
     }
@@ -77,19 +67,7 @@ export const login = createAsyncThunk(
       if (!res.ok) return rejectWithValue(data.message);
 
       const userData = data.data.user;
-      return {
-        user: {
-          id: userData.id,
-          username: userData.username,
-          email: userData.email,
-          bio: userData.bio,
-          avatar: userData.avatar,
-          createdAt: userData.created_at,
-          updatedAt: userData.updated_at,
-          lastLogin: userData.last_login,
-        },
-        theme: userData.theme,
-      };
+      return new UserResponse(userData);
     } catch (err) {
       return rejectWithValue((err as Error)?.message || 'فشل تسجيل الدخول');
     }

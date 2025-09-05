@@ -2,6 +2,7 @@
 
 import { URL_API } from '@/constants/url';
 import { ThemeStatus } from '@/types/user.types';
+import { UserResponse } from '@/utils/userResponse.class';
 import { createAsyncThunk } from '@reduxjs/toolkit';
 
 interface UpdateUserDate {
@@ -30,19 +31,7 @@ export const updateUserData = createAsyncThunk(
 
       if (!res.ok) return rejectWithValue(userData.message);
 
-      return {
-        user: {
-          id: userData.id,
-          username: userData.username,
-          email: userData.email,
-          bio: userData.bio,
-          avatar: userData.avatar,
-          createdAt: userData.created_at,
-          updatedAt: userData.updated_at,
-          lastLogin: userData.last_login,
-        },
-        theme: userData.theme,
-      };
+      return new UserResponse(userData);
     } catch (err) {
       return rejectWithValue(
         (err as Error)?.message || 'فشل تحديث بيانات الحساب',

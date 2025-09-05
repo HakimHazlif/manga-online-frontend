@@ -9,14 +9,14 @@ type InitialState = {
   status: string;
   isLoggedIn: boolean;
   isSignupConfirmed: boolean;
-  theme: string;
+  theme: ThemeStatus;
   error: string | null | unknown;
   email: string;
 };
 
 export const initialState: InitialState = {
   user: {
-    id: '',
+    id: 0,
     username: '',
     email: '',
     bio: '',
@@ -29,7 +29,8 @@ export const initialState: InitialState = {
   status: 'idle',
   isLoggedIn: false,
   isSignupConfirmed: false,
-  theme: (localStorage.getItem('theme') as ThemeStatus | null) ?? 'dark',
+  theme:
+    (localStorage.getItem('theme') as ThemeStatus | null) ?? ThemeStatus.Dark,
   error: null,
 };
 
