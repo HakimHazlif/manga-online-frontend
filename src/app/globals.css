@@ -66,19 +66,8 @@ body {
   box-sizing: border-box;
 }
 
-h1,
-h2,
-h3,
-h4,
-h5,
-h6,
-p,
-li {
-  color: var(--foreground);
-}
-
 .padding-x {
-  @apply px-2 sm:px-6 md:px-20 lg:px-28 xl:px-36;
+  @apply px-2 sm:px-4 md:px-6 lg:px-10 xl:px-20;
 }
 
 .direction-ltr {

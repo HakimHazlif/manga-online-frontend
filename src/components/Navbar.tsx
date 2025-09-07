@@ -8,12 +8,12 @@ const navigations = [
   },
   {
     id: 'm2',
-    label: 'المانجا',
+    label: 'قائمة المانجا',
     link: '/manga-list',
   },
   {
     id: 'm3',
-    label: 'الفصول',
+    label: 'أحدث الفصول',
     link: '/latest-release',
   },
   {
@@ -26,15 +26,16 @@ const navigations = [
 const Navbar = () => {
   return (
     <nav className="text-subtext-color w-full">
-      <ul className="flex justify-between items-center max-md:hidden whitespace-nowrap">
+      <ul className="flex justify-between items-center max-md:hidden whitespace-nowrap gap-2">
         {navigations.map((nav) => (
           <li
             key={nav.id}
-            className="lg:px-6 px-3 py-[21px] w-full h-full group-in cursor-pointer duration-300 transition-colors relative hover:text-gray-400"
+            className="text-xs px-0 py-0 w-full h-full cursor-pointer duration-300 transition hover:text-black dark:hover:text-white group dark:text-gray-300 text-gray-700 flex flex-col justify-between items-center"
           >
-            <Link href={nav.link} className="text-sm">
+            <Link href={nav.link} className="py-5 lg:px-4 px-2">
               {nav.label}
             </Link>
+            <div className="w-full h-0.5 bg-primary-500 scale-0 group-hover:scale-100 duration-700 transition-transform transform"></div>
           </li>
         ))}
       </ul>
