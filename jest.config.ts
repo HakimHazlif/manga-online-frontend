@@ -7,7 +7,7 @@ import type { Config } from 'jest';
 import nextJest from 'next/jest.js';
 
 const createJestConfig = nextJest({
-  dir: '/',
+  dir: './',
 });
 
 const config: Config = {
@@ -17,7 +17,7 @@ const config: Config = {
   coverageProvider: 'v8',
   // Automatically clear mock calls, instances, contexts and results before every test
   clearMocks: true,
-  collectCoverage: true,
+  collectCoverage: false,
   collectCoverageFrom: [
     '**/*.{js,jsx,ts,tsx}',
     '!**/*.d.ts',
@@ -27,6 +27,7 @@ const config: Config = {
     '!<rootDir>/*.config.js',
     '!<rootDir>/coverage/**',
   ],
+  setupFilesAfterEnv: ['<rootDir>/test/jest.setup.js'],
   moduleNameMapper: {
     // Handle CSS imports (with CSS modules)
     // https://jestjs.io/docs/webpack#mocking-css-modules
