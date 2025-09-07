@@ -19,7 +19,7 @@ const ThemeProvider = ({ children }: { children: ReactNode }) => {
   useEffect(() => {
     document.documentElement.classList.toggle(
       'dark',
-      localStorage.theme === 'dark' ||
+      localStorage.getItem('theme') === 'dark' ||
         (!('theme' in localStorage) &&
           window.matchMedia('(prefers-color-scheme: dark)').matches),
     );
