@@ -4,7 +4,7 @@ import { confirmEmail, login, signup } from '../actions/auth.action';
 import { RootState } from '../store/store';
 import { updateUserData } from '../actions/user.action';
 
-type InitialState = {
+export type InitialState = {
   user: User;
   status: string;
   isLoggedIn: boolean;
