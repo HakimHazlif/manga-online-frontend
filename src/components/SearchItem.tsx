@@ -18,7 +18,7 @@ const SearchItem = ({
     <li>
       <Link
         href={`manga/${id}`}
-        className="flex justify-between px-6 max-sm:px-3 items-center w-full cursor-pointer hover:bg-slate-300 py-3 text-black"
+        className="flex justify-between px-6 max-sm:px-3 items-center w-full cursor-pointer hover:bg-primary-50 py-3 text-black dark:text-white dark:hover:bg-primary-100 dark:hover:text-black"
       >
         <div className="flex gap-5 items-center w-[85%]">
           {slug ? (
