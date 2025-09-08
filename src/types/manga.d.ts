@@ -1,0 +1,20 @@
+export interface Manga {
+  id: number;
+  name: string;
+  slug: string;
+  statusId: number;
+  author: string | null;
+  otherNames: string | null;
+  releaseDate: string;
+  summary: string;
+  cover: number | null;
+  hot: number | null;
+  caution: number;
+  views: number;
+  bulkStatus: string | null;
+  artist: string | null;
+  typeId: number;
+  userId: number;
+  createdAt: Date;
+  updatedAt: Date;
+}

@@ -5,6 +5,9 @@ const nextConfig: NextConfig = {
   experimental: {
     optimizePackageImports: ['@chakra-ui/react'],
   },
+  images: {
+    domains: ['www.onma.top'],
+  },
 };
 
 export default nextConfig;

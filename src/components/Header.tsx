@@ -1,12 +1,20 @@
 import Navbar from './Navbar';
 import NavbarAuth from './NavbarAuth';
 import Logo from './ui/Logo';
+import SearchHeader from './ui/SearchHeader';
 
 const Header = () => {
   return (
-    <header className="padding-x h-full w-full flex justify-between items-center gap-20 text-base font-bold">
-      <Logo />
-      <Navbar />
+    <header className="padding-x py-3 h-full w-full text-base font-bold flex justify-between items-center gap-5">
+      <div className="ml-10">
+        <Logo />
+      </div>
+
+      <div className="w-full mt-1.5 flex justify-between items-center gap-20 relative">
+        <Navbar />
+        <SearchHeader />
+      </div>
+
       <NavbarAuth />
     </header>
   );
