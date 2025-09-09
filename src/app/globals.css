@@ -18,7 +18,11 @@
   --color-primary-900: #440f13;
   --color-primary-950: #26080a;
 
+  --color-main-text: black;
+
   --color-seconday-200: #e6e6d5;
+
+  --hover-foreground: #26080a1c;
 
   --font-almanai: var(--font-almarai);
   --font-cairo: var(--font-cairo);
@@ -28,15 +32,22 @@
   .dark {
     --background: #111e27;
     --foreground: white;
+
+    --color-main-text: white;
     --color-subtext: #d1d5dc;
 
     --color-seconday-200: #222f39;
+
+    --hover-foreground: #26080a24;
   }
 }
 
 @theme inline {
   --color-dark-mode: #111e27;
   --color-light-mode: #ffffee;
+  --color-hover: var(--hover-foreground);
+
+  --color-main-text-color: var(--color-main-text);
   --color-subtext-color: var(--color-subtext);
 
   --color-primary-50: #ffdcdf;
