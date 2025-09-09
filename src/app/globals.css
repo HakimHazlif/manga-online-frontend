@@ -6,7 +6,8 @@
 :root {
   --background: #ffffee;
   --foreground: black;
-  --color-subtext: #d1d5dc --color-primary-50: #ffdcdf;
+
+  --color-primary-50: #ffdcdf;
   --color-primary-100: #feaab1;
   --color-primary-200: #ff848e;
   --color-primary-300: #f35f6c;
@@ -19,6 +20,7 @@
   --color-primary-950: #26080a;
 
   --color-main-text: black;
+  --color-subtext: #d1d5dc;
 
   --color-seconday-200: #e6e6d5;
 
@@ -91,4 +93,10 @@ body {
 
 .an-spin {
   animation: spin 1.6s linear infinite;
+}
+
+.masking {
+  mask-image: linear-gradient(black, black, transparent);
+  -webkit-mask-image: linear-gradient(black, black, transparent);
+  filter: drop-shadow(0px 5px 10px rgba(0, 0, 0, 0.5));
 }
