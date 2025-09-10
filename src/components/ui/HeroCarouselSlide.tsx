@@ -6,17 +6,20 @@ import Link from 'next/link';
 const HeroCarouselSlide = ({ currentItem }: { currentItem: Manga }) => {
   return (
     <div className="flex gap-5 transform transition-all duration-700 ease-out">
-      <div className="relative w-[236px] h-[320px] rounded-md overflow-hidden">
+      <Link
+        href={`manga/${currentItem.slug}`}
+        className="relative w-[236px] h-[320px] rounded-md overflow-hidden"
+      >
         <Image
           src={getPictureUrlFormat(currentItem.slug, 'manga')}
           alt={`${currentItem.name} cover`}
           fill
           className="object-cover rounded-md"
         />
-      </div>
+      </Link>
       <div className="flex-1">
         <h2 className="text-4xl md:text-5xl font-bold mb-2 text-shadow-lg">
-          {currentItem.name}
+          <Link href={`manga/${currentItem.slug}`}>{currentItem.name}</Link>
         </h2>
         <h3 className="text-sm md:text-base font-semibold mb-2 text-shadow-lg text-gray-800 dark:text-gray-200">
           {currentItem.otherNames}
