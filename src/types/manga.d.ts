@@ -1,3 +1,5 @@
+import { Category } from './category';
+
 export interface Manga {
   id: number;
   name: string;
@@ -17,4 +19,5 @@ export interface Manga {
   userId: number;
   createdAt: Date;
   updatedAt: Date;
+  categories: Category[];
 }

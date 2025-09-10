@@ -25,7 +25,7 @@ const navigations = [
 
 const Navbar = () => {
   return (
-    <nav className="text-subtext-color w-full">
+    <nav className="text-subtext-100 w-full">
       <ul className="flex justify-between items-center max-md:hidden whitespace-nowrap gap-2">
         {navigations.map((nav) => (
           <li

@@ -20,7 +20,9 @@
   --color-primary-950: #26080a;
 
   --color-main-text: black;
-  --color-subtext: #d1d5dc;
+  --color-subtext-100: #323232;
+  --color-subtext-200: #4a4a4a;
+  --color-subtext-300: #6e6e6e;
 
   --color-seconday-200: #e6e6d5;
 
@@ -36,7 +38,9 @@
     --foreground: white;
 
     --color-main-text: white;
-    --color-subtext: #d1d5dc;
+    --color-subtext: #eaeaea;
+    --color-subtext: #dfdfdf;
+    --color-subtext: #d4d4d4;
 
     --color-seconday-200: #222f39;
 
@@ -50,7 +54,9 @@
   --color-hover: var(--hover-foreground);
 
   --color-main-text-color: var(--color-main-text);
-  --color-subtext-color: var(--color-subtext);
+  --color-subtext-100: var(--color-subtext-100);
+  --color-subtext-200: var(--color-subtext-200);
+  --color-subtext-300: var(--color-subtext-300);
 
   --color-primary-50: #ffdcdf;
   --color-primary-100: #feaab1;

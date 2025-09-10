@@ -6,6 +6,7 @@ import HeaderCover from './HeaderCover';
 import { IoIosArrowBack, IoIosArrowForward } from 'react-icons/io';
 import Image from 'next/image';
 import { getPictureUrlFormat } from '@/utils/getPictureUrlFormat';
+import Link from 'next/link';
 
 const PopularManga = ({ manag }: { manag: Manga[] }) => {
   const [currentInext, setCurrentIndex] = useState<number>(0);
@@ -44,11 +45,26 @@ const PopularManga = ({ manag }: { manag: Manga[] }) => {
               />
             </div>
             <div className="flex-1">
-              <h2 className="text-4xl md:text-5xl font-bold mb-4 text-shadow-lg">
+              <h2 className="text-4xl md:text-5xl font-bold mb-2 text-shadow-lg">
                 {currentItem.name}
               </h2>
-              <h3>{currentItem.otherNames}</h3>
-              <p className="text-xs md:text-sm font-medium mb-8 text-subtext-color">
+              <h3 className="text-sm md:text-base font-semibold mb-2 text-shadow-lg text-gray-800 dark:text-gray-200">
+                {currentItem.otherNames}
+              </h3>
+              <ul className="flex gap-2 flex-wrap mb-5">
+                {currentItem.categories?.map((category) => (
+                  <li
+                    key={category.id}
+                    className="text-white py-1 px-1.5 bg-primary-400 rounded-md text-xs hover:bg-primary-500 transform hover:scale-110 transition-all duration-300 cursor-pointer"
+                  >
+                    <Link href={`/category/${category.id}`}>
+                      {category.name}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+
+              <p className="text-xs md:text-sm font-medium mb-8 text-shadow-xl text-gray-700 dark:text-gray-300">
                 {currentItem.summary}
               </p>
             </div>
@@ -72,13 +88,13 @@ const PopularManga = ({ manag }: { manag: Manga[] }) => {
                 className="p-3 bg-transparent bg-opacity-20 backdrop-blur-sm hover:bg-opacity-30 rounded-full duration-300 group"
                 onClick={goToNext}
               >
-                <IoIosArrowForward className="text-subtext-color group-hover:text-main-text-color" />
+                <IoIosArrowForward className="text-subtext-100 group-hover:text-main-text-200" />
               </button>
               <button
                 className="p-3 bg-transparent bg-opacity-20 backdrop-blur-sm hover:bg-opacity-30 rounded-full duration-300 group"
                 onClick={goToPrevious}
               >
-                <IoIosArrowBack className="text-subtext-color group-hover:text-main-text-color" />
+                <IoIosArrowBack className="text-subtext-100 group-hover:text-main-text-200" />
               </button>
             </div>
           </div>
