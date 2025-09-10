@@ -19,7 +19,7 @@ export const getPopularManga = async (): Promise<Manga[]> => {
 
 export const getManga = async (slug: string): Promise<Manga> => {
   return await fetchData<Manga>(
-    `${URL_API}/manga/${slug}`,
+    `${URL_API}/manga/slug/${slug}`,
     {},
     'فشل في جلب المانغا',
   );
