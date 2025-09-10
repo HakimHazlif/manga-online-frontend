@@ -28,7 +28,7 @@ const PopularManga = ({ manga }: { manga: Manga[] }) => {
       <HeaderCover
         backdrop={currentItem.slug}
         alt={`${currentItem.name} cover`}
-        height="h-[500px]"
+        height="h-[550px]"
       />
 
       <div className="relative w-full overflow-hidden">

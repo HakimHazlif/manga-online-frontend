@@ -76,6 +76,8 @@
   --font-mono: var(--font-geist-mono);
   --font-almanai: var(--font-almarai);
   --font-cairo: var(--font-cairo);
+
+  --color-header-gradient: var(--header-gradient);
 }
 
 body {
@@ -105,4 +107,12 @@ body {
   mask-image: linear-gradient(black, black, transparent);
   -webkit-mask-image: linear-gradient(black, black, transparent);
   filter: drop-shadow(0px 5px 10px rgba(0, 0, 0, 0.5));
+}
+
+.header-gradient {
+  background-image: linear-gradient(
+    to bottom,
+    var(--color-seconday-200),
+    transparent
+  );
 }

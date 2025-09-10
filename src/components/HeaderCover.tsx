@@ -1,9 +1,11 @@
+'use client';
+
 import { getPictureUrlFormat } from '@/utils/getPictureUrlFormat';
 import Image from 'next/image';
 
 const HeaderCover = ({
   backdrop,
-  alt = 'wanji backdrop',
+  alt,
   height = 'h-[600px]',
 }: {
   backdrop: string;
@@ -20,8 +22,9 @@ const HeaderCover = ({
           className="object-cover object-center"
         />
       </div>
-      <div className="bg-light-mode dark:bg-dark-mode opacity-60 masking h-[600px] w-full absolute inset-0 z-10"></div>
-      <div className="bg-light-mode dark:bg-dark-mode opacity-60 masking h-[150px] w-full absolute top-0 right-0 z-10"></div>
+      <div
+        className={`bg-light-mode dark:bg-dark-mode opacity-50 masking h-[600px] w-full absolute inset-0 z-10`}
+      ></div>{' '}
     </div>
   );
 };

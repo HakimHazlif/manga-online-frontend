@@ -32,7 +32,7 @@ const HeroCarouselSlide = ({ currentItem }: { currentItem: Manga }) => {
           ))}
         </ul>
 
-        <p className="text-xs md:text-sm font-medium mb-8 text-shadow-xl text-gray-700 dark:text-gray-300">
+        <p className="text-xs md:text-sm font-medium mb-8 text-shadow-xl text-main-text-color">
           {currentItem.summary}
         </p>
       </div>
