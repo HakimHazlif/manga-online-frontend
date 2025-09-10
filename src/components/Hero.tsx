@@ -8,7 +8,7 @@ const Hero = async () => {
   return (
     <section className="padding-x text-main-text-color">
       <h1 className="font-bold text-2xl mb-8">العناوين الأكثر شعبية</h1>
-      <PopularManga manag={manga} />
+      <PopularManga manga={manga} />
     </section>
   );
 };

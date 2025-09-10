@@ -1,0 +1,18 @@
+const DotButton = ({
+  handleClick,
+  currentIndex,
+  arrayIndex,
+}: {
+  handleClick: () => void;
+  currentIndex: number;
+  arrayIndex: number;
+}) => {
+  return (
+    <button
+      onClick={handleClick}
+      className={`w-3 h-3 rounded-full transition-all duration-300 shadow-lg cursor-pointer ${arrayIndex === currentIndex ? 'bg-slate-700 dark:bg-slate-200 w-5' : 'bg-slate-400 dark:bg-slate-700 hover:bg-opacity-80 hover:scale-125'}`}
+    />
+  );
+};
+
+export default DotButton;
