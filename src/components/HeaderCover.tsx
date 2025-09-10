@@ -21,6 +21,7 @@ const HeaderCover = ({
         />
       </div>
       <div className="bg-light-mode dark:bg-dark-mode opacity-60 masking h-[600px] w-full absolute inset-0 z-10"></div>
+      <div className="bg-light-mode dark:bg-dark-mode opacity-60 masking h-[150px] w-full absolute top-0 right-0 z-10"></div>
     </div>
   );
 };
