@@ -1,5 +1,12 @@
 import { Category } from './category';
 
+export interface MangaStatus {
+  id: number;
+  label: string;
+  createdAt: Date;
+  updatedAt: Date;
+}
+
 export interface Manga {
   id: number;
   name: string;
@@ -20,4 +27,5 @@ export interface Manga {
   createdAt: Date;
   updatedAt: Date;
   categories: Category[];
+  status: MangaStatus;
 }
