@@ -1,11 +1,19 @@
+import { MetadataType } from '@/types/Metadata';
 import { notFound } from 'next/navigation';
 
-export async function fetchData<T>(
-  url: string,
-  options: RequestInit = {},
-  defaultErrorMsg?: string,
-  useNotFound: boolean = false,
-): Promise<T> {
+export async function fetchData<T>({
+  url,
+  options = {},
+  defaultErrorMsg = 'ثمة خطأ وقع',
+  useNotFound = false,
+  getPagination = false,
+}: {
+  url: string;
+  options?: RequestInit;
+  defaultErrorMsg?: string;
+  useNotFound?: boolean;
+  getPagination?: boolean;
+}): Promise<T | [T, MetadataType]> {
   try {
     const res = await fetch(url, options);
 
@@ -15,6 +23,8 @@ export async function fetchData<T>(
       if (useNotFound) notFound();
       else throw new Error(data.message);
     }
+
+    if (getPagination) return [data as T, data.metadata as MetadataType];
 
     return data.data as T;
   } catch (err) {

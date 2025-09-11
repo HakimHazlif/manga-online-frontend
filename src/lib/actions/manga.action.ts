@@ -5,22 +5,21 @@ import { Manga } from '@/types/manga';
 import { fetchData } from '@/utils/fetchData';
 
 export const getPopularManga = async (): Promise<Manga[]> => {
-  return await fetchData<Manga[]>(
-    `${URL_API}/manga?sortBy=views&limit=10`,
-    {
+  return (await fetchData<Manga[]>({
+    url: `${URL_API}/manga?sortBy=views&limit=10`,
+    options: {
       cache: 'force-cache',
       next: {
         revalidate: 60 * 60 * 24,
       },
     },
-    'فشل في جلب المانغا',
-  );
+    defaultErrorMsg: 'فشل في جلب المانغا',
+  })) as Manga[];
 };
 
 export const getManga = async (slug: string): Promise<Manga> => {
-  return await fetchData<Manga>(
-    `${URL_API}/manga/slug/${slug}`,
-    {},
-    'فشل في جلب المانغا',
-  );
+  return (await fetchData<Manga>({
+    url: `${URL_API}/manga/slug/${slug}`,
+    defaultErrorMsg: 'فشل في جلب المانغا',
+  })) as Manga;
 };
