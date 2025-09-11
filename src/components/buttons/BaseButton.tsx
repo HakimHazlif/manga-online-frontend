@@ -10,7 +10,7 @@ const BaseButton = ({
 }) => {
   return (
     <button
-      className={`font-cairo text-xs py-2 px-3 transition-colors duration-300 text-nowrap rounded-md cursor-pointer ${className}`}
+      className={`font-cairo text-xs transition-colors duration-300 text-nowrap rounded-md cursor-pointer flex gap-2 items-center ${className}`}
       {...props}
     >
       {children}

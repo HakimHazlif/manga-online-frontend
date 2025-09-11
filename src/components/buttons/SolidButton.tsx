@@ -5,7 +5,7 @@ const SolidButton = ({ children, ...props }: { children: ReactNode }) => {
   return (
     <BaseButton
       {...props}
-      className="bg-primary-400 hover:bg-primary-300 text-white"
+      className="py-2 px-3 bg-primary-400 hover:bg-primary-300 text-white"
     >
       {children}
     </BaseButton>

@@ -1,5 +1,5 @@
 import { Manga } from '@/types/manga';
-import { getPictureUrlFormat } from '@/utils/getPictureUrlFormat';
+import { getPictureUrlFormat } from '@/utils/helper';
 import Image from 'next/image';
 import Link from 'next/link';
 
