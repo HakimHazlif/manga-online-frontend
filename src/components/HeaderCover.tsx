@@ -1,6 +1,4 @@
-'use client';
-
-import { getPictureUrlFormat } from '@/utils/getPictureUrlFormat';
+import { getPictureUrlFormat } from '@/utils/helper';
 import Image from 'next/image';
 
 const HeaderCover = ({
