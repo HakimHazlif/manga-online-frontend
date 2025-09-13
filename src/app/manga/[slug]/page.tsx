@@ -23,11 +23,11 @@ export async function generateStaticParams() {
 const MangaPage = async ({
   params,
 }: {
-  params: {
+  params: Promise<{
     slug: string;
-  };
+  }>;
 }) => {
-  const slugParam = await params.slug;
+  const slugParam = (await params).slug;
   const manga: Manga = await getManga(slugParam);
   const { slug, name, author, artist, status, releaseDate, views, otherNames } =
     manga;
