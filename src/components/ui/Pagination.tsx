@@ -1,19 +1,25 @@
 'use client';
 
-import { Dispatch, SetStateAction, useEffect, useState } from 'react';
+import { useRouter, useSearchParams } from 'next/navigation';
+import { useEffect, useState } from 'react';
 
 const Pagination = ({
   totalPages,
-  currentPage,
-  changePage,
   range = 5,
 }: {
   totalPages: number;
-  currentPage: number;
-  changePage: Dispatch<SetStateAction<number>>;
-  range: number;
+  range?: number;
 }) => {
+  const router = useRouter();
+  const searchParams = useSearchParams();
   const [rangeState, setRangeState] = useState(range);
+  const currentPage = Number(searchParams.get('page')) ?? 1;
+
+  const handlePageChange = (newPage: number) => {
+    const params = new URLSearchParams(searchParams.toString());
+    params.set('page', String(newPage));
+    router.push(`?${params.toString()}`);
+  };
 
   function getPaginationNumbers(): (string | number)[] {
     const pages = [];
@@ -57,7 +63,7 @@ const Pagination = ({
   return (
     <div className="flex gap-2">
       <button
-        onClick={() => changePage(currentPage - 1)}
+        onClick={() => handlePageChange(currentPage - 1)}
         disabled={currentPage === 1}
         className={`px-3 py-1 duration-200 transition-colors ${
           currentPage === 1 ? '' : 'hover:bg-orange-coral hover:text-gray-800'
@@ -74,11 +80,11 @@ const Pagination = ({
         ) : (
           <button
             key={index}
-            onClick={() => changePage(Number(page))}
+            onClick={() => handlePageChange(Number(page))}
             className={`px-3 py-1 rounded duration-200 transition-colors ${
               page === currentPage
-                ? 'bg-orange-amber text-gray-800'
-                : 'bg-bluish-black hover:bg-orange-coral hover:text-gray-800'
+                ? 'bg-primary-500 text-gray-800'
+                : 'bg-bluish-black hover:bg-primary-600 hover:text-gray-800'
             }`}
           >
             {page}
@@ -87,12 +93,12 @@ const Pagination = ({
       )}
 
       <button
-        onClick={() => changePage(currentPage + 1)}
+        onClick={() => handlePageChange(currentPage + 1)}
         disabled={currentPage === totalPages}
         className={`px-3 py-1 duration-200 transition-colors ${
           currentPage === totalPages
             ? ''
-            : 'hover:bg-orange-coral hover:text-gray-800'
+            : 'hover:bg-primary-600 hover:text-gray-800'
         } bg-bluish-black rounded`}
       >
         Next
