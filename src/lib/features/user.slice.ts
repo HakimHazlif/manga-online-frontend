@@ -1,3 +1,5 @@
+'use client';
+
 import { ThemeStatus, User } from '@/types/user.types';
 import { createSlice, isAnyOf } from '@reduxjs/toolkit';
 import { confirmEmail, login, signup } from '../actions/auth.action';
@@ -12,6 +14,15 @@ export type InitialState = {
   theme: ThemeStatus;
   error: string | null | unknown;
   email: string;
+};
+
+const getInitialTheme = (): ThemeStatus => {
+  if (typeof window !== 'undefined') {
+    return (
+      (localStorage.getItem('theme') as ThemeStatus | null) ?? ThemeStatus.Dark
+    );
+  }
+  return ThemeStatus.Dark;
 };
 
 export const initialState: InitialState = {
@@ -29,8 +40,7 @@ export const initialState: InitialState = {
   status: 'idle',
   isLoggedIn: false,
   isSignupConfirmed: false,
-  theme:
-    (localStorage.getItem('theme') as ThemeStatus | null) ?? ThemeStatus.Dark,
+  theme: getInitialTheme(),
   error: null,
 };
 
