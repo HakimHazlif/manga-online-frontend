@@ -1,7 +1,7 @@
 'use client';
 
 import { ReactNode, useState } from 'react';
-import Tabs from './ui/Tabs';
+import Tabs from '../../ui/Tabs';
 import { Manga } from '@/types/manga';
 import MangaDetails from './MangaDetails';
 import MangaChapters from './MangaChapters';

@@ -1,5 +1,5 @@
-import AuthInfo from '@/components/AuthInfo';
-import SignupForm from '@/components/forms/SignupForm';
+import AuthInfo from '@/components/features/auth/AuthInfo';
+import SignupForm from '@/components/ui/forms/SignupForm';
 import Link from 'next/link';
 
 const SignPage = () => {

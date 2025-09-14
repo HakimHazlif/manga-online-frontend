@@ -1,6 +1,6 @@
+import PopularManga from '@/components/features/manga/PopularManga';
 import { getPopularManga } from '@/lib/actions/manga.action';
 import { Manga } from '@/types/manga';
-import PopularManga from './PopularManga';
 
 const Hero = async () => {
   const manga: Manga[] = await getPopularManga();

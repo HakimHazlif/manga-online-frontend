@@ -1,7 +1,7 @@
 import Link from 'next/link';
-import OutlineButton from './buttons/OutlineButton';
-import SolidButton from './buttons/SolidButton';
-import ThemeToggle from './buttons/ThemeToggle';
+import OutlineButton from '../../ui/buttons/OutlineButton';
+import SolidButton from '../../ui/buttons/SolidButton';
+import ThemeToggle from '../../ui/buttons/ThemeToggle';
 
 const NavbarAuth = () => {
   return (

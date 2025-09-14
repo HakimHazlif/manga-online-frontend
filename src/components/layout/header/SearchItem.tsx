@@ -1,6 +1,6 @@
 import { getPictureUrlFormat } from '@/utils/helper';
 import Link from 'next/link';
-import EmptyCover from './ui/EmptyCover';
+import EmptyCover from '../../ui/EmptyCover';
 import Image from 'next/image';
 
 const SearchItem = ({

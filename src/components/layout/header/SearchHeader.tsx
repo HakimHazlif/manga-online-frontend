@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { BiSearchAlt2 } from 'react-icons/bi';
-import SearchBar from '../SearchBar';
+import SearchBar from './SearchBar';
 
 const SearchHeader = () => {
   const [isSearchExpanded, setIsSearchExpanded] = useState<boolean>(false);

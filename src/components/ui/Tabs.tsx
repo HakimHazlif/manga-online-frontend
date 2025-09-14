@@ -1,7 +1,7 @@
 'use client';
 
 import { Dispatch, SetStateAction } from 'react';
-import { MangaTab } from '../MangaContentSection';
+import { MangaTab } from '../features/manga/MangaContentSection';
 
 const Tabs = ({
   tabs,

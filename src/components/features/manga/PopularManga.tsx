@@ -2,9 +2,9 @@
 
 import { Manga } from '@/types/manga';
 import { useState } from 'react';
-import HeaderCover from './HeaderCover';
-import HeroPagination from './ui/HeroPagination';
-import HeroCarouselSlide from './ui/HeroCarouselSlide';
+import HeaderCover from '../../layout/hero/HeaderCover';
+import HeroPagination from '../../layout/hero/HeroPagination';
+import HeroCarouselSlide from '../../layout/hero/HeroCarouselSlide';
 
 const PopularManga = ({ manga }: { manga: Manga[] }) => {
   const [currentInext, setCurrentIndex] = useState<number>(0);

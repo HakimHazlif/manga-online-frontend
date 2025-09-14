@@ -10,7 +10,7 @@ import {
 } from '@/lib/features/user.slice';
 import { ThemeStatus } from '@/types/user.types';
 import { MdOutlineDarkMode, MdOutlineLightMode } from 'react-icons/md';
-import Spinner from '../ui/Spinner';
+import Spinner from '../Spinner';
 
 const ThemeToggle = () => {
   const theme = useTheme();

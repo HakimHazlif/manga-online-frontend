@@ -2,8 +2,8 @@ import type { Metadata } from 'next';
 import { Almarai, Cairo } from 'next/font/google';
 import './globals.css';
 import Providers from './Providers';
-import Header from '@/components/Header';
 import { Theme } from '@radix-ui/themes';
+import Header from '@/components/layout/header/Header';
 
 // const geistSans = Geist({
 //   variable: '--font-geist-sans',

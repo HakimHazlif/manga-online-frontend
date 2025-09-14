@@ -5,9 +5,9 @@ import { useClickOutside } from '@/hooks/useClickOutside';
 import { Manga } from '@/types/manga';
 import { ChangeEvent, useEffect, useRef, useState } from 'react';
 import { IoMdSearch } from 'react-icons/io';
-import Spinner from './ui/Spinner';
-import SearchItem from './SearchItem';
 import { IoClose } from 'react-icons/io5';
+import SearchItem from './SearchItem';
+import Spinner from '@/components/ui/Spinner';
 
 const SearchBar = ({ closeSearchBar }: { closeSearchBar: () => void }) => {
   const [searchQuery, setSearchQuery] = useState<string>('');

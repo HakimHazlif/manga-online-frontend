@@ -1,7 +1,7 @@
 import { Manga } from '@/types/manga';
-import ArrowButton from '../buttons/ArrowButton';
-import DotButton from '../buttons/DotButton';
+import DotButton from '../../ui/buttons/DotButton';
 import { IoIosArrowBack, IoIosArrowForward } from 'react-icons/io';
+import ArrowButton from '../../ui/buttons/ArrowButton';
 
 const HeroPagination = ({
   manga,

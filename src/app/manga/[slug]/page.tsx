@@ -1,7 +1,7 @@
-import OutlineButton from '@/components/buttons/OutlineButton';
-import SolidButton from '@/components/buttons/SolidButton';
-import HeaderCover from '@/components/HeaderCover';
-import MangaContentSection from '@/components/MangaContentSection';
+import OutlineButton from '@/components/ui/buttons/OutlineButton';
+import SolidButton from '@/components/ui/buttons/SolidButton';
+import HeaderCover from '@/components/layout/hero/HeaderCover';
+import MangaContentSection from '@/components/features/manga/MangaContentSection';
 import Tabs from '@/components/ui/Tabs';
 import { getManga, getPopularManga } from '@/lib/actions/manga.action';
 import { Manga } from '@/types/manga';

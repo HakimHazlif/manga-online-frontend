@@ -1,7 +1,7 @@
+import Logo from '@/components/ui/Logo';
 import Navbar from './Navbar';
 import NavbarAuth from './NavbarAuth';
-import Logo from './ui/Logo';
-import SearchHeader from './ui/SearchHeader';
+import SearchHeader from './SearchHeader';
 
 const Header = () => {
   return (

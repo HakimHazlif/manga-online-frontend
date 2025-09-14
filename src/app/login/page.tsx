@@ -1,5 +1,5 @@
-import AuthInfo from '@/components/AuthInfo';
-import LoginForm from '@/components/forms/LoginForm';
+import AuthInfo from '@/components/features/auth/AuthInfo';
+import LoginForm from '@/components/ui/forms/LoginForm';
 import Link from 'next/link';
 
 const LoginPage = () => {
