@@ -1,9 +1,10 @@
 import userEvent from '@testing-library/user-event';
-import { renderWithRedux } from '../../test-utils/renderWithRedux';
+
 import ThemeToggle from './ThemeToggle';
 import { screen, waitFor } from '@testing-library/dom';
 import '@testing-library/jest-dom';
 import { ThemeStatus } from '@/types/user.types';
+import { renderWithRedux } from '@/__test__/utils/renderWithRedux';
 
 beforeEach(() => {
   (global.fetch as jest.Mock).mockClear();
