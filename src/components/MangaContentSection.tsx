@@ -5,6 +5,7 @@ import Tabs from './ui/Tabs';
 import { Manga } from '@/types/manga';
 import MangaDetails from './MangaDetails';
 import MangaChapters from './MangaChapters';
+import SimilarManga from './SimilarManga';
 
 export type MangaTab = { id: string; label: string };
 
@@ -25,6 +26,8 @@ const MangaContentSection = ({ manga }: { manga: Manga }) => {
       break;
     case 'chapters':
       CurrentComponent = <MangaChapters mangaId={manga.id} />;
+    case 'similar':
+      CurrentComponent = <SimilarManga mangaId={manga.id} />;
       break;
   }
 
