@@ -1,5 +1,5 @@
 import PopularManga from '@/components/features/manga/PopularManga';
-import { getPopularManga } from '@/lib/actions/manga.action';
+import { getPopularManga } from '@/services/manga.action';
 import { Manga } from '@/types/manga';
 
 const Hero = async () => {

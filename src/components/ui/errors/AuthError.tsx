@@ -1,4 +1,4 @@
-import { authError } from '@/lib/features/user.slice';
+import { authError } from '@/store/slices/user.slice';
 import { useAppSelector } from '@/hooks/stateHooks';
 
 const AuthError = () => {

@@ -1,6 +1,6 @@
 'use client';
 
-import { getChapterOfManga } from '@/lib/actions/chapter.action';
+import { getChapterOfManga } from '@/services/chapter.action';
 import { useQuery } from '@tanstack/react-query';
 import { useSearchParams } from 'next/navigation';
 

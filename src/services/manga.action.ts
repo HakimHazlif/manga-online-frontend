@@ -2,7 +2,7 @@
 
 import { URL_API } from '@/constants/url';
 import { Manga } from '@/types/manga';
-import { fetchData } from '@/utils/fetchData';
+import { fetchData } from '@/lib/fetchData';
 
 const defaultErrorMsg: string = 'فشل في جلب المانغا';
 

@@ -1,10 +1,11 @@
 'use client';
 
-import { ThemeStatus, User } from '@/types/user.types';
+import { ThemeStatus } from '@/types/user.enum';
 import { createSlice, isAnyOf } from '@reduxjs/toolkit';
-import { confirmEmail, login, signup } from '../actions/auth.action';
-import { RootState } from '../store/store';
-import { updateUserData } from '../actions/user.action';
+import { confirmEmail, login, signup } from '../../services/auth.action';
+import { RootState } from '../store';
+import { updateUserData } from '../../services/user.action';
+import { User } from '@/types/user';
 
 export type InitialState = {
   user: User;

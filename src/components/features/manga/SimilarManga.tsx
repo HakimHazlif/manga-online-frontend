@@ -3,7 +3,7 @@
 import Spinner from '../../ui/Spinner';
 import CardsSlider from '../../ui/CardsSlider';
 import MangaCard from './MangaCard';
-import { useSimilarManga } from '@/lib/features/manga/useSimilarManga';
+import { useSimilarManga } from '@/hooks/manga/useSimilarManga';
 
 const SimilarManga = ({ mangaId }: { mangaId: number }) => {
   const { similarManga, isLoading } = useSimilarManga(mangaId);

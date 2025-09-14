@@ -1,7 +1,7 @@
 'use client';
 
 import { ThemeProvider } from '@/context/ThemeProvider';
-import { AppStore, makeStore } from '@/lib/store/store';
+import { AppStore, makeStore } from '@/store/store';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { ReactNode, useRef } from 'react';
 import { Provider } from 'react-redux';

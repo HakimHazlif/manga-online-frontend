@@ -1,4 +1,4 @@
-import { InitialState } from '@/lib/features/user.slice';
+import { InitialState } from '@/store/slices/user.slice';
 import { ReactNode } from 'react';
 import { render } from '@testing-library/react';
 import { Provider } from 'react-redux';

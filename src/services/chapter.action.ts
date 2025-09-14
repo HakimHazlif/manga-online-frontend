@@ -1,7 +1,7 @@
 import { URL_API } from '@/constants/url';
 import { Chapter } from '@/types/chapter';
 import { MetadataType } from '@/types/Metadata';
-import { fetchData } from '@/utils/fetchData';
+import { fetchData } from '@/lib/fetchData';
 
 export const getChapterOfManga = async (
   mangaId: number,

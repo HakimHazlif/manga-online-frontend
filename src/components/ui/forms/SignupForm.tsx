@@ -7,8 +7,8 @@ import SubmitionButton from '../buttons/SubmitionButton';
 import AuthError from '../errors/AuthError';
 import { useAppDispatch, useAppSelector } from '@/hooks/stateHooks';
 import { signupSchema, SignupFormData } from '@/lib/schemas/signup.schema';
-import { signup } from '@/lib/actions/auth.action';
-import { authError } from '@/lib/features/user.slice';
+import { signup } from '@/services/auth.action';
+import { authError } from '@/store/slices/user.slice';
 import { useRouter } from 'next/navigation';
 import { Form, Formik } from 'formik';
 

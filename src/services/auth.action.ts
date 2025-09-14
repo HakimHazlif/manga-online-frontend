@@ -2,9 +2,9 @@
 
 import { SignupFormData } from '@/lib/schemas/signup.schema';
 import { createAsyncThunk } from '@reduxjs/toolkit';
-import { LoginFormData } from '../schemas/login.schema';
 import { URL_API } from '@/constants/url';
-import { UserResponse } from '@/utils/userResponse.class';
+import { UserResponse } from '@/lib/userResponse.class';
+import { LoginFormData } from '@/lib/schemas/login.schema';
 
 export const signup = createAsyncThunk(
   'user/signup',

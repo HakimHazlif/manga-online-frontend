@@ -9,9 +9,4 @@ export type User = {
   lastLogin: string;
 };
 
-export enum ThemeStatus {
-  Light = 'light',
-  Dark = 'dark',
-}
-
 export type UserData = User & { theme: ThemeStatus };

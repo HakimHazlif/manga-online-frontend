@@ -1,6 +1,6 @@
 import { configureStore } from '@reduxjs/toolkit';
-import userReducer, { InitialState } from '@/lib/features/user.slice';
-import { initialState as defaultInitialState } from '@/lib/features/user.slice';
+import userReducer, { InitialState } from '@/store/slices/user.slice';
+import { initialState as defaultInitialState } from '@/store/slices/user.slice';
 
 export function createTestStore(initialState: Partial<InitialState> = {}) {
   return configureStore({

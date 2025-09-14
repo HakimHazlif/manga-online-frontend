@@ -1,7 +1,7 @@
 import { useAppSelector } from '@/hooks/stateHooks';
 import { ReactNode } from 'react';
 import Spinner from '../Spinner';
-import { authStatus } from '@/lib/features/user.slice';
+import { authStatus } from '@/store/slices/user.slice';
 
 const SubmitionButton = ({ children }: { children: ReactNode }) => {
   const status = useAppSelector(authStatus);

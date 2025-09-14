@@ -1,9 +1,9 @@
 'use client';
 
-import { useChapter } from '@/lib/features/chapter/useChapter';
+import { useChapter } from '@/hooks/chapter/useChapter';
 import Spinner from '../../ui/Spinner';
 import { Chapter } from '@/types/chapter';
-import { getDateAgoFormat, isNewItemExpired } from '@/utils/helper';
+import { getDateAgoFormat, isNewItemExpired } from '@/lib/helper';
 import Pagination from '../../ui/Pagination';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { FaSortAmountDown, FaSortAmountUp } from 'react-icons/fa';

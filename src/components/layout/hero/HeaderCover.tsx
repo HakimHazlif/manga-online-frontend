@@ -1,4 +1,4 @@
-import { getPictureUrlFormat } from '@/utils/helper';
+import { getPictureUrlFormat } from '@/lib/helper';
 import Image from 'next/image';
 
 const HeaderCover = ({

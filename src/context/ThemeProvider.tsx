@@ -1,8 +1,8 @@
 'use client';
 
 import { useAppSelector } from '@/hooks/stateHooks';
-import { theme } from '@/lib/features/user.slice';
-import { ThemeStatus } from '@/types/user.types';
+import { theme } from '@/store/slices/user.slice';
+import { ThemeStatus } from '@/types/user.enum';
 import { createContext, ReactNode, useContext, useEffect } from 'react';
 
 type ThemeContextType = {

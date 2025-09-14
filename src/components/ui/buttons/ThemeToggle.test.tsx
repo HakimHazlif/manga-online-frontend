@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event';
 import ThemeToggle from './ThemeToggle';
 import { screen, waitFor } from '@testing-library/dom';
 import '@testing-library/jest-dom';
-import { ThemeStatus } from '@/types/user.types';
+import { ThemeStatus } from '@/types/user.enum';
 import { renderWithRedux } from '@/__test__/utils/renderWithRedux';
 
 beforeEach(() => {

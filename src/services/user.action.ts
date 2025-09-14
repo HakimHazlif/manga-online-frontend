@@ -1,8 +1,8 @@
 'use client';
 
 import { URL_API } from '@/constants/url';
-import { ThemeStatus } from '@/types/user.types';
-import { UserResponse } from '@/utils/userResponse.class';
+import { ThemeStatus } from '@/types/user.enum';
+import { UserResponse } from '@/lib/userResponse.class';
 import { createAsyncThunk } from '@reduxjs/toolkit';
 
 interface UpdateUserDate {

@@ -2,13 +2,13 @@
 
 import { useTheme } from '@/context/ThemeProvider';
 import { useAppDispatch, useAppSelector } from '@/hooks/stateHooks';
-import { updateUserData } from '@/lib/actions/user.action';
+import { updateUserData } from '@/services/user.action';
 import {
   authStatus,
   isLoggedIn,
   themeToggleByGuest,
-} from '@/lib/features/user.slice';
-import { ThemeStatus } from '@/types/user.types';
+} from '@/store/slices/user.slice';
+import { ThemeStatus } from '@/types/user.enum';
 import { MdOutlineDarkMode, MdOutlineLightMode } from 'react-icons/md';
 import Spinner from '../Spinner';
 

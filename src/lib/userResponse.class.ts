@@ -1,4 +1,5 @@
-import { ThemeStatus, User, UserData } from '@/types/user.types';
+import { User, UserData } from '@/types/user';
+import { ThemeStatus } from '@/types/user.enum';
 
 export class UserResponse {
   user: User;
