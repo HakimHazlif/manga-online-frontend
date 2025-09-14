@@ -27,7 +27,7 @@
     "**/*.ts",
     "**/*.tsx",
     ".next/types/**/*.ts",
-    "__mock__/fileMock.js"
+    "src/__mock__/fileMock.js"
   ],
   "exclude": ["node_modules"]
 }
