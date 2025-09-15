@@ -1,5 +1,4 @@
 import '@testing-library/jest-dom';
-import { useSearchParams } from 'next/navigation';
 
 global.fetch = jest.fn();
 

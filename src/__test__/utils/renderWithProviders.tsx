@@ -12,7 +12,18 @@ export const renderWithProviders = (
 ) => {
   const store = createTestStore(initialState);
 
-  const queryClient = new QueryClient();
+  const queryClient = new QueryClient({
+    defaultOptions: {
+      queries: {
+        retry: false,
+        gcTime: 0,
+        staleTime: 0,
+      },
+      mutations: {
+        retry: false,
+      },
+    },
+  });
 
   return {
     ...render(
