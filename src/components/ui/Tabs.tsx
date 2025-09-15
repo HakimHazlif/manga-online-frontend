@@ -23,6 +23,7 @@ const Tabs = ({
               ? 'border-primary-400 text-primary-400'
               : 'border-transparent text-zinc-400 hover:text-white'
           }`}
+          data-testid="tab-button"
         >
           {tab.label}
         </button>

@@ -4,17 +4,22 @@ import { render } from '@testing-library/react';
 import { Provider } from 'react-redux';
 import { ThemeProvider } from '@/context/ThemeProvider';
 import { createTestStore } from './testStore';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 
-export const renderWithRedux = (
+export const renderWithProviders = (
   component: ReactNode,
   { initialState }: { initialState?: Partial<InitialState> } = {},
 ) => {
   const store = createTestStore(initialState);
 
+  const queryClient = new QueryClient();
+
   return {
     ...render(
       <Provider store={store}>
-        <ThemeProvider>{component}</ThemeProvider>
+        <QueryClientProvider client={queryClient}>
+          <ThemeProvider>{component}</ThemeProvider>
+        </QueryClientProvider>
       </Provider>,
     ),
     store,

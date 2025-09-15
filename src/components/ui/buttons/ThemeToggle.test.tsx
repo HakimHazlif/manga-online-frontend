@@ -4,7 +4,7 @@ import ThemeToggle from './ThemeToggle';
 import { screen, waitFor } from '@testing-library/dom';
 import '@testing-library/jest-dom';
 import { ThemeStatus } from '@/types/user.enum';
-import { renderWithRedux } from '@/__test__/utils/renderWithRedux';
+import { renderWithProviders } from '@/__test__/utils/renderWithProviders';
 
 beforeEach(() => {
   (global.fetch as jest.Mock).mockClear();
@@ -12,7 +12,7 @@ beforeEach(() => {
 
 describe('test ThemeToggle component', () => {
   test('Show the default theme', () => {
-    renderWithRedux(<ThemeToggle />);
+    renderWithProviders(<ThemeToggle />);
     const toggle = screen.getByRole('button');
     const darkIcon = screen.getByTestId('dark-mode-icon');
     expect(toggle).toBeInTheDocument();
@@ -20,7 +20,7 @@ describe('test ThemeToggle component', () => {
   });
 
   test('Toggle the theme by guest', async () => {
-    renderWithRedux(<ThemeToggle />);
+    renderWithProviders(<ThemeToggle />);
     const toggle = screen.getByRole('button');
 
     const user = userEvent.setup();
@@ -44,7 +44,7 @@ describe('test ThemeToggle component', () => {
       }),
     });
 
-    renderWithRedux(<ThemeToggle />, {
+    renderWithProviders(<ThemeToggle />, {
       initialState: {
         isLoggedIn: true,
       },
@@ -68,7 +68,7 @@ describe('test ThemeToggle component', () => {
       ok: false,
     });
 
-    renderWithRedux(<ThemeToggle />, {
+    renderWithProviders(<ThemeToggle />, {
       initialState: {
         isLoggedIn: true,
       },
