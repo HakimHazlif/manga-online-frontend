@@ -4,7 +4,7 @@ import { getChapterOfManga } from '@/services/chapter.action';
 import { useQuery } from '@tanstack/react-query';
 import { useSearchParams } from 'next/navigation';
 
-export const useChapter = (mangaId: number) => {
+export const useMangaChapters = (mangaId: number) => {
   const searchParams = useSearchParams();
   const currentPage: number = Number(searchParams.get('page')) || 1;
   const sortOrder: string = searchParams.get('sortOrder') || 'DESC';

@@ -1,6 +1,6 @@
 'use client';
 
-import { useChapter } from '@/hooks/chapter/useChapter';
+import { useMangaChapters } from '@/hooks/chapter/useChapter';
 import Spinner from '../../ui/Spinner';
 import { Chapter } from '@/types/chapter';
 import { getDateAgoFormat, isNewItemExpired } from '@/lib/helper';
@@ -10,7 +10,7 @@ import { FaSortAmountDown, FaSortAmountUp } from 'react-icons/fa';
 
 const MangaChapters = ({ mangaId }: { mangaId: number }) => {
   const router = useRouter();
-  const { chapters, pagination, isLoading } = useChapter(mangaId); // change that by add fingChaptersByMangaSlug in the server for recieve slug param from useParams inside the useChapter hook
+  const { chapters, pagination, isLoading } = useMangaChapters(mangaId); // change that by add fingChaptersByMangaSlug in the server for recieve slug param from useParams inside the useChapter hook
 
   const searchParams = useSearchParams();
 
