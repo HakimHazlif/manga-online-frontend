@@ -12,17 +12,6 @@ describe('MangaChapter render test', () => {
     (global.fetch as jest.Mock).mockResolvedValue({
       ok: true,
       status: 200,
-      json: async () => ({
-        data: [
-          chapters,
-          {
-            page: 1,
-            resultsNumber: 3,
-            pages: 7,
-            total: 20,
-          },
-        ],
-      }),
     });
 
     renderWithProviders(<MangaChapters mangaId={1} />);
