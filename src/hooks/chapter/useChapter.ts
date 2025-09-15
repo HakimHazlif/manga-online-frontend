@@ -15,5 +15,5 @@ export const useMangaChapters = (mangaId: number) => {
     enabled: !!mangaId && !isNaN(currentPage),
   });
 
-  return { chapters: data?.[0], pagination: data?.[1], isLoading };
+  return { chapters: data?.data, pagination: data?.pagination, isLoading };
 };

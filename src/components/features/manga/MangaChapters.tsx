@@ -10,7 +10,7 @@ import { FaSortAmountDown, FaSortAmountUp } from 'react-icons/fa';
 
 const MangaChapters = ({ mangaId }: { mangaId: number }) => {
   const router = useRouter();
-  const { chapters, pagination, isLoading } = useMangaChapters(mangaId); // change that by add fingChaptersByMangaSlug in the server for recieve slug param from useParams inside the useChapter hook
+  const { chapters, pagination, isLoading } = useMangaChapters(mangaId);
 
   const searchParams = useSearchParams();
 
@@ -48,8 +48,9 @@ const MangaChapters = ({ mangaId }: { mangaId: number }) => {
       <div className="space-y-3">
         {chapters?.map((chapter: Chapter) => (
           <div
-            key={chapter.number}
+            key={chapter.id}
             className="flex items-center justify-between p-4 bg-zinc-800/50 rounded-lg hover:bg-zinc-800 transition-colors cursor-pointer group"
+            data-testid="chapter-element"
           >
             <div className="flex items-center gap-4">
               <div className="w-12 h-12 bg-gradient-to-br from-primary-300 to-primary-500 rounded-lg flex items-center justify-center font-bold text-sm">

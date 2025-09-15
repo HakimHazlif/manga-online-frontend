@@ -7,9 +7,9 @@ export const getChapterOfManga = async (
   mangaId: number,
   currentPage: number,
   sortOrder: string,
-): Promise<[Chapter[], MetadataType]> => {
+): Promise<{ data: Chapter[]; pagination: MetadataType }> => {
   return (await fetchData<Chapter[]>({
     url: `${URL_API}/chapters?mangaId=${mangaId}&sortBy=number&sortOrder=${sortOrder}&page=${currentPage}`,
     getPagination: true,
-  })) as [Chapter[], MetadataType];
+  })) as { data: Chapter[]; pagination: MetadataType };
 };

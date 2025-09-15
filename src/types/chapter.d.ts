@@ -2,8 +2,8 @@ export interface Chapter {
   id: number;
   slug: string;
   name: string;
-  number: number;
-  volume: number;
+  number: string;
+  volume: number | null;
   views: number;
   mangaId: number;
   userId: number;
