@@ -13,7 +13,7 @@ const Pagination = ({
   const router = useRouter();
   const searchParams = useSearchParams();
   const [rangeState, setRangeState] = useState(range);
-  const currentPage = Number(searchParams.get('page')) ?? 1;
+  const currentPage = Number(searchParams.get('page')) ?? 1; // 9
 
   const handlePageChange = (newPage: number) => {
     const params = new URLSearchParams(searchParams.toString());
@@ -22,9 +22,9 @@ const Pagination = ({
   };
 
   function getPaginationNumbers(): (string | number)[] {
-    const pages = [];
-    const leftSide = Math.max(2, currentPage - rangeState);
-    const rightSide = Math.min(totalPages - 1, currentPage + rangeState);
+    const pages = []; // [1, ..., 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14 '...', 10]
+    const leftSide = Math.max(2, currentPage - rangeState); // 4
+    const rightSide = Math.min(totalPages - 1, currentPage + rangeState); // 14
 
     pages.push(1);
 
@@ -61,7 +61,7 @@ const Pagination = ({
   }, [range]);
 
   return (
-    <div className="flex gap-2">
+    <div className="flex gap-2" data-testid="pagination">
       <button
         onClick={() => handlePageChange(currentPage - 1)}
         disabled={currentPage === 1}
@@ -69,12 +69,12 @@ const Pagination = ({
           currentPage === 1 ? '' : 'hover:bg-orange-coral hover:text-gray-800'
         } bg-bluish-black  rounded`}
       >
-        Prev
+        السابق
       </button>
 
       {getPaginationNumbers().map((page, index) =>
         page === '...' ? (
-          <span key={index} className="px-3 py-1">
+          <span key={index} className="px-3 py-1" data-testid="rest-pagination">
             ...
           </span>
         ) : (
@@ -101,7 +101,7 @@ const Pagination = ({
             : 'hover:bg-primary-600 hover:text-gray-800'
         } bg-bluish-black rounded`}
       >
-        Next
+        التالي
       </button>
     </div>
   );

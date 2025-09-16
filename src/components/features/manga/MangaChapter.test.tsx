@@ -3,6 +3,22 @@ import { renderWithProviders } from '@/__test__/utils/renderWithProviders';
 import MangaChapters from './MangaChapters';
 import { screen, waitFor } from '@testing-library/dom';
 
+jest.mock('next/navigation', () => ({
+  useRouter: () => ({
+    push: jest.fn(),
+    replace: jest.fn(),
+    prefetch: jest.fn(),
+  }),
+  useSearchParams: () => ({
+    get: jest.fn(),
+    has: jest.fn(),
+    keys: jest.fn(),
+    entries: jest.fn(),
+    values: jest.fn(),
+    toString: jest.fn(),
+  }),
+}));
+
 describe('MangaChapter render test', () => {
   beforeEach(() => {
     jest.clearAllMocks();

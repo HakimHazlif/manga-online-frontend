@@ -4,6 +4,22 @@ import { mangaTest } from '@/__test__/utils/fakeManga';
 import userEvent from '@testing-library/user-event';
 import { renderWithProviders } from '@/__test__/utils/renderWithProviders';
 
+jest.mock('next/navigation', () => ({
+  useRouter: () => ({
+    push: jest.fn(),
+    replace: jest.fn(),
+    prefetch: jest.fn(),
+  }),
+  useSearchParams: () => ({
+    get: jest.fn(),
+    has: jest.fn(),
+    keys: jest.fn(),
+    entries: jest.fn(),
+    values: jest.fn(),
+    toString: jest.fn(),
+  }),
+}));
+
 describe('MangaContentSection Test', () => {
   it('should render tabs', () => {
     render(<MangaContentSection manga={mangaTest} />);

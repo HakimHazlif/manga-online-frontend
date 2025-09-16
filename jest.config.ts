@@ -60,6 +60,7 @@ const config: Config = {
     '/node_modules/',
     '^.+\\.module\\.(css|sass|scss)$',
   ],
+  extensionsToTreatAsEsm: ['.ts', '.tsx'],
 };
 
 export default createJestConfig(config);
