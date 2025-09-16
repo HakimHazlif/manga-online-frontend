@@ -12,6 +12,10 @@ let store: AppStore;
 // react query
 const queryClient = new QueryClient();
 
+// if (typeof window !== 'undefined') {
+//   (window as any).__REACT_QUERY_CLIENT__ = queryClient;
+// }
+
 // provider component for query client and redux store
 function Providers({ children }: { children: ReactNode }) {
   // redux
