@@ -18,6 +18,7 @@ const HeaderCover = ({
           alt={alt}
           fill
           className="object-cover object-center"
+          data-testid="manga-cover"
         />
       </div>
       <div
