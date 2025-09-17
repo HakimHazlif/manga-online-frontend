@@ -38,7 +38,7 @@ export default function RootLayout({
 }>) {
   return (
     <html className="dark" lang="ar" suppressHydrationWarning>
-      <body className={`${cairo.variable} ${almarai.variable}  antialiased`}>
+      <body className={`${cairo.variable} ${almarai.variable} antialiased`}>
         <Theme>
           <Providers>
             <Header />

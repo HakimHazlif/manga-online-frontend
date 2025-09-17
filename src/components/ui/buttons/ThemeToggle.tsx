@@ -50,6 +50,7 @@ const ThemeToggle = () => {
     <button
       onClick={handleClick}
       className="p-1.5 hover:bg-amber-100 dark:hover:bg-slate-800 rounded-md duration-300 transition-colors cursor-pointer"
+      data-testid="theme-toggle"
     >
       {status === 'loading' ? <Spinner size={24} /> : content}
     </button>
