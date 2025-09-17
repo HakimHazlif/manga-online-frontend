@@ -1,6 +1,4 @@
 describe('The Home Page', () => {
-  // beforeEach(() => {});
-
   it('should clicking on the theme toggle change the theme successfully', () => {
     cy.visit('/');
 
@@ -11,5 +9,13 @@ describe('The Home Page', () => {
       'background-color',
       'rgb(255, 255, 238)',
     );
+  });
+
+  it('should move to manga page', () => {
+    cy.visit('/');
+
+    cy.get('[data-testid="heading-title"]').click();
+
+    cy.url().should('include', '/manga/one-piece-');
   });
 });
