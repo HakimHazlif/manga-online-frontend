@@ -1,3 +1,5 @@
+'use client';
+
 import Link from 'next/link';
 import OutlineButton from '../../ui/buttons/OutlineButton';
 import SolidButton from '../../ui/buttons/SolidButton';
