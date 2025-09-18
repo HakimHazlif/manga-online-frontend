@@ -5,7 +5,7 @@ import Link from 'next/link';
 const LoginPage = () => {
   return (
     <main className="h-screen w-full flex justify-center items-center">
-      <section className="xl:[550px] lg:w-[500px] w-[450px] rounded-xl bg-seconday-200 text-white shadow-md">
+      <section className="xl:[550px] lg:w-[500px] w-[450px] rounded-xl bg-surface-1 text-color-1 shadow-md">
         <div className="py-8 sm:px-16 xs:px-8 px-4">
           <AuthInfo isLogin={true} />
 

@@ -31,17 +31,23 @@ const MangaChapters = ({ mangaId }: { mangaId: number }) => {
     );
 
   return (
-    <div className="bg-zinc-900/50 rounded-xl p-6 border border-zinc-800">
-      <div className="flex justify-between items-center">
+    <div className="bg-sureface-2 border-color-6 rounded-xl p-6 border ">
+      <div className="flex justify-between items-center mb-6 text-color-1">
         <h3 className="text-xl font-bold mb-4">الفصول</h3>
 
         {itemsOrder === 'ASC' ? (
-          <button onClick={() => handleOrderChange('DESC')}>
-            <FaSortAmountDown />
+          <button
+            onClick={() => handleOrderChange('DESC')}
+            className="p-2 rounded-full hover:bg-surface-hover cursor-pointer"
+          >
+            <FaSortAmountDown size={23} />
           </button>
         ) : (
-          <button onClick={() => handleOrderChange('ASC')}>
-            <FaSortAmountUp />
+          <button
+            onClick={() => handleOrderChange('ASC')}
+            className="p-2 rounded-full hover:bg-surface-hover cursor-pointer"
+          >
+            <FaSortAmountUp size={23} />
           </button>
         )}
       </div>
@@ -49,7 +55,7 @@ const MangaChapters = ({ mangaId }: { mangaId: number }) => {
         {chapters?.map((chapter: Chapter) => (
           <div
             key={chapter.id}
-            className="flex items-center justify-between p-4 bg-zinc-800/50 rounded-lg hover:bg-zinc-800 transition-colors cursor-pointer group"
+            className="flex items-center justify-between p-4 rounded-lg bg-surface-1 hover:bg-surface-hover transition-colors cursor-pointer group"
             data-testid="chapter-element"
           >
             <div className="flex items-center gap-4">
@@ -57,10 +63,10 @@ const MangaChapters = ({ mangaId }: { mangaId: number }) => {
                 {chapter.number}
               </div>
               <div>
-                <h4 className="font-medium group-hover:text-primary-400 transition-colors">
+                <h4 className="font-medium text-color-1 group-hover:text-primary-400 transition-colors">
                   الفصل {chapter.number}: {chapter.name}
                 </h4>
-                <p className="text-zinc-400 text-sm">
+                <p className="text-color-4 text-sm">
                   {getDateAgoFormat(chapter.createdAt)}
                 </p>
               </div>

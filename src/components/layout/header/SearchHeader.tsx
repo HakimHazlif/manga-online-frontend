@@ -16,7 +16,7 @@ const SearchHeader = () => {
         className={`group ${isSearchExpanded ? 'hidden' : ''}`}
       >
         <BiSearchAlt2
-          className="dark:text-gray-300 text-gray-700 mx-2 xs:max-w-6 group-hover:text-primary-500 duration-300 transition-colors cursor-pointer"
+          className="text-color-3 mx-2 xs:max-w-6 group-hover:text-primary-500 duration-300 transition-colors cursor-pointer"
           size={25}
         />
       </button>

@@ -31,10 +31,10 @@ const HeroPagination = ({
 
       <div className="flex space-x-3 ml-10">
         <ArrowButton handleClick={goToPrevious}>
-          <IoIosArrowForward className="text-main-text-color" size={22} />
+          <IoIosArrowForward className="text-color-2" size={22} />
         </ArrowButton>
         <ArrowButton handleClick={goToNext}>
-          <IoIosArrowBack className="text-main-text-color" size={22} />
+          <IoIosArrowBack className="text-color-2" size={22} />
         </ArrowButton>
       </div>
     </div>

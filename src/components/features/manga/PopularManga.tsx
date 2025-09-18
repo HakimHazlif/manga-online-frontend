@@ -32,7 +32,7 @@ const PopularManga = ({ manga }: { manga: Manga[] }) => {
       />
 
       <div className="relative w-full overflow-hidden">
-        <div className="relative z-10 flex flex-col items-center h-full text-main-text-color">
+        <div className="relative z-10 flex flex-col items-center h-full text-color-1">
           <HeroCarouselSlide currentItem={currentItem} />
         </div>
 

@@ -4,8 +4,8 @@ import Link from 'next/link';
 
 const SignPage = () => {
   return (
-    <main className="h-screen w-full flex justify-center items-center">
-      <section className="xl:[550px] lg:w-[500px] w-[450px] rounded-xl bg-slate-100 text-black">
+    <main className="h-screen w-full flex justify-center items-center text-gray-500">
+      <section className="xl:[550px] lg:w-[500px] w-[450px] rounded-xl bg-surface-1 text-color-1">
         <div className="py-8 sm:px-16 xs:px-8 px-4">
           <AuthInfo isLogin={false} />
 

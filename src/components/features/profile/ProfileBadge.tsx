@@ -19,7 +19,7 @@ const ProfileBadge = () => {
             />
           </div>
         ) : (
-          <div className="w-full h-full flex justify-center items-center bg-primary-500 hover:bg-primary-400 duration-150 transition-all text-sm md:text-lg sm:text-base text-slate-200 capitalize">
+          <div className="w-full h-full flex justify-center items-center bg-primary-500 hover:bg-primary-400 duration-150 transition-all text-sm md:text-lg sm:text-base text-color-2 capitalize">
             {username.charAt(0)}
           </div>
         )}

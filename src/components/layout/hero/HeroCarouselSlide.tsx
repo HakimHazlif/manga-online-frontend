@@ -23,7 +23,7 @@ const HeroCarouselSlide = ({ currentItem }: { currentItem: Manga }) => {
             {currentItem.name}
           </Link>
         </h2>
-        <h3 className="text-sm md:text-base font-semibold mb-2 text-shadow-lg text-gray-800 dark:text-gray-200">
+        <h3 className="text-sm md:text-base font-semibold mb-2 text-shadow-lg text-color-2">
           {currentItem.otherNames}
         </h3>
         <ul className="flex gap-2 flex-wrap mb-5">
@@ -39,7 +39,7 @@ const HeroCarouselSlide = ({ currentItem }: { currentItem: Manga }) => {
           ))}
         </ul>
 
-        <p className="text-xs md:text-sm font-medium mb-8 text-shadow-xl text-main-text-color">
+        <p className="text-xs md:text-sm font-medium mb-8 text-shadow-xl text-color-1">
           {currentItem.summary}
         </p>
       </div>

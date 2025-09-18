@@ -59,7 +59,7 @@ const SearchBar = ({ closeSearchBar }: { closeSearchBar: () => void }) => {
   return (
     <div
       id="search"
-      className={`relative flex items-center bg-light-mode dark:bg-dark-mode text-slate-600 dark:text-slate-200  rounded-3xl p-1 w-full ring-2 ring-primary-500`}
+      className={`relative flex items-center bg-sureface-2 text-color-3 rounded-3xl p-1 w-full ring-2 ring-primary-500`}
       ref={searchbarRef}
     >
       <IoMdSearch className="mx-2 xs:max-w-6" size={22} />
@@ -72,7 +72,7 @@ const SearchBar = ({ closeSearchBar }: { closeSearchBar: () => void }) => {
         id="search-input"
         name="search"
         placeholder="ابحث عن المانجا المفضلة لديك..."
-        className="border-none py-1 pl-1 pr-2 flex-1 rounded-r-3xl rounded-l-3xl outline-none placeholder-slate-600 dark:placeholder-slate-200 dark:text-white text-black text-sm"
+        className="border-none py-1 pl-1 pr-2 flex-1 rounded-r-3xl rounded-l-3xl outline-none placeholder-color-5 text-color-1 text-sm"
         value={searchQuery}
         onChange={handleChange}
       />
@@ -85,7 +85,7 @@ const SearchBar = ({ closeSearchBar }: { closeSearchBar: () => void }) => {
       </button>
 
       {isDropResultsDown && (
-        <ul className="absolute w-full h-[300px] mt-1 top-full left-0 bg-seconday-200 rounded-lg flex flex-col z-20 overflow-y-scroll overflow-x-hidden scrollbar-hide direction-ltr">
+        <ul className="absolute w-full h-[300px] mt-1 top-full left-0 bg-surface-1 rounded-lg flex flex-col z-20 overflow-y-scroll overflow-x-hidden scrollbar-hide direction-ltr">
           {!isLoading ? (
             results.map((result) => (
               <SearchItem

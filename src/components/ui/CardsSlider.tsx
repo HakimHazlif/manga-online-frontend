@@ -2,9 +2,12 @@
 
 import { ReactNode, useCallback, useEffect, useRef, useState } from 'react';
 import {
+  IoIosArrowBack,
   IoIosArrowDropleftCircle,
   IoIosArrowDroprightCircle,
+  IoIosArrowForward,
 } from 'react-icons/io';
+import ArrowButton from './buttons/ArrowButton';
 
 const CardsSlider = ({
   title,
@@ -70,38 +73,28 @@ const CardsSlider = ({
   }, [updateScrollState]);
 
   return (
-    <div className="">
+    <section className="">
       <div className="flex items-center justify-between mb-10">
-        <div
+        <h2
           className={`heading-title-1 flex items-end md:gap-4 gap-2 group 
-          cursor-pointer
+          text-color-1
           `}
         >
           {title}
-        </div>
+        </h2>
         <div className="flex gap-3">
-          <button
-            className={`sm:text-4xl text-3xl text-slate-600 cursor-pointer duration-300 transition-colors ${
-              isScrolledLeft
-                ? 'opacity-30 cursor-not-allowed'
-                : 'hover:text-white'
-            }`}
-            onClick={() => handleScroll('right')}
+          <ArrowButton
+            handleClick={() => handleScroll('right')}
             disabled={isScrolledLeft}
           >
-            <IoIosArrowDroprightCircle />
-          </button>
-          <button
-            className={`sm:text-4xl text-3xl text-slate-600 cursor-pointer duration-300 transition-colors ${
-              isScrolledRight
-                ? 'opacity-30 cursor-not-allowed'
-                : 'hover:text-white'
-            }`}
-            onClick={() => handleScroll('left')}
+            <IoIosArrowForward className="text-color-2" size={22} />
+          </ArrowButton>
+          <ArrowButton
+            handleClick={() => handleScroll('left')}
             disabled={isScrolledRight}
           >
-            <IoIosArrowDropleftCircle />
-          </button>
+            <IoIosArrowBack className="text-color-2" size={22} />
+          </ArrowButton>
         </div>
       </div>
       <div className="relative">
@@ -124,7 +117,7 @@ const CardsSlider = ({
           {children}
         </div>
       </div>
-    </div>
+    </section>
   );
 };
 

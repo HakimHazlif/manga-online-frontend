@@ -70,7 +70,7 @@ const MangaPage = async ({
           </div>
         </div>
 
-        <div className="flex-1 text-main-text-color">
+        <div className="flex-1 text-text-color-1">
           <h2 className="text-6xl md:text-7xl lg:text-8xl font-bold mb-3 text-shadow-xl tracking-tight">
             {name}
           </h2>

@@ -13,7 +13,7 @@ const Tabs = ({
   setActiveTab: Dispatch<SetStateAction<string>>;
 }) => {
   return (
-    <div className={`grid grid-cols-4 mb-8 border-b border-slate-600`}>
+    <div className={`grid grid-cols-4 mb-8 border-b border-color-4`}>
       {tabs.map((tab) => (
         <button
           key={tab.id}
@@ -21,7 +21,7 @@ const Tabs = ({
           className={`py-4 px-2 font-medium border-b-2 transition-colors cursor-pointer ${
             activeTab === tab.id
               ? 'border-primary-400 text-primary-400'
-              : 'border-transparent text-zinc-400 hover:text-white'
+              : 'border-transparent text-color-2 hover:text-color-1'
           }`}
           data-testid="tab-button"
         >

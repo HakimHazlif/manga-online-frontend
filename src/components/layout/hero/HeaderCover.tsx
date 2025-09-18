@@ -22,8 +22,8 @@ const HeaderCover = ({
         />
       </div>
       <div
-        className={`bg-light-mode dark:bg-dark-mode opacity-50 masking h-[600px] w-full absolute inset-0 z-10`}
-      ></div>{' '}
+        className={`bg-background opacity-50 masking h-[600px] w-full absolute inset-0 z-10`}
+      ></div>
     </div>
   );
 };

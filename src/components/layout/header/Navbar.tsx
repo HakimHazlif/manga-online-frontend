@@ -25,12 +25,12 @@ const navigations = [
 
 const Navbar = () => {
   return (
-    <nav className="text-subtext-100 w-full">
+    <nav className="text-color-3 w-full">
       <ul className="flex justify-between items-center max-md:hidden whitespace-nowrap gap-2">
         {navigations.map((nav) => (
           <li
             key={nav.id}
-            className="text-xs px-0 py-0 w-full h-full cursor-pointer duration-300 transition hover:text-black dark:hover:text-white group dark:text-gray-300 text-gray-700 flex flex-col justify-between items-center"
+            className="text-xs px-0 py-0 w-full h-full cursor-pointer duration-300 transition hover:text-color-1 group dark:text-gray-300 text-color-3 flex flex-col justify-between items-center"
           >
             <Link href={nav.link} className="py-5 lg:px-4 px-2">
               {nav.label}
