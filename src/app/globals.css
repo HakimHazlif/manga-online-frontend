@@ -83,6 +83,12 @@
   --color-primary-800: #5e161c;
   --color-primary-900: #440f13;
   --color-primary-950: #26080a;
+
+  --text-xs: 10px;
+  --text-sm: 12px;
+  --text-base: 14px;
+  --text-lg: 16px;
+  --text-xl: 18px;
 }
 
 body {
