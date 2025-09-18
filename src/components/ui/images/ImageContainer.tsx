@@ -3,14 +3,16 @@ import Image from 'next/image';
 const ImageContainer = ({
   imgPath,
   alt,
-  containerClassName = '',
+  width = 'w-[8rem]',
+  height = 'h-[8rem]',
 }: {
   imgPath: string;
   alt: string;
-  containerClassName?: string;
+  width?: string;
+  height?: string;
 }) => {
   return (
-    <div className={`relative ${containerClassName}`}>
+    <div className={`relative ${width} ${height}`}>
       <Image src={imgPath} alt={alt} fill className="object-contain" />
     </div>
   );

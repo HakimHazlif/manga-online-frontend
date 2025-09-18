@@ -2,7 +2,7 @@
 
 import { useAppSelector } from '@/hooks/stateHooks';
 import Wrapper from '@/components/ui/Wrapper';
-import ImageContainer from '@/components/ui/ImageContainer';
+import ImageContainer from '@/components/ui/images/ImageContainer';
 
 const CheckEmailPage = () => {
   const email = useAppSelector((state) => state.user.email);
@@ -10,11 +10,7 @@ const CheckEmailPage = () => {
   return (
     <main className="flex justify-center items-center h-screen">
       <Wrapper>
-        <ImageContainer
-          imgPath="/img/check-email.png"
-          alt="check email"
-          containerClassName="w-[128px] h-[128px]"
-        />
+        <ImageContainer imgPath="/img/check-email.png" alt="check email" />
 
         <h1 className="text-3xl font-semibold mb-4">
           تحقق من بريدك الإلكتروني
