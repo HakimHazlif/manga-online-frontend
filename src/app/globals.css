@@ -5,58 +5,70 @@
 
 :root {
   --background: #ffffee;
-  --foreground: black;
 
-  --color-primary-50: #ffdcdf;
-  --color-primary-100: #feaab1;
-  --color-primary-200: #ff848e;
-  --color-primary-300: #f35f6c;
-  --color-primary-400: #de4753;
-  --color-primary-500: #c1333f;
-  --color-primary-600: #a22a34;
-  --color-primary-700: #85212a;
-  --color-primary-800: #5e161c;
-  --color-primary-900: #440f13;
-  --color-primary-950: #26080a;
+  --surface-1: #e8e8cc;
+  --surface-2: #e6e6b1;
+  --surface-hover: #26080a1c;
 
-  --color-main-text: black;
-  --color-subtext-100: #323232;
-  --color-subtext-200: #4a4a4a;
-  --color-subtext-300: #6e6e6e;
+  --text-1: black;
+  --text-2: #101828;
+  --text-3: #1e2939;
+  --text-4: #364153;
+  --text-5: #4a5565;
+  --text-6: #6a7282;
 
-  --color-seconday-200: #e6e6d5;
+  --almanai: var(--font-almarai);
+  --cairo: var(--font-cairo);
 
-  --hover-foreground: #26080a1c;
-
-  --font-almanai: var(--font-almarai);
-  --font-cairo: var(--font-cairo);
+  --primary-50: #ffdcdf;
+  --primary-100: #feaab1;
+  --primary-200: #ff848e;
+  --primary-300: #f35f6c;
+  --primary-400: #de4753;
+  --primary-500: #c1333f;
+  --primary-600: #a22a34;
+  --primary-700: #85212a;
+  --primary-800: #5e161c;
+  --primary-900: #440f13;
+  --primary-950: #26080a;
 }
 
 @media (prefers-color-scheme: dark) {
   .dark {
     --background: #111e27;
-    --foreground: white;
 
-    --color-main-text: white;
-    --color-subtext: #eaeaea;
-    --color-subtext: #dfdfdf;
-    --color-subtext: #d4d4d4;
+    --color-surface-1: #1f2f3c;
+    --color-surface-2: #2c3842;
+    --hover-surface: #26080a24;
 
-    --color-seconday-200: #222f39;
-
-    --hover-foreground: #26080a24;
+    --color-text-1: white;
+    --color-text-2: #f3f4f6;
+    --color-text-3: #e5e7eb;
+    --color-text-4: #d1d5dc;
+    --color-text-5: #99a1af;
+    --color-text-6: #6a7282;
   }
 }
 
 @theme inline {
-  --color-dark-mode: #111e27;
-  --color-light-mode: #ffffee;
-  --color-hover: var(--hover-foreground);
+  --color-background: var(--background);
 
-  --color-main-text-color: var(--color-main-text);
-  --color-subtext-100: var(--color-subtext-100);
-  --color-subtext-200: var(--color-subtext-200);
-  --color-subtext-300: var(--color-subtext-300);
+  /* For containers like cards, panels, or popups */
+  --color-surface-1: var(--surface-1);
+  --color-sureface-2: var(--surface-2);
+  --color-surface-hover: var(--surface-hover);
+
+  /* text color hierarchy */
+  --color-color-1: var(--text-1);
+  --color-color-2: var(--text-2);
+  --color-color-3: var(--text-3);
+  --color-color-4: var(--text-4);
+  --color-color-5: var(--text-5);
+  --color-color-6: var(--text-6);
+
+  /* font families */
+  --font-almanai: var(--font-almarai);
+  --font-cairo: var(--font-cairo);
 
   --color-primary-50: #ffdcdf;
   --color-primary-100: #feaab1;
@@ -69,13 +81,6 @@
   --color-primary-800: #5e161c;
   --color-primary-900: #440f13;
   --color-primary-950: #26080a;
-
-  --color-seconday-200: var(--color-seconday-200);
-
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-  --font-almanai: var(--font-almarai);
-  --font-cairo: var(--font-cairo);
 
   --color-header-gradient: var(--header-gradient);
 }
@@ -85,6 +90,7 @@ body {
   font-family: var(--font-cairo), sans-serif;
   direction: rtl;
   box-sizing: border-box;
+  font-size: 14px;
 }
 
 .direction-ltr {
@@ -93,10 +99,6 @@ body {
 
 .padding-x {
   @apply px-2 sm:px-4 md:px-6 lg:px-10 xl:px-20;
-}
-
-.direction-ltr {
-  direction: ltr;
 }
 
 .an-spin {
