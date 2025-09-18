@@ -37,16 +37,16 @@
   .dark {
     --background: #111e27;
 
-    --color-surface-1: #1f2f3c;
-    --color-surface-2: #2c3842;
-    --hover-surface: #26080a24;
+    --surface-1: #1f2f3c;
+    --surface-2: #2c3842;
+    --surface: #26080a24;
 
-    --color-text-1: white;
-    --color-text-2: #f3f4f6;
-    --color-text-3: #e5e7eb;
-    --color-text-4: #d1d5dc;
-    --color-text-5: #99a1af;
-    --color-text-6: #6a7282;
+    --text-1: white;
+    --text-2: #e5e7eb;
+    --text-3: #d1d5dc;
+    --text-4: #99a1af;
+    --text-5: #6a7282;
+    --text-6: #4a5565;
   }
 }
 
