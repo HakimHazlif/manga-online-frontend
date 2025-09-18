@@ -2,7 +2,7 @@ import Spinner from '@/components/ui/Spinner';
 
 const loading = () => {
   return (
-    <div className="w-full flex justify-center">
+    <div className="flex h-screen items-center justify-center bg-background">
       <Spinner />
     </div>
   );
