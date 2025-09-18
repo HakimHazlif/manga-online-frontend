@@ -1,8 +1,9 @@
 'use server';
 
-import { URL_API } from '@/constants/url';
 import { Manga } from '@/types/manga';
 import { fetchData } from '@/lib/fetchData';
+
+const URL_API = process.env.API_URL_BASE;
 
 const defaultErrorMsg: string = 'فشل في جلب المانغا';
 

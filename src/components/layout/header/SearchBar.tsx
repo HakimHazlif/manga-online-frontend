@@ -1,6 +1,5 @@
 'use client';
 
-import { URL_API } from '@/constants/url';
 import { useClickOutside } from '@/hooks/useClickOutside';
 import { Manga } from '@/types/manga';
 import { ChangeEvent, useEffect, useRef, useState } from 'react';
@@ -29,15 +28,17 @@ const SearchBar = ({ closeSearchBar }: { closeSearchBar: () => void }) => {
 
   useEffect(() => {
     const fetchResults = async () => {
-      console.log(searchQuery);
       try {
         setIsLoading(true);
-        const res = await fetch(`${URL_API}/manga?search=${searchQuery}`, {
-          method: 'GET',
-          headers: {
-            accept: 'application/json',
+        const res = await fetch(
+          `${process.env.API_URL_BASE}/manga?search=${searchQuery}`,
+          {
+            method: 'GET',
+            headers: {
+              accept: 'application/json',
+            },
           },
-        });
+        );
 
         const data = await res.json();
 
