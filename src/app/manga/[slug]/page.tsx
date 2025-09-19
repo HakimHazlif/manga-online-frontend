@@ -13,6 +13,7 @@ import { HiCalendarDateRange } from 'react-icons/hi2';
 import Text from '@/components/ui/text/Text';
 import Heading2 from '@/components/ui/headings/Heading2';
 import Heading3 from '@/components/ui/headings/heading3';
+import FlexContainer from '@/components/ui/containers/FlexContainer';
 
 export const dynamic = 'force-dynamic';
 
@@ -55,7 +56,13 @@ const MangaPage = async ({
     <main className="padding-x">
       <HeaderCover backdrop={slug} alt={`${name} cover`} height="h-[600px]" />
 
-      <section className="flex gap-5 items-end mt-32">
+      <FlexContainer
+        role="section"
+        className="mt-32"
+        alignItems="items-end"
+        jusifyContent=""
+        gap="gap-5"
+      >
         <div className="relative w-[236px] h-[320px] rounded-md overflow-hidden">
           <Image
             src={getPictureUrlFormat(slug, 'manga')}
@@ -86,30 +93,30 @@ const MangaPage = async ({
           <Text className="mb-4">{otherNames}</Text>
 
           <div className="flex items-center gap-6 mb-6 text-sm">
-            <div className="flex items-center gap-2">
+            <FlexContainer jusifyContent="" className="text-shadow-lg">
               <FaStar className="w-4 h-4 text-yellow-400 fill-current" />
               <span className="font-semibold text-shadow-xl ">9.2</span>
               <span className="text-shadow-xl">(12.5k)</span>
-            </div>
-            <div className="flex items-center  gap-2 text-shadow-xl">
+            </FlexContainer>
+            <FlexContainer jusifyContent="" className="text-shadow-lg">
               <FaHeart className="w-4 h-4 text-red-600 fill-current" />
               <span>{(views / 1000).toFixed(1)}k</span>
-            </div>
-            <div className="flex items-center gap-2 text-shadow-xl">
+            </FlexContainer>
+            <FlexContainer jusifyContent="" className="text-shadow-lg">
               <BsBookmarkCheckFill className="w-4 h-4 text-amber-600" />
               <span>{(views / 1000).toFixed(1)}k</span>
-            </div>
-            <div className="flex items-center gap-2 text-shadow-xl">
+            </FlexContainer>
+            <FlexContainer jusifyContent="" className="text-shadow-lg">
               <FaRegEye className="w-4 h-4 text-cyan-700 fill-current" />
               <span>{(views / 1000).toFixed(1)}k</span>
-            </div>
-            <div className="flex items-center gap-2 text-shadow-xl">
+            </FlexContainer>
+            <FlexContainer jusifyContent="" className="text-shadow-lg">
               <HiCalendarDateRange className="w-4 h-4 text-gray-700 dark:text-gray-300" />
               <span>{releaseDate}</span>
-            </div>
+            </FlexContainer>
           </div>
 
-          <div className="flex items-center gap-4">
+          <FlexContainer jusifyContent="">
             <SolidButton>
               <CiPlay1 className="w-5 h-5" />
               <span>ابدأ القراءة</span>
@@ -124,9 +131,9 @@ const MangaPage = async ({
               <CiHeart className={`w-5 h-5`} />
               <span>إعجاب</span>
             </OutlineButton>
-          </div>
+          </FlexContainer>
         </div>
-      </section>
+      </FlexContainer>
 
       <MangaContentSection manga={manga} />
     </main>
