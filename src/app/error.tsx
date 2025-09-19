@@ -1,11 +1,14 @@
 'use client';
 
+import Heading2 from '@/components/ui/headings/Heading2';
+
 const Error = ({ error, reset }: { error: Error; reset: () => void }) => {
   return (
     <div className="p-6 text-center">
-      <h2 className="text-2xl font-bold mb-4 text-red-600">
+      <Heading2 color="text-red-600" className="mb-4">
         حدث خطأ غير متوقع!
-      </h2>
+      </Heading2>
+
       <p className="mb-4">{error.message}</p>
       <button
         onClick={() => reset()}
