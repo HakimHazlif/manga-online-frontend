@@ -4,7 +4,7 @@ const Heading1 = ({
   children,
   className = 'drop-shadow-md',
   color = 'text-color-1',
-  fontSize = 'text-5xl sm:text-6xl md:text-7xl lg:text-8xl',
+  fontSize = 'text-2xl sm:text-3xl md:text-4xl lg:text-5xl',
   fontWidth = 'font-extrabold',
   lineHeight = 'leading-tight',
   letterSpacing = 'tracking-tight',

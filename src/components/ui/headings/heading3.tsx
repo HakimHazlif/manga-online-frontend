@@ -4,7 +4,7 @@ const Heading3 = ({
   children,
   className = '',
   color = 'text-color-1',
-  fontSize = 'text-3xl sm:text-4xl md:text-5xl lg:text-6xl',
+  fontSize = 'text-lg sm:text-xl md:text-2xl lg:text-3xl',
   fontWidth = 'font-semibold',
   lineHeight = 'leading-snug',
   letterSpacing = 'tracking-tight',
