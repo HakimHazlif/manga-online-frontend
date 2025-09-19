@@ -14,6 +14,7 @@ import Text from '@/components/ui/text/Text';
 import Heading2 from '@/components/ui/headings/Heading2';
 import Heading3 from '@/components/ui/headings/heading3';
 import FlexContainer from '@/components/ui/containers/FlexContainer';
+import Page from '@/components/ui/containers/Page';
 
 export const dynamic = 'force-dynamic';
 
@@ -53,7 +54,7 @@ const MangaPage = async ({
   }
 
   return (
-    <main className="padding-x">
+    <Page>
       <HeaderCover backdrop={slug} alt={`${name} cover`} height="h-[600px]" />
 
       <FlexContainer
@@ -136,7 +137,7 @@ const MangaPage = async ({
       </FlexContainer>
 
       <MangaContentSection manga={manga} />
-    </main>
+    </Page>
   );
 };
 

@@ -1,12 +1,14 @@
 import AuthInfo from '@/components/features/auth/AuthInfo';
+import FlexContainer from '@/components/ui/containers/FlexContainer';
+import Page from '@/components/ui/containers/Page';
 import Surface from '@/components/ui/containers/Surface';
 import SignupForm from '@/components/ui/forms/SignupForm';
 import Link from 'next/link';
 
 const SignPage = () => {
   return (
-    <main className="h-screen w-full flex justify-center items-center text-gray-500">
-      <section>
+    <Page>
+      <FlexContainer role="section" className="h-screen w-full">
         <Surface className="text-color-1">
           <div className="py-8 sm:px-16 xs:px-8 px-4">
             <AuthInfo isLogin={false} />
@@ -27,8 +29,8 @@ const SignPage = () => {
             </div>
           </div>
         </Surface>
-      </section>
-    </main>
+      </FlexContainer>
+    </Page>
   );
 };
 
