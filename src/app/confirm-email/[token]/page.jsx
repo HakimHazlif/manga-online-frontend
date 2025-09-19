@@ -11,6 +11,8 @@ import { confirmEmail } from '@/lib/actions/auth.action';
 import Text from '@/components/ui/text/Text';
 import SolidButton from '@/components/ui/buttons/SolidButton';
 import Heading1 from '@/components/ui/headings/Heading1';
+import FlexContainer from '@/components/ui/containers/FlexContainer';
+import Page from '@/components/ui/containers/Page';
 
 const ConfirmEmailPage = () => {
   const router = useRouter();
@@ -69,12 +71,14 @@ const ConfirmEmailPage = () => {
   );
 
   return (
-    <main className="flex justify-center items-center h-screen">
-      <Wrapper>
-        {status === 'succeeded' && successfulVirfied()}
-        {status === 'failed' && failedVirfied()}
-      </Wrapper>
-    </main>
+    <Page>
+      <FlexContainer className="h-screen">
+        <Wrapper>
+          {status === 'succeeded' && successfulVirfied()}
+          {status === 'failed' && failedVirfied()}
+        </Wrapper>
+      </FlexContainer>
+    </Page>
   );
 };
 
