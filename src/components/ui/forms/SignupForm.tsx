@@ -6,7 +6,10 @@ import { MdAlternateEmail, MdOutlineLockOpen } from 'react-icons/md';
 import SubmitionButton from '../buttons/SubmitionButton';
 import AuthError from '../errors/AuthError';
 import { useAppDispatch, useAppSelector } from '@/hooks/globalStateHooks';
-import { signupSchema, SignupFormData } from '@/lib/schemas/signup.schema';
+import {
+  signupSchema,
+  SignupFormData,
+} from '@/app/signup/_schema/signup.schema';
 import { signup } from '@/services/auth.action';
 import { authError } from '@/store/slices/user.slice';
 import { useRouter } from 'next/navigation';

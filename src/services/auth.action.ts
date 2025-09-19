@@ -1,6 +1,6 @@
 'use client';
 
-import { SignupFormData } from '@/lib/schemas/signup.schema';
+import { SignupFormData } from '@/app/signup/_schema/signup.schema';
 import { createAsyncThunk } from '@reduxjs/toolkit';
 import { UserResponse } from '@/lib/userResponse.class';
 import { LoginFormData } from '@/app/login/_schema/login.schema';
