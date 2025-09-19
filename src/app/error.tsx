@@ -1,6 +1,8 @@
 'use client';
 
+import SolidButton from '@/components/ui/buttons/SolidButton';
 import Heading2 from '@/components/ui/headings/Heading2';
+import Text from '@/components/ui/text/Text';
 
 const Error = ({ error, reset }: { error: Error; reset: () => void }) => {
   return (
@@ -9,13 +11,8 @@ const Error = ({ error, reset }: { error: Error; reset: () => void }) => {
         حدث خطأ غير متوقع!
       </Heading2>
 
-      <p className="mb-4">{error.message}</p>
-      <button
-        onClick={() => reset()}
-        className="px-4 py-2 bg-primary-500 text-white rounded hover:bg-primary-600"
-      >
-        حاول مرة أخرى
-      </button>
+      <Text className="mb-4">{error.message}</Text>
+      <SolidButton onClick={() => reset()}>حاول مرة أخرى</SolidButton>
     </div>
   );
 };
