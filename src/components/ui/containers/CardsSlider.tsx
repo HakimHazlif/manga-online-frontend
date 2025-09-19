@@ -2,7 +2,7 @@
 
 import { ReactNode, useCallback, useEffect, useRef, useState } from 'react';
 import { IoIosArrowBack, IoIosArrowForward } from 'react-icons/io';
-import ArrowButton from './buttons/ArrowButton';
+import ArrowButton from '../buttons/ArrowButton';
 
 const CardsSlider = ({
   title,
