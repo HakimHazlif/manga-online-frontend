@@ -4,7 +4,7 @@ import Link from 'next/link';
 import OutlineButton from '../../ui/buttons/OutlineButton';
 import SolidButton from '../../ui/buttons/SolidButton';
 import ThemeToggle from '../../ui/buttons/ThemeToggle';
-import { useAppSelector } from '@/hooks/stateHooks';
+import { useAppSelector } from '@/hooks/globalStateHooks';
 import { isLoggedIn } from '@/store/slices/user.slice';
 import ProfileBadge from '@/components/features/profile/ProfileBadge';
 

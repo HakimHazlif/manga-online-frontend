@@ -1,4 +1,4 @@
-import { useAppSelector } from '@/hooks/stateHooks';
+import { useAppSelector } from '@/hooks/globalStateHooks';
 import { ReactNode } from 'react';
 import Spinner from '../Spinner';
 import { authStatus } from '@/store/slices/user.slice';

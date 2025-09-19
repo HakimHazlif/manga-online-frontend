@@ -1,7 +1,7 @@
 'use client';
 
 import { useTheme } from '@/context/ThemeProvider';
-import { useAppDispatch, useAppSelector } from '@/hooks/stateHooks';
+import { useAppDispatch, useAppSelector } from '@/hooks/globalStateHooks';
 import { updateUserData } from '@/services/user.action';
 import {
   authStatus,

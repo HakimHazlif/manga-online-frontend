@@ -1,6 +1,6 @@
 'use client';
 
-import { useAppSelector } from '@/hooks/stateHooks';
+import { useAppSelector } from '@/hooks/globalStateHooks';
 import { user } from '@/store/slices/user.slice';
 import Image from 'next/image';
 

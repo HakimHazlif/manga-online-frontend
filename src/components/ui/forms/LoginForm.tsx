@@ -4,7 +4,7 @@ import InputField from '../inputs/InputField';
 import { MdAlternateEmail, MdOutlineLockOpen } from 'react-icons/md';
 import SubmitionButton from '../buttons/SubmitionButton';
 import AuthError from '../errors/AuthError';
-import { useAppDispatch, useAppSelector } from '@/hooks/stateHooks';
+import { useAppDispatch, useAppSelector } from '@/hooks/globalStateHooks';
 import { login } from '@/services/auth.action';
 import { LoginFormData, loginSchema } from '@/lib/schemas/login.schema';
 import { authError } from '@/store/slices/user.slice';
