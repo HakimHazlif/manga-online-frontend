@@ -1,7 +1,10 @@
-import { ReactNode } from 'react';
+import { ButtonHTMLAttributes, ReactNode } from 'react';
 import BaseButton from './BaseButton';
 
-const SolidButton = ({ children, ...props }: { children: ReactNode }) => {
+const SolidButton = ({
+  children,
+  ...props
+}: ButtonHTMLAttributes<HTMLButtonElement> & { children: ReactNode }) => {
   return (
     <BaseButton
       {...props}

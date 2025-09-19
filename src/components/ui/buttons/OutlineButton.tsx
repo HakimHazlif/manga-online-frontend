@@ -1,7 +1,10 @@
-import { ReactNode } from 'react';
+import { ButtonHTMLAttributes, ReactNode } from 'react';
 import BaseButton from './BaseButton';
 
-const OutlineButton = ({ children, ...props }: { children: ReactNode }) => {
+const OutlineButton = ({
+  children,
+  ...props
+}: ButtonHTMLAttributes<HTMLButtonElement> & { children: ReactNode }) => {
   return (
     <BaseButton
       {...props}

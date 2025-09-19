@@ -1,10 +1,10 @@
-import { ReactNode } from 'react';
+import { ButtonHTMLAttributes, ReactNode } from 'react';
 
 const BaseButton = ({
   children,
   className,
   ...props
-}: {
+}: ButtonHTMLAttributes<HTMLButtonElement> & {
   children: ReactNode;
   className: string;
 }) => {

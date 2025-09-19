@@ -1,14 +1,15 @@
 'use client';
 
-import Link from 'next/link';
 import OutlineButton from '../../ui/buttons/OutlineButton';
 import SolidButton from '../../ui/buttons/SolidButton';
 import ThemeToggle from '../../ui/buttons/ThemeToggle';
 import { useAppSelector } from '@/hooks/globalStateHooks';
 import { isLoggedIn } from '@/store/slices/user.slice';
 import ProfileBadge from '@/components/features/profile/ProfileBadge';
+import { useRouter } from 'next/navigation';
 
 const NavbarAuth = () => {
+  const router = useRouter();
   const isUserLoggedIn = useAppSelector(isLoggedIn);
 
   return (
@@ -17,11 +18,11 @@ const NavbarAuth = () => {
         <ProfileBadge />
       ) : (
         <div className="flex gap-3">
-          <OutlineButton>
-            <Link href="/login">تسجيل الدخول</Link>
+          <OutlineButton onClick={() => router.push('/login')}>
+            تسجيل الدخول
           </OutlineButton>
-          <SolidButton>
-            <Link href="/signup">إنشاء حساب</Link>
+          <SolidButton onClick={() => router.push('/signup')}>
+            إنشاء حساب
           </SolidButton>
         </div>
       )}
