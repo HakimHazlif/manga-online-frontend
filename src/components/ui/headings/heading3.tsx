@@ -2,7 +2,7 @@ import { ReactNode } from 'react';
 
 const Heading3 = ({
   children,
-  className = 'font-cairo mb-4',
+  className = '',
   color = 'text-color-1',
   fontSize = 'text-3xl sm:text-4xl md:text-5xl lg:text-6xl',
   fontWidth = 'font-semibold',
@@ -19,7 +19,7 @@ const Heading3 = ({
 }) => {
   return (
     <h3
-      className={`${color} ${fontSize} ${fontWidth}
+      className={`font-cairo ${color} ${fontSize} ${fontWidth}
          ${lineHeight} ${letterSpacing} ${className}`}
     >
       {children}

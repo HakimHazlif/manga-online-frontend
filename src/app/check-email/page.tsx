@@ -3,6 +3,7 @@
 import { useAppSelector } from '@/hooks/globalStateHooks';
 import Wrapper from '@/components/ui/containers/Wrapper';
 import ImageContainer from '@/components/ui/images/ImageContainer';
+import Text from '@/components/ui/text/Text';
 
 const CheckEmailPage = () => {
   const email = useAppSelector((state) => state.user.email);
@@ -15,11 +16,11 @@ const CheckEmailPage = () => {
         <h1 className="text-3xl font-semibold mb-4">
           تحقق من بريدك الإلكتروني
         </h1>
-        <p className="text-gray-600 text-center">
+        <Text className="text-center">
           لقد أرسلنا إليك رسالة في العنوان البريدي{' '}
           <span className="text-black font-semibold">{email}</span> تحتوي على
           رابط تأكيد الحساب. يرجى التحقق من بريدك الإلكتروني ومتابعة التعليمات.
-        </p>
+        </Text>
       </Wrapper>
     </main>
   );

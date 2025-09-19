@@ -3,7 +3,7 @@ import { ReactNode } from 'react';
 const Text = ({
   children,
   className = '',
-  color = 'text-color-1',
+  color = 'text-color-4',
   fontSize = 'text-sm md:text-base lg:text-lg',
   lineHeight = 'leading-relaxed',
   letterSpacing = '',

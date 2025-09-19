@@ -10,6 +10,9 @@ import { BsBookmarkCheckFill } from 'react-icons/bs';
 import { CiBookmarkPlus, CiHeart, CiPlay1 } from 'react-icons/ci';
 import { FaHeart, FaRegEye, FaStar } from 'react-icons/fa';
 import { HiCalendarDateRange } from 'react-icons/hi2';
+import Text from '@/components/ui/text/Text';
+import Heading2 from '@/components/ui/headings/Heading2';
+import Heading3 from '@/components/ui/headings/heading3';
 
 export const dynamic = 'force-dynamic';
 
@@ -70,19 +73,17 @@ const MangaPage = async ({
         </div>
 
         <div className="flex-1 text-text-color-1">
-          <h2 className="text-6xl md:text-7xl lg:text-8xl font-bold mb-3 text-shadow-xl tracking-tight">
-            {name}
-          </h2>
+          <Heading2>{name}</Heading2>
 
           <div className="flex flex-wrap gap-2 mb-4">
-            {author && <h3 className="text-shadow-xl">المؤلف: {author}</h3>}
+            {author && <Heading3>المؤلف: {author}</Heading3>}
             {author && artist && <span>&mdash;</span>}
             {author !== artist && artist && (
-              <h3 className="text-shadow-xl">الرسام: {artist}</h3>
+              <Heading3>الرسام: {artist}</Heading3>
             )}
           </div>
 
-          <p className="text-lg mb-4 max-w-2xl">{otherNames}</p>
+          <Text className="mb-4">{otherNames}</Text>
 
           <div className="flex items-center gap-6 mb-6 text-sm">
             <div className="flex items-center gap-2">
@@ -90,7 +91,7 @@ const MangaPage = async ({
               <span className="font-semibold text-shadow-xl ">9.2</span>
               <span className="text-shadow-xl">(12.5k)</span>
             </div>
-            <div className="flex items-center gap-2 text-shadow-xl">
+            <div className="flex items-center  gap-2 text-shadow-xl">
               <FaHeart className="w-4 h-4 text-red-600 fill-current" />
               <span>{(views / 1000).toFixed(1)}k</span>
             </div>
