@@ -6,7 +6,7 @@ import SubmitionButton from '../buttons/SubmitionButton';
 import AuthError from '../errors/AuthError';
 import { useAppDispatch, useAppSelector } from '@/hooks/globalStateHooks';
 import { login } from '@/services/auth.action';
-import { LoginFormData, loginSchema } from '@/lib/schemas/login.schema';
+import { LoginFormData, loginSchema } from '@/app/login/_schema/login.schema';
 import { authError } from '@/store/slices/user.slice';
 import { Formik, Form } from 'formik';
 import Link from 'next/link';

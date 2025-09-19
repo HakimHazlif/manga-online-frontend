@@ -5,7 +5,7 @@ import { useState } from 'react';
 import { FiEye, FiEyeOff } from 'react-icons/fi';
 import { IconType } from 'react-icons';
 import { ErrorMessage, Field, useFormikContext } from 'formik';
-import { LoginFormData } from '@/lib/schemas/login.schema';
+import { LoginFormData } from '@/app/login/_schema/login.schema';
 import { SignupFormData } from '@/lib/schemas/signup.schema';
 
 type FormId = keyof (LoginFormData & SignupFormData);

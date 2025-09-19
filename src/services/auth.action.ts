@@ -3,7 +3,7 @@
 import { SignupFormData } from '@/lib/schemas/signup.schema';
 import { createAsyncThunk } from '@reduxjs/toolkit';
 import { UserResponse } from '@/lib/userResponse.class';
-import { LoginFormData } from '@/lib/schemas/login.schema';
+import { LoginFormData } from '@/app/login/_schema/login.schema';
 
 const URL_API = process.env.API_URL_BASE;
 
