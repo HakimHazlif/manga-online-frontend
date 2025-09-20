@@ -31,7 +31,7 @@ const MangaChapters = ({ mangaId }: { mangaId: number }) => {
     );
 
   return (
-    <div className="bg-sureface-2 border-color-6 rounded-xl p-6 border ">
+    <div className="bg-sureface-2 rounded-xl p-6 border">
       <div className="flex justify-between items-center mb-6 text-color-1">
         <h3 className="text-xl font-bold mb-4">الفصول</h3>
 
@@ -55,11 +55,11 @@ const MangaChapters = ({ mangaId }: { mangaId: number }) => {
         {chapters?.map((chapter: Chapter) => (
           <div
             key={chapter.id}
-            className="flex items-center justify-between p-4 rounded-lg bg-surface-1 hover:bg-surface-hover transition-colors cursor-pointer group"
+            className="flex items-center justify-between px-4 py-2 rounded-lg bg-surface-1 hover:bg-surface-hover transition-colors cursor-pointer group"
             data-testid="chapter-element"
           >
             <div className="flex items-center gap-4">
-              <div className="w-12 h-12 bg-gradient-to-br from-primary-300 to-primary-500 rounded-lg flex items-center justify-center font-bold text-sm">
+              <div className="w-10 h-8 bg-gradient-to-br from-primary-300 to-primary-500 rounded-lg flex items-center justify-center font-bold text-sm">
                 {chapter.number}
               </div>
               <div>

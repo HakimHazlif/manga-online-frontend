@@ -8,8 +8,8 @@
   --foreground: white;
 
   --surface-1: #e8e8cc;
-  --surface-2: #fefeea;
-  --surface-hover: #26080a1c;
+  --surface-2: #f6f6e1;
+  --surface-hover: #e1dfc7;
 
   --text-1: black;
   --text-2: #101828;
@@ -39,9 +39,11 @@
     --background: #111e27;
     --foreground: black;
 
-    --surface-1: #1f2f3c;
-    --surface-2: #2c3842;
-    --surface: #26080a24;
+    /* popups + search +  */
+    --surface-1: #1b2733;
+    /* elements inside surface 1 */
+    --surface-2: #1f2f3c;
+    --surface-hover: #202b36;
 
     --text-1: white;
     --text-2: #e5e7eb;
