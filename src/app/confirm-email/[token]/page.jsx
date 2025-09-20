@@ -10,9 +10,9 @@ import { IoCloseCircle } from 'react-icons/io5';
 import { confirmEmail } from '@/lib/actions/auth.action';
 import Text from '@/components/ui/text/Text';
 import SolidButton from '@/components/ui/buttons/SolidButton';
-import Heading1 from '@/components/ui/headings/Heading1';
 import FlexContainer from '@/components/ui/containers/FlexContainer';
 import Page from '@/components/ui/containers/Page';
+import Heading from '@/components/ui/headings/Heading';
 
 const ConfirmEmailPage = () => {
   const router = useRouter();
@@ -39,7 +39,7 @@ const ConfirmEmailPage = () => {
       <IoCloseCircle size={100} className="text-red-500 mb-5" />
 
       <div className="text-center">
-        <Heading1>فشل تأكيد حسابك</Heading1>
+        <Heading.FirstLevel>فشل تأكيد حسابك</Heading.FirstLevel>
         <Text className="text-center">{error}</Text>
       </div>
 
@@ -59,7 +59,7 @@ const ConfirmEmailPage = () => {
     <>
       <FaCheckCircle size={100} className="text-green-500 mb-5" />
 
-      <Heading1>تم تأكيد حسابك بنجاح</Heading1>
+      <Heading.FirstLevel>تم تأكيد حسابك بنجاح</Heading.FirstLevel>
 
       <div className="mt-2 flex flex-col justify-center items-center">
         <Text>عد إلى الصفحة الرئيسية</Text>

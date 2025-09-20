@@ -2,8 +2,7 @@ import { Manga } from '@/types/manga';
 import { getPictureUrlFormat } from '@/lib/helper';
 import Image from 'next/image';
 import Link from 'next/link';
-import Heading2 from '@/components/ui/headings/Heading2';
-import Heading3 from '@/components/ui/headings/heading3';
+import Heading from '@/components/ui/headings/Heading';
 
 const HeroCarouselSlide = ({ currentItem }: { currentItem: Manga }) => {
   return (
@@ -20,14 +19,14 @@ const HeroCarouselSlide = ({ currentItem }: { currentItem: Manga }) => {
         />
       </Link>
       <div className="flex-1">
-        <Heading2 className="mb-2">
+        <Heading.FourthLevel className="mb-2">
           <Link href={`manga/${currentItem.slug}`} data-testid="heading-title">
             {currentItem.name}
           </Link>
-        </Heading2>
-        <Heading3 className="mb-2" color="text-color-2">
+        </Heading.FourthLevel>
+        <Heading.ThirdLevel className="mb-2" color="text-color-2">
           {currentItem.otherNames}
-        </Heading3>
+        </Heading.ThirdLevel>
         <ul className="flex gap-2 flex-wrap mb-5">
           {currentItem.categories?.map((category) => (
             <li

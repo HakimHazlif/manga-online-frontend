@@ -1,5 +1,5 @@
 import PopularManga from '@/components/features/manga/PopularManga';
-import Heading1 from '@/components/ui/headings/Heading1';
+import Heading from '@/components/ui/headings/Heading';
 import { getPopularManga } from '@/services/manga.action';
 import { Manga } from '@/types/manga';
 
@@ -8,7 +8,9 @@ const Hero = async () => {
 
   return (
     <section>
-      <Heading1 className="mb-8 drop-shadow-md">العناوين الأكثر شعبية</Heading1>
+      <Heading.FirstLevel className="mb-8 drop-shadow-md">
+        العناوين الأكثر شعبية
+      </Heading.FirstLevel>
       <PopularManga manga={manga} />
     </section>
   );

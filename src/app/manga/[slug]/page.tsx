@@ -11,10 +11,9 @@ import { CiBookmarkPlus, CiHeart, CiPlay1 } from 'react-icons/ci';
 import { FaHeart, FaRegEye, FaStar } from 'react-icons/fa';
 import { HiCalendarDateRange } from 'react-icons/hi2';
 import Text from '@/components/ui/text/Text';
-import Heading2 from '@/components/ui/headings/Heading2';
-import Heading3 from '@/components/ui/headings/heading3';
 import FlexContainer from '@/components/ui/containers/FlexContainer';
 import Page from '@/components/ui/containers/Page';
+import Heading from '@/components/ui/headings/Heading';
 
 export const dynamic = 'force-dynamic';
 
@@ -81,13 +80,15 @@ const MangaPage = async ({
         </div>
 
         <div className="flex-1 text-text-color-1">
-          <Heading2>{name}</Heading2>
+          <Heading.SecondLevel>{name}</Heading.SecondLevel>
 
           <div className="flex flex-wrap gap-2 mb-4">
-            {author && <Heading3>المؤلف: {author}</Heading3>}
+            {author && (
+              <Heading.ThirdLevel>المؤلف: {author}</Heading.ThirdLevel>
+            )}
             {author && artist && <span>&mdash;</span>}
             {author !== artist && artist && (
-              <Heading3>الرسام: {artist}</Heading3>
+              <Heading.ThirdLevel>الرسام: {artist}</Heading.ThirdLevel>
             )}
           </div>
 
