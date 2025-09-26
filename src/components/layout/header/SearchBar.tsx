@@ -88,7 +88,7 @@ const SearchBar = ({ closeSearchBar }: { closeSearchBar: () => void }) => {
       {isDropResultsDown && (
         <ul className="absolute w-full h-[300px] mt-1 top-full left-0 bg-surface-1 rounded-lg flex flex-col z-20 overflow-y-scroll overflow-x-hidden scrollbar-hide direction-ltr">
           {!isLoading ? (
-            results.map((result) => (
+            results?.map((result) => (
               <SearchItem
                 key={result.id}
                 title={result.name}
