@@ -6,7 +6,7 @@ import Heading from '@/components/ui/headings/Heading';
 
 const HeroCarouselSlide = ({ currentItem }: { currentItem: Manga }) => {
   return (
-    <div className="flex gap-5 transform transition-all duration-700 ease-out">
+    <div className="flex gap-5 justify-between w-full transform transition-all duration-700 ease-out">
       <Link
         href={`manga/${currentItem.slug}`}
         className="relative w-[236px] h-[320px] rounded-md overflow-hidden"
