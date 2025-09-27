@@ -19,7 +19,7 @@ export async function fetchData<T>({
 
     const data = await res.json();
 
-    if (data.status === 'fail') {
+    if (data.status === 'fail' || data.status === 'error') {
       if (useNotFound) notFound();
       else throw new Error(data.message);
     }

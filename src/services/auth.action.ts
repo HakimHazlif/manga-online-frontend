@@ -30,6 +30,30 @@ export const signup = createAsyncThunk(
   },
 );
 
+export const resendSignupToken = createAsyncThunk(
+  'user/resend-signup-token',
+  async (email: string, { rejectWithValue }) => {
+    try {
+      const res = await fetch(`${URL_API}/auth/resend-signup-token`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(email),
+      });
+
+      const data = await res.json();
+
+      if (data.status === 'fail' || data.status === 'error')
+        return rejectWithValue(data.message);
+
+      return email;
+    } catch (err) {
+      return rejectWithValue((err as Error)?.message || 'فشل إرسال المعرّف');
+    }
+  },
+);
+
 export const confirmEmail = createAsyncThunk(
   'user/confirmSignup',
   async (token: string, { rejectWithValue }) => {

@@ -2,7 +2,12 @@
 
 import { ThemeStatus } from '@/types/user.enum';
 import { createSlice, isAnyOf } from '@reduxjs/toolkit';
-import { confirmEmail, login, signup } from '../../services/auth.action';
+import {
+  confirmEmail,
+  login,
+  resendSignupToken,
+  signup,
+} from '../../services/auth.action';
 import { RootState } from '../store';
 import { updateUserData } from '../../services/user.action';
 import { User } from '@/types/user';
@@ -55,15 +60,19 @@ const authSlice = createSlice({
     },
   },
   extraReducers: (builder) => {
-    builder.addCase(signup.fulfilled, (state, action) => {
-      state.status = 'succeeded';
-      state.email = action.payload;
-      state.error = null;
-    });
     builder
+      .addMatcher(
+        isAnyOf(signup.fulfilled, resendSignupToken.fulfilled),
+        (state, action) => {
+          state.status = 'succeeded';
+          state.email = action.payload;
+          state.error = null;
+        },
+      )
       .addMatcher(
         isAnyOf(
           signup.pending,
+          resendSignupToken.pending,
           login.pending,
           confirmEmail.pending,
           updateUserData.pending,
@@ -90,6 +99,7 @@ const authSlice = createSlice({
       .addMatcher(
         isAnyOf(
           signup.rejected,
+          resendSignupToken.rejected,
           login.rejected,
           confirmEmail.rejected,
           updateUserData.rejected,
