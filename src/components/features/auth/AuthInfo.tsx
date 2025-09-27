@@ -8,7 +8,7 @@ const AuthInfo = ({ isLogin = true }: { isLogin: boolean }) => {
         {isLogin ? 'مرحبا' : 'أنشيء'}{' '}
         <span className="text-primary-400">{isLogin ? 'بعودتك' : 'حسابك'}</span>
       </Heading.FirstLevel>
-      <Text className="text-center mt-2">
+      <Text className="text-center mt-2" color="text-color-2">
         {isLogin
           ? 'تمكن من الوصول إلى قوائمك، تقييماتك، وتعليقاتك فقط بضغطة'
           : 'أنشيء حسابا لتبدأ. إنه يستغرق بضع لحظات فقط'}

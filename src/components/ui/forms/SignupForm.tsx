@@ -5,7 +5,7 @@ import InputField from '../inputs/InputField';
 import { MdAlternateEmail, MdOutlineLockOpen } from 'react-icons/md';
 import SubmitionButton from '../buttons/SubmitionButton';
 import AuthError from '../errors/AuthError';
-import { useAppDispatch, useAppSelector } from '@/hooks/globalStateHooks';
+import { useAppDispatch, useAppSelector } from '@/hooks/globalState.hook';
 import {
   signupSchema,
   SignupFormData,

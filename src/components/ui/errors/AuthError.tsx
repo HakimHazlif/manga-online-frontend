@@ -1,5 +1,5 @@
 import { authError } from '@/store/slices/user.slice';
-import { useAppSelector } from '@/hooks/globalStateHooks';
+import { useAppSelector } from '@/hooks/globalState.hook';
 
 const AuthError = () => {
   const error = useAppSelector(authError);

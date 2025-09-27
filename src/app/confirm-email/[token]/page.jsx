@@ -2,17 +2,17 @@
 
 import { useEffect } from 'react';
 import { useParams, useRouter } from 'next/navigation';
-import { useAppDispatch, useAppSelector } from '@/hooks/stateHooks';
 import Spinner from '@/components/ui/Spinner';
-import Wrapper from '@/components/ui/Wrapper';
+import Wrapper from '@/components/ui/containers/Wrapper';
 import { FaCheckCircle } from 'react-icons/fa';
 import { IoCloseCircle } from 'react-icons/io5';
-import { confirmEmail } from '@/lib/actions/auth.action';
+import { confirmEmail } from '@/services/auth.action';
 import Text from '@/components/ui/text/Text';
 import SolidButton from '@/components/ui/buttons/SolidButton';
 import FlexContainer from '@/components/ui/containers/FlexContainer';
 import Page from '@/components/ui/containers/Page';
 import Heading from '@/components/ui/headings/Heading';
+import { useAppDispatch, useAppSelector } from '@/hooks/globalState.hook';
 
 const ConfirmEmailPage = () => {
   const router = useRouter();

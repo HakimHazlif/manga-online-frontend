@@ -1,6 +1,6 @@
 'use client';
 
-import { useAppSelector } from '@/hooks/globalStateHooks';
+import { useAppSelector } from '@/hooks/globalState.hook';
 import Wrapper from '@/components/ui/containers/Wrapper';
 import ImageContainer from '@/components/ui/images/ImageContainer';
 import Text from '@/components/ui/text/Text';

@@ -39,17 +39,17 @@ const InputField = ({
 
   return (
     <div>
-      <label htmlFor={id} className="block text-sm font-medium text-gray-600">
+      <label htmlFor={id} className="block text-sm font-medium text-color-2">
         {label}
       </label>
       <div
-        className={`direction-ltr mt-1 rounded-md shadow-sm py-0.5 px-2 flex items-center border ${
-          error && touchedField ? 'border-red-500' : 'border-gray-300'
+        className={`mt-1 rounded-md shadow-sm py-0.5 px-2 flex items-center border ${
+          error && touchedField ? 'border-red-500' : 'border-color-5'
         } ${isFocused ? 'outline-primary-500' : 'outline-0'}`}
       >
         {Icon && (
-          <div className="flex items-center pointer-events-none text-gray-400">
-            <Icon className="h-5 w-5 text-gray-400" />
+          <div className="flex items-center pointer-events-none text-color-3 ml-2">
+            <Icon className="h-5 w-5 text-color-3" />
           </div>
         )}
         <Field
@@ -63,7 +63,7 @@ const InputField = ({
         />
 
         {forPassword && (
-          <div className="flex items-center ml-2">
+          <div className="flex items-center mr-2">
             <button
               type="button"
               onClick={() => setShowPassword((prev: boolean) => !prev)}

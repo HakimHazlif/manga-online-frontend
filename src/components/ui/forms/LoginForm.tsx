@@ -4,7 +4,7 @@ import InputField from '../inputs/InputField';
 import { MdAlternateEmail, MdOutlineLockOpen } from 'react-icons/md';
 import SubmitionButton from '../buttons/SubmitionButton';
 import AuthError from '../errors/AuthError';
-import { useAppDispatch, useAppSelector } from '@/hooks/globalStateHooks';
+import { useAppDispatch, useAppSelector } from '@/hooks/globalState.hook';
 import { login } from '@/services/auth.action';
 import { LoginFormData, loginSchema } from '@/app/login/_schema/login.schema';
 import { authError } from '@/store/slices/user.slice';
@@ -42,14 +42,14 @@ const LoginForm = () => {
               label="البريد الالكتروني"
               Icon={MdAlternateEmail}
               type="text"
-              placeholder="Your Email"
+              placeholder="بريدك الالكتروني..."
             />
             <InputField
               id="password"
               label="كلمة المرور"
               Icon={MdOutlineLockOpen}
               type="password"
-              placeholder="Your Password"
+              placeholder="كلمة مرورك..."
               forPassword={true}
             />
 

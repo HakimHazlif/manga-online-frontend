@@ -1,6 +1,6 @@
 'use client';
 
-import { useAppSelector } from '@/hooks/globalStateHooks';
+import { useAppSelector } from '@/hooks/globalState.hook';
 import { theme } from '@/store/slices/user.slice';
 import { ThemeStatus } from '@/types/user.enum';
 import { createContext, ReactNode, useContext, useEffect } from 'react';
