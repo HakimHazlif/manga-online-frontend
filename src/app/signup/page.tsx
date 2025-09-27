@@ -8,7 +8,7 @@ import Link from 'next/link';
 const SignPage = () => {
   return (
     <Page>
-      <FlexContainer role="section" className="h-screen w-full">
+      <FlexContainer role="section" className="h-full w-full">
         <Surface className="text-color-1">
           <div className="py-8 sm:px-16 xs:px-8 px-4">
             <AuthInfo isLogin={false} />

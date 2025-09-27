@@ -45,31 +45,24 @@ const SignupForm = () => {
         <Form className="text-sm flex flex-col gap-3">
           <InputField
             id="firstName"
-            label="الاسم الأول"
+            label="اسم المستخدم"
             Icon={FaRegUser}
             type="text"
-            placeholder="Your Username"
-          />
-          <InputField
-            id="lastName"
-            label="الاسم الثاني"
-            Icon={FaRegUser}
-            type="text"
-            placeholder="Your Username"
+            placeholder="اسم المستخدم الخاص بك..."
           />
           <InputField
             id="email"
             label="البريد الالكتروني"
             Icon={MdAlternateEmail}
             type="email"
-            placeholder="Your Email"
+            placeholder="بريدك الالكتروني..."
           />
           <InputField
             id="password"
             label="كلمة المرور"
             Icon={MdOutlineLockOpen}
             type="password"
-            placeholder="Your Password"
+            placeholder="كلمة مرورك..."
             forPassword={true}
           />
 
@@ -78,7 +71,7 @@ const SignupForm = () => {
             label="تأكيد كلمة المرور"
             Icon={MdOutlineLockOpen}
             type="password"
-            placeholder="Confirm Your Password"
+            placeholder="أكد كلمة مرورك...."
             forPassword={true}
           />
 
