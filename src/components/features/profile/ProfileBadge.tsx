@@ -8,10 +8,10 @@ const ProfileBadge = () => {
   const { avatar, username } = useAppSelector(user);
 
   return (
-    <button className="flex items-center gap-2 group">
-      <div className="sm:w-[27px] sm:h-[27px] w-[25px] h-[25px] rounded-full overflow-hidden ring-2 ring-primary-500">
+    <button className="flex flex-row-reverse items-center gap-2 group cursor-pointer ml-5 mr-10">
+      <div className="w-[22px] h-[22px] rounded-full overflow-hidden ring-2 ring-primary-400">
         {avatar ? (
-          <div className="relative sm:w-[27px] sm:h-[27px] w-[25px] h-[25px]">
+          <div className="relative w-[22px] h-[22px]">
             <Image
               src={avatar}
               alt={username}
@@ -19,12 +19,12 @@ const ProfileBadge = () => {
             />
           </div>
         ) : (
-          <div className="w-full h-full flex justify-center items-center bg-primary-500 hover:bg-primary-400 duration-150 transition-all text-sm md:text-lg sm:text-base text-color-2 capitalize">
+          <div className="w-[22px] h-[22px] flex justify-center items-center bg-amber-500 duration-150 transition-all text-sm md:text-lg sm:text-base text-color-2 capitalize">
             {username.charAt(0)}
           </div>
         )}
       </div>
-      <span className="text-lg font-medium max-sm:hidden group-hover:text-primary-500 duration-150 transition-colors">
+      <span className="max-sm:hidden group-hover:text-primary-500 duration-150 transition-colors text-nowrap text-color-1 font-bold text-xl">
         {username}
       </span>
     </button>

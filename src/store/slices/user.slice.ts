@@ -91,6 +91,7 @@ const authSlice = createSlice({
         (state, action) => {
           state.status = 'succeeded';
           state.user = action.payload.user;
+          state.isLoggedIn = true;
           state.error = null;
           state.theme = action.payload.theme;
           localStorage.setItem('theme', action.payload.theme);

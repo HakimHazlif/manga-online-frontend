@@ -39,10 +39,10 @@ const LoginForm = () => {
           <Form className="text-sm flex flex-col gap-3">
             <InputField
               id="email"
-              label="البريد الالكتروني"
+              label="البريد الالكتروني أو اسم المستخدم"
               Icon={MdAlternateEmail}
               type="text"
-              placeholder="بريدك الالكتروني..."
+              placeholder="بريدك الالكتروني أو اسمك..."
             />
             <InputField
               id="password"
