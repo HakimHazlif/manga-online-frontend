@@ -34,6 +34,8 @@ export const resendSignupToken = createAsyncThunk(
   'user/resend-signup-token',
   async (email: string, { rejectWithValue }) => {
     try {
+      if (!email) throw new Error('البريد الالكتروني مطلوب');
+
       const res = await fetch(`${URL_API}/auth/resend-signup-token`, {
         method: 'POST',
         headers: {

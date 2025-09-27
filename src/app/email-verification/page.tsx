@@ -24,67 +24,63 @@ const ConfirmEmailPage = () => {
   const status = useAppSelector(authStatus);
   const { email } = useAppSelector(user);
 
-  console.log('Token:', token);
-  console.log('Error:', error);
-  console.log('Status:', status);
-
-  // if (!token) {
-  //   router.push('/');
-  // }
+  console.log('token:', token);
+  console.log('status:', status);
+  console.log('error:', error);
 
   useEffect(() => {
     if (token && status === 'idle') dispatch(confirmEmail(token));
   }, [token, dispatch, status]);
 
-  const loadingState = (
-    <div className="flex flex-col justify-center items-center h-screen gap-10">
-      <Text color="text-color-1" fontSize="text-base md:text-lg lg:text-xl">
-        جاري تأكيد حسابك...
-      </Text>
-      <Spinner size={50} />
-    </div>
-  );
+  if (status === 'loading')
+    return (
+      <div className="flex flex-col justify-center items-center h-screen gap-10">
+        <Text color="text-color-1" fontSize="text-base md:text-lg lg:text-xl">
+          جاري تأكيد حسابك...
+        </Text>
+        <Spinner size={50} />
+      </div>
+    );
 
-  const failedVirfied = (
+  const failedState = (
     <>
-      <IoCloseCircle
-        size={60}
-        className="text-red-500 dark:text-red-600 mb-5"
-      />
+      <IoCloseCircle size={60} className="text-red-500 mb-5" />
 
       <div className="text-center space-y-3">
         <Heading.FirstLevel fontSize="text-xl md:text-2xl lg:text-3xl">
           فشل تأكيد حسابك
         </Heading.FirstLevel>
-        <Text className="text-center" fontSize="text-sm">
+        <Text className="text-center" fontSize="text-sm md:text-base">
           {error}
         </Text>
       </div>
 
-      <div className="mt-4 flex flex-col justify-center items-center gap-3">
+      <div className="mt-5 flex flex-col justify-center items-center gap-3">
         <Text>أعد إرسال بريد الكتروني آخر لتأكيد حسابك</Text>
         <SolidButton
           onClick={() => {
-            dispatch(resendSignupToken(email))
-              .unwrap()
-              .then(() => {
-                router.push('/check-email');
-              });
+            if (email) {
+              dispatch(resendSignupToken(email))
+                .unwrap()
+                .then(() => {
+                  router.push('/check-email');
+                });
+            } else router.push('/signup');
           }}
         >
-          إعادة الإرسال
+          {email ? 'إعادة الإرسال' : 'إعادة التسجيل'}
         </SolidButton>
       </div>
     </>
   );
 
-  const successfulVirfied = (
+  const successfulState = (
     <>
       <FaCheckCircle size={100} className="text-green-500 mb-5" />
 
       <Heading.FirstLevel>تم تأكيد حسابك بنجاح</Heading.FirstLevel>
 
-      <div className="mt-2 flex flex-col justify-center items-center">
+      <div className="mt-5 flex flex-col justify-center items-center">
         <Text>عد إلى الصفحة الرئيسية</Text>
         <SolidButton onClick={() => router.push('/')}>
           الصفحة الرئيسية
@@ -97,9 +93,8 @@ const ConfirmEmailPage = () => {
     <Page>
       <FlexContainer className="h-screen">
         <Wrapper>
-          {status === 'loading' && loadingState}
-          {status === 'succeeded' && successfulVirfied}
-          {status === 'failed' && failedVirfied}
+          {status === 'succeeded' && successfulState}
+          {(status === 'failed' || !token) && failedState}
         </Wrapper>
       </FlexContainer>
     </Page>
