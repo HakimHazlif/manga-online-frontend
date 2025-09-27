@@ -1,0 +1,36 @@
+'use client';
+
+import SolidButton from '@/components/ui/buttons/SolidButton';
+import FlexContainer from '@/components/ui/containers/FlexContainer';
+import Page from '@/components/ui/containers/Page';
+import Wrapper from '@/components/ui/containers/Wrapper';
+import Heading from '@/components/ui/headings/Heading';
+import Text from '@/components/ui/text/Text';
+import { useRouter } from 'next/navigation';
+import { FaCheckCircle } from 'react-icons/fa';
+
+const SuccessPage = () => {
+  const router = useRouter();
+
+  return (
+    <Page>
+      <FlexContainer className="h-screen">
+        <Wrapper>
+          <FaCheckCircle size={100} className="text-green-500 mb-5" />
+
+          <Heading.FirstLevel>تم تأكيد حسابك بنجاح</Heading.FirstLevel>
+
+          <div className="mt-5 flex flex-col justify-center items-center">
+            <Text>عد إلى الصفحة الرئيسية</Text>
+            <SolidButton onClick={() => router.push('/')}>
+              الصفحة الرئيسية
+            </SolidButton>
+            {/* add other button for navigate to dashboard */}
+          </div>
+        </Wrapper>
+      </FlexContainer>
+    </Page>
+  );
+};
+
+export default SuccessPage;

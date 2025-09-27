@@ -1,0 +1,58 @@
+'use client';
+
+import SolidButton from '@/components/ui/buttons/SolidButton';
+import FlexContainer from '@/components/ui/containers/FlexContainer';
+import Page from '@/components/ui/containers/Page';
+import Wrapper from '@/components/ui/containers/Wrapper';
+import Heading from '@/components/ui/headings/Heading';
+import Text from '@/components/ui/text/Text';
+import { useAppDispatch, useAppSelector } from '@/hooks/globalState.hook';
+import { resendSignupToken } from '@/services/auth.action';
+import { authError, user } from '@/store/slices/user.slice';
+import { useRouter } from 'next/navigation';
+import { IoCloseCircle } from 'react-icons/io5';
+
+const FailedPage = () => {
+  const router = useRouter();
+  const dispatch = useAppDispatch();
+  const error = useAppSelector(authError) as string | null;
+  const { email } = useAppSelector(user);
+
+  return (
+    <Page>
+      <FlexContainer className="h-screen">
+        <Wrapper>
+          <IoCloseCircle size={60} className="text-red-500 mb-5" />
+
+          <div className="text-center space-y-3">
+            <Heading.FirstLevel fontSize="text-xl md:text-2xl lg:text-3xl">
+              فشل تأكيد حسابك
+            </Heading.FirstLevel>
+            <Text className="text-center" fontSize="text-sm md:text-base">
+              {error}
+            </Text>
+          </div>
+
+          <div className="mt-5 flex flex-col justify-center items-center gap-3">
+            <Text>أعد إرسال بريد الكتروني آخر لتأكيد حسابك</Text>
+            <SolidButton
+              onClick={() => {
+                if (email) {
+                  dispatch(resendSignupToken(email))
+                    .unwrap()
+                    .then(() => {
+                      router.push('/check-email');
+                    });
+                } else router.push('/signup');
+              }}
+            >
+              {email ? 'إعادة الإرسال' : 'إعادة التسجيل'}
+            </SolidButton>
+          </div>
+        </Wrapper>
+      </FlexContainer>
+    </Page>
+  );
+};
+
+export default FailedPage;
