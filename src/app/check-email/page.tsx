@@ -14,16 +14,22 @@ const CheckEmailPage = () => {
     <Page>
       <FlexContainer role="section" className="items-center h-screen">
         <Wrapper>
-          <ImageContainer imgPath="/img/check-email.png" alt="check email" />
+          <ImageContainer
+            imgPath="/img/check-email.png"
+            alt="check email"
+            width="w-[5rem]"
+            height="h-[5rem]"
+          />
 
-          <h1 className="text-3xl font-semibold mb-4">
+          <h1 className="text-3xl font-semibold mt-4 mb-6">
             تحقق من بريدك الإلكتروني
           </h1>
           <Text className="text-center">
             لقد أرسلنا إليك رسالة في العنوان البريدي{' '}
-            <span className="text-black font-semibold">{email}</span> تحتوي على
-            رابط تأكيد الحساب. يرجى التحقق من بريدك الإلكتروني ومتابعة
-            التعليمات.
+            <span className="text-color-1 font-semibold">{email}</span> تحتوي
+            على رابط تأكيد الحساب.
+            <br />
+            يرجى التحقق من بريدك الإلكتروني ومتابعة التعليمات.
           </Text>
         </Wrapper>
       </FlexContainer>
