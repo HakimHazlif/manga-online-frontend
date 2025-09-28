@@ -1,7 +1,6 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import Pagination from './Pagination';
 import * as NextNavigation from 'next/navigation';
-import userEvent from '@testing-library/user-event';
 
 jest.mock('next/navigation', () => ({
   useRouter: jest.fn(),

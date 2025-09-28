@@ -45,7 +45,7 @@ export const mangaTest: Manga = {
 
 export const mangaListTest: Manga[] = [
   {
-    id: 1,
+    id: 1576,
     name: 'One Piece',
     slug: 'one-piece-',
     statusId: 1,
@@ -65,14 +65,14 @@ export const mangaListTest: Manga[] = [
     updatedAt: new Date('2025-02-25'),
     categories: [
       {
-        id: 1,
+        id: 41,
         name: 'أكشن',
         slug: 'action',
         createdAt: new Date('2025-02-25'),
         updatedAt: new Date('2025-02-25'),
       },
       {
-        id: 2,
+        id: 25,
         name: 'قتال',
         slug: 'fight',
         createdAt: new Date('2025-02-25'),
@@ -80,14 +80,14 @@ export const mangaListTest: Manga[] = [
       },
     ],
     status: {
-      id: 1,
+      id: 135,
       label: 'مستمر',
       createdAt: new Date('2025-02-25'),
       updatedAt: new Date('2025-02-25'),
     },
   },
   {
-    id: 1,
+    id: 2857,
     name: 'Naruto',
     slug: 'naruto',
     statusId: 2,
@@ -107,21 +107,21 @@ export const mangaListTest: Manga[] = [
     updatedAt: new Date('2025-02-25'),
     categories: [
       {
-        id: 1,
+        id: 185,
         name: 'أكشن',
         slug: 'action',
         createdAt: new Date('2025-02-25'),
         updatedAt: new Date('2025-02-25'),
       },
       {
-        id: 2,
+        id: 322,
         name: 'قتال',
         slug: 'fight',
         createdAt: new Date('2025-02-25'),
         updatedAt: new Date('2025-02-25'),
       },
       {
-        id: 2,
+        id: 782,
         name: 'مغامرات',
         slug: 'advantures',
         createdAt: new Date('2025-02-25'),
@@ -129,14 +129,14 @@ export const mangaListTest: Manga[] = [
       },
     ],
     status: {
-      id: 1,
+      id: 178,
       label: 'مكتمل',
       createdAt: new Date('2025-02-25'),
       updatedAt: new Date('2025-02-25'),
     },
   },
   {
-    id: 1,
+    id: 38575,
     name: 'Bleach',
     slug: 'bleach',
     statusId: 1,
@@ -156,7 +156,7 @@ export const mangaListTest: Manga[] = [
     updatedAt: new Date('2025-02-25'),
     categories: [
       {
-        id: 2,
+        id: 245,
         name: 'قتال',
         slug: 'fight',
         createdAt: new Date('2025-02-25'),
@@ -164,7 +164,7 @@ export const mangaListTest: Manga[] = [
       },
     ],
     status: {
-      id: 1,
+      id: 147,
       label: 'متوقف',
       createdAt: new Date('2025-02-25'),
       updatedAt: new Date('2025-02-25'),

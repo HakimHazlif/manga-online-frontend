@@ -22,7 +22,7 @@ describe('PopularManga render test', () => {
       expect(item).toHaveTextContent(mangaListTest[0].categories[i].name);
     });
 
-    const dotButtons = screen.getAllByTestId('dot-button');
+    const dotButtons = screen.queryAllByTestId('dot-button');
     expect(dotButtons).toHaveLength(mangaListTest.length);
     expect(dotButtons[0]).toHaveClass('bg-slate-700 dark:bg-slate-200 w-5');
     const arrowButtons = screen.getAllByTestId('arrow-button');
@@ -33,7 +33,7 @@ describe('PopularManga render test', () => {
     render(<PopularManga manga={mangaListTest} />);
 
     const arrowButtons = screen.getAllByTestId('arrow-button');
-    const dotButtons = screen.getAllByTestId('dot-button');
+    const dotButtons = screen.queryAllByTestId('dot-button');
 
     fireEvent.click(arrowButtons[1]);
 
@@ -62,7 +62,7 @@ describe('PopularManga render test', () => {
     render(<PopularManga manga={mangaListTest} />);
 
     const arrowButtons = screen.getAllByTestId('arrow-button');
-    const dotButtons = screen.getAllByTestId('dot-button');
+    const dotButtons = screen.queryAllByTestId('dot-button');
 
     fireEvent.click(arrowButtons[0]);
 
@@ -88,7 +88,7 @@ describe('PopularManga render test', () => {
   it('Should clicking on the non-current dot render the other manga item', async () => {
     render(<PopularManga manga={mangaListTest} />);
 
-    const dotButtons = screen.getAllByTestId('dot-button');
+    const dotButtons = screen.queryAllByTestId('dot-button');
 
     fireEvent.click(dotButtons[1]);
 

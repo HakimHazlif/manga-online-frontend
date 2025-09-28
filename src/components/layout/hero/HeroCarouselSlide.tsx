@@ -19,11 +19,11 @@ const HeroCarouselSlide = ({ currentItem }: { currentItem: Manga }) => {
         />
       </Link>
       <div className="flex-1">
-        <Heading.FourthLevel className="mb-2">
+        <Heading.SecondLevel className="mb-2">
           <Link href={`manga/${currentItem.slug}`} data-testid="heading-title">
             {currentItem.name}
           </Link>
-        </Heading.FourthLevel>
+        </Heading.SecondLevel>
         <Heading.ThirdLevel className="mb-2" color="text-color-2">
           {currentItem.otherNames}
         </Heading.ThirdLevel>
@@ -33,9 +33,7 @@ const HeroCarouselSlide = ({ currentItem }: { currentItem: Manga }) => {
               key={category.id}
               className="text-white py-1 px-1.5 bg-primary-400 rounded-md text-xs hover:bg-primary-500 transform hover:scale-110 transition-all duration-300 cursor-pointer"
             >
-              <Link href={`/category/${category.id}`}>
-                {category.name}
-              </Link>
+              <Link href={`/category/${category.id}`}>{category.name}</Link>
             </li>
           ))}
         </ul>
