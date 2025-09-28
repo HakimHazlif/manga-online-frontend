@@ -17,11 +17,13 @@ export const signup = createAsyncThunk(
           'Content-Type': 'application/json',
         },
         body: JSON.stringify(user),
+        credentials: 'include',
       });
 
       const data = await res.json();
 
-      if (!res.ok) return rejectWithValue(data.message);
+      if (data.status === 'fail' || data.status === 'error')
+        return rejectWithValue(data.message);
 
       return user.email as string;
     } catch (err) {
@@ -42,6 +44,7 @@ export const resendSignupToken = createAsyncThunk(
           'Content-Type': 'application/json',
         },
         body: JSON.stringify(email),
+        credentials: 'include',
       });
 
       const data = await res.json();
@@ -62,15 +65,15 @@ export const confirmEmail = createAsyncThunk(
     try {
       const res = await fetch(`${URL_API}/auth/confirm-signup/${token}`, {
         method: 'PATCH',
+        credentials: 'include',
       });
 
       const data = await res.json();
 
-      if (!res.ok) return rejectWithValue(data.message);
+      if (data.status === 'fail' || data.status === 'error')
+        return rejectWithValue(data.message);
 
-      const userData = data.data.user;
-
-      return new UserResponse(userData);
+      return new UserResponse(data.data.user);
     } catch (err) {
       return rejectWithValue((err as Error)?.message || 'فشل إنشاء حساب');
     }
@@ -87,16 +90,41 @@ export const login = createAsyncThunk(
           'Content-Type': 'application/json',
         },
         body: JSON.stringify(user),
+        credentials: 'include',
       });
 
       const data = await res.json();
 
-      if (!res.ok) return rejectWithValue(data.message);
+      if (data.status === 'fail' || data.status === 'error')
+        return rejectWithValue(data.message);
 
-      const userData = data.data.user;
-      return new UserResponse(userData);
+      return new UserResponse(data.data.user);
     } catch (err) {
       return rejectWithValue((err as Error)?.message || 'فشل تسجيل الدخول');
+    }
+  },
+);
+
+export const setUser = createAsyncThunk(
+  'user/set-user',
+  async (_, { rejectWithValue }) => {
+    try {
+      const res = await fetch(`${URL_API}/auth/set-user`, {
+        method: 'GET',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        credentials: 'include',
+      });
+
+      const data = await res.json();
+
+      if (data.status === 'fail' || data.status === 'error')
+        return rejectWithValue(data.message);
+
+      return new UserResponse(data.data.user);
+    } catch (err) {
+      return rejectWithValue((err as Error)?.message || 'فشل إنشاء حساب');
     }
   },
 );

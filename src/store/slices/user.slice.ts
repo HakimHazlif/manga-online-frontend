@@ -6,6 +6,7 @@ import {
   confirmEmail,
   login,
   resendSignupToken,
+  setUser,
   signup,
 } from '../../services/auth.action';
 import { RootState } from '../store';
@@ -76,6 +77,7 @@ const authSlice = createSlice({
           login.pending,
           confirmEmail.pending,
           updateUserData.pending,
+          setUser.pending,
         ),
         (state) => {
           state.status = 'loading';
@@ -87,6 +89,7 @@ const authSlice = createSlice({
           login.fulfilled,
           confirmEmail.fulfilled,
           updateUserData.fulfilled,
+          setUser.fulfilled,
         ),
         (state, action) => {
           state.status = 'succeeded';
@@ -104,6 +107,7 @@ const authSlice = createSlice({
           login.rejected,
           confirmEmail.rejected,
           updateUserData.rejected,
+          setUser.rejected,
         ),
         (state, action) => {
           state.status = 'failed';
