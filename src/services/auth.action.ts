@@ -73,7 +73,7 @@ export const confirmEmail = createAsyncThunk(
       if (data.status === 'fail' || data.status === 'error')
         return rejectWithValue(data.message);
 
-      return new UserResponse(data.data.user);
+      return new UserResponse(data.data.user).toPlainObject();
     } catch (err) {
       return rejectWithValue((err as Error)?.message || 'فشل إنشاء حساب');
     }
@@ -98,7 +98,7 @@ export const login = createAsyncThunk(
       if (data.status === 'fail' || data.status === 'error')
         return rejectWithValue(data.message);
 
-      return new UserResponse(data.data.user);
+      return new UserResponse(data.data.user).toPlainObject();
     } catch (err) {
       return rejectWithValue((err as Error)?.message || 'فشل تسجيل الدخول');
     }
@@ -122,7 +122,7 @@ export const setUser = createAsyncThunk(
       if (data.status === 'fail' || data.status === 'error')
         return rejectWithValue(data.message);
 
-      return new UserResponse(data.data.user);
+      return new UserResponse(data.data.user).toPlainObject();
     } catch (err) {
       return rejectWithValue((err as Error)?.message || 'فشل إنشاء حساب');
     }

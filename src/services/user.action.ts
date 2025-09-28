@@ -28,11 +28,12 @@ export const updateUserData = createAsyncThunk(
         body: JSON.stringify(updatedUser),
       });
 
-      const userData = await res.json();
+      const data = await res.json();
 
-      if (!res.ok) return rejectWithValue(userData.message);
+      if (data.status === 'fail' || data.status === 'error')
+        return rejectWithValue(data.message);
 
-      return new UserResponse(userData);
+      return new UserResponse(data.data.user).toPlainObject();
     } catch (err) {
       return rejectWithValue(
         (err as Error)?.message || 'فشل تحديث بيانات الحساب',

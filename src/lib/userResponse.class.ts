@@ -2,20 +2,21 @@ import { User, UserData } from '@/types/user';
 import { ThemeStatus } from '@/types/user.enum';
 
 export class UserResponse {
-  user: User;
-  theme: ThemeStatus;
+  constructor(private userResponse: UserData) {}
 
-  constructor(userResponse: UserData) {
-    this.user = {
-      id: userResponse.id,
-      username: userResponse.username,
-      email: userResponse.email,
-      bio: userResponse.bio,
-      avatar: userResponse.avatar,
-      createdAt: userResponse.createdAt,
-      updatedAt: userResponse.updatedAt,
-      lastLogin: userResponse.lastLogin,
+  public toPlainObject() {
+    return {
+      user: {
+        id: this.userResponse.id,
+        username: this.userResponse.username,
+        email: this.userResponse.email,
+        bio: this.userResponse.bio,
+        avatar: this.userResponse.avatar,
+        createdAt: this.userResponse.createdAt,
+        updatedAt: this.userResponse.updatedAt,
+        lastLogin: this.userResponse.lastLogin,
+      } as User,
+      theme: this.userResponse.theme as ThemeStatus,
     };
-    this.theme = userResponse.theme as ThemeStatus;
   }
 }
