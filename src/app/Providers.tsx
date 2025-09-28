@@ -1,6 +1,6 @@
 'use client';
 
-import { ThemeProvider } from '@/context/ThemeProvider';
+import { SessionProvider } from '@/context/sessionProvider.context';
 import { AppStore, makeStore } from '@/store/store';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { ReactNode, useRef } from 'react';
@@ -30,7 +30,7 @@ function Providers({ children }: { children: ReactNode }) {
   return (
     <Provider store={storeRef.current}>
       <QueryClientProvider client={queryClient}>
-        <ThemeProvider>{children}</ThemeProvider>
+        <SessionProvider>{children}</SessionProvider>
       </QueryClientProvider>
     </Provider>
   );

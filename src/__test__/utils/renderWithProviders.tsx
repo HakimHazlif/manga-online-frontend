@@ -2,7 +2,7 @@ import { InitialState } from '@/store/slices/user.slice';
 import { ReactNode } from 'react';
 import { render } from '@testing-library/react';
 import { Provider } from 'react-redux';
-import { ThemeProvider } from '@/context/ThemeProvider';
+import { SessionProvider } from '@/context/sessionProvider.context';
 import { createTestStore } from './testStore';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 
@@ -29,7 +29,7 @@ export const renderWithProviders = (
     ...render(
       <Provider store={store}>
         <QueryClientProvider client={queryClient}>
-          <ThemeProvider>{component}</ThemeProvider>
+          <SessionProvider>{component}</SessionProvider>
         </QueryClientProvider>
       </Provider>,
     ),
