@@ -1,11 +1,11 @@
 'use client';
 
 import '@/lib/prototypes';
-import { useAppSelector } from '@/hooks/globalState.hook';
+import { useAppDispatch, useAppSelector } from '@/hooks/globalState.hook';
 import Surface from '../containers/Surface';
 import Heading from '../headings/Heading';
 import Avatar from '../images/Avatar';
-import { user } from '@/store/slices/user.slice';
+import { authStatus, user } from '@/store/slices/user.slice';
 import FlexContainer from '../containers/FlexContainer';
 import { IconType } from 'react-icons';
 import { LuLibraryBig } from 'react-icons/lu';
@@ -14,7 +14,9 @@ import { IoSettingsOutline } from 'react-icons/io5';
 import { useRouter } from 'next/navigation';
 import { RefObject, useRef } from 'react';
 import { useClickOutside } from '@/hooks/useClickOutside';
-import Link from 'next/link';
+import SolidButton from '../buttons/SolidButton';
+import { logout } from '@/services/auth.action';
+import Spinner from '../Spinner';
 
 type ProfileDropdownOption = {
   label: string;
@@ -30,7 +32,9 @@ const ProfileDropdown = ({
   onClose: () => void;
 }) => {
   const router = useRouter();
+  const dispatch = useAppDispatch();
   const { username, email } = useAppSelector(user);
+  const status = useAppSelector(authStatus);
   const dorpdownRef = useRef<HTMLDivElement | null>(null);
 
   const dropdownOptions: ProfileDropdownOption[] = [
@@ -95,6 +99,17 @@ const ProfileDropdown = ({
               </FlexContainer>
             </nav>
           ))}
+        </div>
+
+        <hr className="border-color-6" />
+
+        <div className="py-5">
+          <SolidButton
+            onClick={() => dispatch(logout())}
+            className="w-full flex justify-center"
+          >
+            {status === 'loading' ? <Spinner /> : 'تسجيل الخروج'}
+          </SolidButton>
         </div>
       </Surface>
     </div>

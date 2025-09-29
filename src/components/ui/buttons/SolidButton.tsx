@@ -8,7 +8,7 @@ const SolidButton = ({
   return (
     <BaseButton
       {...props}
-      className="py-2 px-3 bg-primary-400 hover:bg-primary-300 text-white"
+      className={`${props.className} py-2 px-3 bg-primary-400 hover:bg-primary-300 text-white`}
     >
       {children}
     </BaseButton>

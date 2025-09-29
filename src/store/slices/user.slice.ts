@@ -5,6 +5,7 @@ import { createSlice, isAnyOf } from '@reduxjs/toolkit';
 import {
   confirmEmail,
   login,
+  logout,
   resendSignupToken,
   setUser,
   signup,
@@ -20,7 +21,6 @@ export type InitialState = {
   isSignupConfirmed: boolean;
   theme: ThemeStatus;
   error: string | null | unknown;
-  email: string;
 };
 
 const getInitialTheme = (): ThemeStatus => {
@@ -43,7 +43,6 @@ export const initialState: InitialState = {
     updatedAt: '',
     lastLogin: '',
   },
-  email: '',
   status: 'idle',
   isLoggedIn: false,
   isSignupConfirmed: false,
@@ -61,12 +60,21 @@ const authSlice = createSlice({
     },
   },
   extraReducers: (builder) => {
+    builder.addCase(logout.fulfilled, (state) => {
+      state.user = initialState.user;
+      state.status = initialState.status;
+      state.isLoggedIn = initialState.isLoggedIn;
+      state.isSignupConfirmed = initialState.isSignupConfirmed;
+      state.theme = initialState.theme;
+      state.error = initialState.error;
+    });
+
     builder
       .addMatcher(
         isAnyOf(signup.fulfilled, resendSignupToken.fulfilled),
         (state, action) => {
           state.status = 'succeeded';
-          state.email = action.payload;
+          state.user.email = action.payload;
           state.error = null;
         },
       )
@@ -77,7 +85,7 @@ const authSlice = createSlice({
           login.pending,
           confirmEmail.pending,
           updateUserData.pending,
-          setUser.pending,
+          logout.pending,
         ),
         (state) => {
           state.status = 'loading';
@@ -107,7 +115,7 @@ const authSlice = createSlice({
           login.rejected,
           confirmEmail.rejected,
           updateUserData.rejected,
-          setUser.rejected,
+          logout.rejected,
         ),
         (state, action) => {
           state.status = 'failed';

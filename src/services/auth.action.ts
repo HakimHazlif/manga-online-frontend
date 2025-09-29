@@ -128,3 +128,24 @@ export const setUser = createAsyncThunk(
     }
   },
 );
+
+export const logout = createAsyncThunk(
+  'user/login',
+  async (_, { rejectWithValue }) => {
+    try {
+      const res = await fetch(`${URL_API}/auth/logout`, {
+        method: 'GET',
+        credentials: 'include',
+      });
+
+      const data = await res.json();
+
+      if (data.status === 'fail' || data.status === 'error')
+        return rejectWithValue(data?.message || 'فشل الخروج');
+
+      return;
+    } catch (err) {
+      return rejectWithValue((err as Error)?.message || 'فشل الخروج');
+    }
+  },
+);

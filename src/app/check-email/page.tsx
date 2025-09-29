@@ -6,9 +6,10 @@ import ImageContainer from '@/components/ui/images/ImageContainer';
 import Text from '@/components/ui/text/Text';
 import FlexContainer from '@/components/ui/containers/FlexContainer';
 import Page from '@/components/ui/containers/Page';
+import { user } from '@/store/slices/user.slice';
 
 const CheckEmailPage = () => {
-  const email = useAppSelector((state) => state.user.email);
+  const { email } = useAppSelector(user);
 
   return (
     <Page>
