@@ -16,11 +16,15 @@ const SuccessPage = () => {
     <Page>
       <FlexContainer className="h-screen">
         <Wrapper>
-          <FaCheckCircle size={100} className="text-green-500 mb-5" />
+          <FaCheckCircle size={60} className="text-green-500 mb-5" />
 
-          <Heading.FirstLevel>تم تأكيد حسابك بنجاح</Heading.FirstLevel>
+          <div className="text-center">
+            <Heading.FirstLevel fontSize="text-xl md:text-2xl lg:text-3xl">
+              تم تأكيد حسابك بنجاح
+            </Heading.FirstLevel>
+          </div>
 
-          <div className="mt-5 flex flex-col justify-center items-center">
+          <div className="mt-5 flex flex-col justify-center items-center gap-3">
             <Text>عد إلى الصفحة الرئيسية</Text>
             <SolidButton onClick={() => router.push('/')}>
               الصفحة الرئيسية
