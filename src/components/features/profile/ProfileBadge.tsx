@@ -13,12 +13,11 @@ const ProfileBadge = () => {
   }
 
   return (
-    <div className="relative z-50">
+    <div className="relative ">
       <button
-        className="flex flex-row-reverse items-center gap-2 group cursor-pointer ml-5 mr-10"
+        className="flex flex-row-reverse items-center gap-2 group cursor-pointer ml-5 mr-10 mt-0.5"
         ref={buttonRef}
-        onClick={(e) => {
-          e.stopPropagation();
+        onClick={() => {
           setIsDropdown((prev) => !prev);
         }}
       >

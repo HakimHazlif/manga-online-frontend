@@ -10,7 +10,7 @@ import { useRouter } from 'next/navigation';
 
 const NavbarAuth = () => {
   const router = useRouter();
-  const isUserLoggedIn = useAppSelector(isLoggedIn);
+  const isUserLoggedIn: boolean = useAppSelector(isLoggedIn);
 
   return (
     <div className="flex gap-3">
