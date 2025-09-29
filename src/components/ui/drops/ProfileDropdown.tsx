@@ -12,6 +12,9 @@ import { LuLibraryBig } from 'react-icons/lu';
 import { MdOutlineLocalLibrary } from 'react-icons/md';
 import { IoSettingsOutline } from 'react-icons/io5';
 import { useRouter } from 'next/navigation';
+import { RefObject, useRef } from 'react';
+import { useClickOutside } from '@/hooks/useClickOutside';
+import Link from 'next/link';
 
 type ProfileDropdownOption = {
   label: string;
@@ -19,30 +22,39 @@ type ProfileDropdownOption = {
   icon: IconType;
 };
 
-const ProfileDropdown = () => {
+const ProfileDropdown = ({
+  buttonRef,
+  onClose,
+}: {
+  buttonRef: RefObject<HTMLButtonElement | null>;
+  onClose: () => void;
+}) => {
   const router = useRouter();
   const { username, email } = useAppSelector(user);
+  const dorpdownRef = useRef<HTMLDivElement | null>(null);
 
   const dropdownOptions: ProfileDropdownOption[] = [
     {
       label: 'مكتبتي',
-      link: 'my-library',
+      link: '/my-library',
       icon: LuLibraryBig,
     },
     {
       label: 'قراءاتي',
-      link: 'my-readings',
+      link: '/my-readings',
       icon: MdOutlineLocalLibrary,
     },
     {
       label: 'الإعدادات',
-      link: `u/${username.slugify()}/settings`,
+      link: `/u/${username.slugify()}/settings`,
       icon: IoSettingsOutline,
     },
   ];
 
+  useClickOutside([dorpdownRef, buttonRef], onClose);
+
   return (
-    <div className="absolute top-full left-0 z-20">
+    <div className="absolute top-full left-0 z-20" ref={dorpdownRef}>
       <Surface width="" background="bg-surface-2" padding="px-2">
         <FlexContainer
           gap="gap-3"
@@ -70,9 +82,12 @@ const ProfileDropdown = () => {
         <div className="py-5">
           {dropdownOptions.map((option) => (
             <nav
+              className="py-2 px-5 rounded-md hover:bg-surface-hover transition-colors duration-300 cursor-pointer"
               key={option.label}
-              onClick={() => router.push(option.link)}
-              className="py-2 px-5 rounded-md hover:bg-surface-hover transition-colors duration-300 cursor-pointer block"
+              onClick={() => {
+                router.push(option.link);
+                onClose();
+              }}
             >
               <FlexContainer jusifyContent="justify-start" gap="gap-3">
                 <option.icon />

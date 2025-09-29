@@ -2,7 +2,6 @@
 
 import ProfileDropdown from '@/components/ui/drops/ProfileDropdown';
 import Avatar from '@/components/ui/images/Avatar';
-import { useClickOutside } from '@/hooks/useClickOutside';
 import { useRef, useState } from 'react';
 
 const ProfileBadge = () => {
@@ -13,21 +12,24 @@ const ProfileBadge = () => {
     setIsDropdown(false);
   }
 
-  useClickOutside([buttonRef], handleClose);
-
   return (
-    <div className="relative">
+    <div className="relative z-50">
       <button
         className="flex flex-row-reverse items-center gap-2 group cursor-pointer ml-5 mr-10"
         ref={buttonRef}
-        onClick={() => setIsDropdown((prev) => !prev)}
+        onClick={(e) => {
+          e.stopPropagation();
+          setIsDropdown((prev) => !prev);
+        }}
       >
         <Avatar />
         {/* <span className="max-sm:hidden group-hover:text-primary-500 duration-150 transition-colors text-nowrap text-color-1 font-bold text-xl">
         {username}
         </span> */}
       </button>
-      {isDropdown && <ProfileDropdown />}
+      {isDropdown && (
+        <ProfileDropdown buttonRef={buttonRef} onClose={handleClose} />
+      )}
     </div>
   );
 };
