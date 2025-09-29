@@ -21,6 +21,7 @@ export type InitialState = {
   isSignupConfirmed: boolean;
   theme: ThemeStatus;
   error: string | null | unknown;
+  currentEmail: string;
 };
 
 const getInitialTheme = (): ThemeStatus => {
@@ -48,6 +49,7 @@ export const initialState: InitialState = {
   isSignupConfirmed: false,
   theme: getInitialTheme(),
   error: null,
+  currentEmail: '',
 };
 
 const authSlice = createSlice({
@@ -74,7 +76,8 @@ const authSlice = createSlice({
         isAnyOf(signup.fulfilled, resendSignupToken.fulfilled),
         (state, action) => {
           state.status = 'succeeded';
-          state.user.email = action.payload;
+          state.currentEmail = action.payload;
+          state.isLoggedIn = false;
           state.error = null;
         },
       )

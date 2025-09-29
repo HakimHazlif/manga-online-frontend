@@ -6,10 +6,9 @@ import ImageContainer from '@/components/ui/images/ImageContainer';
 import Text from '@/components/ui/text/Text';
 import FlexContainer from '@/components/ui/containers/FlexContainer';
 import Page from '@/components/ui/containers/Page';
-import { user } from '@/store/slices/user.slice';
 
 const CheckEmailPage = () => {
-  const { email } = useAppSelector(user);
+  const { currentEmail } = useAppSelector((state) => state.user);
 
   return (
     <Page>
@@ -27,8 +26,8 @@ const CheckEmailPage = () => {
           </h1>
           <Text className="text-center">
             لقد أرسلنا إليك رسالة في العنوان البريدي{' '}
-            <span className="text-color-1 font-semibold">{email}</span> تحتوي
-            على رابط تأكيد الحساب.
+            <span className="text-color-1 font-semibold">{currentEmail}</span>{' '}
+            تحتوي على رابط تأكيد الحساب.
             <br />
             يرجى التحقق من بريدك الإلكتروني ومتابعة التعليمات.
           </Text>
