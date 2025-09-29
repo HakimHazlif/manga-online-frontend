@@ -1,5 +1,6 @@
 'use client';
 
+import '@/lib/prototypes';
 import { useAppSelector } from '@/hooks/globalState.hook';
 import Surface from '../containers/Surface';
 import Heading from '../headings/Heading';
@@ -35,7 +36,7 @@ const ProfileDropdown = () => {
     },
     {
       label: 'الإعدادات',
-      link: `${username.slugify()}/settings`,
+      link: `u/${username.slugify()}/settings`,
       icon: IoSettingsOutline,
     },
   ];
