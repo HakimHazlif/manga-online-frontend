@@ -59,7 +59,7 @@
 
   /* For containers like cards, panels, or popups */
   --color-surface-1: var(--surface-1);
-  --color-sureface-2: var(--surface-2);
+  --color-surface-2: var(--surface-2);
   --color-surface-hover: var(--surface-hover);
 
   /* text color hierarchy */

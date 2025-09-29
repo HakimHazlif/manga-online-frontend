@@ -60,7 +60,7 @@ const SearchBar = ({ closeSearchBar }: { closeSearchBar: () => void }) => {
   return (
     <div
       id="search"
-      className={`relative flex items-center bg-sureface-2 text-color-3 rounded-md py-1 w-full ring-2 ring-primary-500 mt-0.5`}
+      className={`relative flex items-center bg-surface-2 text-color-3 rounded-md py-1 w-full ring-2 ring-primary-500 mt-0.5`}
       ref={searchbarRef}
     >
       <IoMdSearch className="mx-2 xs:max-w-6" size={22} />
