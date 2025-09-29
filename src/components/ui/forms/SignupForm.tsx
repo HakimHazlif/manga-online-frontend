@@ -23,14 +23,14 @@ const SignupForm = () => {
   return (
     <Formik
       initialValues={{
-        firstName: '',
-        lastName: '',
+        username: '',
         email: '',
         password: '',
         confirmPassword: '',
       }}
       validationSchema={signupSchema}
       onSubmit={async (user: SignupFormData, { setSubmitting, resetForm }) => {
+        console.log(user);
         dispatch(signup(user))
           .unwrap()
           .then(() => {
@@ -44,7 +44,7 @@ const SignupForm = () => {
       {() => (
         <Form className="text-sm flex flex-col gap-3">
           <InputField
-            id="firstName"
+            id="username"
             label="اسم المستخدم"
             Icon={FaRegUser}
             type="text"

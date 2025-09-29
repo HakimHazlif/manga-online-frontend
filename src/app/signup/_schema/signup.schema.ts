@@ -1,15 +1,9 @@
 import * as yup from 'yup';
 
 export const signupSchema = yup.object({
-  firstName: yup
+  username: yup
     .string()
-    .required('الاسم الأول مطلوب')
-    .min(4, 'يجب أن لا يقل الاسم الأول عن 3 حروف')
-    .max(20, 'يجب أن لا يزيد الاسم الأول عن 20 حرفا')
-    .trim(),
-  lastName: yup
-    .string()
-    .required('الاسم الثاني مطلوب')
+    .required('اسم المستخدم مطلوب')
     .min(4, 'يجب أن لا يقل الاسم الثاني عن 3 حروف')
     .max(20, 'يجب أن لا يزيد الاسم الثاني عن 20 حرفا')
     .trim(),
