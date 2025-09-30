@@ -22,13 +22,11 @@ const SessionProvider = ({ children }: { children: ReactNode }) => {
 
   useEffect(() => {
     if (!isLogged && status !== 'authorized') {
-      console.log('setUser action is dispatched');
       dispatch(setUser());
     }
   }, []); // don't add any dependency, because we dispatch setUser only once on app mount
 
   useEffect(() => {
-    console.log('theme');
     document.documentElement.classList.toggle(
       'dark',
       localStorage.getItem('theme') === 'dark' ||

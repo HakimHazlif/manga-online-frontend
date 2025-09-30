@@ -30,7 +30,6 @@ const SignupForm = () => {
       }}
       validationSchema={signupSchema}
       onSubmit={async (user: SignupFormData, { setSubmitting, resetForm }) => {
-        console.log(user);
         dispatch(signup(user))
           .unwrap()
           .then(() => {

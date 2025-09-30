@@ -12,7 +12,6 @@ const SearchItem = ({
   title: string;
   slug: string;
 }) => {
-  console.log('render');
   return (
     <li>
       <Link

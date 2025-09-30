@@ -60,8 +60,6 @@ const ThemeToggle = () => {
     }
   }, [theme]);
 
-  console.log(theme);
-
   return (
     <button
       onClick={handleClick}
