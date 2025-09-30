@@ -11,40 +11,56 @@ import {
 import { ThemeStatus } from '@/types/user.enum';
 import { MdOutlineDarkMode, MdOutlineLightMode } from 'react-icons/md';
 import Spinner from '../Spinner';
+import { ReactElement, useEffect, useState } from 'react';
+import { IconType } from 'react-icons';
 
 const ThemeToggle = () => {
+  const [themeIcon, setThemeIcon] = useState<ReactElement<IconType>>(
+    <MdOutlineDarkMode
+      size={24}
+      className="text-white"
+      data-testid="dark-mode-icon"
+    />,
+  );
   const theme = useSession();
   const dispatch = useAppDispatch();
   const status = useAppSelector(authStatus);
   const isLogged = useAppSelector(isLoggedIn);
 
-  const newTheme =
+  const otherTheme =
     theme === ThemeStatus.Dark ? ThemeStatus.Light : ThemeStatus.Dark;
 
   const handleClick = () => {
     if (isLogged)
       dispatch(
         updateUserData({
-          theme: newTheme,
+          theme: otherTheme,
         }),
       );
-    else dispatch(themeToggleByGuest(newTheme));
+    else dispatch(themeToggleByGuest(otherTheme));
   };
 
-  const content =
-    theme === ThemeStatus.Dark ? (
-      <MdOutlineDarkMode
-        size={24}
-        className="text-white"
-        data-testid="dark-mode-icon"
-      />
-    ) : (
-      <MdOutlineLightMode
-        size={24}
-        className="text-black"
-        data-testid="light-mode-icon"
-      />
-    );
+  useEffect(() => {
+    if (theme === ThemeStatus.Dark) {
+      setThemeIcon(
+        <MdOutlineDarkMode
+          size={24}
+          className="text-white"
+          data-testid="dark-mode-icon"
+        />,
+      );
+    } else {
+      setThemeIcon(
+        <MdOutlineLightMode
+          size={24}
+          className="text-black"
+          data-testid="light-mode-icon"
+        />,
+      );
+    }
+  }, [theme]);
+
+  console.log(theme);
 
   return (
     <button
@@ -52,7 +68,7 @@ const ThemeToggle = () => {
       className="p-1.5 hover:bg-surface-1/50 rounded-md duration-300 transition-colors cursor-pointer"
       data-testid="theme-toggle"
     >
-      {status === 'loading' ? <Spinner size={24} /> : content}
+      {status === 'loading' ? <Spinner size={24} /> : themeIcon}
     </button>
   );
 };
