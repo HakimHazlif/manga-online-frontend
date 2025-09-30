@@ -2,7 +2,7 @@
 
 import { useAppDispatch, useAppSelector } from '@/hooks/globalState.hook';
 import { setUser } from '@/services/auth.action';
-import { isLoggedIn, theme } from '@/store/slices/user.slice';
+import { authStatus, isLoggedIn, theme } from '@/store/slices/user.slice';
 import { ThemeStatus } from '@/types/user.enum';
 import { createContext, ReactNode, useContext, useEffect } from 'react';
 
@@ -18,12 +18,17 @@ const SessionProvider = ({ children }: { children: ReactNode }) => {
   const dispatch = useAppDispatch();
   const isLogged = useAppSelector(isLoggedIn);
   const themeUser = useAppSelector(theme) as ThemeStatus;
+  const status = useAppSelector(authStatus);
 
   useEffect(() => {
-    if (!isLogged) dispatch(setUser());
-  }, [isLogged, dispatch]);
+    if (!isLogged && status !== 'authorized') {
+      console.log('setUser action is dispatched');
+      dispatch(setUser());
+    }
+  }, []); // don't add any dependency, because we dispatch setUser only once on app mount
 
   useEffect(() => {
+    console.log('theme');
     document.documentElement.classList.toggle(
       'dark',
       localStorage.getItem('theme') === 'dark' ||

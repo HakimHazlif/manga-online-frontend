@@ -2,8 +2,8 @@ export type User = {
   id: number;
   username: string;
   email: string;
-  bio: string;
-  avatar: string;
+  bio: string | null;
+  avatar: string | null;
   createdAt: string;
   updatedAt: string;
   lastLogin: string;

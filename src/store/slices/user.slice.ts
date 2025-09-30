@@ -62,14 +62,20 @@ const authSlice = createSlice({
     },
   },
   extraReducers: (builder) => {
-    builder.addCase(logout.fulfilled, (state) => {
-      state.user = initialState.user;
-      state.status = initialState.status;
-      state.isLoggedIn = initialState.isLoggedIn;
-      state.isSignupConfirmed = initialState.isSignupConfirmed;
-      state.theme = initialState.theme;
-      state.error = initialState.error;
-    });
+    builder
+      .addCase(logout.fulfilled, (state) => {
+        state.user = initialState.user;
+        state.status = initialState.status;
+        state.isLoggedIn = initialState.isLoggedIn;
+        state.isSignupConfirmed = initialState.isSignupConfirmed;
+        state.theme = initialState.theme;
+        state.error = initialState.error;
+      })
+      .addCase(setUser.rejected, (state) => {
+        state.isLoggedIn = false;
+        state.error = null;
+        state.status = 'idle';
+      });
 
     builder
       .addMatcher(
@@ -103,7 +109,7 @@ const authSlice = createSlice({
           setUser.fulfilled,
         ),
         (state, action) => {
-          state.status = 'succeeded';
+          state.status = 'authorized';
           state.user = action.payload.user;
           state.isLoggedIn = true;
           state.error = null;
