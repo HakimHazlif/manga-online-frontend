@@ -1,4 +1,5 @@
 import AuthInfo from '@/components/features/auth/AuthInfo';
+import OAuth from '@/components/features/auth/OAuth';
 import AuthWrapper from '@/components/ui/containers/AuthWrapper';
 import LoginForm from '@/components/ui/forms/LoginForm';
 import Link from 'next/link';
@@ -22,6 +23,15 @@ const LoginPage = () => {
           <span>الآن</span>
         </p>
       </div>
+
+      <div className="relative my-10">
+        <span className="absolute top-1/2 -translate-y-1/2 left-1/2 transform -translate-x-1/2 bg-surface-1 px-2 text-base text-color-4">
+          أو
+        </span>
+        <hr className="border-color-4" />
+      </div>
+
+      <OAuth />
     </AuthWrapper>
   );
 };
