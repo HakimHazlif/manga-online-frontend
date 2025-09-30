@@ -81,7 +81,7 @@ export const confirmEmail = createAsyncThunk(
 );
 
 export const login = createAsyncThunk(
-  'user/signup',
+  'user/login',
   async (user: LoginFormData, { rejectWithValue }) => {
     try {
       const res = await fetch(`${URL_API}/auth/login`, {
@@ -130,7 +130,7 @@ export const setUser = createAsyncThunk(
 );
 
 export const logout = createAsyncThunk(
-  'user/login',
+  'user/logout',
   async (_, { rejectWithValue }) => {
     try {
       const res = await fetch(`${URL_API}/auth/logout`, {
