@@ -4,6 +4,7 @@ import { SignupFormData } from '@/app/signup/_schema/signup.schema';
 import { createAsyncThunk } from '@reduxjs/toolkit';
 import { UserResponse } from '@/lib/userResponse.class';
 import { LoginFormData } from '@/app/login/_schema/login.schema';
+import { OAuthCallbackParams } from '@/types/oauth';
 
 const URL_API = process.env.API_URL_BASE;
 
@@ -146,6 +147,108 @@ export const logout = createAsyncThunk(
       return;
     } catch (err) {
       return rejectWithValue((err as Error)?.message || 'فشل الخروج');
+    }
+  },
+);
+
+export const initiateGoogleOAuth = createAsyncThunk(
+  'user/initiateGoogle',
+  async (_, { rejectWithValue }) => {
+    try {
+      const res = await fetch(`${URL_API}/auth/google`, {
+        method: 'GET',
+        credentials: 'include',
+      });
+
+      const data = await res.json();
+
+      if (data.status === 'fail' || data.status === 'error') {
+        return rejectWithValue(data.message || 'فشل في الحصول على رابط Google');
+      }
+
+      window.location.href = data.url;
+
+      return null;
+    } catch (err) {
+      return rejectWithValue(
+        (err as Error)?.message || 'فشل في الحصول على رابط Google',
+      );
+    }
+  },
+);
+
+// other providers initiates
+
+export const handleOAuthCallback = createAsyncThunk(
+  'user/oauthCallback',
+  async (
+    { provider, code, state }: OAuthCallbackParams,
+    { rejectWithValue },
+  ) => {
+    try {
+      const res = await fetch(`${URL_API}/auth/${provider}/callback`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'include',
+        body: JSON.stringify({ code, state }),
+      });
+
+      const data = await res.json();
+
+      if (!res.ok)
+        return rejectWithValue(
+          data.message || `فشل تسجيل الدخول عبر ${provider}`,
+        );
+
+      return new UserResponse(data.data.user).toPlainObject();
+    } catch (err) {
+      return rejectWithValue(
+        (err as Error)?.message || `فشل تسجيل الدخول عبر ${provider}`,
+      );
+    }
+  },
+);
+
+export const linkOAuthAccount = createAsyncThunk(
+  'user/initiateGoogle',
+  async ({ provider, code }: OAuthCallbackParams, { rejectWithValue }) => {
+    try {
+      const res = await fetch(`${URL_API}/auth/auth/link/${provider}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'include',
+        body: JSON.stringify({ code }),
+      });
+
+      const data = await res.json();
+
+      if (!res.ok) return rejectWithValue(data.message || 'فشل ربط الحساب');
+
+      return new UserResponse(data.data.user).toPlainObject();
+    } catch (err) {
+      return rejectWithValue((err as Error)?.message || 'فشل ربط الحساب');
+    }
+  },
+);
+
+export const unlinkOAuthAccount = createAsyncThunk(
+  'user/initiateGoogle',
+  async (provider: string, { rejectWithValue }) => {
+    try {
+      const res = await fetch(`${URL_API}/auth/unlink/${provider}`, {
+        method: 'DELETE',
+        credentials: 'include',
+      });
+
+      const data = await res.json();
+
+      if (!res.ok) return rejectWithValue(data.message || 'فشل فك ربط الحساب');
+
+      return new UserResponse(data.data.user).toPlainObject();
+    } catch (err) {
+      return rejectWithValue(
+        (err as Error)?.message || `فشل تسجيل الدخول عبر ${provider}`,
+      );
     }
   },
 );

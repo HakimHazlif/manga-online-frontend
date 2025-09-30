@@ -4,11 +4,15 @@ import { ThemeStatus } from '@/types/user.enum';
 import { createSlice, isAnyOf } from '@reduxjs/toolkit';
 import {
   confirmEmail,
+  handleOAuthCallback,
+  initiateGoogleOAuth,
+  linkOAuthAccount,
   login,
   logout,
   resendSignupToken,
   setUser,
   signup,
+  unlinkOAuthAccount,
 } from '../../services/auth.action';
 import { RootState } from '../store';
 import { updateUserData } from '../../services/user.action';
@@ -95,6 +99,10 @@ const authSlice = createSlice({
           confirmEmail.pending,
           updateUserData.pending,
           logout.pending,
+          initiateGoogleOAuth.pending,
+          handleOAuthCallback.pending,
+          linkOAuthAccount.pending,
+          unlinkOAuthAccount.pending,
         ),
         (state) => {
           state.status = 'loading';
@@ -107,6 +115,9 @@ const authSlice = createSlice({
           confirmEmail.fulfilled,
           updateUserData.fulfilled,
           setUser.fulfilled,
+          handleOAuthCallback.fulfilled,
+          linkOAuthAccount.fulfilled,
+          unlinkOAuthAccount.fulfilled,
         ),
         (state, action) => {
           state.status = 'authorized';
@@ -125,6 +136,10 @@ const authSlice = createSlice({
           confirmEmail.rejected,
           updateUserData.rejected,
           logout.rejected,
+          initiateGoogleOAuth.rejected,
+          handleOAuthCallback.rejected,
+          linkOAuthAccount.rejected,
+          unlinkOAuthAccount.rejected,
         ),
         (state, action) => {
           state.status = 'failed';

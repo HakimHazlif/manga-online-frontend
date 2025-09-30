@@ -6,6 +6,12 @@ export const makeStore = () => {
     reducer: {
       user: userReducer,
     },
+    middleware: (getDefaulMiddleware) =>
+      getDefaulMiddleware({
+        serializableCheck: {
+          ignoredActions: ['auth/initiateGoogle/fulfilled'],
+        },
+      }),
   });
 };
 
