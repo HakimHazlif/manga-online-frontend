@@ -1,5 +1,12 @@
+export enum OAuthProviders {
+  GOOGLE = 'google',
+  X = 'x',
+}
+
 export type User = {
   id: number;
+  providerId?: string | null;
+  authProvider?: OAuthProviders;
   username: string;
   email: string;
   bio: string | null;

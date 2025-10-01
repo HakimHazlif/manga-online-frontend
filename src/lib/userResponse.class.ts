@@ -8,6 +8,8 @@ export class UserResponse {
     return {
       user: {
         id: this.userResponse.id,
+        providerId: this.userResponse.providerId,
+        authProvider: this.userResponse.authProvider,
         username: this.userResponse.username,
         email: this.userResponse.email,
         bio: this.userResponse.bio,
