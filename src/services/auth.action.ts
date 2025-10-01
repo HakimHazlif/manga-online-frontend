@@ -155,7 +155,7 @@ export const initiateGoogleOAuth = createAsyncThunk(
   'user/initiateGoogle',
   async (_, { rejectWithValue }) => {
     try {
-      const res = await fetch(`${URL_API}/auth/google`, {
+      const res = await fetch(`${URL_API}/auth/google/url`, {
         method: 'GET',
         credentials: 'include',
       });
@@ -210,10 +210,10 @@ export const handleOAuthCallback = createAsyncThunk(
 );
 
 export const linkOAuthAccount = createAsyncThunk(
-  'user/initiateGoogle',
+  'user/linkGoogle',
   async ({ provider, code }: OAuthCallbackParams, { rejectWithValue }) => {
     try {
-      const res = await fetch(`${URL_API}/auth/auth/link/${provider}`, {
+      const res = await fetch(`${URL_API}/auth/link/${provider}`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         credentials: 'include',
@@ -232,7 +232,7 @@ export const linkOAuthAccount = createAsyncThunk(
 );
 
 export const unlinkOAuthAccount = createAsyncThunk(
-  'user/initiateGoogle',
+  'user/unlinkGoogle',
   async (provider: string, { rejectWithValue }) => {
     try {
       const res = await fetch(`${URL_API}/auth/unlink/${provider}`, {

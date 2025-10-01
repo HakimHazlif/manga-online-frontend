@@ -24,14 +24,14 @@ const OAuthCallbackPage = () => {
     const processOAuthCallback = async () => {
       const code = searchParams.get('code');
       const state = searchParams.get('state');
-      const error = searchParams.get('error');
+      const googleError = searchParams.get('error');
       const provider = searchParams.get('provider');
 
-      if (error) {
+      if (googleError) {
         console.log('OAuth Error:', error);
 
         setIsProcessing(false);
-        router.push(`/login?error=${encodeURIComponent(error)}`);
+        router.push(`/login?error=${encodeURIComponent(googleError)}`);
 
         return;
       }
