@@ -12,7 +12,7 @@ const nextConfig: NextConfig = {
     optimizePackageImports: ['@chakra-ui/react'],
   },
   images: {
-    domains: ['www.onma.top'],
+    domains: ['www.onma.top', 'lh3.googleusercontent.com'],
   },
 };
 

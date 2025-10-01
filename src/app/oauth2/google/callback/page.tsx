@@ -28,7 +28,7 @@ const OAuthCallbackPage = () => {
       const provider = searchParams.get('provider');
 
       if (googleError) {
-        console.log('OAuth Error:', error);
+        console.log('OAuth Error:', googleError);
 
         setIsProcessing(false);
         router.push(`/login?error=${encodeURIComponent(googleError)}`);

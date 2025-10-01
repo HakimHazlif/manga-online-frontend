@@ -10,11 +10,12 @@ const Avatar = ({ size = 'w-[2rem] h-[2rem]' }: { size?: string }) => {
   return (
     <div className={`${size} rounded-full overflow-hidden`}>
       {avatar ? (
-        <div className={`${size} relative w-[22px] h-[22px]`}>
+        <div className={`${size} relative`}>
           <Image
             src={avatar}
             alt={username}
-            className="object-cover object-center"
+            fill
+            className={`object-cover object-center ${size}`}
           />
         </div>
       ) : (
