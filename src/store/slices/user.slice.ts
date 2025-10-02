@@ -14,8 +14,8 @@ import {
   signup,
   unlinkOAuthAccount,
 } from '../../services/auth.action';
-import { RootState } from '../store';
 import { updateUserData } from '../../services/user.action';
+import { RootState } from '../store';
 import { User } from '@/types/user';
 
 export type InitialState = {
@@ -23,7 +23,7 @@ export type InitialState = {
   status: string;
   isLoggedIn: boolean;
   isSignupConfirmed: boolean;
-  theme: ThemeStatus;
+  theme: ThemeStatus | 'light' | 'dark';
   error: string | null | unknown;
   currentEmail: string;
 };
