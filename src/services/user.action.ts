@@ -6,7 +6,7 @@ import { createAsyncThunk } from '@reduxjs/toolkit';
 
 const URL_API = process.env.API_URL_BASE;
 
-interface UpdateUserDate {
+interface UpdateUserData {
   username?: string;
   bio?: string;
   theme?: ThemeStatus;
@@ -14,8 +14,8 @@ interface UpdateUserDate {
 }
 
 export const updateUserData = createAsyncThunk(
-  'user/update-theme',
-  async (updatedUser: UpdateUserDate, { rejectWithValue }) => {
+  'user/update-user',
+  async (updatedUser: UpdateUserData, { rejectWithValue }) => {
     try {
       if (Object.values(updatedUser).length < 0)
         return rejectWithValue('لم تمرر أي بيانات لتحديثها بعد');
@@ -33,9 +33,7 @@ export const updateUserData = createAsyncThunk(
 
       if (data.status === 'fail' || data.status === 'error')
         return rejectWithValue(data.message);
-      console.log(data);
-
-      return new UserResponse(data.data.user).toPlainObject();
+      return new UserResponse(data.data).toPlainObject();
     } catch (err) {
       return rejectWithValue(
         (err as Error)?.message || 'فشل تحديث بيانات الحساب',

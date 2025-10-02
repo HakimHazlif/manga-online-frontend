@@ -21,10 +21,10 @@ export const signup = createAsyncThunk(
         credentials: 'include',
       });
 
-      const data = await res.json();
+      const result = await res.json();
 
-      if (data.status === 'fail' || data.status === 'error')
-        return rejectWithValue(data.message);
+      if (result.status === 'fail' || result.status === 'error')
+        return rejectWithValue(result.message);
 
       return user.email as string;
     } catch (err) {
@@ -48,10 +48,10 @@ export const resendSignupToken = createAsyncThunk(
         credentials: 'include',
       });
 
-      const data = await res.json();
+      const result = await res.json();
 
-      if (data.status === 'fail' || data.status === 'error')
-        return rejectWithValue(data.message);
+      if (result.status === 'fail' || result.status === 'error')
+        return rejectWithValue(result.message);
 
       return email;
     } catch (err) {
@@ -69,12 +69,12 @@ export const confirmEmail = createAsyncThunk(
         credentials: 'include',
       });
 
-      const data = await res.json();
+      const result = await res.json();
 
-      if (data.status === 'fail' || data.status === 'error')
-        return rejectWithValue(data.message);
+      if (result.status === 'fail' || result.status === 'error')
+        return rejectWithValue(result.message);
 
-      return new UserResponse(data.data.user).toPlainObject();
+      return new UserResponse(result.data).toPlainObject();
     } catch (err) {
       return rejectWithValue((err as Error)?.message || 'فشل إنشاء حساب');
     }
@@ -94,12 +94,12 @@ export const login = createAsyncThunk(
         credentials: 'include',
       });
 
-      const data = await res.json();
+      const result = await res.json();
 
-      if (data.status === 'fail' || data.status === 'error')
-        return rejectWithValue(data.message);
+      if (result.status === 'fail' || result.status === 'error')
+        return rejectWithValue(result.message);
 
-      return new UserResponse(data.data.user).toPlainObject();
+      return new UserResponse(result.data).toPlainObject();
     } catch (err) {
       return rejectWithValue((err as Error)?.message || 'فشل تسجيل الدخول');
     }
@@ -118,12 +118,12 @@ export const setUser = createAsyncThunk(
         credentials: 'include',
       });
 
-      const data = await res.json();
+      const result = await res.json();
 
-      if (data.status === 'fail' || data.status === 'error')
-        return rejectWithValue(data.message);
+      if (result.status === 'fail' || result.status === 'error')
+        return rejectWithValue(result.message);
 
-      return new UserResponse(data.data.user).toPlainObject();
+      return new UserResponse(result.data).toPlainObject();
     } catch (err) {
       return rejectWithValue((err as Error)?.message || 'فشل إنشاء حساب');
     }
@@ -139,10 +139,10 @@ export const logout = createAsyncThunk(
         credentials: 'include',
       });
 
-      const data = await res.json();
+      const result = await res.json();
 
-      if (data.status === 'fail' || data.status === 'error')
-        return rejectWithValue(data?.message || 'فشل الخروج');
+      if (result.status === 'fail' || result.status === 'error')
+        return rejectWithValue(result?.message || 'فشل الخروج');
 
       return;
     } catch (err) {
@@ -160,13 +160,15 @@ export const initiateGoogleOAuth = createAsyncThunk(
         credentials: 'include',
       });
 
-      const data = await res.json();
+      const result = await res.json();
 
-      if (data.status === 'fail' || data.status === 'error') {
-        return rejectWithValue(data.message || 'فشل في الحصول على رابط Google');
+      if (result.status === 'fail' || result.status === 'error') {
+        return rejectWithValue(
+          result.message || 'فشل في الحصول على رابط Google',
+        );
       }
 
-      window.location.href = data.url;
+      window.location.href = result.url;
 
       return null;
     } catch (err) {
@@ -193,14 +195,14 @@ export const handleOAuthCallback = createAsyncThunk(
         body: JSON.stringify({ code, state }),
       });
 
-      const data = await res.json();
+      const result = await res.json();
 
       if (!res.ok)
         return rejectWithValue(
-          data.message || `فشل تسجيل الدخول عبر ${provider}`,
+          result.message || `فشل تسجيل الدخول عبر ${provider}`,
         );
 
-      return new UserResponse(data.data.user).toPlainObject();
+      return new UserResponse(result.data).toPlainObject();
     } catch (err) {
       return rejectWithValue(
         (err as Error)?.message || `فشل تسجيل الدخول عبر ${provider}`,
@@ -220,11 +222,11 @@ export const linkOAuthAccount = createAsyncThunk(
         body: JSON.stringify({ code }),
       });
 
-      const data = await res.json();
+      const result = await res.json();
 
-      if (!res.ok) return rejectWithValue(data.message || 'فشل ربط الحساب');
+      if (!res.ok) return rejectWithValue(result.message || 'فشل ربط الحساب');
 
-      return new UserResponse(data.data.user).toPlainObject();
+      return new UserResponse(result.data).toPlainObject();
     } catch (err) {
       return rejectWithValue((err as Error)?.message || 'فشل ربط الحساب');
     }
@@ -240,11 +242,12 @@ export const unlinkOAuthAccount = createAsyncThunk(
         credentials: 'include',
       });
 
-      const data = await res.json();
+      const result = await res.json();
 
-      if (!res.ok) return rejectWithValue(data.message || 'فشل فك ربط الحساب');
+      if (!res.ok)
+        return rejectWithValue(result.message || 'فشل فك ربط الحساب');
 
-      return new UserResponse(data.data.user).toPlainObject();
+      return new UserResponse(result.data).toPlainObject();
     } catch (err) {
       return rejectWithValue(
         (err as Error)?.message || `فشل تسجيل الدخول عبر ${provider}`,
