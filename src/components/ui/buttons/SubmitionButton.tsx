@@ -1,6 +1,6 @@
 import { useAppSelector } from '@/hooks/globalState.hook';
 import { ReactNode } from 'react';
-import Spinner from '../Spinner';
+import Spinner from '../loading/Spinner';
 import { authStatus } from '@/store/slices/user.slice';
 
 const SubmitionButton = ({ children }: { children: ReactNode }) => {

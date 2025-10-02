@@ -16,7 +16,7 @@ import { RefObject, useRef } from 'react';
 import { useClickOutside } from '@/hooks/useClickOutside';
 import SolidButton from '../buttons/SolidButton';
 import { logout } from '@/services/auth.action';
-import Spinner from '../Spinner';
+import Spinner from '../loading/Spinner';
 
 type ProfileDropdownOption = {
   label: string;

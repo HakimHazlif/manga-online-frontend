@@ -10,7 +10,7 @@ import {
 } from '@/store/slices/user.slice';
 import { ThemeStatus } from '@/types/user.enum';
 import { MdOutlineDarkMode, MdOutlineLightMode } from 'react-icons/md';
-import Spinner from '../Spinner';
+import Spinner from '../loading/Spinner';
 import { ReactElement, useEffect, useState } from 'react';
 import { IconType } from 'react-icons';
 

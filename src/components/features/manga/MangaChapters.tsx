@@ -1,7 +1,7 @@
 'use client';
 
 import { useMangaChapters } from '@/hooks/chapter/useChapter.hook';
-import Spinner from '../../ui/Spinner';
+import Spinner from '../../ui/loading/Spinner';
 import { Chapter } from '@/types/chapter';
 import { getDateAgoFormat, isNewItemExpired } from '@/lib/helper';
 import Pagination from '../../ui/Pagination';

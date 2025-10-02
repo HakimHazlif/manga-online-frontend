@@ -6,7 +6,7 @@ import { ChangeEvent, useEffect, useRef, useState } from 'react';
 import { IoMdSearch } from 'react-icons/io';
 import { IoClose } from 'react-icons/io5';
 import SearchItem from './SearchItem';
-import Spinner from '@/components/ui/Spinner';
+import Spinner from '@/components/ui/loading/Spinner';
 
 const SearchBar = ({ closeSearchBar }: { closeSearchBar: () => void }) => {
   const [searchQuery, setSearchQuery] = useState<string>('');

@@ -2,7 +2,7 @@
 
 import { useEffect } from 'react';
 import { useParams, useRouter } from 'next/navigation';
-import Spinner from '@/components/ui/Spinner';
+import Spinner from '@/components/ui/loading/Spinner';
 import Wrapper from '@/components/ui/containers/Wrapper';
 import { confirmEmail } from '@/services/auth.action';
 import Text from '@/components/ui/text/Text';

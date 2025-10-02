@@ -1,6 +1,6 @@
 'use client';
 
-import Spinner from '../../ui/Spinner';
+import Spinner from '../../ui/loading/Spinner';
 import CardsSlider from '../../ui/containers/CardsSlider';
 import MangaCard from './MangaCard';
 import { useSimilarManga } from '@/hooks/manga/useSimilarManga.hook';
