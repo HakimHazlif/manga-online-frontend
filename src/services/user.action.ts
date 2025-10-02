@@ -21,17 +21,19 @@ export const updateUserData = createAsyncThunk(
         return rejectWithValue('لم تمرر أي بيانات لتحديثها بعد');
 
       const res = await fetch(`${URL_API}/users/my-account/update`, {
-        method: 'POST',
+        method: 'PATCH',
         headers: {
           'Content-Type': 'application/json',
         },
         body: JSON.stringify(updatedUser),
+        credentials: 'include',
       });
 
       const data = await res.json();
 
       if (data.status === 'fail' || data.status === 'error')
         return rejectWithValue(data.message);
+      console.log(data);
 
       return new UserResponse(data.data.user).toPlainObject();
     } catch (err) {
