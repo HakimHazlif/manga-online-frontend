@@ -122,3 +122,18 @@ body {
 .header-gradient {
   background-image: linear-gradient(to bottom, var(--foreground), transparent);
 }
+
+.skeleton {
+  animation: loading 2s ease-out 0.8s infinite;
+}
+@keyframes loading {
+  0% {
+    opacity: 0.4;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0.4;
+  }
+}
