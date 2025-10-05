@@ -5,7 +5,7 @@ import Page from '@/components/ui/containers/Page';
 import Spinner from '@/components/ui/loading/Spinner';
 import { useAppDispatch, useAppSelector } from '@/hooks/globalState.hook';
 import { handleOAuthCallback } from '@/services/auth.action';
-import { authError, authStatus } from '@/store/slices/user.slice';
+import { authError, isLoggedIn } from '@/store/slices/user.slice';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { BsExclamationCircle } from 'react-icons/bs';
@@ -15,8 +15,7 @@ const OAuthCallbackPage = () => {
   const searchParams = useSearchParams();
   const router = useRouter();
   const error = useAppSelector(authError);
-  const status = useAppSelector(authStatus);
-  const isAuthenticated = status === 'authorized';
+  const isLogged = useAppSelector(isLoggedIn);
 
   const [isProcessing, setIsProcessing] = useState<boolean>(true);
 
@@ -79,8 +78,8 @@ const OAuthCallbackPage = () => {
   }, [searchParams, dispatch, router]);
 
   useEffect(() => {
-    if (isAuthenticated && !isProcessing) router.push('/');
-  }, [isAuthenticated, isProcessing, router]);
+    if (isLogged && !isProcessing) router.push('/');
+  }, [isLogged, isProcessing, router]);
 
   return (
     <Page>

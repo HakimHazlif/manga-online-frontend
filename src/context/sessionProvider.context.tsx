@@ -21,7 +21,7 @@ const SessionProvider = ({ children }: { children: ReactNode }) => {
   const status = useAppSelector(authStatus);
 
   useEffect(() => {
-    if (!isLogged && status !== 'authorized') {
+    if (!isLogged && status === 'idle') {
       dispatch(setUser());
     }
   }, []); // don't add any dependency, because we dispatch setUser only once on app mount

@@ -122,7 +122,7 @@ const authSlice = createSlice({
           unlinkOAuthAccount.fulfilled,
         ),
         (state, action) => {
-          state.status = 'authorized';
+          state.status = 'succeeded';
           state.user = action.payload.user;
           state.isLoggedIn = true;
           state.error = null;

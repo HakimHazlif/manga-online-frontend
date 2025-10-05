@@ -66,6 +66,7 @@ const ThemeToggle = () => {
       className="p-1.5 hover:bg-surface-1/50 rounded-md duration-300 transition-colors cursor-pointer"
       data-testid="theme-toggle"
     >
+      {/* must sperate the loading of auth operation from update operation */}
       {status === 'loading' ? <Spinner size={22} /> : themeIcon}
     </button>
   );
