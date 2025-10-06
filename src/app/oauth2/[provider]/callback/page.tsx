@@ -6,7 +6,7 @@ import Spinner from '@/components/ui/loading/Spinner';
 import { useAppDispatch, useAppSelector } from '@/hooks/globalState.hook';
 import { handleOAuthCallback } from '@/services/auth.action';
 import { authError, isLoggedIn } from '@/store/slices/user.slice';
-import { useRouter, useSearchParams } from 'next/navigation';
+import { useParams, useRouter, useSearchParams } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { BsExclamationCircle } from 'react-icons/bs';
 
@@ -16,6 +16,7 @@ const OAuthCallbackPage = () => {
   const router = useRouter();
   const error = useAppSelector(authError);
   const isLogged = useAppSelector(isLoggedIn);
+  const { provider } = useParams() as { provider: string };
 
   const [isProcessing, setIsProcessing] = useState<boolean>(true);
 
@@ -24,7 +25,6 @@ const OAuthCallbackPage = () => {
       const code = searchParams.get('code');
       const state = searchParams.get('state');
       const googleError = searchParams.get('error');
-      const provider = searchParams.get('provider');
 
       if (googleError) {
         console.log('OAuth Error:', googleError);
@@ -75,7 +75,7 @@ const OAuthCallbackPage = () => {
     };
 
     processOAuthCallback();
-  }, [searchParams, dispatch, router]);
+  }, [searchParams, dispatch, router, provider]);
 
   useEffect(() => {
     if (isLogged && !isProcessing) router.push('/');
