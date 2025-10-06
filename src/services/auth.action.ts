@@ -5,6 +5,7 @@ import { createAsyncThunk } from '@reduxjs/toolkit';
 import { UserResponse } from '@/lib/userResponse.class';
 import { LoginFormData } from '@/app/login/_schema/login.schema';
 import { OAuthCallbackParams } from '@/types/oauth';
+import { OAuthProviders } from '@/types/auth.enum';
 
 const URL_API = process.env.API_URL_BASE;
 
@@ -151,11 +152,12 @@ export const logout = createAsyncThunk(
   },
 );
 
-export const initiateGoogleOAuth = createAsyncThunk(
-  'user/initiateGoogle',
-  async (_, { rejectWithValue }) => {
+export const initiateOAuth = createAsyncThunk(
+  'user/initiateOAuth',
+  async (provider: OAuthProviders, { rejectWithValue }) => {
+    console.log(provider);
     try {
-      const res = await fetch(`${URL_API}/auth/google/url`, {
+      const res = await fetch(`${URL_API}/auth/${provider}/url`, {
         method: 'GET',
         credentials: 'include',
       });
@@ -164,7 +166,7 @@ export const initiateGoogleOAuth = createAsyncThunk(
 
       if (result.status === 'fail' || result.status === 'error') {
         return rejectWithValue(
-          result.message || 'فشل في الحصول على رابط Google',
+          result.message || `فشل في الحصول على رابط ${provider}`,
         );
       }
 
@@ -173,7 +175,7 @@ export const initiateGoogleOAuth = createAsyncThunk(
       return null;
     } catch (err) {
       return rejectWithValue(
-        (err as Error)?.message || 'فشل في الحصول على رابط Google',
+        (err as Error)?.message || `فشل في الحصول على رابط ${provider}`,
       );
     }
   },

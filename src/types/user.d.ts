@@ -1,7 +1,4 @@
-export enum OAuthProviders {
-  GOOGLE = 'google',
-  X = 'x',
-}
+import { OAuthProviders } from './auth.enum';
 
 export type User = {
   id: number;
