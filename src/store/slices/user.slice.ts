@@ -23,7 +23,7 @@ export type InitialState = {
   status: string;
   isLoggedIn: boolean;
   isSignupConfirmed: boolean;
-  theme: ThemeStatus | 'light' | 'dark';
+  theme: ThemeStatus;
   error: string | null | unknown;
   currentEmail: string;
 };

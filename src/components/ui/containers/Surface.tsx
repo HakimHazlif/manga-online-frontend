@@ -11,6 +11,7 @@ const Surface = ({
   radius = 'rounded-xl',
   shadow = 'shadow-md',
   className = 'text-color-1',
+  role = 'div',
 }: {
   children: ReactNode;
   width?: string;
@@ -22,10 +23,12 @@ const Surface = ({
   radius?: string;
   shadow?: string;
   className?: string;
+  role?: string;
 }) => {
   return (
     <div
       className={`${width} ${height} ${background} ${radius} ${shadow} ${padding} ${margin} ${border} ${className}`}
+      role={role}
     >
       {children}
     </div>

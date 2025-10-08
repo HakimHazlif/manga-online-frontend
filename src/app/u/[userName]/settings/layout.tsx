@@ -11,7 +11,7 @@ const SettingsLayout = ({ children }: { children: ReactNode }) => {
 
   return (
     <Page>
-      <FlexContainer jusifyContent="">
+      <FlexContainer jusifyContent="" alignItems="">
         <div className="relative">
           <button
             className="md:hidden fixed top-[15%] right-4 z-[999] rounded-lg px-3 py-2 text-2xl cursor-pointer border bg-surface-1 border-surface-2 text-color-1"
@@ -29,7 +29,7 @@ const SettingsLayout = ({ children }: { children: ReactNode }) => {
           />
         </div>
 
-        <div className="flex-1 p-8 max-w-[900px] mx-auto w-full md:p-8 md:pt-20 pt-20 px-4">
+        <div className="flex-1 max-w-[900px] mx-auto w-full px-4">
           {children}
         </div>
 
