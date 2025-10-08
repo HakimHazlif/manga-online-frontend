@@ -1,5 +1,5 @@
-const SettingsPage = () => {
-  return <div>SettingsPage</div>;
+const page = () => {
+  return null;
 };
 
-export default SettingsPage;
+export default page;
