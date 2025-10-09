@@ -9,7 +9,7 @@ const OAuthSettingsNotice = () => {
   const provider = userData.authProvider?.replace(/^./, (c) => c.toUpperCase());
 
   return (
-    <section className="rounded-xl p-6 mb-6 border bg-surface-1 border-surface-2">
+    <section>
       <div className="flex items-start gap-3 p-4 rounded-lg bg-primary-100">
         <span className="text-xl flex-shrink-0">ℹ️</span>
         <div>

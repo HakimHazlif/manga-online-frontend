@@ -10,7 +10,7 @@ const AccountSettings = () => {
   const userData = useAppSelector(user);
 
   return (
-    <Surface role="section" width="max-w-full" padding="p-8">
+    <section>
       <Heading.SecondLevel fontSize="text-xl" className="mb-4 m-0">
         تغيير البريد الإلكتروني
       </Heading.SecondLevel>
@@ -30,7 +30,7 @@ const AccountSettings = () => {
         </div>
         <div></div>
       </div>
-    </Surface>
+    </section>
   );
 };
 

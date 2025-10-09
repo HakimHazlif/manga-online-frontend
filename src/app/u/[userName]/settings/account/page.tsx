@@ -7,6 +7,7 @@ import { useAppSelector } from '@/hooks/globalState.hook';
 import { user } from '@/store/slices/user.slice';
 import AccountSettings from '../_components/AccountSettings';
 import OAuthSettingsNotice from '../_components/OAuthSettingsNotice';
+import Surface from '@/components/ui/containers/Surface';
 
 const AccountSetteingsPage = () => {
   const userData = useAppSelector(user);
@@ -24,11 +25,13 @@ const AccountSetteingsPage = () => {
         <Text>قم بإدارة إعدادات حسابك وأمانه</Text>
       </div>
 
-      <AccountInfo />
+      <Surface width="max-w-full" padding="p-8">
+        <AccountInfo />
 
-      {/* <ThemeSettings /> */}
+        {/* <ThemeSettings /> */}
 
-      {isOAuth ? <OAuthSettingsNotice /> : <AccountSettings />}
+        {isOAuth ? <AccountSettings /> : <OAuthSettingsNotice />}
+      </Surface>
     </div>
   );
 };

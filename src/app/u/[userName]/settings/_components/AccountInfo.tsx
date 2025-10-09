@@ -10,7 +10,7 @@ const AccountInfo = () => {
   const userData = useAppSelector(user);
 
   return (
-    <Surface role="section" width="max-w-full" padding="p-8">
+    <section className="mb-10">
       <Heading.SecondLevel fontSize="text-xl" className="mb-4 m-0">
         معلومات الحساب
       </Heading.SecondLevel>
@@ -26,7 +26,7 @@ const AccountInfo = () => {
           info={new Date(userData.updatedAt).toLocaleDateString()}
         />
       </div>
-    </Surface>
+    </section>
   );
 };
 
