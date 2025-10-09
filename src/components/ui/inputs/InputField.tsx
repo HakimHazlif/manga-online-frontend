@@ -57,7 +57,7 @@ const InputField = ({
           name={id}
           type={showPassword ? 'text' : type}
           placeholder={placeholder}
-          className="block w-full pl-3 py-2 sm:text-sm outline-0"
+          className="block w-full pl-3 py-2 sm:text-base outline-0"
           onFocus={() => setIsFocused(true)}
           onBlur={() => setIsFocused(false)}
         />

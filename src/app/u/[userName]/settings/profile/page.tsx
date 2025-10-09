@@ -17,7 +17,7 @@ const ProfileSettingsPage = () => {
       <Surface width="max-w-full" padding="p-8">
         <AvatarSettings />
 
-        {/* <UsernameSettings /> */}
+        <UsernameSettings />
       </Surface>
     </div>
   );

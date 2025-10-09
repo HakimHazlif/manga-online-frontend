@@ -9,7 +9,7 @@ const SubmitionButton = ({ children }: { children: ReactNode }) => {
 
   return (
     <button
-      className="bg-primary-500 hover:bg-primary-400 transition duration-200 text-white font-semibold text-lg py-2 w-full rounded-xl my-4 flex items-center justify-center cursor-pointer"
+      className="bg-primary-500 hover:bg-primary-400 transition duration-200 text-white font-semibold text-lg py-2 w-full rounded-md my-4 flex items-center justify-center cursor-pointer"
       type="submit"
       disabled={isLoading}
     >
