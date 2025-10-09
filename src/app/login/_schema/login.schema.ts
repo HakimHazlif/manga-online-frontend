@@ -1,4 +1,4 @@
-import { MIN_PASSWORD_LENGHT } from '@/constants/lengths';
+import { MIN_PASSWORD_LENGTH } from '@/constants/lengths';
 import * as yup from 'yup';
 
 export const loginSchema = yup.object({
@@ -6,8 +6,8 @@ export const loginSchema = yup.object({
   password: yup
     .string()
     .min(
-      MIN_PASSWORD_LENGHT,
-      `كلمة المرور يجب أن لا تقل على ${MIN_PASSWORD_LENGHT} أحرف`,
+      MIN_PASSWORD_LENGTH,
+      `كلمة المرور يجب أن لا تقل على ${MIN_PASSWORD_LENGTH} ${MIN_PASSWORD_LENGTH > 10 ? 'رمزا' : 'رموز'}`,
     )
     .required('كلمة المرور مطلوبة'),
 });
