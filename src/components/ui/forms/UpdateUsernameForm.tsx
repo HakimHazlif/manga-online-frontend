@@ -10,6 +10,7 @@ import SubmitionButton from '../buttons/SubmitionButton';
 import { useAppSelector } from '@/hooks/globalState.hook';
 import { authError, user } from '@/store/slices/user.slice';
 import AuthError from '../errors/AuthError';
+import { MAX_USERNAME_LENGTH } from '@/constants/lengths';
 
 const UpdateUsernameForm = ({ onClose }: { onClose: () => void }) => {
   const error = useAppSelector(authError);
@@ -37,6 +38,7 @@ const UpdateUsernameForm = ({ onClose }: { onClose: () => void }) => {
             Icon={FaRegUser}
             type="text"
             placeholder={userData.username}
+            maxLength={MAX_USERNAME_LENGTH}
           />
           <InputField
             id="password"

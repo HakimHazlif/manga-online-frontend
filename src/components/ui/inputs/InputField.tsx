@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { InputHTMLAttributes, useState } from 'react';
 
 import { FiEye, FiEyeOff } from 'react-icons/fi';
 import { IconType } from 'react-icons';
@@ -10,7 +10,7 @@ import { SignupFormData } from '@/app/signup/_schema/signup.schema';
 
 type FormId = keyof (LoginFormData & SignupFormData);
 
-type Props = {
+type InputProps = {
   id: FormId;
   label: string;
   type: string;
@@ -26,7 +26,8 @@ const InputField = ({
   placeholder,
   Icon = null,
   forPassword = false,
-}: Props) => {
+  ...props
+}: InputProps & InputHTMLAttributes<HTMLInputElement>) => {
   const [isFocused, setIsFocused] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
 
@@ -60,6 +61,7 @@ const InputField = ({
           className="block w-full pl-3 py-2 sm:text-base outline-0"
           onFocus={() => setIsFocused(true)}
           onBlur={() => setIsFocused(false)}
+          {...props}
         />
 
         {forPassword && (

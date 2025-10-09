@@ -14,6 +14,7 @@ import { signup } from '@/services/auth.action';
 import { authError } from '@/store/slices/user.slice';
 import { useRouter } from 'next/navigation';
 import { Form, Formik } from 'formik';
+import { MAX_USERNAME_LENGTH } from '@/constants/lengths';
 
 const SignupForm = () => {
   const router = useRouter();
@@ -48,6 +49,7 @@ const SignupForm = () => {
             Icon={FaRegUser}
             type="text"
             placeholder="اسم المستخدم الخاص بك..."
+            maxLength={MAX_USERNAME_LENGTH}
           />
           <InputField
             id="email"
