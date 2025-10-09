@@ -1,6 +1,5 @@
 'use client';
 
-import Surface from '@/components/ui/containers/Surface';
 import Heading from '@/components/ui/headings/Heading';
 import { useAppSelector } from '@/hooks/globalState.hook';
 import { user } from '@/store/slices/user.slice';
