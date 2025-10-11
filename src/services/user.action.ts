@@ -7,11 +7,45 @@ import { createAsyncThunk } from '@reduxjs/toolkit';
 const URL_API = process.env.API_URL_BASE;
 
 interface UpdateUserData {
-  username?: string;
+  // username?: string;
   bio?: string;
   theme?: ThemeStatus;
   notify?: number;
 }
+
+export const updateAvatar = createAsyncThunk(
+  'user/update-avatar',
+  async (avatar: File, { rejectWithValue }) => {
+    try {
+      if (!avatar) return rejectWithValue('لم تقم برفع أي صورة بعد');
+
+      const formData = new FormData();
+      formData.append('avatar', avatar);
+
+      const res = await fetch(`${URL_API}/users/my-account/update`, {
+        method: 'PATCH',
+        headers: {
+          'Content-Type': 'multipart/form-data',
+        },
+        body: formData,
+        credentials: 'include',
+      });
+
+      const data = await res.json();
+
+      console.log(data);
+
+      if (data.status === 'fail' || data.status === 'error')
+        return rejectWithValue(data.message);
+
+      return new UserResponse(data.data).toPlainObject();
+    } catch (err) {
+      return rejectWithValue(
+        (err as Error)?.message || 'فشل تحديث بيانات الحساب',
+      );
+    }
+  },
+);
 
 export const updateUserData = createAsyncThunk(
   'user/update-user',
@@ -33,6 +67,7 @@ export const updateUserData = createAsyncThunk(
 
       if (data.status === 'fail' || data.status === 'error')
         return rejectWithValue(data.message);
+
       return new UserResponse(data.data).toPlainObject();
     } catch (err) {
       return rejectWithValue(

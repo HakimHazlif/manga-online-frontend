@@ -14,7 +14,7 @@ import {
   signup,
   unlinkOAuthAccount,
 } from '../../services/auth.action';
-import { updateUserData } from '../../services/user.action';
+import { updateAvatar, updateUserData } from '../../services/user.action';
 import { RootState } from '../store';
 import { User } from '@/types/user';
 
@@ -99,6 +99,7 @@ const authSlice = createSlice({
           resendSignupToken.pending,
           login.pending,
           confirmEmail.pending,
+          updateAvatar.pending,
           updateUserData.pending,
           logout.pending,
           initiateOAuth.pending,
@@ -115,6 +116,7 @@ const authSlice = createSlice({
         isAnyOf(
           login.fulfilled,
           confirmEmail.fulfilled,
+          updateAvatar.fulfilled,
           updateUserData.fulfilled,
           setUser.fulfilled,
           handleOAuthCallback.fulfilled,
@@ -136,6 +138,7 @@ const authSlice = createSlice({
           resendSignupToken.rejected,
           login.rejected,
           confirmEmail.rejected,
+          updateAvatar.rejected,
           updateUserData.rejected,
           logout.rejected,
           initiateOAuth.rejected,
