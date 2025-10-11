@@ -1,5 +1,7 @@
 'use client';
 
+import { useAppSelector } from '@/hooks/globalState.hook';
+import { user } from '@/store/slices/user.slice';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Dispatch, SetStateAction } from 'react';
@@ -14,15 +16,17 @@ const SettingsSidbar = ({
   const pathname = usePathname().split('/');
   const lastPath = pathname[pathname.length - 1];
 
+  const { username } = useAppSelector(user);
+
   const navItems = [
     {
       id: 'profile',
-      link: `profile`,
+      link: `/u/${username.slugify()}/settings/profile`,
       label: 'الملف الشخصي',
     },
     {
-      id: 'account',
-      link: `account`,
+      id: `account`,
+      link: `/u/${username.slugify()}/settings/account`,
       label: 'الحساب',
     },
   ];
@@ -43,7 +47,7 @@ const SettingsSidbar = ({
             key={item.id}
             href={item.link}
             className={`flex items-center gap-3 px-6 py-3.5 no-underline transition-all border-r-[3px]  ${
-              lastPath === item.link
+              lastPath === item.id
                 ? 'font-semibold border-r-primary-500 bg-surface-2 text-primary-500'
                 : 'border-r-transparent transparent text-color-2 hover:bg-surface-hover hover:text-color-1'
             }`}

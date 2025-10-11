@@ -50,7 +50,7 @@ const ProfileDropdown = ({
     },
     {
       label: 'الإعدادات',
-      link: `/u/${username.slugify()}/settings`,
+      link: `/u/${username.slugify()}/settings/profile`,
       icon: IoSettingsOutline,
     },
   ];
