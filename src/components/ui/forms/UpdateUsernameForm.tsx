@@ -23,10 +23,7 @@ const UpdateUsernameForm = ({ onClose }: { onClose: () => void }) => {
         password: '',
       }}
       validationSchema={updateUsernameSchema}
-      onSubmit={(
-        user: updateUsernameFormData,
-        { setSubmitting, resetForm },
-      ) => {
+      onSubmit={(user: updateUsernameFormData, { setSubmitting }) => {
         onClose();
       }}
     >
@@ -37,6 +34,7 @@ const UpdateUsernameForm = ({ onClose }: { onClose: () => void }) => {
             label="اسم المستخدم"
             Icon={FaRegUser}
             type="text"
+            value={userData.username}
             placeholder={userData.username}
             maxLength={MAX_USERNAME_LENGTH}
           />
