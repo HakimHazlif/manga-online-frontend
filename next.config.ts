@@ -14,6 +14,12 @@ const nextConfig: NextConfig = {
   images: {
     remotePatterns: [
       {
+        protocol: 'http',
+        hostname: 'localhost',
+        port: '8500',
+        pathname: '/**',
+      },
+      {
         protocol: 'https',
         hostname: 'www.onma.top',
         port: '',
