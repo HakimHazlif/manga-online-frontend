@@ -7,8 +7,9 @@ import { IconType } from 'react-icons';
 import { ErrorMessage, Field, useFormikContext } from 'formik';
 import { LoginFormData } from '@/app/login/_schema/login.schema';
 import { SignupFormData } from '@/app/signup/_schema/signup.schema';
+import { updateUsernameFormData } from '@/schemas/updateUsername.schema';
 
-type FormId = keyof (LoginFormData & SignupFormData);
+type FormId = keyof (LoginFormData & SignupFormData & updateUsernameFormData);
 
 type InputProps = {
   id: FormId;
@@ -32,7 +33,7 @@ const InputField = ({
   const [showPassword, setShowPassword] = useState(false);
 
   const { errors, touched } = useFormikContext<
-    LoginFormData & SignupFormData
+    LoginFormData & SignupFormData & updateUsernameFormData
   >();
 
   const error = errors[id];
