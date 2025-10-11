@@ -1,30 +1,51 @@
 'use client';
 
 import Avatar from '@/components/ui/images/Avatar';
-import { useAppSelector } from '@/hooks/globalState.hook';
-import { authStatus, user } from '@/store/slices/user.slice';
+import { MAX_AVATAR_SIZE } from '@/constants/fileSizes';
+import { useAppDispatch, useAppSelector } from '@/hooks/globalState.hook';
+import { updateAvatar } from '@/services/user.action';
+import { authError, authStatus, user } from '@/store/slices/user.slice';
 import { ChangeEvent, useState } from 'react';
 
 const AvatarSettings = () => {
+  const dispatch = useAppDispatch();
   const status = useAppSelector(authStatus);
-  const userData = useAppSelector(user);
+  const error = useAppSelector(authError);
   const [avatarError, setAvatarError] = useState<string>('');
-  const [avatarFile, setAvatarFile] = useState<File | null>(null);
 
   function handleFileChange(e: ChangeEvent<HTMLInputElement>) {
     const file = e.target?.files?.[0];
 
     if (file) {
       console.log(file);
-      if (file.size > 25 * 1024 * 1024) {
-        setAvatarError('File size must be less than 25MB');
+      if (file.size > MAX_AVATAR_SIZE) {
+        setAvatarError(`يجب أن يكون حجم الملف أقل من ${MAX_AVATAR_SIZE}MB`);
         return;
       }
-      const fileName = `avatar-${userData.id}`;
-      setAvatarFile(file);
+
+      const allowedTypes = [
+        'image/jpeg',
+        'image/jpg',
+        'image/png',
+        'image/webp',
+      ];
+      if (!allowedTypes.includes(file.type)) {
+        setAvatarError('نوع الملف غير مدعوم. استخدم JPG, PNG, أو WebP');
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onloadend = () => {
+        console.log(reader.result as string);
+      };
+      reader.readAsDataURL(file);
+
+      dispatch(updateAvatar(file));
       setAvatarError('');
     }
   }
+
+  console.log(error);
 
   return (
     <div className="mb-10 w-full flex items-center gap-4">
@@ -32,13 +53,14 @@ const AvatarSettings = () => {
 
       <div>
         <label
-          htmlFor="file-upload"
+          htmlFor="avatar"
           className="text-blue-500 font-medium py-2 cursor-pointer text-lg mb-4"
         >
           غير صورتك
         </label>
         <input
-          id="file-upload"
+          id="avatar"
+          name="avatar"
           type="file"
           accept="image/*"
           className="hidden"
@@ -49,7 +71,7 @@ const AvatarSettings = () => {
           <p className="text-sm text-strawberry">{avatarError}</p>
         ) : (
           <p className="text-sm text-center text-color-4">
-            ارفع صورة لا تزيد عن 25MB
+            ارفع صورة لا تزيد عن 10MB
           </p>
         )}
       </div>
