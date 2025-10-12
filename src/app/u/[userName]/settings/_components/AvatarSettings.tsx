@@ -34,18 +34,10 @@ const AvatarSettings = () => {
         return;
       }
 
-      const reader = new FileReader();
-      reader.onloadend = () => {
-        console.log(reader.result as string);
-      };
-      reader.readAsDataURL(file);
-
       dispatch(updateAvatar(file));
       setAvatarError('');
     }
   }
-
-  console.log(error);
 
   return (
     <div className="mb-10 w-full flex items-center gap-4">

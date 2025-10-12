@@ -30,8 +30,6 @@ export const updateAvatar = createAsyncThunk(
 
       const data = await res.json();
 
-      console.log(data);
-
       if (data.status === 'fail' || data.status === 'error')
         return rejectWithValue(data.message);
 
