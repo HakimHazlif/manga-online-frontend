@@ -4,7 +4,7 @@ import Avatar from '@/components/ui/images/Avatar';
 import { MAX_AVATAR_SIZE } from '@/constants/fileSizes';
 import { useAppDispatch, useAppSelector } from '@/hooks/globalState.hook';
 import { updateAvatar } from '@/services/user.action';
-import { authError, authStatus, user } from '@/store/slices/user.slice';
+import { authError, authStatus } from '@/store/slices/user.slice';
 import { ChangeEvent, useState } from 'react';
 
 const AvatarSettings = () => {
@@ -12,14 +12,14 @@ const AvatarSettings = () => {
   const status = useAppSelector(authStatus);
   const error = useAppSelector(authError);
   const [avatarError, setAvatarError] = useState<string>('');
+  const maxSizeByMB = MAX_AVATAR_SIZE / (1024 * 1024);
 
   function handleFileChange(e: ChangeEvent<HTMLInputElement>) {
     const file = e.target?.files?.[0];
 
     if (file) {
-      console.log(file);
       if (file.size > MAX_AVATAR_SIZE) {
-        setAvatarError(`يجب أن يكون حجم الملف أقل من ${MAX_AVATAR_SIZE}MB`);
+        setAvatarError(`يجب أن يكون حجم الملف أقل من ${maxSizeByMB}MB`);
         return;
       }
 
@@ -68,10 +68,10 @@ const AvatarSettings = () => {
           disabled={status === 'loading'}
         />
         {avatarError ? (
-          <p className="text-sm text-strawberry">{avatarError}</p>
+          <p className="text-sm text-red-500">{avatarError}</p>
         ) : (
           <p className="text-sm text-center text-color-4">
-            ارفع صورة لا تزيد عن 10MB
+            ارفع صورة لا تزيد عن <span>{maxSizeByMB}MB</span>
           </p>
         )}
       </div>
