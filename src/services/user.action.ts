@@ -24,9 +24,6 @@ export const updateAvatar = createAsyncThunk(
 
       const res = await fetch(`${URL_API}/users/my-account/update`, {
         method: 'PATCH',
-        headers: {
-          'Content-Type': 'multipart/form-data',
-        },
         body: formData,
         credentials: 'include',
       });
