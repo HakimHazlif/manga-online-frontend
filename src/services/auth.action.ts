@@ -7,6 +7,8 @@ import { LoginFormData } from '@/app/login/_schema/login.schema';
 import { OAuthCallbackParams } from '@/types/oauth';
 import { OAuthProviders } from '@/types/auth.enum';
 import { UpdateUsernameFormData } from '@/schemas/updateUsername.schema';
+import { EmailFormData } from '@/schemas/emailSchema';
+import { PasswordFormData } from '@/schemas/passwordsSchema';
 
 const URL_API = process.env.API_URL_BASE;
 
@@ -254,6 +256,55 @@ export const updateUsername = createAsyncThunk(
     } catch (err) {
       return rejectWithValue(
         (err as Error)?.message || 'فشل تغيير اسم المستخدم',
+      );
+    }
+  },
+);
+
+export const updateEmail = createAsyncThunk(
+  'user/update-email',
+  async (data: EmailFormData, { rejectWithValue }) => {
+    try {
+      const res = await fetch(`${URL_API}/auth/update-email`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data),
+        credentials: 'include',
+      });
+
+      const result = await res.json();
+
+      if (result.status === 'fail' || result.status === 'error')
+        return rejectWithValue(result.message || 'فشل تغيير البريد الالكتروني');
+
+      return new UserResponse(result.data).toPlainObject();
+    } catch (err) {
+      return rejectWithValue(
+        (err as Error)?.message || 'فشل تغيير البريد الالكتروني',
+      );
+    }
+  },
+);
+export const updatePassword = createAsyncThunk(
+  'user/update-password',
+  async (data: PasswordFormData, { rejectWithValue }) => {
+    try {
+      const res = await fetch(`${URL_API}/auth/update-password`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data),
+        credentials: 'include',
+      });
+
+      const result = await res.json();
+
+      if (result.status === 'fail' || result.status === 'error')
+        return rejectWithValue(result.message || 'فشل تغيير كلمة المرور');
+
+      return new UserResponse(result.data).toPlainObject();
+    } catch (err) {
+      return rejectWithValue(
+        (err as Error)?.message || 'فشل تغيير كلمة المرور',
       );
     }
   },
