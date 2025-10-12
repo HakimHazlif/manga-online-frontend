@@ -108,30 +108,6 @@ export const login = createAsyncThunk(
   },
 );
 
-export const setUser = createAsyncThunk(
-  'user/set-user',
-  async (_, { rejectWithValue }) => {
-    try {
-      const res = await fetch(`${URL_API}/auth/set-user`, {
-        method: 'GET',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        credentials: 'include',
-      });
-
-      const result = await res.json();
-
-      if (result.status === 'fail' || result.status === 'error')
-        return rejectWithValue(result.message);
-
-      return new UserResponse(result.data).toPlainObject();
-    } catch (err) {
-      return rejectWithValue((err as Error)?.message || 'فشل إنشاء حساب');
-    }
-  },
-);
-
 export const logout = createAsyncThunk(
   'user/logout',
   async (_, { rejectWithValue }) => {

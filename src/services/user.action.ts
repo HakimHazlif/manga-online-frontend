@@ -13,6 +13,30 @@ interface UpdateUserData {
   notify?: number;
 }
 
+export const getMe = createAsyncThunk(
+  'user/get-user',
+  async (_, { rejectWithValue }) => {
+    try {
+      const res = await fetch(`${URL_API}/users/me`, {
+        method: 'GET',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        credentials: 'include',
+      });
+
+      const result = await res.json();
+
+      if (result.status === 'fail' || result.status === 'error')
+        return rejectWithValue(result.message);
+
+      return new UserResponse(result.data).toPlainObject();
+    } catch (err) {
+      return rejectWithValue((err as Error)?.message || 'فشل إنشاء حساب');
+    }
+  },
+);
+
 export const updateAvatar = createAsyncThunk(
   'user/update-avatar',
   async (avatar: File, { rejectWithValue }) => {

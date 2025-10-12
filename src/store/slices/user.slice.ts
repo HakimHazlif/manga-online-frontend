@@ -10,12 +10,15 @@ import {
   login,
   logout,
   resendSignupToken,
-  setUser,
   signup,
   unlinkOAuthAccount,
   updateUsername,
 } from '../../services/auth.action';
-import { updateAvatar, updateUserData } from '../../services/user.action';
+import {
+  updateAvatar,
+  updateUserData,
+  getMe,
+} from '../../services/user.action';
 import { RootState } from '../store';
 import { User } from '@/types/user';
 
@@ -80,7 +83,7 @@ const authSlice = createSlice({
         state.theme = initialState.theme;
         state.error = initialState.error;
       })
-      .addCase(setUser.rejected, (state) => {
+      .addCase(getMe.rejected, (state) => {
         state.isLoggedIn = false;
         state.error = null;
         state.status = 'idle';
@@ -124,7 +127,7 @@ const authSlice = createSlice({
           updateAvatar.fulfilled,
           updateUsername.fulfilled,
           updateUserData.fulfilled,
-          setUser.fulfilled,
+          getMe.fulfilled,
           handleOAuthCallback.fulfilled,
           linkOAuthAccount.fulfilled,
           unlinkOAuthAccount.fulfilled,
