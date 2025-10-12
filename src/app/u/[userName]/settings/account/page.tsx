@@ -11,10 +11,7 @@ import Surface from '@/components/ui/containers/Surface';
 
 const AccountSetteingsPage = () => {
   const userData = useAppSelector(user);
-  const isOAuth =
-    userData.providerId &&
-    userData.authProvider &&
-    userData.authProvider !== null;
+  const isOAuth = !!userData.providerId && !!userData.authProvider;
 
   return (
     <div>
@@ -30,7 +27,7 @@ const AccountSetteingsPage = () => {
 
         {/* <ThemeSettings /> */}
 
-        {isOAuth ? <AccountSettings /> : <OAuthSettingsNotice />}
+        {isOAuth ? <OAuthSettingsNotice /> : <AccountSettings />}
       </Surface>
     </div>
   );
