@@ -1,5 +1,5 @@
 import {
-  updateUsernameFormData,
+  UpdateUsernameFormData,
   updateUsernameSchema,
 } from '@/schemas/updateUsername.schema';
 import { Form, Formik } from 'formik';
@@ -7,24 +7,39 @@ import InputField from '../inputs/InputField';
 import { FaRegUser } from 'react-icons/fa';
 import { MdOutlineLockOpen } from 'react-icons/md';
 import SubmitionButton from '../buttons/SubmitionButton';
-import { useAppSelector } from '@/hooks/globalState.hook';
-import { authError, user } from '@/store/slices/user.slice';
+import { useAppDispatch, useAppSelector } from '@/hooks/globalState.hook';
+import { user } from '@/store/slices/user.slice';
 import AuthError from '../errors/AuthError';
 import { MAX_USERNAME_LENGTH } from '@/constants/lengths';
+import { updateUsername } from '@/services/auth.action';
+import { CansoleButton } from '../buttons/CansoleButton';
 
 const UpdateUsernameForm = ({ onClose }: { onClose: () => void }) => {
-  const error = useAppSelector(authError);
+  const dispatch = useAppDispatch();
+  const usernameError = useAppSelector((state) => state.user.usernameError);
   const userData = useAppSelector(user);
+
+  console.log(usernameError);
 
   return (
     <Formik
       initialValues={{
-        username: '',
-        password: '',
+        username: userData.username,
+        currentPassword: '',
       }}
       validationSchema={updateUsernameSchema}
-      onSubmit={(user: updateUsernameFormData, { setSubmitting }) => {
-        onClose();
+      onSubmit={(
+        user: UpdateUsernameFormData,
+        { setSubmitting, resetForm },
+      ) => {
+        dispatch(updateUsername(user))
+          .unwrap()
+          .then(() => {
+            resetForm();
+            onClose();
+          });
+
+        setSubmitting(false);
       }}
     >
       {() => (
@@ -34,12 +49,11 @@ const UpdateUsernameForm = ({ onClose }: { onClose: () => void }) => {
             label="اسم المستخدم"
             Icon={FaRegUser}
             type="text"
-            value={userData.username}
             placeholder={userData.username}
             maxLength={MAX_USERNAME_LENGTH}
           />
           <InputField
-            id="password"
+            id="currentPassword"
             label="كلمة المرور"
             Icon={MdOutlineLockOpen}
             type="password"
@@ -47,9 +61,14 @@ const UpdateUsernameForm = ({ onClose }: { onClose: () => void }) => {
             forPassword={true}
           />
 
-          {typeof error === 'string' && <AuthError />}
+          {typeof usernameError === 'string' && (
+            <AuthError error={usernameError} />
+          )}
 
-          <SubmitionButton>تغيير اسم المستخدم</SubmitionButton>
+          <div className="flex gap-3">
+            <SubmitionButton>تغيير اسم المستخدم</SubmitionButton>
+            <CansoleButton onClose={onClose} />
+          </div>
         </Form>
       )}
     </Formik>

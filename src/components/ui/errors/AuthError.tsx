@@ -1,9 +1,7 @@
 import { authError } from '@/store/slices/user.slice';
 import { useAppSelector } from '@/hooks/globalState.hook';
 
-const AuthError = () => {
-  const error = useAppSelector(authError);
-
+const AuthError = ({ error }: { error: string }) => {
   return (
     <div className="w-full bg-red-200 py-4 px-5 rounded">
       <p className="text-red-700 text-center leading-relaxed">
