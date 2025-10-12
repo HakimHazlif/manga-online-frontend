@@ -7,9 +7,13 @@ import { IconType } from 'react-icons';
 import { ErrorMessage, Field, useFormikContext } from 'formik';
 import { LoginFormData } from '@/app/login/_schema/login.schema';
 import { SignupFormData } from '@/app/signup/_schema/signup.schema';
-import { updateUsernameFormData } from '@/schemas/updateUsername.schema';
+import { UpdateUsernameFormData } from '@/schemas/updateUsername.schema';
+import { PasswordFormData } from '@/schemas/passwordsSchema';
 
-type FormId = keyof (LoginFormData & SignupFormData & updateUsernameFormData);
+type FormId = keyof (LoginFormData &
+  SignupFormData &
+  UpdateUsernameFormData &
+  PasswordFormData);
 
 type InputProps = {
   id: FormId;
@@ -33,7 +37,7 @@ const InputField = ({
   const [showPassword, setShowPassword] = useState(false);
 
   const { errors, touched } = useFormikContext<
-    LoginFormData & SignupFormData & updateUsernameFormData
+    LoginFormData & SignupFormData & UpdateUsernameFormData & PasswordFormData
   >();
 
   const error = errors[id];

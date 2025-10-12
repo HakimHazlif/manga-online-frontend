@@ -19,8 +19,6 @@ const UpdateUsernameForm = ({ onClose }: { onClose: () => void }) => {
   const usernameError = useAppSelector((state) => state.user.usernameError);
   const userData = useAppSelector(user);
 
-  console.log(usernameError);
-
   return (
     <Formik
       initialValues={{
