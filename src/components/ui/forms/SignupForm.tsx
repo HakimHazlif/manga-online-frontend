@@ -76,7 +76,7 @@ const SignupForm = () => {
             forPassword={true}
           />
 
-          {typeof error === 'string' && <AuthError />}
+          {typeof error === 'string' && <AuthError error={error} />}
 
           <SubmitionButton>أنشيء حسابا</SubmitionButton>
         </Form>

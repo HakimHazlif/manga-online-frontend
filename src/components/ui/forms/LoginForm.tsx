@@ -53,7 +53,7 @@ const LoginForm = () => {
               forPassword={true}
             />
 
-            {typeof error === 'string' && <AuthError />}
+            {typeof error === 'string' && <AuthError error={error} />}
 
             <div className="flex justify-center">
               <Link
