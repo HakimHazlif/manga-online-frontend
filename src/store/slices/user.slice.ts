@@ -12,6 +12,8 @@ import {
   resendSignupToken,
   signup,
   unlinkOAuthAccount,
+  updateEmail,
+  updatePassword,
   updateUsername,
 } from '../../services/auth.action';
 import {
@@ -31,6 +33,8 @@ export type InitialState = {
   theme: ThemeStatus;
   error: string | null | unknown;
   usernameError: string | null | unknown;
+  emailFormError: string | null | unknown;
+  passwordFormError: string | null | unknown;
 };
 
 const getInitialTheme = (): ThemeStatus => {
@@ -62,6 +66,8 @@ export const initialState: InitialState = {
   theme: getInitialTheme(),
   error: null,
   usernameError: null,
+  emailFormError: null,
+  passwordFormError: null,
 };
 
 const authSlice = createSlice({
@@ -108,6 +114,8 @@ const authSlice = createSlice({
           updateAvatar.pending,
           updateUsername.pending,
           updateUserData.pending,
+          updateEmail.pending,
+          updatePassword.pending,
           logout.pending,
           initiateOAuth.pending,
           handleOAuthCallback.pending,
@@ -127,6 +135,8 @@ const authSlice = createSlice({
           updateAvatar.fulfilled,
           updateUsername.fulfilled,
           updateUserData.fulfilled,
+          updateEmail.fulfilled,
+          updatePassword.fulfilled,
           getMe.fulfilled,
           handleOAuthCallback.fulfilled,
           linkOAuthAccount.fulfilled,
@@ -151,6 +161,8 @@ const authSlice = createSlice({
           updateAvatar.rejected,
           updateUsername.rejected,
           updateUserData.rejected,
+          updateEmail.rejected,
+          updatePassword.rejected,
           logout.rejected,
           initiateOAuth.rejected,
           handleOAuthCallback.rejected,
@@ -159,10 +171,17 @@ const authSlice = createSlice({
         ),
         (state, action) => {
           state.status = 'failed';
-          state.error =
-            action.type !== 'user/update-username/rejected' && action.payload;
-          state.usernameError =
-            action.type === 'user/update-username/rejected' && action.payload;
+
+          switch (action.type) {
+            case 'user/update-username/rejected':
+              state.usernameError = action.payload;
+            case 'user/update-email/rejected':
+              state.emailFormError = action.payload;
+            case 'user/update-password/rejected':
+              state.passwordFormError = action.payload;
+            default:
+              state.error = action.payload;
+          }
         },
       );
   },

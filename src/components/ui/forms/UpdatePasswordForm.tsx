@@ -1,19 +1,16 @@
 import { useAppDispatch, useAppSelector } from '@/hooks/globalState.hook';
-import { EmailFormData, emailSchema } from '@/schemas/emailSchema';
-import { authError, user } from '@/store/slices/user.slice';
+import { authError } from '@/store/slices/user.slice';
 import { Form, Formik } from 'formik';
 import InputField from '../inputs/InputField';
-import { FaRegUser } from 'react-icons/fa';
 import SubmitionButton from '../buttons/SubmitionButton';
 import AuthError from '../errors/AuthError';
 import { CansoleButton } from '../buttons/CansoleButton';
-import { updateEmail, updatePassword } from '@/services/auth.action';
+import { updatePassword } from '@/services/auth.action';
 import { PasswordFormData, passwordsSchema } from '@/schemas/passwordsSchema';
 import { MdOutlineLockOpen } from 'react-icons/md';
 
 const UpdatePasswordForm = ({ onClose }: { onClose: () => void }) => {
   const dispatch = useAppDispatch();
-  const userData = useAppSelector(user);
   const error = useAppSelector(authError);
 
   return (
