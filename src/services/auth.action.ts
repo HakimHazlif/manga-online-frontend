@@ -6,6 +6,7 @@ import { UserResponse } from '@/lib/userResponse.class';
 import { LoginFormData } from '@/app/login/_schema/login.schema';
 import { OAuthCallbackParams } from '@/types/oauth';
 import { OAuthProviders } from '@/types/auth.enum';
+import { UpdateUsernameFormData } from '@/schemas/updateUsername.schema';
 
 const URL_API = process.env.API_URL_BASE;
 
@@ -155,7 +156,6 @@ export const logout = createAsyncThunk(
 export const initiateOAuth = createAsyncThunk(
   'user/initiateOAuth',
   async (provider: OAuthProviders, { rejectWithValue }) => {
-    console.log(provider);
     try {
       const res = await fetch(`${URL_API}/auth/${provider}/url`, {
         method: 'GET',
@@ -253,6 +253,31 @@ export const unlinkOAuthAccount = createAsyncThunk(
     } catch (err) {
       return rejectWithValue(
         (err as Error)?.message || `فشل تسجيل الدخول عبر ${provider}`,
+      );
+    }
+  },
+);
+
+export const updateUsername = createAsyncThunk(
+  'user/update-username',
+  async (data: UpdateUsernameFormData, { rejectWithValue }) => {
+    try {
+      const res = await fetch(`${URL_API}/auth/update-username`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data),
+        credentials: 'include',
+      });
+
+      const result = await res.json();
+
+      if (result.status === 'fail' || result.status === 'error')
+        return rejectWithValue(result.message || 'فشل تغيير اسم المستخدم');
+
+      return new UserResponse(result.data).toPlainObject();
+    } catch (err) {
+      return rejectWithValue(
+        (err as Error)?.message || 'فشل تغيير اسم المستخدم',
       );
     }
   },

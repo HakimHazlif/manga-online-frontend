@@ -13,6 +13,7 @@ import {
   setUser,
   signup,
   unlinkOAuthAccount,
+  updateUsername,
 } from '../../services/auth.action';
 import { updateAvatar, updateUserData } from '../../services/user.action';
 import { RootState } from '../store';
@@ -20,12 +21,13 @@ import { User } from '@/types/user';
 
 export type InitialState = {
   user: User;
+  currentEmail: string;
   status: string;
   isLoggedIn: boolean;
   isSignupConfirmed: boolean;
   theme: ThemeStatus;
   error: string | null | unknown;
-  currentEmail: string;
+  usernameError: string | null | unknown;
 };
 
 const getInitialTheme = (): ThemeStatus => {
@@ -50,12 +52,13 @@ export const initialState: InitialState = {
     updatedAt: '',
     lastLogin: '',
   },
+  currentEmail: '',
   status: 'idle',
   isLoggedIn: false,
   isSignupConfirmed: false,
   theme: getInitialTheme(),
   error: null,
-  currentEmail: '',
+  usernameError: null,
 };
 
 const authSlice = createSlice({
@@ -100,6 +103,7 @@ const authSlice = createSlice({
           login.pending,
           confirmEmail.pending,
           updateAvatar.pending,
+          updateUsername.pending,
           updateUserData.pending,
           logout.pending,
           initiateOAuth.pending,
@@ -110,6 +114,7 @@ const authSlice = createSlice({
         (state) => {
           state.status = 'loading';
           state.error = null;
+          state.usernameError = null;
         },
       )
       .addMatcher(
@@ -117,6 +122,7 @@ const authSlice = createSlice({
           login.fulfilled,
           confirmEmail.fulfilled,
           updateAvatar.fulfilled,
+          updateUsername.fulfilled,
           updateUserData.fulfilled,
           setUser.fulfilled,
           handleOAuthCallback.fulfilled,
@@ -130,6 +136,7 @@ const authSlice = createSlice({
           state.error = null;
           state.theme = action.payload.theme;
           localStorage.setItem('theme', action.payload.theme);
+          state.usernameError = null;
         },
       )
       .addMatcher(
@@ -139,6 +146,7 @@ const authSlice = createSlice({
           login.rejected,
           confirmEmail.rejected,
           updateAvatar.rejected,
+          updateUsername.rejected,
           updateUserData.rejected,
           logout.rejected,
           initiateOAuth.rejected,
@@ -148,7 +156,10 @@ const authSlice = createSlice({
         ),
         (state, action) => {
           state.status = 'failed';
-          state.error = action.payload;
+          state.error =
+            action.type !== 'user/update-username/rejected' && action.payload;
+          state.usernameError =
+            action.type === 'user/update-username/rejected' && action.payload;
         },
       );
   },
