@@ -22,7 +22,7 @@ export const updateAvatar = createAsyncThunk(
       const formData = new FormData();
       formData.append('avatar', avatar);
 
-      const res = await fetch(`${URL_API}/users/my-account/update`, {
+      const res = await fetch(`${URL_API}/users/me/update`, {
         method: 'PATCH',
         body: formData,
         credentials: 'include',
@@ -49,7 +49,7 @@ export const updateUserData = createAsyncThunk(
       if (Object.values(updatedUser).length < 0)
         return rejectWithValue('لم تمرر أي بيانات لتحديثها بعد');
 
-      const res = await fetch(`${URL_API}/users/my-account/update`, {
+      const res = await fetch(`${URL_API}/users/me/update`, {
         method: 'PATCH',
         headers: {
           'Content-Type': 'application/json',
