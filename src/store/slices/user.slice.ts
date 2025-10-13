@@ -9,7 +9,7 @@ import {
   linkOAuthAccount,
   login,
   logout,
-  resendSignupToken,
+  resendToken,
   signup,
   unlinkOAuthAccount,
   updateEmail,
@@ -105,7 +105,7 @@ const authSlice = createSlice({
 
     builder
       .addMatcher(
-        isAnyOf(signup.fulfilled, resendSignupToken.fulfilled),
+        isAnyOf(signup.fulfilled, updateEmail.fulfilled, resendToken.fulfilled),
         (state, action) => {
           state.status = 'succeeded';
           state.currentEmail = action.payload;
@@ -116,7 +116,7 @@ const authSlice = createSlice({
       .addMatcher(
         isAnyOf(
           signup.pending,
-          resendSignupToken.pending,
+          resendToken.pending,
           login.pending,
           confirmEmail.pending,
           updateAvatar.pending,
@@ -142,7 +142,6 @@ const authSlice = createSlice({
           updateAvatar.fulfilled,
           updateUsername.fulfilled,
           updateUserData.fulfilled,
-          updateEmail.fulfilled,
           updatePassword.fulfilled,
           getMe.fulfilled,
           handleOAuthCallback.fulfilled,
@@ -161,7 +160,7 @@ const authSlice = createSlice({
       .addMatcher(
         isAnyOf(
           signup.rejected,
-          resendSignupToken.rejected,
+          resendToken.rejected,
           login.rejected,
           confirmEmail.rejected,
           updateAvatar.rejected,

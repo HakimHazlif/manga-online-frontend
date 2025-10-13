@@ -30,25 +30,26 @@ export const signup = createAsyncThunk(
       if (result.status === 'fail' || result.status === 'error')
         return rejectWithValue(result.message);
 
-      return user.email as string;
+      return result.data.email;
     } catch (err) {
       return rejectWithValue((err as Error)?.message || 'فشل إنشاء حساب');
     }
   },
 );
 
-export const resendSignupToken = createAsyncThunk(
-  'user/resend-signup-token',
-  async (email: string, { rejectWithValue }) => {
+export const resendToken = createAsyncThunk(
+  'user/resend-token',
+  async (
+    body: { email: string; newEmail: string; process: string },
+    { rejectWithValue },
+  ) => {
     try {
-      if (!email) throw new Error('البريد الالكتروني مطلوب');
-
-      const res = await fetch(`${URL_API}/auth/resend-signup-token`, {
+      const res = await fetch(`${URL_API}/auth/resend-token`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
         },
-        body: JSON.stringify(email),
+        body: JSON.stringify(body),
         credentials: 'include',
       });
 
@@ -57,7 +58,7 @@ export const resendSignupToken = createAsyncThunk(
       if (result.status === 'fail' || result.status === 'error')
         return rejectWithValue(result.message);
 
-      return email;
+      return result.data.email;
     } catch (err) {
       return rejectWithValue((err as Error)?.message || 'فشل إرسال المعرّف');
     }
@@ -65,10 +66,13 @@ export const resendSignupToken = createAsyncThunk(
 );
 
 export const confirmEmail = createAsyncThunk(
-  'user/confirmSignup',
-  async (token: string, { rejectWithValue }) => {
+  'user/confirmEmail',
+  async (
+    { token, process }: { token: string; process: string },
+    { rejectWithValue },
+  ) => {
     try {
-      const res = await fetch(`${URL_API}/auth/confirm-signup/${token}`, {
+      const res = await fetch(`${URL_API}/auth/${process}/${token}`, {
         method: 'PATCH',
         credentials: 'include',
       });
@@ -277,7 +281,7 @@ export const updateEmail = createAsyncThunk(
       if (result.status === 'fail' || result.status === 'error')
         return rejectWithValue(result.message || 'فشل تغيير البريد الالكتروني');
 
-      return new UserResponse(result.data).toPlainObject();
+      return result.data.email;
     } catch (err) {
       return rejectWithValue(
         (err as Error)?.message || 'فشل تغيير البريد الالكتروني',
@@ -285,6 +289,7 @@ export const updateEmail = createAsyncThunk(
     }
   },
 );
+
 export const updatePassword = createAsyncThunk(
   'user/update-password',
   async (data: PasswordFormData, { rejectWithValue }) => {
