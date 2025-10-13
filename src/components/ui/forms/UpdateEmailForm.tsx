@@ -12,7 +12,7 @@ import { updateEmail } from '@/services/auth.action';
 const UpdateEmailForm = ({ onClose }: { onClose: () => void }) => {
   const dispatch = useAppDispatch();
   const userData = useAppSelector(user);
-  const error = useAppSelector(authError);
+  const { emailFormError } = useAppSelector(authError);
 
   return (
     <Formik
@@ -41,7 +41,9 @@ const UpdateEmailForm = ({ onClose }: { onClose: () => void }) => {
             placeholder={userData.email}
           />
 
-          {typeof error === 'string' && <AuthError error={error} />}
+          {typeof emailFormError === 'string' && (
+            <AuthError error={emailFormError} />
+          )}
 
           <div className="flex gap-3">
             <SubmitionButton>تغيير البريد الالكتروني</SubmitionButton>

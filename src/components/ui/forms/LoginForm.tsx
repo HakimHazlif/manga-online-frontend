@@ -15,7 +15,7 @@ import { useRouter } from 'next/navigation';
 const LoginForm = () => {
   const router = useRouter();
   const dispatch = useAppDispatch();
-  const error = useAppSelector(authError);
+  const { loginError } = useAppSelector(authError);
 
   return (
     <Formik
@@ -53,7 +53,7 @@ const LoginForm = () => {
               forPassword={true}
             />
 
-            {typeof error === 'string' && <AuthError error={error} />}
+            {typeof loginError === 'string' && <AuthError error={loginError} />}
 
             <div className="flex justify-center">
               <Link

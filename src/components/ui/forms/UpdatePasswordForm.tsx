@@ -11,7 +11,7 @@ import { MdOutlineLockOpen } from 'react-icons/md';
 
 const UpdatePasswordForm = ({ onClose }: { onClose: () => void }) => {
   const dispatch = useAppDispatch();
-  const error = useAppSelector(authError);
+  const {passwordFormError} = useAppSelector(authError);
 
   return (
     <Formik
@@ -50,7 +50,7 @@ const UpdatePasswordForm = ({ onClose }: { onClose: () => void }) => {
             forPassword={true}
           />
 
-          {typeof error === 'string' && <AuthError error={error} />}
+          {typeof passwordFormError === 'string' && <AuthError error={passwordFormError} />}
 
           <div className="flex gap-3">
             <SubmitionButton>تغيير كلمة المرور</SubmitionButton>

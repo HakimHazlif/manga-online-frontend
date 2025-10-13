@@ -34,8 +34,14 @@ const AvatarSettings = () => {
         return;
       }
 
-      dispatch(updateAvatar(file));
-      setAvatarError('');
+      dispatch(updateAvatar(file))
+        .unwrap()
+        .then(() => {
+          setAvatarError('');
+        })
+        .catch(() => {
+          setAvatarError(error?.generalError || '');
+        });
     }
   }
 
@@ -44,21 +50,29 @@ const AvatarSettings = () => {
       <Avatar size="w-[4rem] h-[4rem]" />
 
       <div>
-        <label
-          htmlFor="avatar"
-          className="text-blue-500 font-medium py-2 cursor-pointer text-lg mb-4"
-        >
-          غير صورتك
-        </label>
-        <input
-          id="avatar"
-          name="avatar"
-          type="file"
-          accept="image/*"
-          className="hidden"
-          onChange={handleFileChange}
-          disabled={status === 'loading'}
-        />
+        {status === 'loading' ? (
+          <p className="text-color-3 font-medium py-2 cursor-pointer text-lg mb-4">
+            جاري رفع الصورة...
+          </p>
+        ) : (
+          <>
+            <label
+              htmlFor="avatar"
+              className="text-blue-500 font-medium py-2 cursor-pointer text-lg mb-4"
+            >
+              غير صورتك
+            </label>
+            <input
+              id="avatar"
+              name="avatar"
+              type="file"
+              accept="image/*"
+              className="hidden"
+              onChange={handleFileChange}
+              disabled={status === 'loading'}
+            />
+          </>
+        )}
         {avatarError ? (
           <p className="text-sm text-red-500">{avatarError}</p>
         ) : (

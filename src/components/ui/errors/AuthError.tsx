@@ -1,6 +1,3 @@
-import { authError } from '@/store/slices/user.slice';
-import { useAppSelector } from '@/hooks/globalState.hook';
-
 const AuthError = ({ error }: { error: string }) => {
   return (
     <div className="w-full bg-red-200 py-4 px-5 rounded">

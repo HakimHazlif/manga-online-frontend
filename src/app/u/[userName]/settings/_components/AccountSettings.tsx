@@ -4,6 +4,7 @@ import SingleUserInfo from '@/components/features/profile/SingleUserInfo';
 import Backdrop from '@/components/ui/containers/Backdrop';
 import Popup from '@/components/ui/containers/Popup';
 import UpdateEmailForm from '@/components/ui/forms/UpdateEmailForm';
+import UpdatePasswordForm from '@/components/ui/forms/UpdatePasswordForm';
 import Heading from '@/components/ui/headings/Heading';
 import { useAppSelector } from '@/hooks/globalState.hook';
 import { user } from '@/store/slices/user.slice';
@@ -33,7 +34,7 @@ const AccountSettings = () => {
         <div className="flex items-center justify-between">
           <SingleUserInfo label="البريد الالكتروني" info={userData.email} />
           <button
-            className="border border-color-4 rounded-md px-5 py-2 hover:bg-surface-hover transition-colors duration-300"
+            className="border border-color-4 rounded-md px-5 py-2 hover:bg-surface-hover transition-colors duration-300 cursor-pointer"
             onClick={() => setOpenUpdateEmailForm((prev) => !prev)}
           >
             تغيير البريد الالكتروني
@@ -51,7 +52,7 @@ const AccountSettings = () => {
         <div className="flex items-center justify-between">
           <SingleUserInfo label="كلمة المرور" info="غير كلمة مرورك" />
           <button
-            className="border border-color-4 rounded-md px-5 py-2 hover:bg-surface-hover transition-colors duration-300"
+            className="border border-color-4 rounded-md px-5 py-2 hover:bg-surface-hover transition-colors duration-300 cursor-pointer"
             onClick={() => setOpenUpdatePasswordFrom((prev) => !prev)}
           >
             تغيير كلمة المرور
@@ -60,7 +61,7 @@ const AccountSettings = () => {
           {openUpdatePasswordFrom && (
             <Backdrop onClose={handleClosePasswordForm}>
               <Popup>
-                <UpdateEmailForm onClose={handleClosePasswordForm} />
+                <UpdatePasswordForm onClose={handleClosePasswordForm} />
               </Popup>
             </Backdrop>
           )}

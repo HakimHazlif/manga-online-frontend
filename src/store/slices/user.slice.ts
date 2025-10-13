@@ -31,10 +31,14 @@ export type InitialState = {
   isLoggedIn: boolean;
   isSignupConfirmed: boolean;
   theme: ThemeStatus;
-  error: string | null | unknown;
-  usernameError: string | null | unknown;
-  emailFormError: string | null | unknown;
-  passwordFormError: string | null | unknown;
+  errors: {
+    generalError: string | null;
+    loginError: string | null;
+    signupError: string | null;
+    usernameError: string | null;
+    emailFormError: string | null;
+    passwordFormError: string | null;
+  };
 };
 
 const getInitialTheme = (): ThemeStatus => {
@@ -64,10 +68,14 @@ export const initialState: InitialState = {
   isLoggedIn: false,
   isSignupConfirmed: false,
   theme: getInitialTheme(),
-  error: null,
-  usernameError: null,
-  emailFormError: null,
-  passwordFormError: null,
+  errors: {
+    generalError: null,
+    loginError: null,
+    signupError: null,
+    usernameError: null,
+    emailFormError: null,
+    passwordFormError: null,
+  },
 };
 
 const authSlice = createSlice({
@@ -87,12 +95,12 @@ const authSlice = createSlice({
         state.isLoggedIn = initialState.isLoggedIn;
         state.isSignupConfirmed = initialState.isSignupConfirmed;
         state.theme = initialState.theme;
-        state.error = initialState.error;
+        state.errors = initialState.errors;
       })
       .addCase(getMe.rejected, (state) => {
         state.isLoggedIn = false;
-        state.error = null;
         state.status = 'idle';
+        state.errors = initialState.errors;
       });
 
     builder
@@ -102,7 +110,7 @@ const authSlice = createSlice({
           state.status = 'succeeded';
           state.currentEmail = action.payload;
           state.isLoggedIn = false;
-          state.error = null;
+          state.errors = initialState.errors;
         },
       )
       .addMatcher(
@@ -124,8 +132,7 @@ const authSlice = createSlice({
         ),
         (state) => {
           state.status = 'loading';
-          state.error = null;
-          state.usernameError = null;
+          state.errors = initialState.errors;
         },
       )
       .addMatcher(
@@ -146,10 +153,9 @@ const authSlice = createSlice({
           state.status = 'succeeded';
           state.user = action.payload.user;
           state.isLoggedIn = true;
-          state.error = null;
           state.theme = action.payload.theme;
           localStorage.setItem('theme', action.payload.theme);
-          state.usernameError = null;
+          state.errors = initialState.errors;
         },
       )
       .addMatcher(
@@ -172,15 +178,21 @@ const authSlice = createSlice({
         (state, action) => {
           state.status = 'failed';
 
+          const error = action.payload as string;
+
           switch (action.type) {
+            case 'user/login/rejected':
+              state.errors.loginError = error;
+            case 'user/signup/rejected':
+              state.errors.signupError = error;
             case 'user/update-username/rejected':
-              state.usernameError = action.payload;
+              state.errors.usernameError = error;
             case 'user/update-email/rejected':
-              state.emailFormError = action.payload;
+              state.errors.emailFormError = error;
             case 'user/update-password/rejected':
-              state.passwordFormError = action.payload;
+              state.errors.passwordFormError = error;
             default:
-              state.error = action.payload;
+              state.errors.generalError = error;
           }
         },
       );
@@ -189,7 +201,7 @@ const authSlice = createSlice({
 
 const user = (state: RootState) => state.user.user;
 const authStatus = (state: RootState) => state.user.status;
-const authError = (state: RootState) => state.user.error;
+const authError = (state: RootState) => state.user.errors;
 const isLoggedIn = (state: RootState) => state.user.isLoggedIn;
 const theme = (state: RootState) => state.user.theme;
 const isSignupConfirmed = (state: RootState) => state.user.isSignupConfirmed;

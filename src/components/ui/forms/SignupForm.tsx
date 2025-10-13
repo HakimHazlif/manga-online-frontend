@@ -19,7 +19,7 @@ import { MAX_USERNAME_LENGTH } from '@/constants/lengths';
 const SignupForm = () => {
   const router = useRouter();
   const dispatch = useAppDispatch();
-  const error = useAppSelector(authError);
+  const { signupError } = useAppSelector(authError);
 
   return (
     <Formik
@@ -76,7 +76,7 @@ const SignupForm = () => {
             forPassword={true}
           />
 
-          {typeof error === 'string' && <AuthError error={error} />}
+          {typeof signupError === 'string' && <AuthError error={signupError} />}
 
           <SubmitionButton>أنشيء حسابا</SubmitionButton>
         </Form>

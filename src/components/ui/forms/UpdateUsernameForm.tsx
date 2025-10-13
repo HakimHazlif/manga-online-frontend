@@ -8,7 +8,7 @@ import { FaRegUser } from 'react-icons/fa';
 import { MdOutlineLockOpen } from 'react-icons/md';
 import SubmitionButton from '../buttons/SubmitionButton';
 import { useAppDispatch, useAppSelector } from '@/hooks/globalState.hook';
-import { user } from '@/store/slices/user.slice';
+import { authError, user } from '@/store/slices/user.slice';
 import AuthError from '../errors/AuthError';
 import { MAX_USERNAME_LENGTH } from '@/constants/lengths';
 import { updateUsername } from '@/services/auth.action';
@@ -16,7 +16,7 @@ import { CansoleButton } from '../buttons/CansoleButton';
 
 const UpdateUsernameForm = ({ onClose }: { onClose: () => void }) => {
   const dispatch = useAppDispatch();
-  const usernameError = useAppSelector((state) => state.user.usernameError);
+  const { usernameError } = useAppSelector(authError);
   const userData = useAppSelector(user);
 
   return (

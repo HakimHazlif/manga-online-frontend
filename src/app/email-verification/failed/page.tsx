@@ -15,7 +15,7 @@ import { IoCloseCircle } from 'react-icons/io5';
 const FailedPage = () => {
   const router = useRouter();
   const dispatch = useAppDispatch();
-  const error = useAppSelector(authError) as string | null;
+  const { generalError } = useAppSelector(authError);
   const { email } = useAppSelector(user);
 
   return (
@@ -28,9 +28,11 @@ const FailedPage = () => {
             <Heading.FirstLevel fontSize="text-xl md:text-2xl lg:text-3xl">
               فشل تأكيد حسابك
             </Heading.FirstLevel>
-            <Text className="text-center" fontSize="text-sm md:text-base">
-              {error}
-            </Text>
+            {generalError && (
+              <Text className="text-center" fontSize="text-sm md:text-base">
+                {generalError}
+              </Text>
+            )}
           </div>
 
           <div className="mt-5 flex flex-col justify-center items-center gap-3">

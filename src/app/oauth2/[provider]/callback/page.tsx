@@ -14,7 +14,7 @@ const OAuthCallbackPage = () => {
   const dispatch = useAppDispatch();
   const searchParams = useSearchParams();
   const router = useRouter();
-  const error = useAppSelector(authError);
+  const { generalError } = useAppSelector(authError);
   const isLogged = useAppSelector(isLoggedIn);
   const { provider } = useParams() as { provider: string };
 
@@ -97,7 +97,7 @@ const OAuthCallbackPage = () => {
                 الرجاء الانتظار بينما نقوم بإعداد حسابك
               </p>
             </>
-          ) : error ? (
+          ) : generalError ? (
             <>
               <div className="mb-6 text-red-500 flex justify-center items-center">
                 <BsExclamationCircle size={40} className="" />
@@ -105,7 +105,7 @@ const OAuthCallbackPage = () => {
               <h2 className="text-xl font-semibold text-primary-500 mb-2">
                 حدث خطأ
               </h2>
-              <p className="text-color-5 mb-4">{error?.toString()}</p>
+              <p className="text-color-5 mb-4">{generalError?.toString()}</p>
               <button
                 onClick={() => router.push('/login')}
                 className="px-4 py-2 bg-primary-500 text-white rounded-lg hover:bg-primary-400 duration-300 transition-colors cursor-pointer "
