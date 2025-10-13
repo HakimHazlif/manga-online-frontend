@@ -1,3 +1,5 @@
+'use client';
+
 import { useAppDispatch, useAppSelector } from '@/hooks/globalState.hook';
 import { EmailFormData, emailSchema } from '@/schemas/emailSchema';
 import { authError, user } from '@/store/slices/user.slice';
@@ -8,8 +10,10 @@ import SubmitionButton from '../buttons/SubmitionButton';
 import AuthError from '../errors/AuthError';
 import { CansoleButton } from '../buttons/CansoleButton';
 import { updateEmail } from '@/services/auth.action';
+import { useRouter } from 'next/navigation';
 
 const UpdateEmailForm = ({ onClose }: { onClose: () => void }) => {
+  const router = useRouter();
   const dispatch = useAppDispatch();
   const userData = useAppSelector(user);
   const { emailFormError } = useAppSelector(authError);
@@ -25,7 +29,7 @@ const UpdateEmailForm = ({ onClose }: { onClose: () => void }) => {
           .unwrap()
           .then(() => {
             resetForm();
-            onClose();
+            router.push('/check-email');
           });
 
         setSubmitting(false);

@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect } from 'react';
-import { useParams, useRouter } from 'next/navigation';
+import { useParams, useRouter, useSearchParams } from 'next/navigation';
 import Spinner from '@/components/ui/loading/Spinner';
 import Wrapper from '@/components/ui/containers/Wrapper';
 import { confirmEmail } from '@/services/auth.action';
@@ -14,16 +14,19 @@ import { authStatus } from '@/store/slices/user.slice';
 const ConfirmEmailPage = () => {
   const router = useRouter();
   const dispatch = useAppDispatch();
-  const token = useParams().token as string | undefined;
   const status = useAppSelector(authStatus);
+  const token = useParams().token as string | undefined;
+  const searchParams = useSearchParams();
+  const process = searchParams.get('process');
 
   useEffect(() => {
-    if (token && status === 'idle')
-      dispatch(confirmEmail(token))
-        .unwrap()
-        .then(() => router.push('/email-verification/success'))
-        .catch(() => router.push('/email-verification/failed'));
-  }, [token, dispatch, status, router]);
+    if (token && status === 'idle' && process) {
+      dispatch(confirmEmail({ token, process }));
+    } else if (status === 'succeeded')
+      router.push(`/email-verification/success?process=${process}`);
+    else if (status === 'rejected')
+      router.push(`/email-verification/failed?process=${process}`);
+  }, [token, dispatch, status, router, process]);
 
   return (
     <Page>

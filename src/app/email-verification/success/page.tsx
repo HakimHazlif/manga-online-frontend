@@ -6,11 +6,25 @@ import Page from '@/components/ui/containers/Page';
 import Wrapper from '@/components/ui/containers/Wrapper';
 import Heading from '@/components/ui/headings/Heading';
 import Text from '@/components/ui/text/Text';
-import { useRouter } from 'next/navigation';
+import { useRouter, useSearchParams } from 'next/navigation';
 import { FaCheckCircle } from 'react-icons/fa';
 
 const SuccessPage = () => {
   const router = useRouter();
+  const searchParams = useSearchParams();
+
+  let heading: string;
+  switch (searchParams.get('process')) {
+    case 'confirm-signup':
+      heading = 'تأكيد حسابك';
+      break;
+    case 'confirm-update-email':
+      heading = 'تحديث بريدك الالكتروني';
+      break;
+    default:
+      heading = 'تأكيد حسابك';
+      break;
+  }
 
   return (
     <Page>
@@ -20,7 +34,7 @@ const SuccessPage = () => {
 
           <div className="text-center">
             <Heading.FirstLevel fontSize="text-xl md:text-2xl lg:text-3xl">
-              تم تأكيد حسابك بنجاح
+              تم {heading} بنجاح
             </Heading.FirstLevel>
           </div>
 
