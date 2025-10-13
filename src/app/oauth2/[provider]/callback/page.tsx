@@ -27,8 +27,6 @@ const OAuthCallbackPage = () => {
       const googleError = searchParams.get('error');
 
       if (googleError) {
-        console.log('OAuth Error:', googleError);
-
         setIsProcessing(false);
         router.push(`/login?error=${encodeURIComponent(googleError)}`);
 
@@ -36,7 +34,6 @@ const OAuthCallbackPage = () => {
       }
 
       if (!code) {
-        console.log('No authorization code received');
         setIsProcessing(false);
         router.push('login?error=no_code');
 
@@ -54,7 +51,6 @@ const OAuthCallbackPage = () => {
       }
 
       if (!oauthProvider) {
-        console.log('Provider not specified');
         setIsProcessing(false);
         router.push('login?error=invalid_provider');
         return;
@@ -68,7 +64,6 @@ const OAuthCallbackPage = () => {
         setIsProcessing(false);
         router.push('/');
       } catch (err) {
-        console.error('OAuth callback failed:', err);
         setIsProcessing(false);
         router.push(`/login?error=${encodeURIComponent(String(err))}`);
       }

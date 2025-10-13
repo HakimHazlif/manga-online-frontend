@@ -13,7 +13,6 @@ const BioSettings = () => {
   const dispatch = useAppDispatch();
   const userData = useAppSelector(user);
 
-  console.log(userData);
   return (
     <div>
       <Formik
