@@ -30,7 +30,6 @@ export type InitialState = {
   status: string;
   isLoggedIn: boolean;
   isOAuth: boolean;
-  isSignupConfirmed: boolean;
   theme: ThemeStatus;
   errors: {
     generalError: string | null;
@@ -68,7 +67,6 @@ export const initialState: InitialState = {
   status: 'idle',
   isLoggedIn: false,
   isOAuth: false,
-  isSignupConfirmed: false,
   theme: getInitialTheme(),
   errors: {
     generalError: null,
@@ -95,7 +93,6 @@ const authSlice = createSlice({
         state.user = initialState.user;
         state.status = initialState.status;
         state.isLoggedIn = initialState.isLoggedIn;
-        state.isSignupConfirmed = initialState.isSignupConfirmed;
         state.theme = initialState.theme;
         state.errors = initialState.errors;
       })
@@ -209,17 +206,8 @@ const authStatus = (state: RootState) => state.user.status;
 const authError = (state: RootState) => state.user.errors;
 const isLoggedIn = (state: RootState) => state.user.isLoggedIn;
 const theme = (state: RootState) => state.user.theme;
-const isSignupConfirmed = (state: RootState) => state.user.isSignupConfirmed;
 const isOAuth = (state: RootState) => state.user.isOAuth;
 
-export {
-  user,
-  authError,
-  authStatus,
-  isLoggedIn,
-  theme,
-  isSignupConfirmed,
-  isOAuth,
-};
+export { user, authError, authStatus, isLoggedIn, theme, isOAuth };
 export const { themeToggleByGuest } = authSlice.actions;
 export default authSlice.reducer;
