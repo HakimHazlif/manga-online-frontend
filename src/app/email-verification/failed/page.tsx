@@ -18,9 +18,11 @@ const FailedPage = () => {
   const dispatch = useAppDispatch();
   const { generalError } = useAppSelector(authError);
   const { email } = useAppSelector(user);
+  const currentEmail = useAppSelector((state) => state.user.currentEmail);
+  const process = searchParams.get('process') as string;
 
   let heading: string;
-  switch (searchParams.get('process')) {
+  switch (process) {
     case 'confirm-signup':
       heading = 'تأكيد حسابك';
       break;
@@ -54,7 +56,16 @@ const FailedPage = () => {
             <SolidButton
               onClick={() => {
                 if (email) {
-                  dispatch(resendToken(email))
+                  dispatch(
+                    resendToken({
+                      email,
+                      newEmail:
+                        process === 'confirm-update-email'
+                          ? currentEmail
+                          : undefined,
+                      process,
+                    }),
+                  )
                     .unwrap()
                     .then(() => {
                       router.push('/check-email');
