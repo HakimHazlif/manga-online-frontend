@@ -40,7 +40,7 @@ export const signup = createAsyncThunk(
 export const resendToken = createAsyncThunk(
   'user/resend-token',
   async (
-    body: { email: string; newEmail: string; process: string },
+    body: { email: string; newEmail?: string; process: string },
     { rejectWithValue },
   ) => {
     try {
