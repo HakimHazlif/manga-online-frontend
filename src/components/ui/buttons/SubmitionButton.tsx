@@ -13,7 +13,7 @@ const SubmitionButton = ({ children }: { children: ReactNode }) => {
       type="submit"
       disabled={isLoading}
     >
-      {isLoading ? <Spinner /> : children}
+      {isLoading ? <Spinner size={20} color="text-white" /> : children}
     </button>
   );
 };

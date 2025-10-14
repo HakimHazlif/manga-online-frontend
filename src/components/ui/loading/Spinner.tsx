@@ -1,12 +1,17 @@
-import { FaSpinner } from 'react-icons/fa';
-import { ImSpinner9 } from 'react-icons/im';
+import { ImSpinner2 } from 'react-icons/im';
 
-const Spinner = ({ size = 80 }: { size?: number }) => {
+const Spinner = ({
+  size = 80,
+  color = 'dark:text-primary-300 text-primary-500',
+}: {
+  size?: number;
+  color?: string;
+}) => {
   return (
     <div className="flex items-center justify-center">
-      <FaSpinner
+      <ImSpinner2
         size={size}
-        className="an-spin dark:text-primary-300 text-primary-500"
+        className={`an-spin ${color}`}
         role="status"
         aria-label="loading"
       />
