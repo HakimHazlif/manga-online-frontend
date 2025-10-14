@@ -4,14 +4,13 @@ import AccountInfo from '@/app/u/[userName]/settings/_components/AccountInfo';
 import Heading from '@/components/ui/headings/Heading';
 import Text from '@/components/ui/text/Text';
 import { useAppSelector } from '@/hooks/globalState.hook';
-import { user } from '@/store/slices/user.slice';
+import { isOAuth, user } from '@/store/slices/user.slice';
 import AccountSettings from '../_components/AccountSettings';
 import OAuthSettingsNotice from '../_components/OAuthSettingsNotice';
 import Surface from '@/components/ui/containers/Surface';
 
 const AccountSetteingsPage = () => {
-  const userData = useAppSelector(user);
-  const isOAuth = !!userData.providerId && !!userData.authProvider;
+  const isOAuthState = useAppSelector(isOAuth);
 
   return (
     <div>
@@ -27,7 +26,7 @@ const AccountSetteingsPage = () => {
 
         {/* <ThemeSettings /> */}
 
-        {isOAuth ? <OAuthSettingsNotice /> : <AccountSettings />}
+        {isOAuthState ? <OAuthSettingsNotice /> : <AccountSettings />}
       </Surface>
     </div>
   );

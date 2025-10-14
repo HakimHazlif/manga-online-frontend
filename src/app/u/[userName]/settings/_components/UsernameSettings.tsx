@@ -5,10 +5,11 @@ import Popup from '@/components/ui/containers/Popup';
 import UpdateUsernameForm from '@/components/ui/forms/UpdateUsernameForm';
 import Text from '@/components/ui/text/Text';
 import { useAppSelector } from '@/hooks/globalState.hook';
-import { user } from '@/store/slices/user.slice';
+import { isOAuth, user } from '@/store/slices/user.slice';
 import { useState } from 'react';
 
 const UsernameSettings = () => {
+  const isOAuthState = useAppSelector(isOAuth);
   const userData = useAppSelector(user);
   const [isOpenForm, setIsOpenForm] = useState<boolean>();
 
@@ -34,16 +35,22 @@ const UsernameSettings = () => {
           disabled
         />
       </div>
-      <Text fontSize="text-sm">
-        سيتطلب تغيير اسم المستخدم تقديم كلمة المرور.{' '}
-        <span
-          className="text-blue-500 cursor-pointer"
-          onClick={() => setIsOpenForm(!isOpenForm)}
-          role="button"
-        >
-          غير اسمك
-        </span>
-      </Text>
+      {isOAuthState ? (
+        <Text fontSize="text-sm">
+          لا يمكنك تغيير اسم المستخدم لحسابات OAuth.
+        </Text>
+      ) : (
+        <Text fontSize="text-sm">
+          سيتطلب تغيير اسم المستخدم تقديم كلمة المرور.{' '}
+          <span
+            className="text-blue-500 cursor-pointer"
+            onClick={() => setIsOpenForm(!isOpenForm)}
+            role="button"
+          >
+            غير اسمك
+          </span>
+        </Text>
+      )}
 
       {isOpenForm && (
         <Backdrop onClose={handleCloseForm}>

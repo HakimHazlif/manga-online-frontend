@@ -1,13 +1,15 @@
 'use client';
 
 import Avatar from '@/components/ui/images/Avatar';
+import Text from '@/components/ui/text/Text';
 import { MAX_AVATAR_SIZE } from '@/constants/fileSizes';
 import { useAppDispatch, useAppSelector } from '@/hooks/globalState.hook';
 import { updateAvatar } from '@/services/user.action';
-import { authError, authStatus } from '@/store/slices/user.slice';
+import { authError, authStatus, isOAuth } from '@/store/slices/user.slice';
 import { ChangeEvent, useState } from 'react';
 
 const AvatarSettings = () => {
+  const isOAuthState = useAppSelector(isOAuth);
   const dispatch = useAppDispatch();
   const status = useAppSelector(authStatus);
   const error = useAppSelector(authError);
@@ -49,38 +51,53 @@ const AvatarSettings = () => {
     <div className="mb-10 w-full flex items-center gap-4">
       <Avatar size={4} />
 
-      <div>
-        {status === 'loading' ? (
-          <p className="text-color-3 font-medium py-2 cursor-pointer text-lg mb-4">
-            جاري رفع الصورة...
-          </p>
-        ) : (
-          <>
-            <label
-              htmlFor="avatar"
-              className="text-blue-500 font-medium py-2 cursor-pointer text-lg mb-4"
-            >
-              غير صورتك
-            </label>
-            <input
-              id="avatar"
-              name="avatar"
-              type="file"
-              accept="image/*"
-              className="hidden"
-              onChange={handleFileChange}
-              disabled={status === 'loading'}
-            />
-          </>
-        )}
-        {avatarError ? (
-          <p className="text-sm text-red-500">{avatarError}</p>
-        ) : (
-          <p className="text-sm text-center text-color-4">
-            ارفع صورة لا تزيد عن <span>{maxSizeByMB}MB</span>
-          </p>
-        )}
-      </div>
+      {isOAuthState ? (
+        <div>
+          <Text
+            className="font-medium mb-1"
+            color="text-color-1 "
+            fontSize="text-base"
+          >
+            لا يمكنك تغيير الصورة لحسابات OAuth.
+          </Text>
+          <Text fontSize="text-sm">
+            يتم إدارة هذه الإعدادات من خلال مزود الخدمة الخاص بك.
+          </Text>
+        </div>
+      ) : (
+        <div>
+          {status === 'loading' ? (
+            <p className="text-color-3 font-medium py-2 cursor-pointer text-lg mb-4">
+              جاري رفع الصورة...
+            </p>
+          ) : (
+            <>
+              <label
+                htmlFor="avatar"
+                className="text-blue-500 font-medium py-2 cursor-pointer text-lg mb-4"
+              >
+                غير صورتك
+              </label>
+              <input
+                id="avatar"
+                name="avatar"
+                type="file"
+                accept="image/*"
+                className="hidden"
+                onChange={handleFileChange}
+                disabled={status === 'loading'}
+              />
+            </>
+          )}
+          {avatarError ? (
+            <p className="text-sm text-red-500">{avatarError}</p>
+          ) : (
+            <p className="text-sm text-center text-color-4">
+              ارفع صورة لا تزيد عن <span>{maxSizeByMB}MB</span>
+            </p>
+          )}
+        </div>
+      )}
     </div>
   );
 };
