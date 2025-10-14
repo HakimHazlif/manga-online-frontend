@@ -47,7 +47,7 @@ const AvatarSettings = () => {
 
   return (
     <div className="mb-10 w-full flex items-center gap-4">
-      <Avatar size="w-[4rem] h-[4rem]" />
+      <Avatar size={4} />
 
       <div>
         {status === 'loading' ? (

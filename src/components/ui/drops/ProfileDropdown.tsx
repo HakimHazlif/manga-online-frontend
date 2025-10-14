@@ -66,7 +66,7 @@ const ProfileDropdown = ({
           jusifyContent="justify-start"
           className="py-5 px-8"
         >
-          <Avatar size="w-[3rem] h-[3rem]" />
+          <Avatar size={3} />
           <div className="text-end">
             <Heading.ThirdLevel
               color="text-color-1"

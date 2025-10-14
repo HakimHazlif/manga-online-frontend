@@ -5,7 +5,7 @@ import { user } from '@/store/slices/user.slice';
 import Image from 'next/image';
 import { useEffect, useState } from 'react';
 
-const Avatar = ({ size = 'w-[2rem] h-[2rem]' }: { size?: string }) => {
+const Avatar = ({ size = 2 }: { size?: number }) => {
   const { avatar, username, providerId } = useAppSelector(user);
   const [avatarUrl, setAvatarUrl] = useState<string | null>(null);
 
@@ -16,19 +16,30 @@ const Avatar = ({ size = 'w-[2rem] h-[2rem]' }: { size?: string }) => {
   }, [avatar, providerId]);
 
   return (
-    <div className={`${size} rounded-full overflow-hidden`}>
+    <div className="rounded-full overflow-hidden">
       {avatarUrl ? (
-        <div className={`${size} relative`}>
+        <div
+          className="relative"
+          style={{
+            width: `${size}rem`,
+            height: `${size}rem`,
+          }}
+        >
           <Image
             src={avatarUrl}
             alt={username}
             fill
-            className={`object-cover object-center ${size}`}
+            className="object-cover object-center"
           />
         </div>
       ) : (
         <div
-          className={`${size} flex justify-center items-center bg-amber-500 duration-150 transition-all text-sm md:text-lg sm:text-base text-color-2 capitalize`}
+          className="flex justify-center items-center bg-amber-500 duration-150 transition-all text-color-2 capitalize font-normal"
+          style={{
+            width: `${size}rem`,
+            height: `${size}rem`,
+            fontSize: `${size / 2}rem`,
+          }}
         >
           {username?.charAt(0)}
         </div>
