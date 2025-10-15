@@ -9,17 +9,17 @@ import Text from '@/components/ui/text/Text';
 import { useAppDispatch, useAppSelector } from '@/hooks/globalState.hook';
 import { resendToken } from '@/services/auth.action';
 import { authError, user } from '@/store/slices/user.slice';
-import { useRouter, useSearchParams } from 'next/navigation';
+import { useParams, useRouter } from 'next/navigation';
 import { IoCloseCircle } from 'react-icons/io5';
 
 const FailedPage = () => {
   const router = useRouter();
-  const searchParams = useSearchParams();
+  const params = useParams();
+  const process = params.process as string;
   const dispatch = useAppDispatch();
   const { generalError } = useAppSelector(authError);
   const { email } = useAppSelector(user);
   const currentEmail = useAppSelector((state) => state.user.currentEmail);
-  const process = searchParams.get('process') as string;
 
   let heading: string;
   switch (process) {

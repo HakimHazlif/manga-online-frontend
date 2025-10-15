@@ -6,15 +6,15 @@ import Page from '@/components/ui/containers/Page';
 import Wrapper from '@/components/ui/containers/Wrapper';
 import Heading from '@/components/ui/headings/Heading';
 import Text from '@/components/ui/text/Text';
-import { useRouter, useSearchParams } from 'next/navigation';
+import { useParams, useRouter } from 'next/navigation';
 import { FaCheckCircle } from 'react-icons/fa';
 
 const SuccessPage = () => {
   const router = useRouter();
-  const searchParams = useSearchParams();
+  const { process } = useParams();
 
   let heading: string;
-  switch (searchParams.get('process')) {
+  switch (process) {
     case 'confirm-signup':
       heading = 'تأكيد حسابك';
       break;

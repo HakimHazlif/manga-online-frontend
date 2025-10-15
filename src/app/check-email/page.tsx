@@ -6,9 +6,27 @@ import ImageContainer from '@/components/ui/images/ImageContainer';
 import Text from '@/components/ui/text/Text';
 import FlexContainer from '@/components/ui/containers/FlexContainer';
 import Page from '@/components/ui/containers/Page';
+import { useSearchParams } from 'next/navigation';
 
 const CheckEmailPage = () => {
   const { currentEmail } = useAppSelector((state) => state.user);
+  const searchParams = useSearchParams();
+  const process = searchParams.get('process');
+  let processInArabic: string;
+
+  switch (process) {
+    case 'password-reset':
+      processInArabic = 'إعادة تعيين كلمة المرور';
+      break;
+    case 'signup':
+      processInArabic = 'تأكيد الحساب';
+      break;
+    case 'email-update':
+      processInArabic = 'تأكيد البريد الالكتروني الجديد';
+      break;
+    default:
+      processInArabic = 'تأكيد الحساب';
+  }
 
   return (
     <Page>
@@ -25,9 +43,9 @@ const CheckEmailPage = () => {
             تحقق من بريدك الإلكتروني
           </h1>
           <Text className="text-center">
-            لقد أرسلنا إليك رسالة في العنوان البريدي{' '}
+            لقد أرسلنا إليك رسالة في العنوان البريدي الخاص بك{' '}
             <span className="text-color-1 font-semibold">{currentEmail}</span>{' '}
-            تحتوي على رابط تأكيد الحساب.
+            تحتوي على رابط {processInArabic}.
             <br />
             يرجى التحقق من بريدك الإلكتروني ومتابعة التعليمات.
           </Text>
