@@ -35,7 +35,7 @@ const SignupForm = () => {
           .unwrap()
           .then(() => {
             resetForm();
-            router.push('/check-email');
+            router.push('/check-email?process=signup');
           });
 
         setSubmitting(false);

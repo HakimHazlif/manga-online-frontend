@@ -57,7 +57,7 @@ const LoginForm = () => {
 
             <div className="flex justify-center">
               <Link
-                href="/reset-password"
+                href="/password-forget"
                 className="text-primary-500 font-medium hover:text-primary-600 text-center -mb-4"
               >
                 نسيت كلمة السر؟

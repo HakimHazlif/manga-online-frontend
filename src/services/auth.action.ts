@@ -9,6 +9,7 @@ import { OAuthProviders } from '@/types/auth.enum';
 import { UpdateUsernameFormData } from '@/schemas/updateUsername.schema';
 import { EmailFormData } from '@/schemas/emailSchema';
 import { PasswordFormData } from '@/schemas/passwordsSchema';
+import { PasswordForgetData } from '@/schemas/emailOrUsernameSchema.';
 
 const URL_API = process.env.API_URL_BASE;
 
@@ -311,6 +312,55 @@ export const updatePassword = createAsyncThunk(
       return rejectWithValue(
         (err as Error)?.message || 'فشل تغيير كلمة المرور',
       );
+    }
+  },
+);
+
+export const passwordForget = createAsyncThunk(
+  'user/password-forget',
+  async (data: PasswordForgetData, { rejectWithValue }) => {
+    try {
+      const res = await fetch(`${URL_API}/auth/password-forget`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data),
+        credentials: 'include',
+      });
+
+      const result = await res.json();
+
+      if (result.status === 'fail' || result.status === 'error')
+        return rejectWithValue(result.message);
+
+      return result.data.email;
+    } catch (err) {
+      return rejectWithValue((err as Error)?.message);
+    }
+  },
+);
+
+export const passwordReset = createAsyncThunk(
+  'user/password-reset',
+  async (
+    { data, token }: { data: { password: string }; token: string },
+    { rejectWithValue },
+  ) => {
+    try {
+      const res = await fetch(`${URL_API}/auth/password-reset/${token}`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data),
+        credentials: 'include',
+      });
+
+      const result = await res.json();
+
+      if (result.status === 'fail' || result.status === 'error')
+        return rejectWithValue(result.message);
+
+      return result.data.email;
+    } catch (err) {
+      return rejectWithValue((err as Error)?.message);
     }
   },
 );

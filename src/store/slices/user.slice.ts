@@ -9,6 +9,8 @@ import {
   linkOAuthAccount,
   login,
   logout,
+  passwordForget,
+  passwordReset,
   resendToken,
   signup,
   unlinkOAuthAccount,
@@ -38,6 +40,8 @@ export type InitialState = {
     usernameError: string | null;
     emailFormError: string | null;
     passwordFormError: string | null;
+    passwordForgetError: string | null;
+    passwordResetError: string | null;
   };
 };
 
@@ -75,6 +79,8 @@ export const initialState: InitialState = {
     usernameError: null,
     emailFormError: null,
     passwordFormError: null,
+    passwordForgetError: null,
+    passwordResetError: null,
   },
 };
 
@@ -104,7 +110,13 @@ const authSlice = createSlice({
 
     builder
       .addMatcher(
-        isAnyOf(signup.fulfilled, updateEmail.fulfilled, resendToken.fulfilled),
+        isAnyOf(
+          signup.fulfilled,
+          updateEmail.fulfilled,
+          resendToken.fulfilled,
+          passwordForget.fulfilled,
+          passwordReset.fulfilled,
+        ),
         (state, action) => {
           state.status = 'succeeded';
           state.currentEmail = action.payload;
@@ -123,6 +135,8 @@ const authSlice = createSlice({
           updateUserData.pending,
           updateEmail.pending,
           updatePassword.pending,
+          passwordForget.pending,
+          passwordReset.pending,
           logout.pending,
           initiateOAuth.pending,
           handleOAuthCallback.pending,
@@ -171,6 +185,8 @@ const authSlice = createSlice({
           updateUserData.rejected,
           updateEmail.rejected,
           updatePassword.rejected,
+          passwordForget.rejected,
+          passwordReset.rejected,
           logout.rejected,
           initiateOAuth.rejected,
           handleOAuthCallback.rejected,
@@ -185,14 +201,25 @@ const authSlice = createSlice({
           switch (action.type) {
             case 'user/login/rejected':
               state.errors.loginError = error;
+              break;
             case 'user/signup/rejected':
               state.errors.signupError = error;
+              break;
             case 'user/update-username/rejected':
               state.errors.usernameError = error;
+              break;
             case 'user/update-email/rejected':
               state.errors.emailFormError = error;
+              break;
             case 'user/update-password/rejected':
               state.errors.passwordFormError = error;
+              break;
+            case 'user/password-forget/rejected':
+              state.errors.passwordForgetError = error;
+              break;
+            case 'user/password-reset/rejected':
+              state.errors.passwordResetError = error;
+              break;
             default:
               state.errors.generalError = error;
           }

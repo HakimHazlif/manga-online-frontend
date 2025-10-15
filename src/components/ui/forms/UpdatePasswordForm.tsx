@@ -11,7 +11,7 @@ import { MdOutlineLockOpen } from 'react-icons/md';
 
 const UpdatePasswordForm = ({ onClose }: { onClose: () => void }) => {
   const dispatch = useAppDispatch();
-  const {passwordFormError} = useAppSelector(authError);
+  const { passwordFormError } = useAppSelector(authError);
 
   return (
     <Formik
@@ -31,33 +31,33 @@ const UpdatePasswordForm = ({ onClose }: { onClose: () => void }) => {
         setSubmitting(false);
       }}
     >
-      {() => (
-        <Form className="text-sm flex flex-col gap-3">
-          <InputField
-            id="currentPassword"
-            label="كلمة المرور الحالية"
-            Icon={MdOutlineLockOpen}
-            type="password"
-            placeholder="كلمة مرورك الحالية..."
-            forPassword={true}
-          />
-          <InputField
-            id="newPassword"
-            label="كلمة المرور الجديدة"
-            Icon={MdOutlineLockOpen}
-            type="password"
-            placeholder="كلمة مرورك الجديدة..."
-            forPassword={true}
-          />
+      <Form className="text-sm flex flex-col gap-3">
+        <InputField
+          id="currentPassword"
+          label="كلمة المرور الحالية"
+          Icon={MdOutlineLockOpen}
+          type="password"
+          placeholder="كلمة مرورك الحالية..."
+          forPassword={true}
+        />
+        <InputField
+          id="newPassword"
+          label="كلمة المرور الجديدة"
+          Icon={MdOutlineLockOpen}
+          type="password"
+          placeholder="كلمة مرورك الجديدة..."
+          forPassword={true}
+        />
 
-          {typeof passwordFormError === 'string' && <AuthError error={passwordFormError} />}
+        {typeof passwordFormError === 'string' && (
+          <AuthError error={passwordFormError} />
+        )}
 
-          <div className="flex gap-3">
-            <SubmitionButton>تغيير كلمة المرور</SubmitionButton>
-            <CansoleButton onClose={onClose} />
-          </div>
-        </Form>
-      )}
+        <div className="flex gap-3">
+          <SubmitionButton>تغيير كلمة المرور</SubmitionButton>
+          <CansoleButton onClose={onClose} />
+        </div>
+      </Form>
     </Formik>
   );
 };
