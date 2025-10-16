@@ -5,7 +5,7 @@ import { UserResponse } from '@/lib/userResponse.class';
 import { createAsyncThunk } from '@reduxjs/toolkit';
 import { bioFormData } from '@/schemas/bioSchema';
 
-const URL_API = process.env.API_URL_BASE;
+const URL_API = `${process.env.API_URL_BASE}/users`;
 
 interface UpdateUserData {
   // username?: string;
@@ -18,7 +18,7 @@ export const getMe = createAsyncThunk(
   'user/get-user',
   async (_, { rejectWithValue }) => {
     try {
-      const res = await fetch(`${URL_API}/users/me`, {
+      const res = await fetch(`${URL_API}/me`, {
         method: 'GET',
         headers: {
           'Content-Type': 'application/json',
@@ -47,7 +47,7 @@ export const updateAvatar = createAsyncThunk(
       const formData = new FormData();
       formData.append('avatar', avatar);
 
-      const res = await fetch(`${URL_API}/users/me/update`, {
+      const res = await fetch(`${URL_API}/me/update`, {
         method: 'PATCH',
         body: formData,
         credentials: 'include',
@@ -74,7 +74,7 @@ export const updateUserData = createAsyncThunk(
       if (Object.values(updatedUser).length < 0)
         return rejectWithValue('لم تمرر أي بيانات لتحديثها بعد');
 
-      const res = await fetch(`${URL_API}/users/me/update`, {
+      const res = await fetch(`${URL_API}/me/update`, {
         method: 'PATCH',
         headers: {
           'Content-Type': 'application/json',

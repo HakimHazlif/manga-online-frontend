@@ -3,13 +3,13 @@
 import { Manga } from '@/types/manga';
 import { fetchData } from '@/lib/fetchData';
 
-const URL_API = process.env.API_URL_BASE;
+const URL_API = `${process.env.API_URL_BASE}/manga`;
 
 const defaultErrorMsg: string = 'فشل في جلب المانغا';
 
 export const getPopularManga = async (): Promise<Manga[]> => {
   return (await fetchData<Manga[]>({
-    url: `${URL_API}/manga?sortBy=views&limit=10`,
+    url: `${URL_API}?sortBy=views&limit=10`,
     options: {
       cache: 'force-cache',
       next: {
@@ -22,14 +22,14 @@ export const getPopularManga = async (): Promise<Manga[]> => {
 
 export const getManga = async (slug: string): Promise<Manga> => {
   return (await fetchData<Manga>({
-    url: `${URL_API}/manga/slug/${slug}`,
+    url: `${URL_API}/slug/${slug}`,
     defaultErrorMsg,
   })) as Manga;
 };
 
 export const getSimilarManga = async (mangaId: number) => {
   return (await fetchData<Manga[]>({
-    url: `${URL_API}/manga/${mangaId}/similar`,
+    url: `${URL_API}/${mangaId}/similar`,
     defaultErrorMsg,
   })) as Manga[];
 };
