@@ -4,16 +4,12 @@ import { ThemeStatus } from '@/types/user.enum';
 import { createSlice, isAnyOf } from '@reduxjs/toolkit';
 import {
   confirmEmail,
-  handleOAuthCallback,
-  initiateOAuth,
-  linkOAuthAccount,
   login,
   logout,
   passwordForget,
   passwordReset,
   resendToken,
   signup,
-  unlinkOAuthAccount,
   updateEmail,
   updatePassword,
   updateUsername,
@@ -25,6 +21,12 @@ import {
 } from '../../services/user.action';
 import { RootState } from '../store';
 import { User } from '@/types/user';
+import {
+  handleOAuthCallback,
+  initiateOAuth,
+  linkOAuthAccount,
+  unlinkOAuthAccount,
+} from '@/services/oauth.action';
 
 export type InitialState = {
   user: User;
