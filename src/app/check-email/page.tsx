@@ -11,21 +11,21 @@ import { useSearchParams } from 'next/navigation';
 const CheckEmailPage = () => {
   const { currentEmail } = useAppSelector((state) => state.user);
   const searchParams = useSearchParams();
-  const process = searchParams.get('process');
-  let processInArabic: string;
+  const procedure = searchParams.get('procedure');
+  let procedureInArabic: string;
 
-  switch (process) {
+  switch (procedure) {
     case 'password-reset':
-      processInArabic = 'إعادة تعيين كلمة المرور';
+      procedureInArabic = 'إعادة تعيين كلمة المرور';
       break;
     case 'signup':
-      processInArabic = 'تأكيد الحساب';
+      procedureInArabic = 'تأكيد الحساب';
       break;
     case 'email-update':
-      processInArabic = 'تأكيد البريد الالكتروني الجديد';
+      procedureInArabic = 'تأكيد البريد الالكتروني الجديد';
       break;
     default:
-      processInArabic = 'تأكيد الحساب';
+      procedureInArabic = 'تأكيد الحساب';
   }
 
   return (
@@ -45,7 +45,7 @@ const CheckEmailPage = () => {
           <Text className="text-center">
             لقد أرسلنا إليك رسالة في العنوان البريدي الخاص بك{' '}
             <span className="text-color-1 font-semibold">{currentEmail}</span>{' '}
-            تحتوي على رابط {processInArabic}.
+            تحتوي على رابط {procedureInArabic}.
             <br />
             يرجى التحقق من بريدك الإلكتروني ومتابعة التعليمات.
           </Text>

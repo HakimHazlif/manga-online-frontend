@@ -30,7 +30,7 @@ const PasswordForgetForm = () => {
           .unwrap()
           .then(() => {
             resetForm();
-            router.push('/check-email?porcess=password-reset');
+            router.push('/check-email?procedure=password-reset');
           });
         setSubmitting(false);
       }}
