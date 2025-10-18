@@ -24,7 +24,7 @@ const ConfirmEmailPage = () => {
       dispatch(confirmEmail({ token, process }));
     } else if (status === 'succeeded') {
       router.push(`/email-verification/${process}/success`);
-    } else if (status === 'rejected')
+    } else if (status === 'failed')
       router.push(`/email-verification/${process}/failed`);
   }, [token, dispatch, status, router, process]);
 
