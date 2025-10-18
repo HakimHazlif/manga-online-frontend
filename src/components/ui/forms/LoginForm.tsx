@@ -8,7 +8,7 @@ import { useAppDispatch, useAppSelector } from '@/hooks/globalState.hook';
 import { login } from '@/services/auth.action';
 import { LoginFormData, loginSchema } from '@/app/login/_schema/login.schema';
 import { authError } from '@/store/slices/user.slice';
-import { Formik, Form } from 'formik';
+import { Formik, Form, FormikProps } from 'formik';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 
@@ -34,7 +34,7 @@ const LoginForm = () => {
         setSubmitting(false);
       }}
     >
-      {() => {
+      {({ values }: FormikProps<LoginFormData>) => {
         return (
           <Form className="text-sm flex flex-col gap-3">
             <InputField
@@ -53,7 +53,9 @@ const LoginForm = () => {
               forPassword={true}
             />
 
-            {typeof loginError === 'string' && <AuthError error={loginError} />}
+            {typeof loginError === 'string' && (
+              <AuthError error={loginError} email={values.email} />
+            )}
 
             <div className="flex justify-center">
               <Link

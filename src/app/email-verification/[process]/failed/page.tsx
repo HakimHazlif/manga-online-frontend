@@ -55,7 +55,11 @@ const FailedPage = () => {
             <Text>أعد إرسال رسالة أخرى لـ{heading}</Text>
             <SolidButton
               onClick={() => {
-                if (email) {
+                if (
+                  email &&
+                  (process === 'confirm-update-email' ||
+                    process === 'confirm-signup')
+                ) {
                   dispatch(
                     resendToken({
                       email,

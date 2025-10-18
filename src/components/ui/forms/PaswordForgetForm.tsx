@@ -2,7 +2,7 @@
 
 import { MdAlternateEmail } from 'react-icons/md';
 import InputField from '../inputs/InputField';
-import { Form, Formik } from 'formik';
+import { Form, Formik, FormikProps } from 'formik';
 import SubmitionButton from '../buttons/SubmitionButton';
 import {
   emailOrUsernameSchema,
@@ -23,7 +23,6 @@ const PasswordForgetForm = () => {
     <Formik
       initialValues={{
         email: '',
-        password: '',
       }}
       validationSchema={emailOrUsernameSchema}
       onSubmit={(user: PasswordForgetData, { setSubmitting, resetForm }) => {
@@ -36,21 +35,23 @@ const PasswordForgetForm = () => {
         setSubmitting(false);
       }}
     >
-      <Form className="text-sm flex flex-col gap-3">
-        <InputField
-          id="email"
-          label="البريد الالكتروني أو اسم المستخدم"
-          Icon={MdAlternateEmail}
-          type="text"
-          placeholder="بريدك الالكتروني أو اسمك..."
-        />
+      {({ values }: FormikProps<PasswordForgetData>) => (
+        <Form className="text-sm flex flex-col gap-3">
+          <InputField
+            id="email"
+            label="البريد الالكتروني أو اسم المستخدم"
+            Icon={MdAlternateEmail}
+            type="text"
+            placeholder="بريدك الالكتروني أو اسمك..."
+          />
 
-        {typeof passwordForgetError === 'string' && (
-          <AuthError error={passwordForgetError} />
-        )}
+          {typeof passwordForgetError === 'string' && (
+            <AuthError error={passwordForgetError} email={values.email} />
+          )}
 
-        <SubmitionButton>إرسال رابط إعادة التعيين</SubmitionButton>
-      </Form>
+          <SubmitionButton>إرسال رابط إعادة التعيين</SubmitionButton>
+        </Form>
+      )}
     </Formik>
   );
 };

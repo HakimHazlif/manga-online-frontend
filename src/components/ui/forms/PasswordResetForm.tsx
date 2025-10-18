@@ -21,8 +21,6 @@ const PasswordResetForm = () => {
   const params = useParams();
   const token = params.resetToken as string;
 
-  console.log('token:', token);
-
   return (
     <Formik
       initialValues={{
