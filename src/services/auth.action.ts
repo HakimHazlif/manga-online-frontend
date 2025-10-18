@@ -39,11 +39,15 @@ export const signup = createAsyncThunk(
 export const resendToken = createAsyncThunk(
   'user/resend-token',
   async (
-    body: { email: string; newEmail?: string; process: string },
+    body: {
+      email: string;
+      newEmail?: string;
+      process: 'confirm-signup' | 'confirm-update-email';
+    },
     { rejectWithValue },
   ) => {
     try {
-      const res = await fetch(`${URL_API}/auth/resend-token`, {
+      const res = await fetch(`${URL_API}/resend-token`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -71,13 +75,15 @@ export const confirmEmail = createAsyncThunk(
     { rejectWithValue },
   ) => {
     try {
-      const res = await fetch(`${URL_API}/auth/${process}/${token}`, {
+      console.log(`${URL_API}/${process}/${token}`);
+      const res = await fetch(`${URL_API}/${process}/${token}`, {
         method: 'PATCH',
         credentials: 'include',
       });
 
       const result = await res.json();
 
+      console.log(result);
       if (result.status === 'fail' || result.status === 'error')
         return rejectWithValue(result.message);
 
@@ -92,7 +98,7 @@ export const login = createAsyncThunk(
   'user/login',
   async (user: LoginFormData, { rejectWithValue }) => {
     try {
-      const res = await fetch(`${URL_API}/auth/login`, {
+      const res = await fetch(`${URL_API}/login`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -117,7 +123,7 @@ export const logout = createAsyncThunk(
   'user/logout',
   async (_, { rejectWithValue }) => {
     try {
-      const res = await fetch(`${URL_API}/auth/logout`, {
+      const res = await fetch(`${URL_API}/logout`, {
         method: 'GET',
         credentials: 'include',
       });
@@ -138,7 +144,7 @@ export const updateUsername = createAsyncThunk(
   'user/update-username',
   async (data: UpdateUsernameFormData, { rejectWithValue }) => {
     try {
-      const res = await fetch(`${URL_API}/auth/update-username`, {
+      const res = await fetch(`${URL_API}/update-username`, {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(data),
@@ -163,7 +169,7 @@ export const updateEmail = createAsyncThunk(
   'user/update-email',
   async (data: EmailFormData, { rejectWithValue }) => {
     try {
-      const res = await fetch(`${URL_API}/auth/update-email`, {
+      const res = await fetch(`${URL_API}/update-email`, {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(data),
@@ -188,7 +194,7 @@ export const updatePassword = createAsyncThunk(
   'user/update-password',
   async (data: PasswordFormData, { rejectWithValue }) => {
     try {
-      const res = await fetch(`${URL_API}/auth/update-password`, {
+      const res = await fetch(`${URL_API}/update-password`, {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(data),
@@ -213,7 +219,7 @@ export const passwordForget = createAsyncThunk(
   'user/password-forget',
   async (data: PasswordForgetData, { rejectWithValue }) => {
     try {
-      const res = await fetch(`${URL_API}/auth/password-forget`, {
+      const res = await fetch(`${URL_API}/password-forget`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(data),
@@ -239,7 +245,7 @@ export const passwordReset = createAsyncThunk(
     { rejectWithValue },
   ) => {
     try {
-      const res = await fetch(`${URL_API}/auth/password-reset/${token}`, {
+      const res = await fetch(`${URL_API}/password-reset/${token}`, {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(data),
