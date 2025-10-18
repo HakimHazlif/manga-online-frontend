@@ -75,7 +75,6 @@ export const confirmEmail = createAsyncThunk(
     { rejectWithValue },
   ) => {
     try {
-      console.log(`${URL_API}/${process}/${token}`);
       const res = await fetch(`${URL_API}/${process}/${token}`, {
         method: 'PATCH',
         credentials: 'include',
@@ -83,7 +82,6 @@ export const confirmEmail = createAsyncThunk(
 
       const result = await res.json();
 
-      console.log(result);
       if (result.status === 'fail' || result.status === 'error')
         return rejectWithValue(result.message);
 
