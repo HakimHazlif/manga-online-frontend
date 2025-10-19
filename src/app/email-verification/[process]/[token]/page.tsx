@@ -27,10 +27,11 @@ const ConfirmEmailPage = () => {
       dispatch(confirmEmail({ token, process }));
     } else if (status === 'succeeded') {
       router.push(`/email-verification/${process}/success`);
-    } else if (status === 'failed')
+    } else if (status === 'failed') {
       router.push(
-        `/email-verification/${process}/failed?email=${email}${currentEmail && process === 'confirm-update-email' && `&currentEmail=${currentEmail}`}`,
+        `/email-verification/${process}/failed?email=${email}${currentEmail && process === 'confirm-update-email' ? `&currentEmail=${currentEmail}` : ''}`,
       );
+    }
   }, [token, dispatch, status, router, process, currentEmail, email]);
 
   return (
