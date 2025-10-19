@@ -33,7 +33,7 @@ const PasswordResetForm = () => {
           .unwrap()
           .then(() => {
             resetForm();
-            router.push('/login');
+            router.push('/password-reset/succeeded');
           });
         setSubmitting(false);
       }}
