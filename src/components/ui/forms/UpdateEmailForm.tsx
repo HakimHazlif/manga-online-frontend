@@ -29,7 +29,7 @@ const UpdateEmailForm = ({ onClose }: { onClose: () => void }) => {
           .unwrap()
           .then(() => {
             resetForm();
-            router.push('/check-email?procedure=email-update');
+            router.push('/check-email?process=confirm-update-email');
           });
 
         setSubmitting(false);

@@ -8,8 +8,8 @@ import Heading from '@/components/ui/headings/Heading';
 import Text from '@/components/ui/text/Text';
 import { useAppDispatch, useAppSelector } from '@/hooks/globalState.hook';
 import { resendToken } from '@/services/auth.action';
-import { authError, user } from '@/store/slices/user.slice';
-import { useParams, useRouter } from 'next/navigation';
+import { authError } from '@/store/slices/user.slice';
+import { useParams, useRouter, useSearchParams } from 'next/navigation';
 import { IoCloseCircle } from 'react-icons/io5';
 
 const FailedPage = () => {
@@ -18,8 +18,10 @@ const FailedPage = () => {
   const process = params.process as string;
   const dispatch = useAppDispatch();
   const { generalError } = useAppSelector(authError);
-  const { email } = useAppSelector(user);
-  const currentEmail = useAppSelector((state) => state.user.currentEmail);
+  const searchParams = useSearchParams();
+
+  const email = searchParams.get('email');
+  const currentEmail = searchParams.get('currentEmail');
 
   let heading: string;
   switch (process) {
@@ -62,17 +64,20 @@ const FailedPage = () => {
                 ) {
                   dispatch(
                     resendToken({
-                      email,
-                      newEmail:
-                        process === 'confirm-update-email'
+                      email:
+                        process === 'confirm-update-email' && currentEmail
                           ? currentEmail
+                          : email,
+                      newEmail:
+                        process === 'confirm-update-email' && currentEmail
+                          ? email
                           : undefined,
                       process,
                     }),
                   )
                     .unwrap()
                     .then(() => {
-                      router.push('/check-email');
+                      router.push(`/check-email?process=${process}`);
                     });
                 } else router.push('/signup');
               }}
