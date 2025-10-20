@@ -31,7 +31,7 @@ const MangaChapters = ({ mangaId }: { mangaId: number }) => {
     );
 
   return (
-    <div className="bg-sureface-2 rounded-xl p-6 border">
+    <div className="bg-sureface-2 rounded-xl p-6 border border-color-6/50">
       <div className="flex justify-between items-center mb-6 text-color-1">
         <h3 className="text-xl font-bold mb-4">الفصول</h3>
 

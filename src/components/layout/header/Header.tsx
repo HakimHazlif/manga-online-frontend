@@ -5,7 +5,7 @@ import SearchHeader from './SearchHeader';
 
 const Header = () => {
   return (
-    <header className="padding-x py-3 h-full w-full text-base font-bold flex justify-between items-center gap-5 header-gradient mb-16">
+    <header className="padding-x py-3 h-full w-full text-base font-bold flex justify-between items-center gap-5 header-gradient">
       <div className="ml-10">
         <Logo />
       </div>
