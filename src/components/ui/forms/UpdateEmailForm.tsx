@@ -11,6 +11,7 @@ import AuthError from '../errors/AuthError';
 import { CansoleButton } from '../buttons/CansoleButton';
 import { updateEmail } from '@/services/auth.action';
 import { useRouter } from 'next/navigation';
+import { MdOutlineLockOpen } from 'react-icons/md';
 
 const UpdateEmailForm = ({ onClose }: { onClose: () => void }) => {
   const router = useRouter();
@@ -22,6 +23,7 @@ const UpdateEmailForm = ({ onClose }: { onClose: () => void }) => {
     <Formik
       initialValues={{
         email: '',
+        password: '',
       }}
       validationSchema={emailSchema}
       onSubmit={(user: EmailFormData, { setSubmitting, resetForm }) => {
@@ -39,10 +41,18 @@ const UpdateEmailForm = ({ onClose }: { onClose: () => void }) => {
         <Form className="text-sm flex flex-col gap-3">
           <InputField
             id="email"
-            label="البريد الالكتروني"
+            label="البريد الالكتروني الجديد"
             Icon={FaRegUser}
             type="email"
             placeholder={userData.email}
+          />
+          <InputField
+            id="password"
+            label="كلمة المرور"
+            Icon={MdOutlineLockOpen}
+            type="password"
+            placeholder="كلمة مرورك..."
+            forPassword={true}
           />
 
           {typeof emailFormError === 'string' && (
