@@ -1,7 +1,7 @@
 'use client';
 
 import { useAppDispatch, useAppSelector } from '@/hooks/globalState.hook';
-import { initiateOAuth } from '@/services/auth.action';
+import { initiateOAuth } from '@/services/oauth.action';
 import { authStatus } from '@/store/slices/user.slice';
 import { OAuthProviders } from '@/types/auth.enum';
 

@@ -4,7 +4,7 @@ import FlexContainer from '@/components/ui/containers/FlexContainer';
 import Page from '@/components/ui/containers/Page';
 import Spinner from '@/components/ui/loading/Spinner';
 import { useAppDispatch, useAppSelector } from '@/hooks/globalState.hook';
-import { handleOAuthCallback } from '@/services/auth.action';
+import { handleOAuthCallback } from '@/services/oauth.action';
 import { authError, isLoggedIn } from '@/store/slices/user.slice';
 import { useParams, useRouter, useSearchParams } from 'next/navigation';
 import { useEffect, useState } from 'react';
