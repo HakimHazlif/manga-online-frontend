@@ -16,6 +16,7 @@ import Page from '@/components/ui/containers/Page';
 import Heading from '@/components/ui/headings/Heading';
 import ExpandableText from '@/components/ui/text/ExpandableText';
 import MangaCategories from '@/components/features/manga/MangaCategories';
+import MangaStats from '@/components/features/manga/MangaStats';
 
 export const dynamic = 'force-dynamic';
 
@@ -66,15 +67,11 @@ const MangaPage = async ({
 
   return (
     <Page>
+      {/* <div className="overflow-hidden absolute inset-0 max-h-[300px]"> */}
       <HeaderCover backdrop={slug} alt={`${name} cover`} height="h-[600px]" />
+      {/* </div> */}
 
-      <FlexContainer
-        role="section"
-        className="mt-16"
-        alignItems="items-start"
-        jusifyContent=""
-        gap="gap-5"
-      >
+      <div className="grid grid-cols-[236px_1fr] gap-5">
         <div className="relative w-[236px] h-[320px] rounded-md overflow-hidden">
           <Image
             src={getPictureUrlFormat(slug, 'manga')}
@@ -91,85 +88,80 @@ const MangaPage = async ({
           </div>
         </div>
 
-        <div className="flex-1 text-text-color-1">
-          <Heading.FirstLevel>{name}</Heading.FirstLevel>
-
-          <Text color="text-color-3" className="mb-4">
-            {otherNames}
-          </Text>
-
-          <MangaCategories categories={categories} />
-
-          <FlexContainer
-            className="mb-4"
-            flexWrap="flex-wrap"
-            gap="gap-2"
-            jusifyContent=""
-          >
-            {author && (
-              <Heading.SecondLevel fontSize="text-xl" color="text-color-2">
-                المؤلف: {author}
-              </Heading.SecondLevel>
-            )}
-            {author && artist && <span>&mdash;</span>}
-            {author !== artist && artist && (
-              <Heading.SecondLevel fontSize="text-xl" color="text-color-2">
-                الرسام: {artist}
-              </Heading.SecondLevel>
-            )}
-          </FlexContainer>
-
-          <div className="flex items-center gap-6 mb-6 text-sm">
-            <FlexContainer jusifyContent="" className="text-shadow-lg">
-              <FaStar className="w-4 h-4 text-yellow-400 fill-current" />
-              <span className="font-semibold text-shadow-xl ">9.2</span>
-              <span className="text-shadow-xl">(12.5k)</span>
-            </FlexContainer>
-            <FlexContainer jusifyContent="" className="text-shadow-lg">
-              <FaHeart className="w-4 h-4 text-red-600 fill-current" />
-              <span>{(views / 1000).toFixed(1)}k</span>
-            </FlexContainer>
-            <FlexContainer jusifyContent="" className="text-shadow-lg">
-              <BsBookmarkCheckFill className="w-4 h-4 text-amber-600" />
-              <span>{(views / 1000).toFixed(1)}k</span>
-            </FlexContainer>
-            <FlexContainer jusifyContent="" className="text-shadow-lg">
-              <FaRegEye className="w-4 h-4 text-cyan-700 fill-current" />
-              <span>{(views / 1000).toFixed(1)}k</span>
-            </FlexContainer>
-            <FlexContainer jusifyContent="" className="text-shadow-lg">
-              <HiCalendarDateRange className="w-4 h-4 text-gray-700 dark:text-gray-300" />
-              <span>{releaseDate}</span>
+        <FlexContainer
+          role="section"
+          className=""
+          direction="flex-col"
+          alignItems="items-start"
+          jusifyContent=""
+          gap=""
+        >
+          <div>
+            <Heading.FirstLevel>{name}</Heading.FirstLevel>
+            <Text color="text-color-3" className="mb-4">
+              {otherNames}
+            </Text>
+            <FlexContainer flexWrap="flex-wrap" gap="gap-2" jusifyContent="">
+              {author && (
+                <Heading.SecondLevel fontSize="text-base" color="text-color-2">
+                  المؤلف: {author}
+                </Heading.SecondLevel>
+              )}
+              {author && artist && <span>&mdash;</span>}
+              {author !== artist && artist && (
+                <Heading.SecondLevel fontSize="text-base" color="text-color-2">
+                  الرسام: {artist}
+                </Heading.SecondLevel>
+              )}
             </FlexContainer>
           </div>
 
-          {summary && (
-            <div className="mb-6">
-              <ExpandableText content={summary} />
-            </div>
-          )}
+          <div className="py-5 relative">
+            <div className="absolute w-[500vw] top-0 -left-2 sm:-left-4 md:-left-6 lg:-left-10 xl:-left-20 h-screen bg-background -z-10 overflow-hidden"></div>
 
-          <FlexContainer jusifyContent="">
-            <SolidButton paddings="px-5 py-2" className="text-lg md:text-xl">
-              <CiPlay1 className="w-7 h-7 md:w-8 md:h-8" />
-              <span>ابدأ القراءة</span>
-            </SolidButton>
+            <MangaStats
+              rating={{
+                score: 9.2,
+                count: 54625,
+              }}
+              views={views || 0}
+              bookmarks={21564}
+              likes={56467}
+            />
 
-            <OutlineButton paddings="px-5 py-2" className="text-lg md:text-xl">
-              <CiBookmarkPlus className="w-7 h-7 md:w-8 md:h-8" />
-              <span>أضف لمكتبتي</span>
-            </OutlineButton>
+            <MangaCategories categories={categories} />
 
-            <OutlineButton
-              paddings="px-5 py-1.5"
-              className="text-lg md:text-xl "
-            >
-              <CiHeart className="w-8 h-8 md:w-9 md:h-9" />
-              <span>أعجبني</span>
-            </OutlineButton>
-          </FlexContainer>
-        </div>
-      </FlexContainer>
+            {summary && (
+              <div className="mb-6">
+                <ExpandableText content={summary} />
+              </div>
+            )}
+
+            <FlexContainer jusifyContent="">
+              <SolidButton paddings="px-5 py-2" className="text-lg md:text-xl">
+                <CiPlay1 className="w-7 h-7 md:w-8 md:h-8" />
+                <span>ابدأ القراءة</span>
+              </SolidButton>
+
+              <OutlineButton
+                paddings="px-5 py-2"
+                className="text-lg md:text-xl"
+              >
+                <CiBookmarkPlus className="w-7 h-7 md:w-8 md:h-8" />
+                <span>أضف لمكتبتي</span>
+              </OutlineButton>
+
+              <OutlineButton
+                paddings="px-5 py-1.5"
+                className="text-lg md:text-xl "
+              >
+                <CiHeart className="w-8 h-8 md:w-9 md:h-9" />
+                <span>أعجبني</span>
+              </OutlineButton>
+            </FlexContainer>
+          </div>
+        </FlexContainer>
+      </div>
 
       <MangaContentSection manga={manga} />
     </Page>

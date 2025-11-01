@@ -2,7 +2,6 @@ import { Category } from '@/types/category';
 import Link from 'next/link';
 
 const MangaCategories = ({ categories }: { categories: Category[] }) => {
-  console.log(categories);
   return (
     <ul className="flex gap-2 flex-wrap mb-5">
       {categories?.map((category) => (
