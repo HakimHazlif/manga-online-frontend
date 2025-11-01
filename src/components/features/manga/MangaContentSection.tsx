@@ -10,9 +10,8 @@ import SimilarManga from './SimilarManga';
 export type MangaTab = { id: string; label: string };
 
 export const tabs: MangaTab[] = [
-  { id: 'overview', label: 'نظرة عامة' },
   { id: 'chapters', label: 'الفصول' },
-  { id: 'reviews', label: 'المراجعات' },
+  { id: 'comments', label: 'التعليقات' },
   { id: 'similar', label: 'مماثلة' },
 ];
 
@@ -21,9 +20,6 @@ const MangaContentSection = ({ manga }: { manga: Manga }) => {
 
   let CurrentComponent: ReactNode;
   switch (activeTab) {
-    case 'overview':
-      CurrentComponent = <MangaDetails summary={manga.summary} />;
-      break;
     case 'chapters':
       CurrentComponent = <MangaChapters mangaId={manga.id} />;
       break;

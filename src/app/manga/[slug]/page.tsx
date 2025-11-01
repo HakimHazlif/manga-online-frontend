@@ -14,6 +14,7 @@ import Text from '@/components/ui/text/Text';
 import FlexContainer from '@/components/ui/containers/FlexContainer';
 import Page from '@/components/ui/containers/Page';
 import Heading from '@/components/ui/headings/Heading';
+import ExpandableText from '@/components/ui/text/ExpandableText';
 
 export const dynamic = 'force-dynamic';
 
@@ -32,8 +33,17 @@ const MangaPage = async ({
 }) => {
   const slugParam = (await params).slug;
   const manga: Manga = await getManga(slugParam);
-  const { slug, name, author, artist, status, releaseDate, views, otherNames } =
-    manga;
+  const {
+    slug,
+    name,
+    author,
+    artist,
+    status,
+    releaseDate,
+    views,
+    otherNames,
+    summary,
+  } = manga;
 
   let statusColor: string;
 
@@ -58,8 +68,8 @@ const MangaPage = async ({
 
       <FlexContainer
         role="section"
-        className="mt-32"
-        alignItems="items-end"
+        className="mt-16"
+        alignItems="items-start"
         jusifyContent=""
         gap="gap-5"
       >
@@ -70,7 +80,7 @@ const MangaPage = async ({
             fill
             className="object-cover rounded-md"
           />
-          <div className="absolute top-3 right-3">
+          <div className="absolute top-2 right-2">
             <span
               className={`${statusColor} px-1.5 py-0.5 text-white rounded-md text-xs`}
             >
@@ -80,19 +90,32 @@ const MangaPage = async ({
         </div>
 
         <div className="flex-1 text-text-color-1">
-          <Heading.SecondLevel>{name}</Heading.SecondLevel>
+          <Heading.FirstLevel>{name}</Heading.FirstLevel>
 
-          <div className="flex flex-wrap gap-2 mb-4">
+          <Text color="text-color-3" className="mb-4">
+            {otherNames}
+          </Text>
+
+          {/* <MangaCategories categories={categories} /> */}
+
+          <FlexContainer
+            className="mb-4"
+            flexWrap="flex-wrap"
+            gap="gap-2"
+            jusifyContent=""
+          >
             {author && (
-              <Heading.ThirdLevel>المؤلف: {author}</Heading.ThirdLevel>
+              <Heading.SecondLevel fontSize="text-xl" color="text-color-2">
+                المؤلف: {author}
+              </Heading.SecondLevel>
             )}
             {author && artist && <span>&mdash;</span>}
             {author !== artist && artist && (
-              <Heading.ThirdLevel>الرسام: {artist}</Heading.ThirdLevel>
+              <Heading.SecondLevel fontSize="text-xl" color="text-color-2">
+                الرسام: {artist}
+              </Heading.SecondLevel>
             )}
-          </div>
-
-          <Text className="mb-4">{otherNames}</Text>
+          </FlexContainer>
 
           <div className="flex items-center gap-6 mb-6 text-sm">
             <FlexContainer jusifyContent="" className="text-shadow-lg">
@@ -118,20 +141,29 @@ const MangaPage = async ({
             </FlexContainer>
           </div>
 
+          {summary && (
+            <div className="mb-6">
+              <ExpandableText content={summary} />
+            </div>
+          )}
+
           <FlexContainer jusifyContent="">
-            <SolidButton>
-              <CiPlay1 className="w-5 h-5" />
+            <SolidButton paddings="px-5 py-2" className="text-lg md:text-xl">
+              <CiPlay1 className="w-7 h-7 md:w-8 md:h-8" />
               <span>ابدأ القراءة</span>
             </SolidButton>
 
-            <OutlineButton>
-              <CiBookmarkPlus className="w-5 h-5" />
-              <span>مكتبتي</span>
+            <OutlineButton paddings="px-5 py-2" className="text-lg md:text-xl">
+              <CiBookmarkPlus className="w-7 h-7 md:w-8 md:h-8" />
+              <span>أضف لمكتبتي</span>
             </OutlineButton>
 
-            <OutlineButton>
-              <CiHeart className={`w-5 h-5`} />
-              <span>إعجاب</span>
+            <OutlineButton
+              paddings="px-5 py-1.5"
+              className="text-lg md:text-xl "
+            >
+              <CiHeart className="w-8 h-8 md:w-9 md:h-9" />
+              <span>أعجبني</span>
             </OutlineButton>
           </FlexContainer>
         </div>

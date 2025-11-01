@@ -7,7 +7,7 @@ const FlexContainer = ({
   gap = 'gap-2',
   alignItems = 'items-center',
   jusifyContent = 'justify-center',
-  flexWrap = 'flex-nowarp',
+  flexWrap = 'flex-nowrap',
   className = '',
 }: {
   children: ReactNode;
