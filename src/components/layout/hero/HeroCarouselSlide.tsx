@@ -3,6 +3,7 @@ import { getPictureUrlFormat } from '@/lib/helper';
 import Image from 'next/image';
 import Link from 'next/link';
 import Heading from '@/components/ui/headings/Heading';
+import MangaCategories from '@/components/features/manga/MangaCategories';
 
 const HeroCarouselSlide = ({ currentItem }: { currentItem: Manga }) => {
   return (
@@ -27,16 +28,7 @@ const HeroCarouselSlide = ({ currentItem }: { currentItem: Manga }) => {
         <Heading.ThirdLevel className="mb-2" color="text-color-2">
           {currentItem.otherNames}
         </Heading.ThirdLevel>
-        <ul className="flex gap-2 flex-wrap mb-5">
-          {currentItem.categories?.map((category) => (
-            <li
-              key={category.id}
-              className="text-white py-1 px-1.5 bg-primary-400 rounded-md text-xs hover:bg-primary-500 transform hover:scale-110 transition-all duration-300 cursor-pointer"
-            >
-              <Link href={`/category/${category.id}`}>{category.name}</Link>
-            </li>
-          ))}
-        </ul>
+        <MangaCategories categories={currentItem.categories} />
 
         <p className="text-xs md:text-sm font-medium mb-8 text-shadow-xl text-color-1">
           {currentItem.summary}

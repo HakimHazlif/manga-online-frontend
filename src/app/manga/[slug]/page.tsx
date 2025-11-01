@@ -15,6 +15,7 @@ import FlexContainer from '@/components/ui/containers/FlexContainer';
 import Page from '@/components/ui/containers/Page';
 import Heading from '@/components/ui/headings/Heading';
 import ExpandableText from '@/components/ui/text/ExpandableText';
+import MangaCategories from '@/components/features/manga/MangaCategories';
 
 export const dynamic = 'force-dynamic';
 
@@ -43,6 +44,7 @@ const MangaPage = async ({
     views,
     otherNames,
     summary,
+    categories,
   } = manga;
 
   let statusColor: string;
@@ -96,7 +98,7 @@ const MangaPage = async ({
             {otherNames}
           </Text>
 
-          {/* <MangaCategories categories={categories} /> */}
+          <MangaCategories categories={categories} />
 
           <FlexContainer
             className="mb-4"
