@@ -17,22 +17,25 @@ const MangaStats = ({
   likes: number;
 }) => {
   return (
-    <FlexContainer className="mb-6 text-sm" gap="gap-6">
+    <FlexContainer className="mb-6 text-base" gap="gap-6" jusifyContent="">
       <FlexContainer jusifyContent="" className="text-shadow-lg">
-        <FaStar className="w-4 h-4 text-yellow-400 fill-current" />
+        <FaStar className="w-5 h-5 text-yellow-400 fill-current" />
         <span className="font-semibold text-shadow-xl ">{rating.score}</span>
-        <span className="text-shadow-xl">(rating.count)</span>
+        <span className="text-shadow-xl">({rating.count})</span>
       </FlexContainer>
+
       <FlexContainer jusifyContent="" className="text-shadow-lg">
-        <FaHeart className="w-4 h-4 text-red-600 fill-current" />
+        <FaHeart className="w-5 h-5 text-red-600 fill-current" />
         <span>{(views / 1000).toFixed(1)}k</span>
       </FlexContainer>
+
       <FlexContainer jusifyContent="" className="text-shadow-lg">
-        <BsBookmarkCheckFill className="w-4 h-4 text-amber-600" />
+        <BsBookmarkCheckFill className="w-4.5 h-4.5 text-amber-500" />
         <span>{(bookmarks / 1000).toFixed(1)}k</span>
       </FlexContainer>
+
       <FlexContainer jusifyContent="" className="text-shadow-lg">
-        <FaRegEye className="w-4 h-4 text-cyan-700 fill-current" />
+        <FaRegEye className="w-5 h-5 text-cyan-400 fill-current" />
         <span>{(likes / 1000).toFixed(1)}k</span>
       </FlexContainer>
     </FlexContainer>

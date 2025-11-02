@@ -105,8 +105,12 @@ body {
   direction: ltr;
 }
 
+/* padding-x and positive-left have the same responsive dimensions */
 .padding-x {
   @apply px-2 sm:px-4 md:px-6 lg:px-10 xl:px-20;
+}
+.positive-left {
+  @apply -left-2 sm:-left-4 md:-left-6 lg:-left-10 xl:-left-20;
 }
 
 .an-spin {
