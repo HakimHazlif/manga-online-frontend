@@ -1,37 +1,22 @@
-'use client';
-
-import { ReactNode, useState } from 'react';
+import { ReactNode } from 'react';
 import Tabs from '../../ui/Tabs';
-import { Manga } from '@/types/manga';
-import MangaChapters from './MangaChapters';
-import SimilarManga from './SimilarManga';
 
-export type MangaTab = { id: string; label: string };
-
-export const tabs: MangaTab[] = [
-  { id: 'chapters', label: 'الفصول' },
-  { id: 'comments', label: 'التعليقات' },
-  { id: 'similar', label: 'مماثلة' },
-];
-
-const MangaContentSection = ({ manga }: { manga: Manga }) => {
-  const [activeTab, setActiveTab] = useState<string>(tabs[0].id);
-
-  let CurrentComponent: ReactNode;
-  switch (activeTab) {
-    case 'chapters':
-      CurrentComponent = <MangaChapters mangaId={manga.id} />;
-      break;
-    case 'similar':
-      CurrentComponent = <SimilarManga mangaId={manga.id} />;
-      break;
-  }
+const MangaContentSection = ({ children }: { children: ReactNode }) => {
+  // let CurrentComponent: ReactNode;
+  // switch (activeTab) {
+  //   case 'chapters':
+  //     CurrentComponent = <MangaChapters mangaId={manga.id} />;
+  //     break;
+  //   case 'similar':
+  //     CurrentComponent = <SimilarManga mangaId={manga.id} />;
+  //     break;
+  // }
 
   return (
     <section className="max-w-7xl mx-auto px-4 pb-8 pt-14">
-      <Tabs tabs={tabs} activeTab={activeTab} setActiveTab={setActiveTab} />
+      <Tabs />
 
-      {CurrentComponent}
+      {children}
     </section>
   );
 };

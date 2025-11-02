@@ -1,29 +1,25 @@
-import HeaderCover from '@/components/layout/hero/HeaderCover';
-import MangaContentSection from '@/components/features/manga/MangaContentSection';
-import { getManga, getPopularManga } from '@/services/manga.action';
-import { Manga } from '@/types/manga';
-import Page from '@/components/ui/containers/Page';
-import ExpandableText from '@/components/ui/text/ExpandableText';
+import MangaButtons from '@/components/features/manga/MangaButtons';
 import MangaCategories from '@/components/features/manga/MangaCategories';
-import MangaStats from '@/components/features/manga/MangaStats';
-import MangaButtons from '@/components/features/manga/Mangabuttons';
+import MangaContentSection from '@/components/features/manga/MangaContentSection';
 import MangaPageHeader from '@/components/features/manga/MangaPageHeader';
 import MangaPoster from '@/components/features/manga/MangaPoster';
+import MangaStats from '@/components/features/manga/MangaStats';
+import HeaderCover from '@/components/layout/hero/HeaderCover';
+import Page from '@/components/ui/containers/Page';
+import ExpandableText from '@/components/ui/text/ExpandableText';
+import { getManga } from '@/services/manga.action';
+import { Manga } from '@/types/manga';
+import { ReactNode } from 'react';
 
-export const dynamic = 'force-dynamic';
-
-export async function generateStaticParams() {
-  const manga = await getPopularManga();
-
-  return manga.map((m) => ({ slug: m.slug }));
-}
-
-const MangaPage = async ({
+const MangaLayout = async ({
   params,
+  children,
 }: {
   params: Promise<{
     slug: string;
+    id: number;
   }>;
+  children: ReactNode;
 }) => {
   const slugParam = (await params).slug;
   const manga: Manga = await getManga(slugParam);
@@ -69,9 +65,9 @@ const MangaPage = async ({
         </div>
       </div>
 
-      <MangaContentSection manga={manga} />
+      <MangaContentSection>{children}</MangaContentSection>
     </Page>
   );
 };
 
-export default MangaPage;
+export default MangaLayout;

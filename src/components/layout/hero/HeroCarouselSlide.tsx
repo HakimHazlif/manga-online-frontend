@@ -6,10 +6,12 @@ import Heading from '@/components/ui/headings/Heading';
 import MangaCategories from '@/components/features/manga/MangaCategories';
 
 const HeroCarouselSlide = ({ currentItem }: { currentItem: Manga }) => {
+  const mangaLink = `manga/${currentItem.slug}/${currentItem.id}/chapters`;
+
   return (
     <div className="flex gap-5 justify-between w-full transform transition-all duration-700 ease-out">
       <Link
-        href={`manga/${currentItem.slug}`}
+        href={mangaLink}
         className="relative w-[236px] h-[320px] rounded-md overflow-hidden"
       >
         <Image
@@ -21,7 +23,7 @@ const HeroCarouselSlide = ({ currentItem }: { currentItem: Manga }) => {
       </Link>
       <div className="flex-1">
         <Heading.SecondLevel className="mb-2">
-          <Link href={`manga/${currentItem.slug}`} data-testid="heading-title">
+          <Link href={mangaLink} data-testid="heading-title">
             {currentItem.name}
           </Link>
         </Heading.SecondLevel>

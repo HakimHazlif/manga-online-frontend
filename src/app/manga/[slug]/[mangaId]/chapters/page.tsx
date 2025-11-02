@@ -1,16 +1,17 @@
 'use client';
 
+import Spinner from '@/components/ui/loading/Spinner';
+import Pagination from '@/components/ui/Pagination';
 import { useMangaChapters } from '@/hooks/chapter/useChapter.hook';
-import Spinner from '../../ui/loading/Spinner';
-import { Chapter } from '@/types/chapter';
 import { getDateAgoFormat, isNewItemExpired } from '@/lib/helper';
-import Pagination from '../../ui/Pagination';
-import { useRouter, useSearchParams } from 'next/navigation';
+import { Chapter } from '@/types/chapter';
+import { useParams, useRouter, useSearchParams } from 'next/navigation';
 import { FaSortAmountDown, FaSortAmountUp } from 'react-icons/fa';
 
-const MangaChapters = ({ mangaId }: { mangaId: number }) => {
+const ChaptersPage = () => {
+  const { mangaId } = useParams();
   const router = useRouter();
-  const { chapters, pagination, isLoading } = useMangaChapters(mangaId);
+  const { chapters, pagination, isLoading } = useMangaChapters(Number(mangaId));
 
   const searchParams = useSearchParams();
 
@@ -31,7 +32,7 @@ const MangaChapters = ({ mangaId }: { mangaId: number }) => {
     );
 
   return (
-    <div className="bg-sureface-2 rounded-xl p-6 border border-color-6/50">
+    <article className="bg-sureface-2 rounded-xl p-6 border border-color-6/50">
       <div className="flex justify-between items-center mb-6 text-color-1">
         <h3 className="text-xl font-bold mb-4">الفصول</h3>
 
@@ -81,8 +82,8 @@ const MangaChapters = ({ mangaId }: { mangaId: number }) => {
       </div>
 
       <Pagination totalPages={totalPages} />
-    </div>
+    </article>
   );
 };
 
-export default MangaChapters;
+export default ChaptersPage;
