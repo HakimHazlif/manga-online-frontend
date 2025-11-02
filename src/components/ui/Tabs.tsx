@@ -16,13 +16,13 @@ const Tabs = () => {
   const activeTab = pathArr[pathArr.length - 1];
 
   return (
-    <nav
-      className="grid mb-8 "
-      style={{
-        gridTemplateColumns: `repeat(${tabs.length}, minmax(0, 1fr))`,
-      }}
-    >
-      <ul>
+    <nav className="mb-8">
+      <ul
+        className="grid"
+        style={{
+          gridTemplateColumns: `repeat(${tabs.length}, minmax(0, 1fr))`,
+        }}
+      >
         {tabs.map((tab) => (
           <li
             key={tab.id}
