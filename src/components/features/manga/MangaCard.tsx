@@ -2,6 +2,10 @@ import { Manga } from '@/types/manga';
 import { getPictureUrlFormat } from '@/lib/helper';
 import Image from 'next/image';
 import Heading from '@/components/ui/headings/Heading';
+import FlexContainer from '@/components/ui/containers/FlexContainer';
+import MangaRatingUnit from './MangaRatingUnit';
+import MangaBookmarksUnit from './MangaBookmarksUnit';
+import MangaLikesUnit from './MangaLikesUnit';
 
 const MangaCard = ({ manga }: { manga: Manga }) => {
   const { name, releaseDate, slug } = manga;
@@ -30,6 +34,11 @@ const MangaCard = ({ manga }: { manga: Manga }) => {
         </Heading.ThirdLevel>
         <p className="mt-1">{releaseDate}</p>
       </div>
+      <FlexContainer>
+        <MangaRatingUnit rating={{ score: 9.1 }} onlyScore />
+        <MangaBookmarksUnit bookmarks={6423354} />
+        <MangaLikesUnit likes={466546} />
+      </FlexContainer>
     </div>
   );
 };

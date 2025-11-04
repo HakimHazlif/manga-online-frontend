@@ -5,16 +5,18 @@ import { FaStar } from 'react-icons/fa';
 
 const MangaRatingUnit = ({
   rating,
+  iconSize = 20,
   onlyScore = false,
 }: {
   rating: MangaRating;
+  iconSize?: number;
   onlyScore?: boolean;
 }) => {
   return (
     <FlexContainer jusifyContent="" className="text-shadow-lg text-color-4">
-      <FaStar className="w-5 h-5 text-yellow-400 fill-current" />
+      <FaStar size={iconSize} className="text-yellow-400 fill-current" />
       <span className="font-semibold text-shadow-xl  ">{rating.score}</span>
-      {!onlyScore && (
+      {!onlyScore && rating.count && (
         <span className="text-shadow-xl">({formatNumber(rating.count)})</span>
       )}
     </FlexContainer>
