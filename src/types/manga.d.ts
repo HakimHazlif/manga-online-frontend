@@ -1,5 +1,10 @@
 import { Category } from './category';
 
+export type MangaRating = {
+  score: number;
+  count: number;
+};
+
 export interface MangaStatus {
   id: number;
   label: string;
