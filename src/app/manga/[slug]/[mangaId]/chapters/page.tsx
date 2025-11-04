@@ -31,7 +31,9 @@ const ChaptersPage = () => {
         ))}
       </div>
 
-      <Pagination totalPages={totalPages} />
+      <div className="pb-5 pt-10 flex justify-center">
+        <Pagination totalPages={totalPages} />
+      </div>
     </article>
   );
 };

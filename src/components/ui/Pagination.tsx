@@ -1,30 +1,24 @@
 'use client';
 
-import { useRouter, useSearchParams } from 'next/navigation';
+import { useSearchParams } from 'next/navigation';
 import { useEffect, useState } from 'react';
+import PaginateButton from './buttons/PaginateButton';
 
 const Pagination = ({
   totalPages,
-  range = 5,
+  range = 8,
 }: {
   totalPages: number;
   range?: number;
 }) => {
-  const router = useRouter();
   const searchParams = useSearchParams();
   const [rangeState, setRangeState] = useState(range);
-  const currentPage = Number(searchParams.get('page')) ?? 1; // 9
-
-  const handlePageChange = (newPage: number) => {
-    const params = new URLSearchParams(searchParams.toString());
-    params.set('page', String(newPage));
-    router.push(`?${params.toString()}`);
-  };
+  const currentPage = Number(searchParams.get('page')) || 1;
 
   function getPaginationNumbers(): (string | number)[] {
-    const pages = []; // [1, ..., 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14 '...', 10]
-    const leftSide = Math.max(2, currentPage - rangeState); // 4
-    const rightSide = Math.min(totalPages - 1, currentPage + rangeState); // 14
+    const pages = [];
+    const leftSide = Math.max(2, currentPage - rangeState);
+    const rightSide = Math.min(totalPages - 1, currentPage + rangeState);
 
     pages.push(1);
 
@@ -62,15 +56,12 @@ const Pagination = ({
 
   return (
     <div className="flex gap-2" data-testid="pagination">
-      <button
-        onClick={() => handlePageChange(currentPage - 1)}
-        disabled={currentPage === 1}
-        className={`px-3 py-1 duration-200 transition-colors ${
-          currentPage === 1 ? '' : 'hover:bg-orange-coral hover:text-gray-800'
-        } bg-bluish-black  rounded`}
+      <PaginateButton
+        pageNumber={currentPage - 1}
+        isCurrentPage={currentPage === 1}
       >
         السابق
-      </button>
+      </PaginateButton>
 
       {getPaginationNumbers().map((page, index) =>
         page === '...' ? (
@@ -78,31 +69,23 @@ const Pagination = ({
             ...
           </span>
         ) : (
-          <button
+          <PaginateButton
             key={index}
-            onClick={() => handlePageChange(Number(page))}
-            className={`px-3 py-1 rounded duration-200 transition-colors ${
-              page === currentPage
-                ? 'bg-primary-500 text-gray-800'
-                : 'bg-bluish-black hover:bg-primary-600 hover:text-gray-800'
-            }`}
+            pageNumber={Number(page)}
+            isCurrentPage={page === currentPage}
+            isNumricButton={true}
           >
             {page}
-          </button>
+          </PaginateButton>
         ),
       )}
 
-      <button
-        onClick={() => handlePageChange(currentPage + 1)}
-        disabled={currentPage === totalPages}
-        className={`px-3 py-1 duration-200 transition-colors ${
-          currentPage === totalPages
-            ? ''
-            : 'hover:bg-primary-600 hover:text-gray-800'
-        } bg-bluish-black rounded`}
+      <PaginateButton
+        pageNumber={currentPage + 1}
+        isCurrentPage={currentPage === totalPages}
       >
         التالي
-      </button>
+      </PaginateButton>
     </div>
   );
 };
