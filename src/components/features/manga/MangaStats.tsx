@@ -1,9 +1,6 @@
 import FlexContainer from '@/components/ui/containers/FlexContainer';
 import { MangaRating } from '@/types/manga';
-import MangaRatingUnit from './MangaRatingUnit';
-import MangaLikesUnit from './MangaLikesUnit';
-import MangaBookmarksUnit from './MangaBookmarksUnit';
-import MangaViewsUnit from './MangaViewsUnit';
+import MangaStatUnit from './MangaStatUnit';
 
 const MangaStats = ({
   rating,
@@ -18,10 +15,10 @@ const MangaStats = ({
 }) => {
   return (
     <FlexContainer className="mb-6 text-base" gap="gap-6" jusifyContent="">
-      <MangaRatingUnit rating={rating} />
-      <MangaLikesUnit likes={likes} />
-      <MangaBookmarksUnit bookmarks={bookmarks} />
-      <MangaViewsUnit views={views} />
+      <MangaStatUnit.Rating rating={rating} />
+      <MangaStatUnit.LikesCount likes={likes} />
+      <MangaStatUnit.BookmarksCount bookmarks={bookmarks} />
+      <MangaStatUnit.ViewsCount views={views} />
     </FlexContainer>
   );
 };

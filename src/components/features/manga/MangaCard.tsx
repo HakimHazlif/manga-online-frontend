@@ -3,9 +3,7 @@ import { getPictureUrlFormat } from '@/lib/helper';
 import Image from 'next/image';
 import Heading from '@/components/ui/headings/Heading';
 import FlexContainer from '@/components/ui/containers/FlexContainer';
-import MangaRatingUnit from './MangaRatingUnit';
-import MangaBookmarksUnit from './MangaBookmarksUnit';
-import MangaLikesUnit from './MangaLikesUnit';
+import MangaStatUnit from './MangaStatUnit';
 
 const MangaCard = ({ manga }: { manga: Manga }) => {
   const { name, releaseDate, slug } = manga;
@@ -23,21 +21,33 @@ const MangaCard = ({ manga }: { manga: Manga }) => {
           className="object-cover"
         />
       </div>
-      <div className="direction-ltr mt-1">
+      <div className="direction-ltr my-1">
         <Heading.ThirdLevel
           fontSize="text-base"
           fontWidth=""
           letterSpacing="leading-tight"
           lineHeight=""
         >
-          {name}
+          {name} <span className="text-color-5 text-sm">({releaseDate})</span>
         </Heading.ThirdLevel>
-        <p className="mt-1">{releaseDate}</p>
       </div>
-      <FlexContainer>
-        <MangaRatingUnit rating={{ score: 9.1 }} onlyScore />
-        <MangaBookmarksUnit bookmarks={6423354} />
-        <MangaLikesUnit likes={466546} />
+      <FlexContainer jusifyContent="justify-between">
+        <MangaStatUnit.Rating
+          rating={{ score: 9.1 }}
+          onlyScore
+          iconSize={17}
+          fontSize="text-sm"
+        />
+        <MangaStatUnit.BookmarksCount
+          bookmarks={6423354}
+          iconSize={15}
+          fontSize="text-sm"
+        />
+        <MangaStatUnit.LikesCount
+          likes={466546}
+          iconSize={15}
+          fontSize="text-sm"
+        />
       </FlexContainer>
     </div>
   );
