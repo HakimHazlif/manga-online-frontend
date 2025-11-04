@@ -3,6 +3,8 @@
 import { ReactNode, useCallback, useEffect, useRef, useState } from 'react';
 import { IoIosArrowBack, IoIosArrowForward } from 'react-icons/io';
 import ArrowButton from '../buttons/ArrowButton';
+import FlexContainer from './FlexContainer';
+import Heading from '../headings/Heading';
 
 const CardsSlider = ({
   title,
@@ -69,29 +71,23 @@ const CardsSlider = ({
 
   return (
     <section className="">
-      <div className="flex items-center justify-between mb-10">
-        <h2
-          className={`heading-title-1 flex items-end md:gap-4 gap-2 group 
-          text-color-1
-          `}
-        >
-          {title}
-        </h2>
-        <div className="flex gap-3">
+      <FlexContainer className="mb-10" jusifyContent="justify-between">
+        <Heading.SecondLevel>{title}</Heading.SecondLevel>
+        <FlexContainer gap="gap-3">
           <ArrowButton
             handleClick={() => handleScroll('right')}
             disabled={isScrolledLeft}
           >
-            <IoIosArrowForward className="text-color-2" size={22} />
+            <IoIosArrowForward className="text-color-2" size={25} />
           </ArrowButton>
           <ArrowButton
             handleClick={() => handleScroll('left')}
             disabled={isScrolledRight}
           >
-            <IoIosArrowBack className="text-color-2" size={22} />
+            <IoIosArrowBack className="text-color-2" size={25} />
           </ArrowButton>
-        </div>
-      </div>
+        </FlexContainer>
+      </FlexContainer>
       <div className="relative">
         {/* <div
           className={`absolute right-0 top-0 bottom-5 w-20 bg-gradient-to-l from-[#25242f] to-transparent z-10 pointer-events-none transition-opacity duration-300 ${

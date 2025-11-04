@@ -4,23 +4,28 @@ import Image from 'next/image';
 import Heading from '@/components/ui/headings/Heading';
 import FlexContainer from '@/components/ui/containers/FlexContainer';
 import MangaStatUnit from './MangaStatUnit';
+import Link from 'next/link';
 
 const MangaCard = ({ manga }: { manga: Manga }) => {
-  const { name, releaseDate, slug } = manga;
+  const { name, releaseDate, slug, id } = manga;
+
+  const mangaLink = `/manga/${slug}/${id}/chapters`;
 
   return (
     <div className="md:w-52 sm:w-48 w-44">
-      <div
-        className="
+      <Link href={mangaLink}>
+        <div
+          className="
       relative md:w-52 md:h-72 sm:w-48 sm:h-64 w-44 h-60 overflow-hidden rounded-md"
-      >
-        <Image
-          src={getPictureUrlFormat(slug, 'manga')}
-          alt={`${name} cover`}
-          fill
-          className="object-cover"
-        />
-      </div>
+        >
+          <Image
+            src={getPictureUrlFormat(slug, 'manga')}
+            alt={`${name} cover`}
+            fill
+            className="object-cover"
+          />
+        </div>
+      </Link>
       <div className="direction-ltr my-1">
         <Heading.ThirdLevel
           fontSize="text-base"
@@ -28,7 +33,8 @@ const MangaCard = ({ manga }: { manga: Manga }) => {
           letterSpacing="leading-tight"
           lineHeight=""
         >
-          {name} <span className="text-color-5 text-sm">({releaseDate})</span>
+          <Link href={mangaLink}>{name}</Link>{' '}
+          <span className="text-color-5 text-sm">({releaseDate})</span>
         </Heading.ThirdLevel>
       </div>
       <FlexContainer jusifyContent="justify-between">

@@ -141,3 +141,26 @@ body {
     opacity: 0.4;
   }
 }
+
+.scrollbar-custom {
+  overflow-y: auto;
+}
+
+.scrollbar-custom::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.scrollbar-custom::-webkit-scrollbar-track {
+  background: #feaab1;
+  border-radius: 10px;
+}
+
+.scrollbar-custom::-webkit-scrollbar-thumb {
+  background: #85212a;
+  border-radius: 10px;
+}
+
+.scrollbar-custom::-webkit-scrollbar-button {
+  display: none;
+}

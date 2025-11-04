@@ -15,15 +15,15 @@ const MangaLayout = async ({
   params,
   children,
 }: {
-  params: Promise<{
+  params: {
     slug: string;
     id: number;
-  }>;
+  };
   children: ReactNode;
 }) => {
-  const slugParam = (await params).slug;
-  const manga: Manga = await getManga(slugParam);
-  const { slug, name, status, releaseDate, views, summary, categories } = manga;
+  const { slug } = params;
+  const manga: Manga = await getManga(slug);
+  const { name, status, releaseDate, views, summary, categories } = manga;
 
   return (
     <Page>
