@@ -1,5 +1,5 @@
 export function getPictureUrlFormat(slug: string, category: string = 'manga') {
-  return `https://www.onma.top/uploads/${category}/${slug}/cover/cover_250x350.jpg`;
+  return `${process.env.SITE_URL}/uploads/${category}/${slug}/cover/cover_250x350.jpg`;
 }
 
 export function getDateDiffInSeconds(date: Date | string): number {

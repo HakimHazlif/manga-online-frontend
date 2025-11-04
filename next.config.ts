@@ -6,6 +6,7 @@ const nextConfig: NextConfig = {
   swcMinify: true,
   env: {
     URL_BASE: 'http://localhost:3000',
+    SITE_URL: 'https://www.onma.me',
     API_URL_BASE: 'http://localhost:8500/api/v4',
   },
   experimental: {
@@ -21,7 +22,7 @@ const nextConfig: NextConfig = {
       },
       {
         protocol: 'https',
-        hostname: 'www.onma.top',
+        hostname: 'www.onma.me',
         port: '',
         pathname: '/**',
       },
