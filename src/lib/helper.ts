@@ -1,21 +1,24 @@
+import { NumberSuffixeObj, numberSuffixes } from '@/constants/numricObjects';
+
 export function getPictureUrlFormat(slug: string, category: string = 'manga') {
   return `${process.env.SITE_URL}/uploads/${category}/${slug}/cover/cover_250x350.jpg`;
 }
 
 export function formatNumber(n: number): string {
-  if (n >= 1_000_000_000) {
-    const val = n / 1_000_000_000;
-    return val % 1 === 0 ? `${val}B` : `${val.toFixed(2)}B`;
-  }
-  if (n >= 1_000_000) {
-    const val = n / 1_000_000;
-    return val % 1 === 0 ? `${val}M` : `${val.toFixed(2)}M`;
-  }
-  if (n >= 1_000) {
-    const val = n / 1_000;
-    return val % 1 === 0 ? `${val}K` : `${val.toFixed(2)}K`;
-  }
+  const { billion, million, thousand } = numberSuffixes;
+
+  if (n >= billion.coefficient) return getStringFormat(billion);
+  if (n >= million.coefficient) return getStringFormat(million);
+  if (n >= thousand.coefficient) return getStringFormat(thousand);
+
   return String(n);
+
+  function getStringFormat(coeObj: NumberSuffixeObj) {
+    const val = n / coeObj.coefficient;
+    return val % 1 === 0
+      ? `${val}${coeObj.letter}`
+      : `${val.toFixed(1)}${coeObj.letter}`;
+  }
 }
 
 export function getDateDiffInSeconds(date: Date | string): number {
