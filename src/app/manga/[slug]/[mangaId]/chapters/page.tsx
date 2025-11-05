@@ -6,11 +6,9 @@ import Spinner from '@/components/ui/loading/Spinner';
 import Pagination from '@/components/ui/Pagination';
 import { useMangaChapters } from '@/hooks/chapter/useChapter.hook';
 import { Chapter } from '@/types/chapter';
-import { useParams } from 'next/navigation';
 
 const ChaptersPage = () => {
-  const { mangaId } = useParams();
-  const { chapters, pagination, isLoading } = useMangaChapters(Number(mangaId));
+  const { chapters, pagination, isLoading } = useMangaChapters();
 
   const totalPages: number = pagination?.pages ?? 1;
 

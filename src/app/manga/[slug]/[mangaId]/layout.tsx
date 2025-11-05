@@ -9,7 +9,7 @@ import Page from '@/components/ui/containers/Page';
 import ExpandableText from '@/components/ui/text/ExpandableText';
 import { getManga } from '@/services/manga.action';
 import { Manga } from '@/types/manga';
-import { ReactNode } from 'react';
+import React, { ReactNode } from 'react';
 
 const MangaLayout = async ({
   params,
@@ -17,7 +17,6 @@ const MangaLayout = async ({
 }: {
   params: {
     slug: string;
-    id: number;
   };
   children: ReactNode;
 }) => {
