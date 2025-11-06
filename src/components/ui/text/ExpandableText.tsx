@@ -30,11 +30,11 @@ const ExpandableText = ({
         style={
           !isReadMore
             ? {
-                overflow: 'hidden',
-                display: '-webkit-box',
-                WebkitBoxOrient: 'vertical',
-                WebkitLineClamp: maxLines,
-              }
+              overflow: 'hidden',
+              display: '-webkit-box',
+              WebkitBoxOrient: 'vertical',
+              WebkitLineClamp: maxLines,
+            }
             : {}
         }
       >
@@ -44,16 +44,16 @@ const ExpandableText = ({
       {isOverflowing && (
         <button
           onClick={() => setIsReadMore(!isReadMore)}
-          className="mt-1 text-primary-500 hover:text-primary-400 font-medium transition-colors duration-200 cursor-pointer flex items-center gap-1 w-full justify-end"
+          className="mt-1 text-primary-300 hover:text-primary-400 font-medium transition-colors duration-200 cursor-pointer flex items-center gap-1 w-full justify-end"
         >
           {isReadMore ? (
             <>
-              <span>Show less</span>
+              <span>عرض  أقل</span>
               <IoIosArrowUp />
             </>
           ) : (
             <>
-              <span>Read more</span>
+              <span>عرض  المزيد</span>
               <IoIosArrowDown />
             </>
           )}

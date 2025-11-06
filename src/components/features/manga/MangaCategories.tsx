@@ -7,7 +7,7 @@ const MangaCategories = ({ categories }: { categories: Category[] }) => {
       {categories?.map((category) => (
         <li
           key={category.id}
-          className="text-white py-1 px-1.5 bg-primary-400 rounded-md text-xs hover:bg-primary-500 transform hover:scale-110 transition-all duration-300 cursor-pointer"
+          className="text-white py-1 px-1.5 bg-primary-400 rounded-md text-sm hover:bg-primary-500 transform hover:scale-110 transition-all duration-300 cursor-pointer"
         >
           <Link href={`/category/${category.id}`}>{category.name}</Link>
         </li>
