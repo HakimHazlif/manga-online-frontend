@@ -7,9 +7,9 @@
   --background: #ffffee;
   --foreground: white;
 
-  --surface-1: #e8e8cc;
-  --surface-2: #f6f6e1;
-  --surface-hover: #e1dfc7;
+  --surface-1: #eaeadb;
+  --surface-2: #eaeae3;
+  --surface-hover: #e1e0d4;
 
   --text-1: black;
   --text-2: #101828;
@@ -109,6 +109,7 @@ body {
 .padding-x {
   @apply px-2 sm:px-4 md:px-6 lg:px-10 xl:px-20;
 }
+
 .positive-left {
   @apply -left-2 sm:-left-4 md:-left-6 lg:-left-10 xl:-left-20;
 }
@@ -130,13 +131,16 @@ body {
 .skeleton {
   animation: loading 2s ease-out 0.8s infinite;
 }
+
 @keyframes loading {
   0% {
     opacity: 0.4;
   }
+
   50% {
     opacity: 1;
   }
+
   100% {
     opacity: 0.4;
   }

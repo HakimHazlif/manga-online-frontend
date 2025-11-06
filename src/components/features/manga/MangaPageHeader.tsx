@@ -10,7 +10,7 @@ const MangaPageHeader = ({ manga }: { manga: Manga }) => {
     <div className="pb-2 h-full flex flex-col justify-between">
       <div>
         <Heading.FirstLevel>{name}</Heading.FirstLevel>
-        <Text color="text-color-3">{otherNames}</Text>
+        <Text color="text-color-3 dark:text-shadow-lg">{otherNames}</Text>
       </div>
 
       <FlexContainer flexWrap="flex-wrap" gap="gap-2" jusifyContent="">
