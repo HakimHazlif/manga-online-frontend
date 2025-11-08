@@ -1,8 +1,8 @@
 import { Category } from './category';
 
 export type MangaRating = {
-  score: number;
-  count?: number;
+  ratingScore: number;
+  ratingsCount: number;
 };
 
 export interface MangaStatus {
@@ -33,4 +33,7 @@ export interface Manga {
   updatedAt: Date;
   categories: Category[];
   status: MangaStatus;
+  rating: MangaRating;
+  bookmarksCount: number;
+  favoritesCount: number;
 }

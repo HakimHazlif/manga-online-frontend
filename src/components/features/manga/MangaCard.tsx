@@ -7,7 +7,15 @@ import MangaStatUnit from './MangaStatUnit';
 import Link from 'next/link';
 
 const MangaCard = ({ manga }: { manga: Manga }) => {
-  const { name, releaseDate, slug, id } = manga;
+  const {
+    name,
+    releaseDate,
+    slug,
+    id,
+    rating,
+    bookmarksCount,
+    favoritesCount,
+  } = manga;
 
   const mangaLink = `/manga/${slug}/${id}/chapters`;
 
@@ -39,20 +47,20 @@ const MangaCard = ({ manga }: { manga: Manga }) => {
       </div>
       <FlexContainer jusifyContent="justify-between">
         <MangaStatUnit.Rating
-          rating={{ score: 9.1 }}
+          rating={rating}
           onlyScore
           iconSize={17}
-          fontSize="text-sm"
+          fontSize="text-base"
         />
         <MangaStatUnit.BookmarksCount
-          bookmarks={6423354}
+          bookmarks={bookmarksCount}
           iconSize={15}
-          fontSize="text-sm"
+          fontSize="text-base"
         />
         <MangaStatUnit.LikesCount
-          likes={466546}
+          likes={favoritesCount}
           iconSize={15}
-          fontSize="text-sm"
+          fontSize="text-base"
         />
       </FlexContainer>
     </div>

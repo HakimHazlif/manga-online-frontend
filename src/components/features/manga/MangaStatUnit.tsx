@@ -1,5 +1,5 @@
 import FlexContainer from '@/components/ui/containers/FlexContainer';
-import { formatNumber } from '@/lib/helper';
+import { formatNumber, trimRatingDecimals } from '@/lib/helper';
 import { MangaRating } from '@/types/manga';
 import { ReactNode } from 'react';
 import { BsBookmarkCheckFill } from 'react-icons/bs';
@@ -73,9 +73,11 @@ const Rating = ({
   return (
     <MangaStatUnit fontSize={fontSize}>
       <FaStar size={iconSize} className="text-yellow-400 fill-current" />
-      <span>{rating.score}</span>
-      {!onlyScore && rating.count && (
-        <span className="text-shadow-xl">({formatNumber(rating.count)})</span>
+      <span>{trimRatingDecimals(rating.ratingScore)}</span>
+      {!onlyScore && rating.ratingsCount && (
+        <span className="text-shadow-xl">
+          ({formatNumber(rating.ratingsCount)})
+        </span>
       )}
     </MangaStatUnit>
   );

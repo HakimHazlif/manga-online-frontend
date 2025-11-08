@@ -22,7 +22,17 @@ const MangaLayout = async ({
 }) => {
   const { slug } = params;
   const manga: Manga = await getManga(slug);
-  const { name, status, releaseDate, views, summary, categories } = manga;
+  const {
+    name,
+    status,
+    releaseDate,
+    views,
+    summary,
+    categories,
+    rating,
+    bookmarksCount,
+    favoritesCount,
+  } = manga;
 
   return (
     <Page>
@@ -44,13 +54,10 @@ const MangaLayout = async ({
             <MangaCategories categories={categories} />
 
             <MangaStats
-              rating={{
-                score: 9.2,
-                count: 54625,
-              }}
+              rating={rating}
               views={views || 0}
-              bookmarks={21564}
-              likes={56467}
+              bookmarks={bookmarksCount}
+              likes={favoritesCount}
             />
 
             <MangaButtons />

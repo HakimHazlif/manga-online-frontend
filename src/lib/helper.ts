@@ -4,6 +4,12 @@ export function getPictureUrlFormat(slug: string, category: string = 'manga') {
   return `${process.env.SITE_URL}/uploads/${category}/${slug}/cover/cover_250x350.jpg`;
 }
 
+export function trimRatingDecimals(ratingScore: number) {
+  return ratingScore % 1 === 0
+    ? ratingScore
+    : parseFloat(ratingScore.toFixed(1));
+}
+
 export function formatNumber(n: number): string {
   const { billion, million, thousand } = numberSuffixes;
 
