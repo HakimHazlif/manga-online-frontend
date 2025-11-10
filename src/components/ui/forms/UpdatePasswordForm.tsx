@@ -4,7 +4,7 @@ import { Form, Formik } from 'formik';
 import InputField from '../inputs/InputField';
 import SubmitionButton from '../buttons/SubmitionButton';
 import AuthError from '../errors/AuthError';
-import { CansoleButton } from '../buttons/CansoleButton';
+import { CancelButton } from '../buttons/CancelButton';
 import { updatePassword } from '@/services/auth.action';
 import { PasswordFormData, passwordsSchema } from '@/schemas/passwordsSchema';
 import { MdOutlineLockOpen } from 'react-icons/md';
@@ -55,7 +55,7 @@ const UpdatePasswordForm = ({ onClose }: { onClose: () => void }) => {
 
         <div className="flex gap-3">
           <SubmitionButton>تغيير كلمة المرور</SubmitionButton>
-          <CansoleButton onClose={onClose} />
+          <CancelButton onClose={onClose} />
         </div>
       </Form>
     </Formik>

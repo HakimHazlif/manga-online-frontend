@@ -8,7 +8,7 @@ import InputField from '../inputs/InputField';
 import { FaRegUser } from 'react-icons/fa';
 import SubmitionButton from '../buttons/SubmitionButton';
 import AuthError from '../errors/AuthError';
-import { CansoleButton } from '../buttons/CansoleButton';
+import { CancelButton } from '../buttons/CancelButton';
 import { updateEmail } from '@/services/auth.action';
 import { useRouter } from 'next/navigation';
 import { MdOutlineLockOpen } from 'react-icons/md';
@@ -61,7 +61,7 @@ const UpdateEmailForm = ({ onClose }: { onClose: () => void }) => {
 
           <div className="flex gap-3">
             <SubmitionButton>تغيير البريد الالكتروني</SubmitionButton>
-            <CansoleButton onClose={onClose} />
+            <CancelButton onClose={onClose} />
           </div>
         </Form>
       )}

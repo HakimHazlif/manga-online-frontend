@@ -12,7 +12,7 @@ import { authError, user } from '@/store/slices/user.slice';
 import AuthError from '../errors/AuthError';
 import { MAX_USERNAME_LENGTH } from '@/constants/lengths';
 import { updateUsername } from '@/services/auth.action';
-import { CansoleButton } from '../buttons/CansoleButton';
+import { CancelButton } from '../buttons/CancelButton';
 
 const UpdateUsernameForm = ({ onClose }: { onClose: () => void }) => {
   const dispatch = useAppDispatch();
@@ -65,7 +65,7 @@ const UpdateUsernameForm = ({ onClose }: { onClose: () => void }) => {
 
           <div className="flex gap-3">
             <SubmitionButton>تغيير اسم المستخدم</SubmitionButton>
-            <CansoleButton onClose={onClose} />
+            <CancelButton onClose={onClose} />
           </div>
         </Form>
       )}
