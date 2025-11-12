@@ -1,15 +1,15 @@
 'use server';
 
 import { Manga } from '@/types/manga';
-import { fetchData } from '@/lib/fetchData';
 import { Bookmark, BookmarkStatus } from '@/types/bookmark.type';
+import { fetchMultipleItemsData, fetchSingleItemData } from '@/lib/fetchData';
 
 const URL_API = `${process.env.API_URL_BASE}/manga`;
 
 const defaultErrorMsg: string = 'فشل في جلب المانغا';
 
 export const getPopularManga = async (): Promise<Manga[]> => {
-  return (await fetchData<Manga[]>({
+  const items = await fetchMultipleItemsData<Manga[]>({
     url: `${URL_API}?sortBy=views&limit=10`,
     options: {
       cache: 'force-cache',
@@ -18,46 +18,51 @@ export const getPopularManga = async (): Promise<Manga[]> => {
       },
     },
     defaultErrorMsg,
-  })) as Manga[];
+  });
+
+  return items.data;
 };
 
 export const getManga = async (slug: string): Promise<Manga> => {
-  return (await fetchData<Manga>({
+  return (await fetchSingleItemData<Manga>({
     url: `${URL_API}/slug/${slug}`,
     defaultErrorMsg,
   })) as Manga;
 };
 
 export const getSimilarManga = async (mangaId: number) => {
-  return (await fetchData<Manga[]>({
+  const items = await fetchMultipleItemsData<Manga[]>({
     url: `${URL_API}/${mangaId}/similar`,
     defaultErrorMsg,
-  })) as Manga[];
+  });
+
+  return items.data;
 };
 
 export const getBookmarkedManga = async (
   mangaId: number,
 ): Promise<Bookmark> => {
-  return (await fetchData<Bookmark>({
+  return await fetchSingleItemData<Bookmark>({
     url: `${URL_API}/${mangaId}/bookmarks`,
     options: {
       method: 'GET',
       headers: {
         'Content-Type': 'application/json',
       },
+      credentials: 'include',
     },
     defaultErrorMsg: 'فشل العثور على الإشارة المرجعية للمانجا',
-  })) as Bookmark;
+  });
 };
 
 export const addMangaToBookmarks = async ({
   mangaId,
-  status,
+  status = BookmarkStatus.OnHold,
 }: {
   mangaId: number;
-  status: BookmarkStatus;
+  status?: BookmarkStatus;
 }): Promise<Bookmark> => {
-  return (await fetchData<Bookmark>({
+  return await fetchSingleItemData<Bookmark>({
     url: `${URL_API}/${mangaId}/bookmarks`,
     options: {
       method: 'POST',
@@ -65,11 +70,12 @@ export const addMangaToBookmarks = async ({
         'Content-Type': 'application/json',
       },
       body: JSON.stringify({
-        status: status || BookmarkStatus.OnHold,
+        status: status,
       }),
+      credentials: 'include',
     },
     defaultErrorMsg: 'فشل إضافة الإشارة المرجعية للمانجا',
-  })) as Bookmark;
+  });
 };
 
 export const removeMangaFromBookmarks = async ({
@@ -77,16 +83,17 @@ export const removeMangaFromBookmarks = async ({
 }: {
   mangaId: number;
 }): Promise<Bookmark> => {
-  return (await fetchData<Bookmark>({
+  return await fetchSingleItemData<Bookmark>({
     url: `${URL_API}/${mangaId}/bookmarks`,
     options: {
       method: 'DELETE',
       headers: {
         'Content-Type': 'application/json',
       },
+      credentials: 'include',
     },
     defaultErrorMsg: 'فشل إزالة الإشارة المرجعية للمانجا',
-  })) as Bookmark;
+  });
 };
 
 export const updateBookmarkedMangaStatus = async ({
@@ -96,7 +103,7 @@ export const updateBookmarkedMangaStatus = async ({
   mangaId: number;
   status: BookmarkStatus;
 }): Promise<Bookmark> => {
-  return (await fetchData<Bookmark>({
+  return await fetchSingleItemData<Bookmark>({
     url: `${URL_API}/${mangaId}/bookmarks`,
     options: {
       method: 'PATCH',
@@ -106,7 +113,8 @@ export const updateBookmarkedMangaStatus = async ({
       body: JSON.stringify({
         status,
       }),
+      credentials: 'include',
     },
     defaultErrorMsg: 'فشل تحديث حالة الإشارة المرجعية للمانجا',
-  })) as Bookmark;
+  });
 };
