@@ -1,4 +1,7 @@
+'use client';
+
 import FlexContainer from '@/components/ui/containers/FlexContainer';
+import { useMangaBookmarksCount } from '@/hooks/manga/useMangaBookmarksCount.hook';
 import { formatNumber, trimRatingDecimals } from '@/lib/helper';
 import { MangaRating } from '@/types/manga';
 import { ReactNode } from 'react';
@@ -43,10 +46,12 @@ const BookmarksCount = ({
   iconSize = 18,
   fontSize = 'text-base',
 }: StatUnitProps & { bookmarks: number }) => {
+  const { bookmarksCount } = useMangaBookmarksCount();
+
   return (
     <MangaStatUnit fontSize={fontSize}>
       <BsBookmarkCheckFill size={iconSize} className="text-amber-500" />
-      <span>{formatNumber(bookmarks)}</span>
+      <span>{formatNumber(bookmarksCount || bookmarks)}</span>
     </MangaStatUnit>
   );
 };

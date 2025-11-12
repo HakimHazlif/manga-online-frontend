@@ -1,3 +1,5 @@
+'use client';
+
 import FlexContainer from '@/components/ui/containers/FlexContainer';
 import { MangaRating } from '@/types/manga';
 import MangaStatUnit from './MangaStatUnit';
