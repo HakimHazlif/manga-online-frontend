@@ -6,9 +6,13 @@ export enum BookmarkStatus {
 }
 
 export type BookmarkStatusOption = {
-  label: string,
-  value: BookmarkStatus
-}
+  label: string;
+  value: BookmarkStatus;
+};
+
+export type BookmarksCount = {
+  bookmarksCount: number;
+};
 
 export interface Bookmark {
   id: number;

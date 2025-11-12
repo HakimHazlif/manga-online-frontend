@@ -11,6 +11,9 @@ export function useRemoveMangaFromBookmarks() {
       queryClient.removeQueries({
         queryKey: ['userBookmarkedManga', variables.mangaId],
       });
+      queryClient.invalidateQueries({
+        queryKey: ['mangaBookmarksCount', variables.mangaId],
+      });
       // queryClient.invalidateQueries({
       // });
 

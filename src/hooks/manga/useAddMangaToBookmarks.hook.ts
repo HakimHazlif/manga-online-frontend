@@ -11,6 +11,9 @@ export function useAddMangaToBookmarks() {
       queryClient.invalidateQueries({
         queryKey: ['userBookmarkedManga', variables.mangaId],
       });
+      queryClient.invalidateQueries({
+        queryKey: ['mangaBookmarksCount', variables.mangaId],
+      });
 
       toast.success('تم إضافة المانجا بنجاح');
     },

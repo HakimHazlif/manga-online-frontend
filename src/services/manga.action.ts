@@ -1,5 +1,9 @@
 import { Manga } from '@/types/manga';
-import { Bookmark, BookmarkStatus } from '@/types/bookmark.type';
+import {
+  Bookmark,
+  BookmarksCount,
+  BookmarkStatus,
+} from '@/types/bookmark.type';
 import {
   deleteItemQuery,
   fetchMultipleItemsData,
@@ -39,6 +43,21 @@ export const getSimilarManga = async (mangaId: number) => {
   });
 
   return items.data;
+};
+
+export const getMangaBookmarksCount = async (
+  mangaId: number,
+): Promise<BookmarksCount> => {
+  return await fetchSingleItemData<BookmarksCount>({
+    url: `${URL_API}/${mangaId}/bookmarks/count`,
+    options: {
+      method: 'GET',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+    },
+    defaultErrorMsg: 'فشل العثور على عدد الإشارات المرجعية للمانجا المعنية',
+  });
 };
 
 export const getBookmarkedManga = async (
