@@ -1,5 +1,3 @@
-'use server';
-
 import { Manga } from '@/types/manga';
 import { Bookmark, BookmarkStatus } from '@/types/bookmark.type';
 import { fetchMultipleItemsData, fetchSingleItemData } from '@/lib/fetchData';
