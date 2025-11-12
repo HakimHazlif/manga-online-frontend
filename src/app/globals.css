@@ -9,7 +9,9 @@
 
   --surface-1: #eaeadb;
   --surface-2: #eaeae3;
+  --surface-3: #fffff7;
   --surface-hover: #e1e0d4;
+  --toaster: #fdfdec;
 
   --text-1: black;
   --text-2: #101828;
@@ -43,6 +45,8 @@
     --surface-1: #1b2733;
     /* elements inside surface 1 */
     --surface-2: #1f2f3c;
+    --surface-3: #25323d;
+    --toaster: #526270;
     --surface-hover: #202b36;
 
     --text-1: white;
@@ -60,6 +64,7 @@
   /* For containers like cards, panels, or popups */
   --color-surface-1: var(--surface-1);
   --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
   --color-surface-hover: var(--surface-hover);
 
   /* text color hierarchy */
