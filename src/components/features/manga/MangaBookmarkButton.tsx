@@ -11,12 +11,13 @@ import { useAppSelector } from '@/hooks/globalState.hook';
 import { useAddMangaToBookmarks } from '@/hooks/manga/useAddMangaToBookmarks.hook';
 import { useBookmarkedManga } from '@/hooks/manga/useBookmarkedManga.hook';
 import { useRemoveMangaFromBookmarks } from '@/hooks/manga/useRemoveMangaFromBookmarks.hook';
-import { useUpdateBookmarkedManga } from '@/hooks/manga/useUpdateBookmarkedManga.hook';
+// import { useUpdateBookmarkedManga } from '@/hooks/manga/useUpdateBookmarkedManga.hook';
 import { isLoggedIn } from '@/store/slices/user.slice';
 import { BookmarkStatus } from '@/types/bookmark.type';
 import { useParams } from 'next/navigation';
 import { useState } from 'react';
 import toast from 'react-hot-toast';
+import { BsBookmarkCheckFill } from 'react-icons/bs';
 import { CiBookmarkPlus } from 'react-icons/ci';
 
 const MangaBookmarkButton = () => {
@@ -24,13 +25,14 @@ const MangaBookmarkButton = () => {
   const isLoggedUser = useAppSelector(isLoggedIn);
 
   const { bookmarkedManga, isLoading } = useBookmarkedManga();
+  const isBookmarked: boolean = !!bookmarkedManga?.id;
   const { addMangaToBookmarks, isLoading: isAdding } = useAddMangaToBookmarks();
   const { removeMangaFromBookmarks, isLoading: isRemoving } =
     useRemoveMangaFromBookmarks();
-  const { bookmarkedMangaUpdate, isLoading: isUpdating } =
-    useUpdateBookmarkedManga();
+  // const { bookmarkedMangaUpdate, isLoading: isUpdating } =
+  // useUpdateBookmarkedManga();
 
-  const isBookmarkActionLoading = isAdding || isRemoving || isUpdating;
+  const isBookmarkActionLoading = isAdding || isRemoving;
 
   const [isPopupOpen, setIsPopupOpen] = useState<boolean>(false);
   const [bookmarkStatus, setBookmarkStatus] = useState<BookmarkStatus>(
@@ -41,22 +43,44 @@ const MangaBookmarkButton = () => {
     setIsPopupOpen(false);
   }
 
+  function handleRemoveBookmarkedManga() {
+    if (!isLoggedUser) toast.error('أنت غير مسجل الدخول بعد');
+
+    removeMangaFromBookmarks({ mangaId });
+  }
+
   function handleOpenPopup() {
     if (!isLoggedUser) toast.error('أنت غير مسجل الدخول بعد');
 
     setIsPopupOpen(!isPopupOpen);
   }
-  console.log(bookmarkedManga);
 
   return (
     <>
       <OutlineButton
         paddings="px-5 py-2"
         className="text-base md:text-lg"
-        onClick={handleOpenPopup}
+        onClick={isBookmarked ? handleRemoveBookmarkedManga : handleOpenPopup}
       >
-        <CiBookmarkPlus className="w-6 h-6 md:w-7 md:h-7" />
-        <span>أضف لمكتبتي</span>
+        {isBookmarked ? (
+          <>
+            {isLoading ? (
+              <Spinner size={24} color="text-white" />
+            ) : (
+              <BsBookmarkCheckFill className="w-5 h-5 md:w-7 md:h-7 text-amber-500" />
+            )}
+            <span>أزل من مكتبتي</span>
+          </>
+        ) : (
+          <>
+            {isLoading ? (
+              <Spinner size={24} color="text-white" />
+            ) : (
+              <CiBookmarkPlus className="w-6 h-6 md:w-7 md:h-7" />
+            )}
+            <span>أضف لمكتبتي</span>
+          </>
+        )}
       </OutlineButton>
 
       {isPopupOpen && isLoggedUser && (
@@ -77,7 +101,12 @@ const MangaBookmarkButton = () => {
                   className="bg-primary-500 hover:bg-primary-400 transition duration-200 text-white font-semibold text-lg py-2 w-full rounded-md my-4 flex items-center justify-center cursor-pointer"
                   disabled={isBookmarkActionLoading}
                   onClick={() =>
-                    addMangaToBookmarks({ mangaId, status: bookmarkStatus })
+                    addMangaToBookmarks(
+                      { mangaId, status: bookmarkStatus },
+                      {
+                        onSuccess: () => handleClosePopup(),
+                      },
+                    )
                   }
                 >
                   {isBookmarkActionLoading ? (

@@ -1,6 +1,10 @@
 import { Manga } from '@/types/manga';
 import { Bookmark, BookmarkStatus } from '@/types/bookmark.type';
-import { fetchMultipleItemsData, fetchSingleItemData } from '@/lib/fetchData';
+import {
+  deleteItemQuery,
+  fetchMultipleItemsData,
+  fetchSingleItemData,
+} from '@/lib/fetchData';
 
 const URL_API = `${process.env.API_URL_BASE}/manga`;
 
@@ -80,14 +84,11 @@ export const removeMangaFromBookmarks = async ({
   mangaId,
 }: {
   mangaId: number;
-}): Promise<Bookmark> => {
-  return await fetchSingleItemData<Bookmark>({
+}): Promise<object> => {
+  return await deleteItemQuery({
     url: `${URL_API}/${mangaId}/bookmarks`,
     options: {
       method: 'DELETE',
-      headers: {
-        'Content-Type': 'application/json',
-      },
       credentials: 'include',
     },
     defaultErrorMsg: 'فشل إزالة الإشارة المرجعية للمانجا',

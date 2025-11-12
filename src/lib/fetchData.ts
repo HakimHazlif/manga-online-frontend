@@ -1,6 +1,29 @@
 import { MetadataType } from '@/types/Metadata';
 import { notFound } from 'next/navigation';
 
+export async function deleteItemQuery({
+  url,
+  options = {},
+  defaultErrorMsg = 'ثمة خطأ وقع',
+}: {
+  url: string;
+  options?: RequestInit;
+  defaultErrorMsg?: string;
+}): Promise<object> {
+  try {
+    const res = await fetch(url, options);
+
+    if (!res.ok) {
+      const data = await res.json();
+      throw new Error(data.message);
+    }
+
+    return {};
+  } catch (err) {
+    throw new Error((err as Error)?.message || defaultErrorMsg);
+  }
+}
+
 export async function fetchSingleItemData<T>({
   url,
   options = {},
