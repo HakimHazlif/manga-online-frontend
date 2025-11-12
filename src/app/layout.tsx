@@ -4,6 +4,7 @@ import './globals.css';
 import Providers from './Providers';
 import { Theme } from '@radix-ui/themes';
 import Header from '@/components/layout/header/Header';
+import AppToaster from '@/components/ui/Toasters/AppToaster';
 
 // const geistSans = Geist({
 //   variable: '--font-geist-sans',
@@ -44,6 +45,7 @@ export default function RootLayout({
             <Header />
             {children}
             <footer></footer>
+            <AppToaster />
           </Providers>
         </Theme>
       </body>
