@@ -5,6 +5,11 @@ export enum BookmarkStatus {
   Planned = 'planned',
 }
 
+export type BookmarkStatusOption = {
+  label: string,
+  value: BookmarkStatus
+}
+
 export interface Bookmark {
   id: number;
   userId: number;

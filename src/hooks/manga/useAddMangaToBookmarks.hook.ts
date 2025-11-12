@@ -1,5 +1,6 @@
 import { addMangaToBookmarks as addMangaToBookmarksApi } from '@/services/manga.action';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
+import toast from 'react-hot-toast';
 
 export function useAddMangaToBookmarks() {
   const queryClient = useQueryClient();
@@ -10,8 +11,19 @@ export function useAddMangaToBookmarks() {
       queryClient.invalidateQueries({
         queryKey: ['userBookmarkedManga', variables.mangaId],
       });
+
+      toast.success('تم إضافة المانجا بنجاح');
+    },
+    onError: (error: unknown) => {
+      let message = 'فشل إضافة إشارة مرجعية للمانجا';
+
+      // If it's a native Error
+      if (error instanceof Error) {
+        message = error.message;
+      }
+      toast.error(message);
     },
   });
 
-  return { removeMangaFromBookmarks: mutate, isLoading: isPending, error };
+  return { addMangaToBookmarks: mutate, isLoading: isPending, error };
 }

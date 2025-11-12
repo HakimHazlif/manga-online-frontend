@@ -13,5 +13,5 @@ export function useUpdateBookmarkedManga() {
     },
   });
 
-  return { BookmarkedMangaUpdate: mutate, isLoading: isPending, error };
+  return { bookmarkedMangaUpdate: mutate, isLoading: isPending, error };
 }

@@ -13,5 +13,5 @@ export function useRemoveMangaFromBookmarks() {
     },
   });
 
-  return { addMangaToBookmarks: mutate, isLoading: isPending, error };
+  return { removeMangaFromBookmarks: mutate, isLoading: isPending, error };
 }
