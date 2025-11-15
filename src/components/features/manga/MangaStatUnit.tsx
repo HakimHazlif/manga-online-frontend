@@ -63,7 +63,6 @@ const LikesCount = ({
   fontSize = 'text-base',
 }: StatUnitProps & { likes: number }) => {
   const { favoritesCount } = useMangaFavoritesCount();
-  console.log(favoritesCount);
 
   return (
     <MangaStatUnit fontSize={fontSize}>

@@ -2,6 +2,7 @@
 
 import { CancelButton } from '@/components/ui/buttons/CancelButton';
 import OutlineButton from '@/components/ui/buttons/OutlineButton';
+import SolidButton from '@/components/ui/buttons/SolidButton';
 import Backdrop from '@/components/ui/containers/Backdrop';
 import Popup from '@/components/ui/containers/Popup';
 import Selector from '@/components/ui/inputs/Selector';
@@ -57,38 +58,45 @@ const MangaBookmarkButton = () => {
 
   return (
     <>
-      <OutlineButton
-        paddings="px-5"
-        className="text-base md:text-lg h-11"
-        onClick={isBookmarked ? handleRemoveBookmarkedManga : handleOpenPopup}
-      >
-        {isBookmarked ? (
+      {isBookmarked ? (
+        <SolidButton
+          paddings="px-5"
+          className=" text-base md:text-lg h-11"
+          background="bg-amber-500"
+          onClick={handleRemoveBookmarkedManga}
+        >
           <>
             {isLoading ? (
-              <Spinner size={24} color="text-white w-5 h-5 md:w-7 md:h-7" />
+              <Spinner size={24} color="text-white" />
             ) : (
-              <BsBookmarkCheckFill size={24} className=" text-amber-500" />
+              <BsBookmarkCheckFill size={24} className="text-amber-100" />
             )}
-            <span>أزل من مكتبتي</span>
+            <span>محفوظ</span>
           </>
-        ) : (
+        </SolidButton>
+      ) : (
+        <OutlineButton
+          paddings="px-5"
+          className="text-base md:text-lg h-11"
+          onClick={handleOpenPopup}
+        >
           <>
             {isLoading ? (
-              <Spinner size={24} color="text-white  w-5 h-5 md:w-7 md:h-7" />
+              <Spinner size={24} color="text-white" />
             ) : (
-              <CiBookmarkPlus size={24} />
+              <CiBookmarkPlus size={28} />
             )}
-            <span>أضف لمكتبتي</span>
+            <span>احفظ في لمكتبتي</span>
           </>
-        )}
-      </OutlineButton>
+        </OutlineButton>
+      )}
 
       {isPopupOpen && isLoggedUser && (
         <Backdrop onClose={handleClosePopup}>
           <Popup>
             <div>
               <h2 className="text-2xl font-bold mb-8 text-center">
-                إضافة إلى مكتبتي
+                احفظ في مكتبتي
               </h2>
               <Selector
                 options={bookmarkStatusOptions}

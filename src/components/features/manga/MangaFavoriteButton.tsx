@@ -63,7 +63,7 @@ const MangaFavoriteButton = () => {
             {isAdding || isLoading ? (
               <Spinner size={24} color="text-white" />
             ) : (
-              <CiHeart size={28} />
+              <CiHeart size={30} />
             )}
             <span>أعجبني</span>
           </>

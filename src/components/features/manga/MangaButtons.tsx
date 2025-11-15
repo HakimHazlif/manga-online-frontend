@@ -9,7 +9,7 @@ const MangaButtons = () => {
   return (
     <FlexContainer jusifyContent="">
       <SolidButton paddings="px-5" className="h-11 text-base md:text-lg">
-        <CiPlay1 className="w-6 h-6 md:w-7 md:h-7" />
+        <CiPlay1 size={27} />
         <span>ابدأ القراءة</span>
       </SolidButton>
 
