@@ -58,25 +58,25 @@ const MangaBookmarkButton = () => {
   return (
     <>
       <OutlineButton
-        paddings="px-5 py-2"
-        className="text-base md:text-lg"
+        paddings="px-5"
+        className="text-base md:text-lg h-11"
         onClick={isBookmarked ? handleRemoveBookmarkedManga : handleOpenPopup}
       >
         {isBookmarked ? (
           <>
             {isLoading ? (
-              <Spinner size={24} color="text-white" />
+              <Spinner size={24} color="text-white w-5 h-5 md:w-7 md:h-7" />
             ) : (
-              <BsBookmarkCheckFill className="w-5 h-5 md:w-7 md:h-7 text-amber-500" />
+              <BsBookmarkCheckFill size={24} className=" text-amber-500" />
             )}
             <span>أزل من مكتبتي</span>
           </>
         ) : (
           <>
             {isLoading ? (
-              <Spinner size={24} color="text-white" />
+              <Spinner size={24} color="text-white  w-5 h-5 md:w-7 md:h-7" />
             ) : (
-              <CiBookmarkPlus className="w-6 h-6 md:w-7 md:h-7" />
+              <CiBookmarkPlus size={24} />
             )}
             <span>أضف لمكتبتي</span>
           </>
