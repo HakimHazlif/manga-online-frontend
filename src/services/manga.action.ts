@@ -9,6 +9,7 @@ import {
   fetchMultipleItemsData,
   fetchSingleItemData,
 } from '@/lib/fetchData';
+import { Favorite, FavoritesCount } from '@/types/favorite';
 
 const URL_API = `${process.env.API_URL_BASE}/manga`;
 
@@ -134,5 +135,67 @@ export const updateBookmarkedMangaStatus = async ({
       credentials: 'include',
     },
     defaultErrorMsg: 'فشل تحديث حالة الإشارة المرجعية للمانجا',
+  });
+};
+
+export const getMangaFavoritesCount = async (
+  mangaId: number,
+): Promise<FavoritesCount> => {
+  return await fetchSingleItemData<FavoritesCount>({
+    url: `${URL_API}/${mangaId}/favorites/count`,
+    options: {
+      method: 'GET',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+    },
+    defaultErrorMsg: 'فشل العثور على عدد الإعجابات للمانجا المعنية',
+  });
+};
+
+export const getFavoritedManga = async (mangaId: number): Promise<Favorite> => {
+  return await fetchSingleItemData<Favorite>({
+    url: `${URL_API}/${mangaId}/favorites`,
+    options: {
+      method: 'GET',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      credentials: 'include',
+    },
+    defaultErrorMsg: 'فشل العثور على إعجابات المانجا',
+  });
+};
+
+export const addMangaToFavorites = async ({
+  mangaId,
+}: {
+  mangaId: number;
+}): Promise<Favorite> => {
+  return await fetchSingleItemData<Favorite>({
+    url: `${URL_API}/${mangaId}/favorites`,
+    options: {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      credentials: 'include',
+    },
+    defaultErrorMsg: 'فشل إضافة إعجابات للمانجا',
+  });
+};
+
+export const removeMangaFromFavorites = async ({
+  mangaId,
+}: {
+  mangaId: number;
+}): Promise<object> => {
+  return await deleteItemQuery({
+    url: `${URL_API}/${mangaId}/favorites`,
+    options: {
+      method: 'DELETE',
+      credentials: 'include',
+    },
+    defaultErrorMsg: 'فشل إزالة إعجابات للمانجا',
   });
 };
