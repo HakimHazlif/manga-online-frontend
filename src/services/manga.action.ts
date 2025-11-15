@@ -203,7 +203,7 @@ export const removeMangaFromFavorites = async ({
 
 export const getMangaRating = async (
   mangaId: number,
-  byGuest: boolean = false,
+  { byGuest = false }: { byGuest?: boolean } = {},
 ): Promise<Rating> => {
   return await fetchSingleItemData<Rating>({
     url: `${URL_API}/${mangaId}/ratings${byGuest ? '/guest' : ''}`,
