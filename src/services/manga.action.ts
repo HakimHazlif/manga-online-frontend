@@ -205,15 +205,18 @@ export const getMangaRating = async (
   mangaId: number,
   { byGuest = false }: { byGuest?: boolean } = {},
 ): Promise<Rating> => {
+  const headerOptions: RequestInit = {
+    method: 'GET',
+    headers: {
+      'Content-Type': 'application/json',
+    },
+  };
+
+  if (!byGuest) headerOptions.credentials = 'include';
+
   return await fetchSingleItemData<Rating>({
     url: `${URL_API}/${mangaId}/ratings${byGuest ? '/guest' : ''}`,
-    options: {
-      method: 'GET',
-      headers: {
-        'Content-Type': 'application/json',
-      },
-      credentials: 'include',
-    },
+    options: headerOptions,
     defaultErrorMsg: 'فشل العثور على تقييم المانجا',
   });
 };
@@ -227,18 +230,21 @@ export const addMangaRating = async ({
   score: number;
   byGuest?: boolean;
 }): Promise<Rating> => {
+  const headerOptions: RequestInit = {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({
+      score,
+    }),
+  };
+
+  if (!byGuest) headerOptions.credentials = 'include';
+
   return await fetchSingleItemData<Rating>({
     url: `${URL_API}/${mangaId}/ratings${byGuest ? '/guest' : ''}`,
-    options: {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({
-        score,
-      }),
-      credentials: 'include',
-    },
+    options: headerOptions,
     defaultErrorMsg: 'فشل إضافة تقييم للمانجا',
   });
 };
@@ -252,33 +258,41 @@ export const updateMangaRating = async ({
   score: number;
   byGuest?: boolean;
 }): Promise<Rating> => {
+  const headerOptions: RequestInit = {
+    method: 'PATCH',
+    headers: {
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({
+      score,
+    }),
+  };
+
+  if (!byGuest) headerOptions.credentials = 'include';
+
   return await fetchSingleItemData<Rating>({
     url: `${URL_API}/${mangaId}/ratings${byGuest ? '/guest' : ''}`,
-    options: {
-      method: 'PATCH',
-      headers: {
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({
-        score,
-      }),
-      credentials: 'include',
-    },
+    options: headerOptions,
     defaultErrorMsg: 'فشل تحديث حالة الإشارة المرجعية للمانجا',
   });
 };
 
 export const removeMangaRating = async ({
   mangaId,
+  byGuest = false,
 }: {
   mangaId: number;
+  byGuest?: boolean;
 }): Promise<object> => {
+  const headerOptions: RequestInit = {
+    method: 'DELETE',
+  };
+
+  if (!byGuest) headerOptions.credentials = 'include';
+
   return await deleteItemQuery({
     url: `${URL_API}/${mangaId}/ratings`,
-    options: {
-      method: 'DELETE',
-      credentials: 'include',
-    },
+    options: headerOptions,
     defaultErrorMsg: 'فشل إزالة تقييم المانجا',
   });
 };
