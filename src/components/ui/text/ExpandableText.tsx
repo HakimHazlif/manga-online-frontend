@@ -18,7 +18,12 @@ const ExpandableText = ({
     const el = textRef.current;
 
     if (el) {
-      setIsOverflowing(el.scrollHeight > el.clientHeight);
+      console.log({
+        scrollHeight: el.scrollHeight,
+        clientHeight: el.clientHeight,
+      });
+
+      setIsOverflowing(el.scrollHeight > el.clientHeight + 3);
     }
   }, [content]);
 
@@ -30,11 +35,11 @@ const ExpandableText = ({
         style={
           !isReadMore
             ? {
-              overflow: 'hidden',
-              display: '-webkit-box',
-              WebkitBoxOrient: 'vertical',
-              WebkitLineClamp: maxLines,
-            }
+                overflow: 'hidden',
+                display: '-webkit-box',
+                WebkitBoxOrient: 'vertical',
+                WebkitLineClamp: maxLines,
+              }
             : {}
         }
       >
@@ -48,12 +53,12 @@ const ExpandableText = ({
         >
           {isReadMore ? (
             <>
-              <span>عرض  أقل</span>
+              <span>عرض أقل</span>
               <IoIosArrowUp />
             </>
           ) : (
             <>
-              <span>عرض  المزيد</span>
+              <span>عرض المزيد</span>
               <IoIosArrowDown />
             </>
           )}
