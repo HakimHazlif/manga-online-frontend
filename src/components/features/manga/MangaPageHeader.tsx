@@ -19,7 +19,7 @@ const MangaPageHeader = ({ manga }: { manga: Manga }) => {
             المؤلف: {author}
           </Heading.SecondLevel>
         )}
-        {author && artist && <span>&mdash;</span>}
+        {author && artist && author !== artist && <span>&mdash;</span>}
         {author !== artist && artist && (
           <Heading.SecondLevel fontSize="text-base" color="text-color-2">
             الرسام: {artist}
