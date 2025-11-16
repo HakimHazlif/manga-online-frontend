@@ -7,7 +7,7 @@ export function getPictureUrlFormat(slug: string, category: string = 'manga') {
 export function trimRatingDecimals(ratingScore: number) {
   return ratingScore % 1 === 0
     ? ratingScore
-    : parseFloat(ratingScore.toFixed(1));
+    : parseFloat(ratingScore?.toFixed(1));
 }
 
 export function formatNumber(n: number): string {

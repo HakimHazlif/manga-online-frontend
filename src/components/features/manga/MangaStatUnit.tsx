@@ -3,6 +3,7 @@
 import FlexContainer from '@/components/ui/containers/FlexContainer';
 import { useMangaBookmarksCount } from '@/hooks/manga/useMangaBookmarksCount.hook';
 import { useMangaFavoritesCount } from '@/hooks/manga/useMangaFavoritesCount.hook';
+import { useMangaRatingAvrage } from '@/hooks/manga/useMangaRatingAvrage.hook';
 import { formatNumber, trimRatingDecimals } from '@/lib/helper';
 import { MangaRating } from '@/types/manga';
 import { ReactNode } from 'react';
@@ -78,13 +79,23 @@ const Rating = ({
   onlyScore = false,
   fontSize = 'text-base',
 }: StatUnitProps & { rating: MangaRating; onlyScore?: boolean }) => {
+  const { ratingsAvrage } = useMangaRatingAvrage();
+
   return (
     <MangaStatUnit fontSize={fontSize}>
       <FaStar size={iconSize} className="text-yellow-400 fill-current" />
-      <span>{trimRatingDecimals(rating.ratingScore)}</span>
-      {!onlyScore && rating.ratingsCount && (
+      <span>
+        {trimRatingDecimals(
+          ratingsAvrage?.ratingAvrage || rating.ratingAvrage || 0,
+        )}
+      </span>
+      {!onlyScore && (
         <span className="text-shadow-xl">
-          ({formatNumber(rating.ratingsCount)})
+          (
+          {formatNumber(
+            ratingsAvrage?.ratingsCount || rating.ratingsCount || 0,
+          )}
+          )
         </span>
       )}
     </MangaStatUnit>
