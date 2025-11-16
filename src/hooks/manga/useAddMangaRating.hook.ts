@@ -11,9 +11,9 @@ export function useAddMangaRating() {
       queryClient.invalidateQueries({
         queryKey: ['userMangaRating', variables.mangaId],
       });
-      // queryClient.invalidateQueries({
-      //   queryKey: ['mangaFavoritesCount', variables.mangaId],
-      // });
+      queryClient.invalidateQueries({
+        queryKey: ['mangaRatingAvrage', variables.mangaId],
+      });
 
       toast.success('تم إضافة تقييم للمانجا بنجاح');
     },

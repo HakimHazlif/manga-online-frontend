@@ -11,6 +11,9 @@ export function useUpdateMangaRating() {
       queryClient.invalidateQueries({
         queryKey: ['userMangaRating', variables.mangaId],
       });
+      queryClient.invalidateQueries({
+        queryKey: ['mangaRatingAvrage', variables.mangaId],
+      });
 
       toast.success('تم تحديث تقييم المانجا بنجاح');
     },

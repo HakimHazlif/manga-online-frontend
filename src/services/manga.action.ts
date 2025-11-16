@@ -1,4 +1,4 @@
-import { Manga } from '@/types/manga';
+import { Manga, MangaRating } from '@/types/manga';
 import {
   Bookmark,
   BookmarksCount,
@@ -293,6 +293,18 @@ export const removeMangaRating = async ({
   return await deleteItemQuery({
     url: `${URL_API}/${mangaId}/ratings`,
     options: headerOptions,
+    defaultErrorMsg: 'فشل إزالة تقييم المانجا',
+  });
+};
+
+export const getMangeRatingAvrage = async (
+  mangaId: number,
+): Promise<MangaRating> => {
+  return await fetchSingleItemData({
+    url: `${URL_API}/${mangaId}/ratings/avrage`,
+    options: {
+      method: 'GET',
+    },
     defaultErrorMsg: 'فشل إزالة تقييم المانجا',
   });
 };

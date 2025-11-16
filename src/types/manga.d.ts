@@ -1,8 +1,8 @@
 import { Category } from './category';
 
 export type MangaRating = {
-  ratingScore: number;
   ratingsCount: number;
+  ratingAvrage: number;
 };
 
 export interface MangaStatus {
