@@ -1,7 +1,7 @@
 'use client';
 
-import { CancelButton } from '@/components/ui/buttons/CancelButton';
 import OutlineButton from '@/components/ui/buttons/OutlineButton';
+import PopupButtons from '@/components/ui/buttons/PopupButtons';
 import SolidButton from '@/components/ui/buttons/SolidButton';
 import Backdrop from '@/components/ui/containers/Backdrop';
 import Popup from '@/components/ui/containers/Popup';
@@ -104,27 +104,25 @@ const MangaBookmarkButton = () => {
                 setSelectedValue={setBookmarkStatus}
               />
 
-              <div className="flex gap-3">
-                <button
-                  className="bg-primary-500 hover:bg-primary-400 transition duration-200 text-white font-semibold text-lg py-2 w-full rounded-md my-4 flex items-center justify-center cursor-pointer"
-                  disabled={isBookmarkActionLoading}
-                  onClick={() =>
-                    addMangaToBookmarks(
-                      { mangaId, status: bookmarkStatus },
-                      {
-                        onSuccess: () => handleClosePopup(),
-                      },
-                    )
-                  }
-                >
-                  {isBookmarkActionLoading ? (
-                    <Spinner size={24} color="text-white" />
-                  ) : (
-                    'إضافة إلى مكتبتي'
-                  )}
-                </button>
-                <CancelButton onClose={handleClosePopup} />
-              </div>
+              <PopupButtons
+                onClick={() =>
+                  addMangaToBookmarks(
+                    { mangaId, status: bookmarkStatus },
+                    {
+                      onSuccess: () => handleClosePopup(),
+                    },
+                  )
+                }
+                onClose={handleClosePopup}
+                disabled={isBookmarkActionLoading}
+              >
+                {isBookmarkActionLoading ? (
+                  <Spinner size={24} color="text-white" />
+                ) : (
+                  'إضافة إلى مكتبتي'
+                )}
+              </PopupButtons>
+              
             </div>
           </Popup>
         </Backdrop>
