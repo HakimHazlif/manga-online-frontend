@@ -28,7 +28,7 @@ const Rating = ({
   const ratingValue = value !== undefined ? value : localValue;
 
   // const correction = 0;
-  const correction = maxRating > 5 && precision >= 0.5 ? 0.4 : 0;
+  const correction = maxRating > 5 && precision >= 0.5 ? 0.8 : 0.3;
 
   function handleMouseMove(e: MouseEvent<HTMLDivElement>, i: number) {
     if (readOnly) return;

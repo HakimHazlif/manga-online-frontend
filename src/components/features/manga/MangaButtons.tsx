@@ -1,4 +1,3 @@
-import OutlineButton from '@/components/ui/buttons/OutlineButton';
 import SolidButton from '@/components/ui/buttons/SolidButton';
 import FlexContainer from '@/components/ui/containers/FlexContainer';
 import { CiPlay1 } from 'react-icons/ci';

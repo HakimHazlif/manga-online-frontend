@@ -4,7 +4,9 @@ import MangaContentSection from '@/components/features/manga/MangaContentSection
 import MangaPageHeader from '@/components/features/manga/MangaPageHeader';
 import MangaPoster from '@/components/features/manga/MangaPoster';
 import MangaStats from '@/components/features/manga/MangaStats';
+import UserRating from '@/components/features/user/UserRating';
 import HeaderCover from '@/components/layout/hero/HeaderCover';
+import FlexContainer from '@/components/ui/containers/FlexContainer';
 import Page from '@/components/ui/containers/Page';
 import ExpandableText from '@/components/ui/text/ExpandableText';
 import { getManga } from '@/services/manga.action';
@@ -43,7 +45,11 @@ const MangaLayout = async ({
       {/* </div> */}
 
       <div className="grid grid-cols-[236px_1fr] gap-5">
-        <MangaPoster slug={slug} name={name} status={status} />
+        <FlexContainer direction="flex-col" gap="gap-3">
+          <MangaPoster slug={slug} name={name} status={status} />
+
+          <UserRating />
+        </FlexContainer>
 
         <div className="grid grid-rows-2">
           <MangaPageHeader manga={manga} />

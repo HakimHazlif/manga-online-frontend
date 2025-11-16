@@ -36,7 +36,7 @@ const Star = ({
     <div
       style={{
         position: 'relative',
-        cursor: readOnly ? 'default' : 'pointer',
+        cursor: readOnly ? '' : 'pointer',
         width: `${size}px`,
         height: `${size}px`,
       }}
