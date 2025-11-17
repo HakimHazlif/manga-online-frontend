@@ -21,3 +21,12 @@ export const getTheFirstChapterOfManga = async (
     url: `${URL_API}?mangaId=${mangaId}&limit=1&sortBy=number&sortOrder=ASC`,
   });
 };
+
+export const getChapter = async (chapterId: number) => {
+  return await fetchSingleItemData<Chapter>({
+    url: `${URL_API}/${chapterId}`,
+    options: {
+      next: { revalidate: 1800 },
+    },
+  });
+};

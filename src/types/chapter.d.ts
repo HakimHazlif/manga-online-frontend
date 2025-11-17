@@ -1,3 +1,13 @@
+export interface PageTypes {
+  id: number;
+  image: string;
+  slug: number;
+  external: number;
+  chapterId: number;
+  createdAt: Date;
+  updatedAt: Date;
+}
+
 export interface Chapter {
   id: number;
   slug: string;
@@ -9,4 +19,5 @@ export interface Chapter {
   userId: number;
   createdAt: Date;
   updatedAt: Date;
+  pages?: PageTypes[];
 }
