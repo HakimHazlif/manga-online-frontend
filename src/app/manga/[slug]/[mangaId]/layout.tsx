@@ -9,8 +9,11 @@ import HeaderCover from '@/components/layout/hero/HeaderCover';
 import FlexContainer from '@/components/ui/containers/FlexContainer';
 import Page from '@/components/ui/containers/Page';
 import ExpandableText from '@/components/ui/text/ExpandableText';
+import { getTheFirstChapterOfManga } from '@/services/chapter.action';
 import { getManga } from '@/services/manga.action';
+import { Chapter } from '@/types/chapter';
 import { Manga } from '@/types/manga';
+import { MetadataType } from '@/types/Metadata';
 import React, { ReactNode } from 'react';
 
 const MangaLayout = async ({
@@ -24,6 +27,9 @@ const MangaLayout = async ({
 }) => {
   const { slug } = params;
   const manga: Manga = await getManga(slug);
+  const firstChapter: { data: Chapter[]; pagination: MetadataType } =
+    await getTheFirstChapterOfManga(manga.id);
+
   const {
     name,
     status,
@@ -66,7 +72,10 @@ const MangaLayout = async ({
               likes={favoritesCount}
             />
 
-            <MangaButtons />
+            <MangaButtons
+              chapterId={firstChapter.data[0].id}
+              mangaSlug={slug}
+            />
           </div>
 
           {summary && (

@@ -1,4 +1,4 @@
-import { fetchMultipleItemsData } from '@/lib/fetchData';
+import { fetchMultipleItemsData, fetchSingleItemData } from '@/lib/fetchData';
 import { Chapter } from '@/types/chapter';
 import { MetadataType } from '@/types/Metadata';
 
@@ -11,5 +11,13 @@ export const getChapterOfManga = async (
 ): Promise<{ data: Chapter[]; pagination: MetadataType }> => {
   return await fetchMultipleItemsData<Chapter[]>({
     url: `${URL_API}?mangaId=${mangaId}&sortBy=number&sortOrder=${sortOrder}&page=${currentPage}`,
+  });
+};
+
+export const getTheFirstChapterOfManga = async (
+  mangaId: number,
+): Promise<{ data: Chapter[]; pagination: MetadataType }> => {
+  return await fetchMultipleItemsData<Chapter[]>({
+    url: `${URL_API}?mangaId=${mangaId}&limit=1&sortBy=number&sortOrder=ASC`,
   });
 };

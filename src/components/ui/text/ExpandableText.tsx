@@ -18,11 +18,6 @@ const ExpandableText = ({
     const el = textRef.current;
 
     if (el) {
-      console.log({
-        scrollHeight: el.scrollHeight,
-        clientHeight: el.clientHeight,
-      });
-
       setIsOverflowing(el.scrollHeight > el.clientHeight + 3);
     }
   }, [content]);

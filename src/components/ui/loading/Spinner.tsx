@@ -1,5 +1,3 @@
-'use client';
-
 import { ImSpinner2 } from 'react-icons/im';
 
 const Spinner = ({

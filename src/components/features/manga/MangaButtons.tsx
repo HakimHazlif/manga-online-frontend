@@ -1,16 +1,18 @@
-import SolidButton from '@/components/ui/buttons/SolidButton';
 import FlexContainer from '@/components/ui/containers/FlexContainer';
-import { CiPlay1 } from 'react-icons/ci';
 import MangaBookmarkButton from './MangaBookmarkButton';
 import MangaFavoriteButton from './MangaFavoriteButton';
+import ReadChapterButton from './ReadChapterButton';
 
-const MangaButtons = () => {
+const MangaButtons = ({
+  chapterId,
+  mangaSlug,
+}: {
+  chapterId: number;
+  mangaSlug: string;
+}) => {
   return (
     <FlexContainer jusifyContent="">
-      <SolidButton paddings="px-5" className="h-11 text-base md:text-lg">
-        <CiPlay1 size={27} />
-        <span>ابدأ القراءة</span>
-      </SolidButton>
+      <ReadChapterButton slug={mangaSlug} chapterId={chapterId} />
 
       <MangaBookmarkButton />
 
