@@ -1,6 +1,6 @@
 import { NumberSuffixeObj, numberSuffixes } from '@/constants/numricObjects';
 
-export function getPictureUrlFormat(slug: string, category: 'manga') {
+export function getPictureUrlFormat(slug: string, category: 'manga'): string {
   return `${process.env.SITE_URL}/uploads/${category}/${slug}/cover/cover_250x350.jpg`;
 }
 
@@ -8,11 +8,11 @@ export function getChapterPageImageURLFormat(
   slug: string,
   chapterId: number,
   pageSlug: string,
-) {
+): string {
   return `${process.env.SITE_URL}/uploads/manga/${slug}/chapters/${chapterId}/${pageSlug}`;
 }
 
-export function trimRatingDecimals(ratingScore: number) {
+export function trimRatingDecimals(ratingScore: number): number {
   return ratingScore % 1 === 0
     ? ratingScore
     : parseFloat(ratingScore?.toFixed(1));
