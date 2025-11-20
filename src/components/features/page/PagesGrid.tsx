@@ -5,57 +5,13 @@ import PageImage from './PageImage';
 import { BsViewList } from 'react-icons/bs';
 import { PiSlideshow } from 'react-icons/pi';
 import { useState } from 'react';
-// import { useRouter } from 'next/navigation';
-// import { useEffect } from 'react';
 
-// function isHTMLElement(el: Element): el is HTMLElement {
-//   return el instanceof HTMLElement;
-// }
-
-const PagesGrid = ({
-  pages,
-  pageParams,
-}: {
-  pages: PageTypes[];
-  pageParams: {
-    slug: string;
-    chapterSlug: string;
-    pageNumber: string;
-  };
-}) => {
+const PagesGrid = ({ pages }: { pages: PageTypes[] }) => {
   const [viewMode, setViewMode] = useState<'vertical' | 'horizontal'>(
     'vertical',
   );
-  // const router = useRouter();
 
-  // useEffect(() => {
-  //   const observer = new IntersectionObserver(
-  //     (entries) => {
-  //       entries.forEach((entry) => {
-  //         console.log(entry);
-  //         if (entry.isIntersecting && isHTMLElement(entry.target)) {
-  //           const pageNumber = entry.target.dataset.page;
-  //           router.replace(
-  //             `../../chapters/${pageParams.chapterId}/${pageNumber}`,
-  //           );
-
-  //           observer.unobserve(entry.target);
-  //         }
-  //       });
-  //     },
-  //     {
-  //       root: null,
-  //       rootMargin: '0px',
-  //       threshold: 0.2,
-  //     },
-  //   );
-
-  //   document
-  //     .querySelectorAll<HTMLElement>('.page')
-  //     .forEach((el) => observer.observe(el));
-
-  //   return () => observer.disconnect();
-  // }, [pageParams.chapterId, router]);
+  // console.log(pages);
 
   return (
     <div className="grid grid-flow-row gap-2 w-full relative">
@@ -87,7 +43,7 @@ const PagesGrid = ({
       </div>
 
       {pages?.map((page) => (
-        <PageImage key={page.id} chapterParams={pageParams} page={page} />
+        <PageImage key={page.id} page={page} />
       ))}
     </div>
   );

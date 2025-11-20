@@ -3,23 +3,21 @@
 import ImageAura from '@/components/ui/images/ImageAura';
 import { getChapterPageImageURLFormat } from '@/lib/helper';
 import { PageTypes } from '@/types/chapter';
+import { useParams } from 'next/navigation';
 import { useState } from 'react';
 
-const PageImage = ({
-  chapterParams,
-  page,
-}: {
-  chapterParams: {
-    slug: string;
-    chapterSlug: string;
-    pageNumber: string;
-  };
-  page: PageTypes;
-}) => {
-  const { slug, chapterSlug } = chapterParams;
+const PageImage = ({ page }: { page: PageTypes }) => {
+  const { slug, chapterSlug } = useParams();
   const { image, slug: pageSlug } = page;
   const [imageError, setImageError] = useState<boolean>(false);
 
+  const chapterPageImageUrl = getChapterPageImageURLFormat(
+    slug as string,
+    chapterSlug as string,
+    image,
+  );
+
+  console.log(image);
   if (imageError) return null;
 
   return (
@@ -28,7 +26,7 @@ const PageImage = ({
       data-page={pageSlug}
     >
       <img
-        src={getChapterPageImageURLFormat(slug, chapterSlug, image)}
+        src={chapterPageImageUrl}
         alt={`${slug}: ${pageSlug}`}
         className="h-auto max-w-[90%] block m-auto z-50"
         loading="lazy"
@@ -38,9 +36,7 @@ const PageImage = ({
         }}
       />
 
-      <ImageAura
-        imageUrl={getChapterPageImageURLFormat(slug, chapterSlug, image)}
-      />
+      <ImageAura imageUrl={chapterPageImageUrl} />
     </div>
   );
 };
