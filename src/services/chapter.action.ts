@@ -18,13 +18,13 @@ export const getTheFirstChapterOfManga = async (
   mangaId: number,
 ): Promise<{ data: Chapter[]; pagination: MetadataType }> => {
   return await fetchMultipleItemsData<Chapter[]>({
-    url: `${URL_API}?mangaId=${mangaId}&limit=1&sortBy=number&sortOrder=ASC`,
+    url: `${URL_API}?mangaId=${mangaId}&number[in]=01,1`,
   });
 };
 
-export const getChapter = async (chapterId: number) => {
+export const getChapter = async (chapterSlug: string, mangaSlug: string) => {
   return await fetchSingleItemData<Chapter>({
-    url: `${URL_API}/${chapterId}`,
+    url: `${URL_API}/slug/${chapterSlug}/${mangaSlug}`,
     options: {
       next: { revalidate: 1800 },
     },

@@ -11,21 +11,24 @@ const PageImage = ({
 }: {
   chapterParams: {
     slug: string;
-    chapterId: number;
+    chapterSlug: string;
     pageNumber: string;
   };
   page: PageTypes;
 }) => {
-  const { slug, chapterId } = chapterParams;
+  const { slug, chapterSlug } = chapterParams;
   const { image, slug: pageSlug } = page;
   const [imageError, setImageError] = useState<boolean>(false);
 
   if (imageError) return null;
 
   return (
-    <div className="relative w-full flex justify-center">
+    <div
+      className="relative w-full flex justify-center page"
+      data-page={pageSlug}
+    >
       <img
-        src={getChapterPageImageURLFormat(slug, chapterId, image)}
+        src={getChapterPageImageURLFormat(slug, chapterSlug, image)}
         alt={`${slug}: ${pageSlug}`}
         className="h-auto max-w-[90%] block m-auto z-50"
         loading="lazy"
@@ -36,7 +39,7 @@ const PageImage = ({
       />
 
       <ImageAura
-        imageUrl={getChapterPageImageURLFormat(slug, chapterId, image)}
+        imageUrl={getChapterPageImageURLFormat(slug, chapterSlug, image)}
       />
     </div>
   );

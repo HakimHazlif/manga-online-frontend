@@ -6,10 +6,10 @@ export function getPictureUrlFormat(slug: string, category: 'manga'): string {
 
 export function getChapterPageImageURLFormat(
   slug: string,
-  chapterId: number,
+  chapterSlug: string,
   pageSlug: string,
 ): string {
-  return `${process.env.SITE_URL}/uploads/manga/${slug}/chapters/${chapterId}/${pageSlug}`;
+  return `${process.env.SITE_URL}/uploads/manga/${slug}/chapters/${chapterSlug}/${pageSlug}`;
 }
 
 export function trimRatingDecimals(ratingScore: number): number {

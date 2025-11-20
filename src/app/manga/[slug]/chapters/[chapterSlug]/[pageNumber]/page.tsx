@@ -1,5 +1,6 @@
-import PageImage from '@/components/features/page/PageImage';
+import PagesGrid from '@/components/features/page/PagesGrid';
 import { getChapter } from '@/services/chapter.action';
+import { PageTypes } from '@/types/chapter';
 import { unstable_cache } from 'next/cache';
 
 const ChapterPage = async ({
@@ -7,28 +8,25 @@ const ChapterPage = async ({
 }: {
   params: Promise<{
     slug: string;
-    chapterId: number;
+    chapterSlug: string;
     pageNumber: string;
   }>;
 }) => {
   const pageParams = await params;
   const getCachedChapter = unstable_cache(
-    async () => getChapter(pageParams.chapterId),
-    [String(pageParams.chapterId)],
+    async () => getChapter(pageParams.chapterSlug, pageParams.slug),
+    [pageParams.chapterSlug],
     {
       tags: ['chapters'],
       revalidate: 1800,
     },
   );
-  const { pages } = await getCachedChapter();
+  const chapter = await getCachedChapter();
+  const pages = chapter.pages as PageTypes[];
 
   return (
     <main>
-      <div className="grid grid-flow-row gap-2 w-full">
-        {pages?.map((page) => (
-          <PageImage key={page.id} chapterParams={pageParams} page={page} />
-        ))}
-      </div>
+      <PagesGrid pages={pages} pageParams={pageParams} />
     </main>
   );
 };

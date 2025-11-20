@@ -4,15 +4,15 @@ import MangaFavoriteButton from './MangaFavoriteButton';
 import ReadChapterButton from './ReadChapterButton';
 
 const MangaButtons = ({
-  chapterId,
+  chapterSlug,
   mangaSlug,
 }: {
-  chapterId: number;
+  chapterSlug: string;
   mangaSlug: string;
 }) => {
   return (
     <FlexContainer jusifyContent="">
-      <ReadChapterButton slug={mangaSlug} chapterId={chapterId} />
+      <ReadChapterButton slug={mangaSlug} chapterSlug={chapterSlug} />
 
       <MangaBookmarkButton />
 
