@@ -1,6 +1,7 @@
 import { fetchMultipleItemsData, fetchSingleItemData } from '@/lib/fetchData';
 import { Chapter } from '@/types/chapter';
 import { MetadataType } from '@/types/Metadata';
+import { unstable_cache } from 'next/cache';
 
 const URL_API = `${process.env.API_URL_BASE}/chapters`;
 
@@ -30,3 +31,16 @@ export const getChapter = async (chapterSlug: string, mangaSlug: string) => {
     },
   });
 };
+
+export const getCachedChapter = (
+  chapterSlug: string,
+  mangaSlug: string,
+): (() => Promise<Chapter>) =>
+  unstable_cache(
+    async () => getChapter(chapterSlug, mangaSlug),
+    [chapterSlug],
+    {
+      tags: ['chapters'],
+      revalidate: 1800,
+    },
+  );

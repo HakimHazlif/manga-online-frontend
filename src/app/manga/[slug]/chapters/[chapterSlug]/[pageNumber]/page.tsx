@@ -1,7 +1,6 @@
 import PagesGrid from '@/components/features/page/PagesGrid';
-import { getChapter } from '@/services/chapter.action';
+import { getCachedChapter } from '@/services/chapter.action';
 import { PageTypes } from '@/types/chapter';
-import { unstable_cache } from 'next/cache';
 
 const ChapterPage = async ({
   params,
@@ -13,20 +12,17 @@ const ChapterPage = async ({
   }>;
 }) => {
   const pageParams = await params;
-  const getCachedChapter = unstable_cache(
-    async () => getChapter(pageParams.chapterSlug, pageParams.slug),
-    [pageParams.chapterSlug],
-    {
-      tags: ['chapters'],
-      revalidate: 1800,
-    },
-  );
-  const chapter = await getCachedChapter();
+
+  const chapter = await getCachedChapter(
+    pageParams.chapterSlug,
+    pageParams.slug,
+  )();
+
   const pages = chapter.pages as PageTypes[];
 
   return (
     <main>
-      <PagesGrid pages={pages} pageParams={pageParams} />
+      <PagesGrid pages={pages} />
     </main>
   );
 };
