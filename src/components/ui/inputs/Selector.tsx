@@ -4,16 +4,20 @@ import { Dispatch, SetStateAction, useRef, useState } from 'react';
 import { IoMdArrowDropdown } from 'react-icons/io';
 
 const Selector = <T extends string | number | BookmarkStatus>({
+  title,
   selectedValue,
   setSelectedValue,
   options,
+  hideLabel = false,
 }: {
+  title: string;
   selectedValue: T;
   setSelectedValue: Dispatch<SetStateAction<T>>;
   options: {
     label: string | number;
     value: T;
   }[];
+  hideLabel?: boolean;
 }) => {
   const [isSelectorOpen, setIsSelectorOpen] = useState<boolean>(false);
 
@@ -28,7 +32,11 @@ const Selector = <T extends string | number | BookmarkStatus>({
 
   return (
     <div>
-      <label className="block text-base font-medium mb-2">اختر الحالة</label>
+      <label
+        className={`${hideLabel ? 'hidden' : 'block'} text-base font-medium mb-2`}
+      >
+        {title}
+      </label>
 
       <div className="relative">
         <button
