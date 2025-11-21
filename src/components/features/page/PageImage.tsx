@@ -1,5 +1,6 @@
 'use client';
 
+import FlexContainer from '@/components/ui/containers/FlexContainer';
 import ImageAura from '@/components/ui/images/ImageAura';
 import { getChapterPageImageURLFormat } from '@/lib/helper';
 import { PageTypes } from '@/types/chapter';
@@ -17,12 +18,12 @@ const PageImage = ({ page }: { page: PageTypes }) => {
     image,
   );
 
-  console.log(image);
   if (imageError) return null;
 
   return (
-    <div
-      className="relative w-full flex justify-center page"
+    <FlexContainer
+      direction="flex-col"
+      className="relative w-full"
       data-page={pageSlug}
     >
       <img
@@ -35,9 +36,10 @@ const PageImage = ({ page }: { page: PageTypes }) => {
           setImageError(true);
         }}
       />
+      <div className="w-full h-2 bg-transparent"></div>
 
       <ImageAura imageUrl={chapterPageImageUrl} />
-    </div>
+    </FlexContainer>
   );
 };
 
