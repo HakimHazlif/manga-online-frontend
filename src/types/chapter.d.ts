@@ -19,5 +19,7 @@ export interface Chapter {
   userId: number;
   createdAt: Date;
   updatedAt: Date;
+  prevSlug?: string | null;
+  nextSlug?: string | null;
   pages?: PageTypes[];
 }
