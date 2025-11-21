@@ -1,10 +1,6 @@
 import ChapterInfo from '@/components/features/chapter/ChapterInfo';
-import PageNavigationButtons from '@/components/features/page/PageNavigationButtons';
+import ChapterNavigationButtons from '@/components/features/chapter/ChapterNavigationButtons';
 import PagesGrid from '@/components/features/page/PagesGrid';
-import FlexContainer from '@/components/ui/containers/FlexContainer';
-import Heading from '@/components/ui/headings/Heading';
-import Text from '@/components/ui/text/Text';
-import { getDateAgoFormat } from '@/lib/helper';
 import { getCachedChapter } from '@/services/chapter.action';
 import { PageTypes } from '@/types/chapter';
 
@@ -31,13 +27,13 @@ const ChapterPage = async ({
     <main className="mt-5">
       <section className="padding-x">
         <ChapterInfo chapter={chapter} />
-        <PageNavigationButtons prevSlug={prevSlug} nextSlug={nextSlug} />
+        <ChapterNavigationButtons prevSlug={prevSlug} nextSlug={nextSlug} />
       </section>
 
       <PagesGrid pages={pages} />
 
       <section className="padding-x mt-10">
-        <PageNavigationButtons prevSlug={prevSlug} nextSlug={nextSlug} />
+        <ChapterNavigationButtons prevSlug={prevSlug} nextSlug={nextSlug} />
       </section>
     </main>
   );

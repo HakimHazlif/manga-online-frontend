@@ -1,18 +1,23 @@
+'use client';
+
 import SolidButton from '@/components/ui/buttons/SolidButton';
 import FlexContainer from '@/components/ui/containers/FlexContainer';
+import { useReader } from '@/context/ReaderProvider.context';
 import Link from 'next/link';
 import {
   MdKeyboardDoubleArrowLeft,
   MdKeyboardDoubleArrowRight,
 } from 'react-icons/md';
 
-const PageNavigationButtons = ({
+const ChapterNavigationButtons = ({
   prevSlug,
   nextSlug,
 }: {
   prevSlug: string | null | undefined;
   nextSlug: string | null | undefined;
 }) => {
+  const { viewMode } = useReader();
+
   return (
     <FlexContainer jusifyContent="justify-between" className="pb-8">
       {nextSlug && (
@@ -23,6 +28,9 @@ const PageNavigationButtons = ({
           </Link>
         </SolidButton>
       )}
+
+      {viewMode === 'horizontal' && <div></div>}
+
       {prevSlug && (
         <SolidButton>
           <Link href={`../${prevSlug}/1`} className="flex gap-2">
@@ -35,4 +43,4 @@ const PageNavigationButtons = ({
   );
 };
 
-export default PageNavigationButtons;
+export default ChapterNavigationButtons;
