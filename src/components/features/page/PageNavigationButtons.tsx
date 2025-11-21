@@ -11,7 +11,13 @@ import {
   IoMdArrowDropdown,
 } from 'react-icons/io';
 
-const PageNavigationButtons = () => {
+const PageNavigationButtons = ({
+  prevSlug,
+  nextSlug,
+}: {
+  prevSlug: string | null | undefined;
+  nextSlug: string | null | undefined;
+}) => {
   const router = useRouter();
   const { getCurrentPage, pages } = useReader();
   const pageNumber = Number(useParams().pageNumber);
@@ -22,32 +28,43 @@ const PageNavigationButtons = () => {
   const popupRef = useRef<HTMLDivElement | null>(null);
   const buttonRef = useRef<HTMLButtonElement | null>(null);
 
+  const isFirstPage = pages.findIndex((el) => el.slug === pageNumber) === 0;
+  const isLastPage =
+    pages.findIndex((el) => el.slug === pageNumber) === pages.length - 1;
+
   function handleCloseSelector() {
     setIsSelectorOpen(false);
   }
 
   function goToPreviousPage() {
-    if (!page?.slug || pages.findIndex((el) => el.slug === pageNumber) === 0)
+    if (isFirstPage) {
+      if (prevSlug) router.push(`../${prevSlug}/1`);
       return;
+    }
+
+    if (!page?.slug) return;
 
     router.push(`./${page?.slug - 1}`);
   }
 
   function goToNextPage() {
-    if (
-      !page?.slug ||
-      pages.findIndex((el) => el.slug === pageNumber) === pages.length - 1
-    )
+    if (isLastPage) {
+      if (nextSlug) router.push(`../${nextSlug}/1`);
       return;
+    }
+
+    if (!page?.slug) return;
 
     router.push(`./${page?.slug + 1}`);
   }
 
   return (
     <FlexContainer>
-      <ArrowButton handleClick={goToNextPage} padding="p-2">
-        <IoIosArrowForward className="text-color-2" size={20} />
-      </ArrowButton>
+      {!(isLastPage && !nextSlug) && (
+        <ArrowButton handleClick={goToNextPage} padding="p-2">
+          <IoIosArrowForward className="text-color-2" size={20} />
+        </ArrowButton>
+      )}
 
       <div>
         <label className="hidden text-base font-medium mb-2">اختر الصفحة</label>
@@ -86,9 +103,11 @@ const PageNavigationButtons = () => {
         </div>
       </div>
 
-      <ArrowButton handleClick={goToPreviousPage} padding="p-2">
-        <IoIosArrowBack className="text-color-2" size={20} />
-      </ArrowButton>
+      {!(isFirstPage && !prevSlug) && (
+        <ArrowButton handleClick={goToPreviousPage} padding="p-2">
+          <IoIosArrowBack className="text-color-2" size={20} />
+        </ArrowButton>
+      )}
     </FlexContainer>
   );
 };

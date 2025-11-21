@@ -23,24 +23,30 @@ const ChapterNavigationButtons = ({
 
   return (
     <FlexContainer jusifyContent="justify-between" className="pb-8">
-      {nextSlug && (
+      {nextSlug ? (
         <SolidButton>
           <Link href={`../${nextSlug}/1`} className="flex gap-2">
             <MdKeyboardDoubleArrowRight size={16} />
             <span>الفصل التالي</span>
           </Link>
         </SolidButton>
+      ) : (
+        <div className="w-20"></div>
       )}
 
-      {viewMode === 'horizontal' && !hideHorizontalView && <PageNavigationButtons />}
+      {viewMode === 'horizontal' && !hideHorizontalView && (
+        <PageNavigationButtons prevSlug={prevSlug} nextSlug={nextSlug} />
+      )}
 
-      {prevSlug && (
+      {prevSlug ? (
         <SolidButton>
           <Link href={`../${prevSlug}/1`} className="flex gap-2">
             <span>الفصل السابق</span>
             <MdKeyboardDoubleArrowLeft size={16} />
           </Link>
         </SolidButton>
+      ) : (
+        <div className="w-20"></div>
       )}
     </FlexContainer>
   );
