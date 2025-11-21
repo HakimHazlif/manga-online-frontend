@@ -1,6 +1,6 @@
 import ChapterInfo from '@/components/features/chapter/ChapterInfo';
 import ChapterNavigationButtons from '@/components/features/chapter/ChapterNavigationButtons';
-import PagesGrid from '@/components/features/page/PagesGrid';
+import ChapterReader from '@/components/features/chapter/ChapterReader';
 import { getCachedChapter } from '@/services/chapter.action';
 import { PageTypes } from '@/types/chapter';
 
@@ -30,10 +30,14 @@ const ChapterPage = async ({
         <ChapterNavigationButtons prevSlug={prevSlug} nextSlug={nextSlug} />
       </section>
 
-      <PagesGrid pages={pages} />
+      <ChapterReader pages={pages} />
 
       <section className="padding-x mt-10">
-        <ChapterNavigationButtons prevSlug={prevSlug} nextSlug={nextSlug} />
+        <ChapterNavigationButtons
+          prevSlug={prevSlug}
+          nextSlug={nextSlug}
+          hideHorizontalView
+        />
       </section>
     </main>
   );

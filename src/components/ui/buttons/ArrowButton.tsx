@@ -4,14 +4,16 @@ const ArrowButton = ({
   children,
   handleClick,
   disabled = false,
+  padding = 'p-3',
 }: {
   children: ReactNode;
   handleClick: () => void;
   disabled?: boolean;
+  padding?: string;
 }) => {
   return (
     <button
-      className={`p-3 backdrop-blur-sm bg-surface-1 rounded-full duration-300 active:opacity-30 ${
+      className={`${padding} backdrop-blur-sm bg-surface-1 rounded-full duration-300 active:opacity-30 ${
         disabled
           ? 'opacity-30 cursor-not-allowed'
           : 'hover:bg-primary-300 cursor-pointer'

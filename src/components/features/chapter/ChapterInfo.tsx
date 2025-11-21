@@ -3,6 +3,7 @@ import Heading from '@/components/ui/headings/Heading';
 import Text from '@/components/ui/text/Text';
 import { getDateAgoFormat } from '@/lib/helper';
 import { Chapter } from '@/types/chapter';
+import ViewModeToggle from '@/components/features/page/ViewModeToggle';
 
 const ChapterInfo = ({ chapter }: { chapter: Chapter }) => {
   const { number, name, createdAt } = chapter;
@@ -23,6 +24,8 @@ const ChapterInfo = ({ chapter }: { chapter: Chapter }) => {
           <Text fontSize="text-sm">{getDateAgoFormat(createdAt)}</Text>
         </div>
       </div>
+
+      <ViewModeToggle />
     </FlexContainer>
   );
 };

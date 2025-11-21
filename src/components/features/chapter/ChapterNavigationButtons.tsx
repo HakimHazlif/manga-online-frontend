@@ -8,13 +8,16 @@ import {
   MdKeyboardDoubleArrowLeft,
   MdKeyboardDoubleArrowRight,
 } from 'react-icons/md';
+import PageNavigationButtons from '../page/PageNavigationButtons';
 
 const ChapterNavigationButtons = ({
   prevSlug,
   nextSlug,
+  hideHorizontalView = false,
 }: {
   prevSlug: string | null | undefined;
   nextSlug: string | null | undefined;
+  hideHorizontalView?: boolean;
 }) => {
   const { viewMode } = useReader();
 
@@ -29,7 +32,7 @@ const ChapterNavigationButtons = ({
         </SolidButton>
       )}
 
-      {viewMode === 'horizontal' && <div></div>}
+      {viewMode === 'horizontal' && !hideHorizontalView && <PageNavigationButtons />}
 
       {prevSlug && (
         <SolidButton>
