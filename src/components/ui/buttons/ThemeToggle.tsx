@@ -1,6 +1,6 @@
 'use client';
 
-import { useSession } from '@/context/sessionProvider.context';
+import { useSession } from '@/context/SessionProvider.context';
 import { useAppDispatch, useAppSelector } from '@/hooks/globalState.hook';
 import { updateUserData } from '@/services/user.action';
 import {

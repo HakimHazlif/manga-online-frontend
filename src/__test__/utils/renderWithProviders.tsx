@@ -2,9 +2,9 @@ import { InitialState } from '@/store/slices/user.slice';
 import { ReactNode } from 'react';
 import { render } from '@testing-library/react';
 import { Provider } from 'react-redux';
-import { SessionProvider } from '@/context/sessionProvider.context';
 import { createTestStore } from './testStore';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { SessionProvider } from '@/context/SessionProvider.context';
 
 export const renderWithProviders = (
   component: ReactNode,

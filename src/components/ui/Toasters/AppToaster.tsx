@@ -1,6 +1,6 @@
 'use client';
 
-import { useSession } from '@/context/sessionProvider.context';
+import { useSession } from '@/context/SessionProvider.context';
 import { Toaster } from 'react-hot-toast';
 
 const AppToaster = () => {
