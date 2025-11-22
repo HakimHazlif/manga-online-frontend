@@ -1,6 +1,9 @@
 import { NumberSuffixeObj, numberSuffixes } from '@/constants/numricObjects';
 
-export function getPictureUrlFormat(slug: string, category: 'manga'): string {
+export function getPictureUrlFormat(
+  slug: string,
+  category: 'manga' = 'manga',
+): string {
   return `${process.env.SITE_URL}/uploads/${category}/${slug}/cover/cover_250x350.jpg`;
 }
 
