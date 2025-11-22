@@ -14,18 +14,18 @@ import { getManga } from '@/services/manga.action';
 import { Chapter } from '@/types/chapter';
 import { Manga } from '@/types/manga';
 import { MetadataType } from '@/types/Metadata';
-import React, { ReactNode } from 'react';
+import { ReactNode } from 'react';
 
 const MangaLayout = async ({
   params,
   children,
 }: {
-  params: {
+  params: Promise<{
     slug: string;
-  };
+  }>;
   children: ReactNode;
 }) => {
-  const { slug } = params;
+  const { slug } = await params;
   const manga: Manga = await getManga(slug);
   const firstChapter: { data: Chapter[]; pagination: MetadataType } =
     await getTheFirstChapterOfManga(manga.id);
