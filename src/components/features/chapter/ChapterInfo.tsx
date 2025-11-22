@@ -8,7 +8,7 @@ import ViewModeToggle from '@/components/features/page/ViewModeToggle';
 const ChapterInfo = ({ chapter }: { chapter: Chapter }) => {
   const { number, name, createdAt } = chapter;
   return (
-    <FlexContainer jusifyContent="justify-between">
+    <FlexContainer jusifyContent="justify-between" alignItems="items-start">
       <div className="border-r-2 border-primary-400 pr-2 mb-10">
         <FlexContainer jusifyContent="justify-start" className="mb-2">
           <Heading.FirstLevel fontSize="md:text-2xl text-xl">

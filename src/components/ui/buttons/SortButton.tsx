@@ -2,6 +2,7 @@
 
 import { useRouter, useSearchParams } from 'next/navigation';
 import { FaSortAmountDown, FaSortAmountUp } from 'react-icons/fa';
+import CircularButton from './CircularButton';
 
 const SortButton = () => {
   const router = useRouter();
@@ -18,19 +19,13 @@ const SortButton = () => {
   return (
     <>
       {itemsOrder === 'ASC' ? (
-        <button
-          onClick={() => handleOrderChange('DESC')}
-          className="p-2 rounded-full hover:bg-surface-hover cursor-pointer"
-        >
+        <CircularButton onClick={() => handleOrderChange('DESC')}>
           <FaSortAmountDown size={23} />
-        </button>
+        </CircularButton>
       ) : (
-        <button
-          onClick={() => handleOrderChange('ASC')}
-          className="p-2 rounded-full hover:bg-surface-hover cursor-pointer"
-        >
+        <CircularButton onClick={() => handleOrderChange('ASC')}>
           <FaSortAmountUp size={23} />
-        </button>
+        </CircularButton>
       )}
     </>
   );

@@ -1,5 +1,6 @@
 'use client';
 
+import CircularButton from '@/components/ui/buttons/CircularButton';
 import FlexContainer from '@/components/ui/containers/FlexContainer';
 import { useReader } from '@/context/ReaderProvider.context';
 import { useRouter } from 'next/navigation';
@@ -12,31 +13,35 @@ const ViewModeToggle = () => {
 
   return (
     <FlexContainer className="bg-surface-2 rounded-full px-2 py-1" gap="gap-1">
-      <button
+      <CircularButton
         onClick={() => {
           setViewMode('vertical');
           router.push('./1');
         }}
-        className={`px-3 py-2 rounded transition cursor-pointer ${
-          viewMode === 'vertical'
-            ? 'text-primary-300'
-            : 'hover:bg-surface-hover'
-        }`}
         title="قراء عمودية"
       >
-        <BsViewList size={20} />
-      </button>
-      <button
+        <BsViewList
+          size={20}
+          className={`${
+            viewMode === 'vertical'
+              ? 'text-primary-300'
+              : 'hover:bg-surface-hover text-color-1'
+          }`}
+        />
+      </CircularButton>
+      <CircularButton
         onClick={() => setViewMode('horizontal')}
-        className={`px-3 py-2 rounded transition cursor-pointer ${
-          viewMode === 'horizontal'
-            ? 'text-primary-300'
-            : 'hover:bg-surface-hover'
-        }`}
         title="قراءة أفقية"
       >
-        <PiSlideshow size={20} />
-      </button>
+        <PiSlideshow
+          size={20}
+          className={`${
+            viewMode === 'horizontal'
+              ? 'text-primary-300'
+              : 'hover:bg-surface-hover text-color-1'
+          }`}
+        />
+      </CircularButton>
     </FlexContainer>
   );
 };
