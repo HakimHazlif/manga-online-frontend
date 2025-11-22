@@ -6,7 +6,7 @@ import Heading from '@/components/ui/headings/Heading';
 import MangaCategories from '@/components/features/manga/MangaCategories';
 
 const HeroCarouselSlide = ({ currentItem }: { currentItem: Manga }) => {
-  const mangaLink = `manga/${currentItem.slug}/${currentItem.id}/chapters`;
+  const mangaLink = `manga/${currentItem.slug}/chapters?chapterId=${currentItem.id}`;
 
   return (
     <div className="flex gap-5 justify-between w-full transform transition-all duration-700 ease-out">

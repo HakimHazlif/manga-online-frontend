@@ -1,13 +1,14 @@
 import { isLoggedIn } from '@/store/slices/user.slice';
 import { useAppSelector } from '../globalState.hook';
-import { useParams } from 'next/navigation';
+import { useSearchParams } from 'next/navigation';
 import { useQuery } from '@tanstack/react-query';
 import { getFavoritedManga } from '@/services/manga.action';
 import { Favorite } from '@/types/favorite';
 
 export function useFavoritedManga() {
   const isLoggedUser = useAppSelector(isLoggedIn);
-  const mangaId = Number(useParams().mangaId);
+  const searchParams = useSearchParams();
+  const mangaId = Number(searchParams.get('mangaId'));
 
   const { data, error, isLoading } = useQuery({
     queryKey: ['userFavoritedManga', mangaId],

@@ -17,7 +17,7 @@ const MangaCard = ({ manga }: { manga: Manga }) => {
     favoritesCount,
   } = manga;
 
-  const mangaLink = `/manga/${slug}/${id}/chapters`;
+  const mangaLink = `/manga/${slug}/sub/chapters?mangaId=${id}`;
 
   return (
     <div className="md:w-52 sm:w-48 w-44">

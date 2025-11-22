@@ -6,7 +6,7 @@ import PaginateButton from './buttons/PaginateButton';
 
 const Pagination = ({
   totalPages,
-  range = 8,
+  range = 4,
 }: {
   totalPages: number;
   range?: number;

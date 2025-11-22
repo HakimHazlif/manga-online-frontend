@@ -10,7 +10,7 @@ const ReadChapterButton = ({
   chapterSlug: string;
 }) => {
   return (
-    <Link href={`/manga/${slug}/chapters/${chapterSlug}/1`}>
+    <Link href={`/manga/${slug}/${chapterSlug}/1`}>
       <SolidButton paddings="px-5" className="h-11 text-base md:text-lg">
         <CiPlay1 size={27} />
         <span>ابدأ القراءة</span>

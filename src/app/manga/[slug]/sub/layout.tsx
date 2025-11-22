@@ -31,9 +31,9 @@ const MangaLayout = async ({
     await getTheFirstChapterOfManga(manga.id);
 
   const {
+    id,
     name,
     status,
-    releaseDate,
     views,
     summary,
     categories,
@@ -86,7 +86,7 @@ const MangaLayout = async ({
         </div>
       </div>
 
-      <MangaContentSection>{children}</MangaContentSection>
+      <MangaContentSection mangaId={id}>{children}</MangaContentSection>
     </Page>
   );
 };
