@@ -10,4 +10,4 @@ export const bioSchema = yup.object({
     ),
 });
 
-export type bioFormData = yup.InferType<typeof bioSchema>;
+export type BioFormData = yup.InferType<typeof bioSchema>;

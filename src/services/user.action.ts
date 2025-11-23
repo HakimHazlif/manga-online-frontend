@@ -3,7 +3,7 @@
 import { ThemeStatus } from '@/types/user.enum';
 import { UserResponse } from '@/lib/userResponse.class';
 import { createAsyncThunk } from '@reduxjs/toolkit';
-import { bioFormData } from '@/schemas/bioSchema';
+import { BioFormData } from '@/schemas/bioSchema';
 
 const URL_API = `${process.env.API_URL_BASE}/users`;
 
@@ -69,7 +69,7 @@ export const updateAvatar = createAsyncThunk(
 
 export const updateUserData = createAsyncThunk(
   'user/update-user',
-  async (updatedUser: UpdateUserData & bioFormData, { rejectWithValue }) => {
+  async (updatedUser: UpdateUserData & BioFormData, { rejectWithValue }) => {
     try {
       if (Object.values(updatedUser).length < 0)
         return rejectWithValue('لم تمرر أي بيانات لتحديثها بعد');

@@ -1,10 +1,10 @@
 'use client';
 
-import React, { InputHTMLAttributes, useState } from 'react';
+import { InputHTMLAttributes, useState } from 'react';
 import { ErrorMessage, Field, useFormikContext } from 'formik';
-import { bioFormData } from '@/schemas/bioSchema';
+import { BioFormData } from '@/schemas/bioSchema';
 
-type FormId = keyof bioFormData;
+type FormId = keyof BioFormData;
 
 type TextAreaProps = {
   id: FormId;
@@ -22,7 +22,7 @@ const TextArea = ({
 }: TextAreaProps & InputHTMLAttributes<HTMLTextAreaElement>) => {
   const [isFocused, setIsFocused] = useState(false);
 
-  const { errors, touched } = useFormikContext<bioFormData>();
+  const { errors, touched } = useFormikContext<BioFormData>();
 
   const error = errors[id];
   const touchedField = touched[id];

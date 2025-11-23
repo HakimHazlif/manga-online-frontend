@@ -3,7 +3,7 @@
 import SubmitionButton from '@/components/ui/buttons/SubmitionButton';
 import TextArea from '@/components/ui/inputs/TextArea';
 import { MAX_BIO_LENGTH } from '@/constants/lengths';
-import { bioFormData, bioSchema } from '@/schemas/bioSchema';
+import { BioFormData, bioSchema } from '@/schemas/bioSchema';
 import { useAppDispatch, useAppSelector } from '@/hooks/globalState.hook';
 import { user } from '@/store/slices/user.slice';
 import { Form, Formik } from 'formik';
@@ -20,7 +20,7 @@ const BioSettings = () => {
           bio: userData.bio || '',
         }}
         validationSchema={bioSchema}
-        onSubmit={(user: bioFormData, { setSubmitting }) => {
+        onSubmit={(user: BioFormData, { setSubmitting }) => {
           dispatch(updateUserData(user));
 
           setSubmitting(false);
