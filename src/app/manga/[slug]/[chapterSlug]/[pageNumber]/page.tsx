@@ -20,24 +20,17 @@ const ChapterPage = async ({
     pageParams.slug,
   )();
 
-  const { prevSlug, nextSlug } = chapter;
-  const pages = chapter.pages as PageTypes[];
-
   return (
     <main className="mt-5">
       <section className="padding-x">
         <ChapterInfo chapter={chapter} />
-        <ChapterNavigationButtons prevSlug={prevSlug} nextSlug={nextSlug} />
+        <ChapterNavigationButtons />
       </section>
 
-      <ChapterReader pages={pages} />
+      <ChapterReader chapter={chapter} />
 
       <section className="padding-x mt-10">
-        <ChapterNavigationButtons
-          prevSlug={prevSlug}
-          nextSlug={nextSlug}
-          hideHorizontalView
-        />
+        <ChapterNavigationButtons hideHorizontalView />
       </section>
     </main>
   );

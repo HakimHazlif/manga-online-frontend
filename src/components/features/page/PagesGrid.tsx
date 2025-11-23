@@ -1,7 +1,8 @@
-import { PageTypes } from '@/types/chapter';
 import PageImage from './PageImage';
+import { useReader } from '@/context/ReaderProvider.context';
 
-const PagesGrid = ({ pages }: { pages: PageTypes[] }) => {
+const PagesGrid = () => {
+  const { pages } = useReader();
   return (
     <section className="grid grid-flow-row w-full relative">
       {pages?.map((page) => (

@@ -6,16 +6,13 @@ import { useReader } from '@/context/ReaderProvider.context';
 import PagesListScroll from './PagesListScroll';
 
 const PageReader = () => {
-  const { getCurrentPage } = useReader();
-  const { pageNumber } = useParams();
+  const { currentPage } = useReader();
 
-  const page = getCurrentPage(Number(pageNumber));
-
-  if (!page) return notFound();
+  if (!currentPage) return notFound();
 
   return (
     <div className="relative">
-      <PageImage page={page} />
+      <PageImage page={currentPage} />
       <PagesListScroll />
     </div>
   );

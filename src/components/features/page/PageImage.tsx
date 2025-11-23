@@ -7,12 +7,14 @@ import { getChapterPageImageURLFormat } from '@/lib/helper';
 import { PageTypes } from '@/types/chapter';
 import { useParams } from 'next/navigation';
 import { useState } from 'react';
+import HorizontalPagesNavigation from './HorizontalPagesNavigation';
 
 const PageImage = ({ page }: { page: PageTypes }) => {
+  const [imageError, setImageError] = useState<boolean>(false);
   const { viewMode } = useReader();
   const { slug, chapterSlug } = useParams();
+
   const { image, slug: pageSlug } = page;
-  const [imageError, setImageError] = useState<boolean>(false);
 
   const chapterPageImageUrl = getChapterPageImageURLFormat(
     slug as string,
@@ -38,6 +40,7 @@ const PageImage = ({ page }: { page: PageTypes }) => {
           setImageError(true);
         }}
       />
+      {viewMode === 'horizontal' && <HorizontalPagesNavigation />}
 
       {viewMode === 'vertical' && (
         <div className="w-full h-2 bg-transparent"></div>

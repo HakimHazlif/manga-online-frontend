@@ -11,51 +11,26 @@ import {
   IoMdArrowDropdown,
 } from 'react-icons/io';
 
-const PageNavigationButtons = ({
-  prevSlug,
-  nextSlug,
-}: {
-  prevSlug: string | null | undefined;
-  nextSlug: string | null | undefined;
-}) => {
+const PageNavigationButtons = () => {
   const router = useRouter();
-  const { getCurrentPage, pages } = useReader();
-  const pageNumber = Number(useParams().pageNumber);
-  const page = getCurrentPage(pageNumber);
+  const {
+    goToNextPage,
+    goToPreviousPage,
+    pages,
+    pageSlugs,
+    isFirstPage,
+    isLastPage,
+    currentPage,
+  } = useReader();
+  const { nextSlug, prevSlug } = pageSlugs;
 
   const [isSelectorOpen, setIsSelectorOpen] = useState<boolean>(false);
 
   const popupRef = useRef<HTMLDivElement | null>(null);
   const buttonRef = useRef<HTMLButtonElement | null>(null);
 
-  const isFirstPage = pages.findIndex((el) => el.slug === pageNumber) === 0;
-  const isLastPage =
-    pages.findIndex((el) => el.slug === pageNumber) === pages.length - 1;
-
   function handleCloseSelector() {
     setIsSelectorOpen(false);
-  }
-
-  function goToPreviousPage() {
-    if (isFirstPage) {
-      if (prevSlug) router.push(`../${prevSlug}/1`);
-      return;
-    }
-
-    if (!page?.slug) return;
-
-    router.push(`./${page?.slug - 1}`);
-  }
-
-  function goToNextPage() {
-    if (isLastPage) {
-      if (nextSlug) router.push(`../${nextSlug}/1`);
-      return;
-    }
-
-    if (!page?.slug) return;
-
-    router.push(`./${page?.slug + 1}`);
   }
 
   return (
@@ -78,7 +53,7 @@ const PageNavigationButtons = ({
               setIsSelectorOpen((prev) => !prev);
             }}
           >
-            <span>{page?.slug}</span>
+            <span>{currentPage?.slug}</span>
             <IoMdArrowDropdown />
           </button>
 

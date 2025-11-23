@@ -6,21 +6,19 @@ import { useState } from 'react';
 
 const PagesListScroll = () => {
   const router = useRouter();
-  const { getCurrentPage, pages } = useReader();
-  const { pageNumber, slug, chapterSlug } = useParams();
-
-  const page = getCurrentPage(Number(pageNumber));
+  const { pages, currentPage } = useReader();
+  const { slug, chapterSlug } = useParams();
 
   // const containerRef = useRef<HTMLUListElement | null>(null);
   // const currentRef = useRef<HTMLLIElement | null>(null);
 
   const [showPages, setShowPages] = useState<boolean>(false);
 
-  if (!page) return notFound();
+  if (!currentPage) return notFound();
 
   return (
     <div
-      className={`w-full overflow-hidden transition-[height] duration-400 ease-out ${showPages ? 'h-32 bg-black/60' : 'h-4'}   absolute bottom-0 z-50`}
+      className={`w-full overflow-hidden transition-[height] duration-400 ease-out ${showPages ? 'h-32 bg-black/60' : 'h-4'}   absolute bottom-0 z-[500]`}
       onMouseEnter={() => setShowPages(true)}
       onMouseLeave={() => setShowPages(false)}
     >
@@ -34,15 +32,15 @@ const PagesListScroll = () => {
             {pages.map((p) => (
               <li
                 key={p.id}
-                className={`mb-3 h-[80%] pt-1 ${p.slug === page.slug ? '' : 'cursor-pointer'}`}
+                className={`mb-3 h-[80%] pt-1 ${p.slug === currentPage.slug ? '' : 'cursor-pointer'}`}
                 // ref={p.slug === page.slug ? currentRef : null}
                 onClick={() => {
-                  if (p.slug !== page.slug) router.push(`./${p.slug}`);
+                  if (p.slug !== currentPage.slug) router.push(`./${p.slug}`);
                 }}
                 id={String(p.slug)}
               >
                 <div
-                  className={`relative h-[97px] w-[62px] mb-0.5 overflow-hidden ${p.slug === page.slug ? 'ring-2 ring-primary-300 ' : 'cursor-pointer'}`}
+                  className={`relative h-[97px] w-[62px] mb-0.5 overflow-hidden ${p.slug === currentPage.slug ? 'ring-2 ring-primary-300 ' : 'cursor-pointer'}`}
                 >
                   <Image
                     src={getChapterPageImageURLFormat(

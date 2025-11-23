@@ -11,15 +11,12 @@ import {
 import PageNavigationButtons from '../page/PageNavigationButtons';
 
 const ChapterNavigationButtons = ({
-  prevSlug,
-  nextSlug,
   hideHorizontalView = false,
 }: {
-  prevSlug: string | null | undefined;
-  nextSlug: string | null | undefined;
   hideHorizontalView?: boolean;
 }) => {
-  const { viewMode } = useReader();
+  const { viewMode, pageSlugs } = useReader();
+  const { prevSlug, nextSlug } = pageSlugs;
 
   return (
     <FlexContainer jusifyContent="justify-between" className="pb-8">
@@ -35,7 +32,7 @@ const ChapterNavigationButtons = ({
       )}
 
       {viewMode === 'horizontal' && !hideHorizontalView && (
-        <PageNavigationButtons prevSlug={prevSlug} nextSlug={nextSlug} />
+        <PageNavigationButtons />
       )}
 
       {prevSlug ? (
