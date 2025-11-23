@@ -2,7 +2,6 @@ import ChapterInfo from '@/components/features/chapter/ChapterInfo';
 import ChapterNavigationButtons from '@/components/features/chapter/ChapterNavigationButtons';
 import ChapterReader from '@/components/features/chapter/ChapterReader';
 import { getCachedChapter } from '@/services/chapter.action';
-import { PageTypes } from '@/types/chapter';
 
 const ChapterPage = async ({
   params,
