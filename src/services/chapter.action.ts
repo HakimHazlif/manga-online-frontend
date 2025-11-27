@@ -1,5 +1,6 @@
 import { fetchMultipleItemsData, fetchSingleItemData } from '@/lib/fetchData';
 import { Chapter } from '@/types/chapter';
+import { Comment } from '@/types/comment';
 import { MetadataType } from '@/types/Metadata';
 import { unstable_cache } from 'next/cache';
 
@@ -44,3 +45,9 @@ export const getCachedChapter = (
       revalidate: 1800,
     },
   );
+
+export const getChapterComments = (chapterId: number) => {
+  return fetchMultipleItemsData<Comment[]>({
+    url: `${URL_API}/chapters/${chapterId}/comments`,
+  });
+};
