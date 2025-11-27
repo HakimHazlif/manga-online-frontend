@@ -1,6 +1,7 @@
 import ChapterInfo from '@/components/features/chapter/ChapterInfo';
 import ChapterNavigationButtons from '@/components/features/chapter/ChapterNavigationButtons';
 import ChapterReader from '@/components/features/chapter/ChapterReader';
+import Comments from '@/components/features/comment/Comments';
 import { getCachedChapter } from '@/services/chapter.action';
 
 const ChapterPage = async ({
@@ -31,6 +32,8 @@ const ChapterPage = async ({
       <section className="padding-x mt-10">
         <ChapterNavigationButtons hideHorizontalView />
       </section>
+
+      <Comments />
     </main>
   );
 };
