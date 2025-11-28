@@ -40,7 +40,7 @@ const SocketProvider = ({ children }: { children: ReactNode }) => {
       setIsConnected(false);
     });
 
-    socketInstance.on('newComment', (comment: Comment) => {
+    socketInstance.on('new_comment', (comment: Comment) => {
       const { commentableId, commentableType } = comment;
 
       queryClient.setQueryData(
@@ -53,23 +53,29 @@ const SocketProvider = ({ children }: { children: ReactNode }) => {
       );
     });
 
-    socketInstance.on('commentDeleted', (comment: Comment) => {
-      const { commentableId, commentableType } = comment;
+    socketInstance.on(
+      'comment_deleted',
+      (comment: {
+        commentableId: number;
+        commentableType: 'manga' | 'chapters' | 'posts';
+      }) => {
+        const { commentableId, commentableType } = comment;
 
-      queryClient.setQueryData(
-        ['Comments', commentableType, commentableId],
-        (oldData: Comment[]) => {
-          if (!oldData) return [];
-          return oldData.filter(
-            (c: Comment) =>
-              c.commentableId !== commentableId &&
-              c.commentableType !== commentableType,
-          );
-        },
-      );
-    });
+        queryClient.setQueryData(
+          ['Comments', commentableType, commentableId],
+          (oldData: Comment[]) => {
+            if (!oldData) return [];
+            return oldData.filter(
+              (c: Comment) =>
+                c.commentableId !== commentableId &&
+                c.commentableType !== commentableType,
+            );
+          },
+        );
+      },
+    );
 
-    socketInstance.on('commentUpdated', (comment: Comment) => {
+    socketInstance.on('comment_updated', (comment: Comment) => {
       const { commentableId, commentableType } = comment;
 
       queryClient.setQueryData(
@@ -87,9 +93,9 @@ const SocketProvider = ({ children }: { children: ReactNode }) => {
     return () => {
       socketInstance.off('connect');
       socketInstance.off('disconnect');
-      socketInstance.off('newMessage');
-      socketInstance.off('commentDeleted');
-      socketInstance.off('commentUpdated');
+      socketInstance.off('new_comment');
+      socketInstance.off('comment_deleted');
+      socketInstance.off('comment_updated');
     };
   }, [queryClient]);
 
