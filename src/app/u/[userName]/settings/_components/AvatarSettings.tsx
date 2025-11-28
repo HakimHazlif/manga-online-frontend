@@ -49,7 +49,7 @@ const AvatarSettings = () => {
 
   return (
     <div className="mb-10 w-full flex items-center gap-4">
-      <Avatar size={4} />
+      <Avatar.UserAvatar size={4} />
 
       {isOAuthState ? (
         <div>

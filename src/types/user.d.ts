@@ -1,5 +1,12 @@
 import { OAuthProviders } from './auth.enum';
 
+export type MemeberUser = {
+  id: number;
+  username: string;
+  avatar: string | null;
+  providerId?: string | null;
+};
+
 export type User = {
   id: number;
   providerId?: string | null;

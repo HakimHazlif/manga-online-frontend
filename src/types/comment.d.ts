@@ -1,3 +1,5 @@
+import { MemeberUser } from './user';
+
 export interface CommentImage {
   id: number;
   commentType: 'comment' | 'reply';
@@ -13,11 +15,7 @@ export interface Reply {
   commentId: number;
   status: 'active' | 'inactive';
   userId: number;
-  user: {
-    id: number;
-    username: string;
-    avatar: string | null;
-  };
+  user: MemeberUser;
   images: CommentImage[];
   createdAt: Date;
   updatedAt: Date;
