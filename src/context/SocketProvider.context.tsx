@@ -1,6 +1,8 @@
 'use client';
 
 import { getSocket } from '@/lib/socket';
+import { Comment } from '@/types/comment';
+import { useQueryClient } from '@tanstack/react-query';
 import {
   createContext,
   ReactNode,
@@ -23,6 +25,7 @@ const SocketContext = createContext<SocketContextType>({
 const SocketProvider = ({ children }: { children: ReactNode }) => {
   const [socket, setSocket] = useState<Socket | null>(null);
   const [isConnected, setIsConnected] = useState<boolean>(false);
+  const queryClient = useQueryClient();
 
   useEffect(() => {
     const socketInstance = getSocket();
@@ -37,11 +40,58 @@ const SocketProvider = ({ children }: { children: ReactNode }) => {
       setIsConnected(false);
     });
 
+    socketInstance.on('newComment', (comment: Comment) => {
+      const { commentableId, commentableType } = comment;
+
+      queryClient.setQueryData(
+        ['Comments', commentableType, commentableId],
+        (oldData: Comment[]) => {
+          if (!oldData) return [comment];
+
+          return [comment, ...oldData];
+        },
+      );
+    });
+
+    socketInstance.on('commentDeleted', (comment: Comment) => {
+      const { commentableId, commentableType } = comment;
+
+      queryClient.setQueryData(
+        ['Comments', commentableType, commentableId],
+        (oldData: Comment[]) => {
+          if (!oldData) return [];
+          return oldData.filter(
+            (c: Comment) =>
+              c.commentableId !== commentableId &&
+              c.commentableType !== commentableType,
+          );
+        },
+      );
+    });
+
+    socketInstance.on('commentUpdated', (comment: Comment) => {
+      const { commentableId, commentableType } = comment;
+
+      queryClient.setQueryData(
+        ['Comments', commentableType, commentableId],
+        (oldData: Comment[]) => {
+          if (!oldData) return [comment];
+
+          return oldData.map((c: Comment) =>
+            c.id === comment.id ? comment : c,
+          );
+        },
+      );
+    });
+
     return () => {
       socketInstance.off('connect');
       socketInstance.off('disconnect');
+      socketInstance.off('newMessage');
+      socketInstance.off('commentDeleted');
+      socketInstance.off('commentUpdated');
     };
-  }, []);
+  }, [queryClient]);
 
   return (
     <SocketContext.Provider value={{ socket, isConnected }}>

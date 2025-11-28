@@ -33,11 +33,16 @@ export interface Comment {
   user: {
     id: number;
     username: string;
-
     avatar: string | null;
   };
   replies: Reply[];
   images: CommentImage[];
   createdAt: Date;
   updatedAt: Date;
+}
+
+export interface CommentRequest {
+  content: string;
+  images: { imageUrl: string }[];
+  status?: 'active' | 'inactive';
 }
