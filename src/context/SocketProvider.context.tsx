@@ -44,7 +44,7 @@ const SocketProvider = ({ children }: { children: ReactNode }) => {
       const { commentableId, commentableType } = comment;
 
       queryClient.setQueryData(
-        ['Comments', commentableType, commentableId],
+        ['comments', commentableType, commentableId],
         (oldData: Comment[]) => {
           if (!oldData) return [comment];
 
@@ -62,7 +62,7 @@ const SocketProvider = ({ children }: { children: ReactNode }) => {
         const { commentableId, commentableType } = comment;
 
         queryClient.setQueryData(
-          ['Comments', commentableType, commentableId],
+          ['comments', commentableType, commentableId],
           (oldData: Comment[]) => {
             if (!oldData) return [];
             return oldData.filter(
@@ -79,7 +79,7 @@ const SocketProvider = ({ children }: { children: ReactNode }) => {
       const { commentableId, commentableType } = comment;
 
       queryClient.setQueryData(
-        ['Comments', commentableType, commentableId],
+        ['comments', commentableType, commentableId],
         (oldData: Comment[]) => {
           if (!oldData) return [comment];
 

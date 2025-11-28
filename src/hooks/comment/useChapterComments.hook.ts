@@ -1,26 +1,24 @@
 import { useSocket } from '@/context/SocketProvider.context';
-import { getChapterComments } from '@/services/comment.action';
+import { getComments } from '@/services/comment.action';
 import { useQuery } from '@tanstack/react-query';
-import { useParams } from 'next/navigation';
 import { useEffect } from 'react';
 
-export const useChpaterComments = () => {
+export const useChpaterComments = (chapterId: number) => {
   const { socket } = useSocket();
-  const chapterId = Number(useParams().chapterId) as number;
 
   const { error, isLoading, data } = useQuery({
-    queryKey: ['Comments', 'chapters', chapterId],
-    queryFn: () => getChapterComments(chapterId, 'chapters'),
+    queryKey: ['comments', 'chapters', chapterId],
+    queryFn: () => getComments(chapterId, 'chapters'),
     enabled: !!chapterId,
   });
 
   useEffect(() => {
     if (!socket || !chapterId) return;
 
-    socket.emit('join_chapter', chapterId);
+    socket.emit('join_chapter_room', chapterId);
 
     return () => {
-      socket.emit('leave_chapter', chapterId);
+      socket.emit('leave_chapter_room', chapterId);
     };
   }, [socket, chapterId]);
 

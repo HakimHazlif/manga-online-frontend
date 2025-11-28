@@ -1,5 +1,6 @@
 import CommentForm from '@/components/ui/forms/CommentForm';
 import Heading from '@/components/ui/headings/Heading';
+import UsersComments from './UsersComments';
 
 const Comments = () => {
   return (
@@ -7,6 +8,8 @@ const Comments = () => {
       <Heading.SecondLevel className="flex gap-2">تعليقات</Heading.SecondLevel>
 
       <CommentForm />
+
+      <UsersComments />
     </section>
   );
 };

@@ -4,10 +4,7 @@ import { CategoryType } from '@/types/general';
 
 const URL_API = `${process.env.API_URL_BASE}`;
 
-export const getChapterComments = async (
-  itemId: number,
-  category: CategoryType,
-) => {
+export const getComments = async (itemId: number, category: CategoryType) => {
   return await fetchMultipleItemsData<Comment[]>({
     url: `${URL_API}/${category}/${itemId}/comments`,
   });

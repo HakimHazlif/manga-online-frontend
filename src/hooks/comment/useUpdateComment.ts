@@ -8,11 +8,11 @@ export const useUpdateComment = () => {
     mutationFn: updateCommentApi,
     onMutate: async (newComment) => {
       await queryClient.cancelQueries({
-        queryKey: ['Comments', newComment.category, newComment.itemId],
+        queryKey: ['comments', newComment.category, newComment.itemId],
       });
 
       const previousComments = queryClient.getQueryData([
-        'Comments',
+        'comments',
         newComment.category,
         newComment.itemId,
       ]);
@@ -21,13 +21,13 @@ export const useUpdateComment = () => {
     },
     onError: (err, newComment, context) => {
       queryClient.setQueryData(
-        ['chapterComments', newComment.category, newComment.itemId],
+        ['comments', newComment.category, newComment.itemId],
         context?.previousComments,
       );
     },
     onSuccess: (_, variables) => {
       queryClient.invalidateQueries({
-        queryKey: ['chapterComments', variables.category, variables.itemId],
+        queryKey: ['comments', variables.category, variables.itemId],
       });
     },
   });
