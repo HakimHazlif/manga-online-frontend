@@ -1,3 +1,4 @@
+import CommentableButton from '@/components/ui/buttons/CommentableButton';
 import { reactions } from '@/constants/elements';
 import { Reactions, ReactionType } from '@/types/comment';
 import { Dispatch, SetStateAction, useEffect, useState } from 'react';
@@ -21,8 +22,7 @@ const ReactionButton = ({
   }, [userReact]);
 
   return (
-    <button
-      className="flex items-center gap-2 text-color-1 cursor-pointer p-2 rounded-full hover:bg-surface-hover transition-colors duration-200"
+    <CommentableButton
       onMouseEnter={() => {
         setOpenReaction(true);
       }}
@@ -54,7 +54,7 @@ const ReactionButton = ({
       ) : (
         <AiOutlineLike size={24} />
       )}
-    </button>
+    </CommentableButton>
   );
 };
 
