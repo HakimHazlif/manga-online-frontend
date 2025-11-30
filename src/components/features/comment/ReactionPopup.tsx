@@ -1,5 +1,6 @@
+import { reactions } from '@/constants/elements';
+import { Reactions } from '@/types/comment';
 import { Dispatch, SetStateAction, useState } from 'react';
-import { reactions, Reactions } from './CommentReaction';
 
 const ReactionPopup = ({
   setUserReaction,

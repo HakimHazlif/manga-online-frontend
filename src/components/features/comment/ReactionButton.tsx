@@ -1,5 +1,6 @@
+import { reactions } from '@/constants/elements';
+import { Reactions, ReactionType } from '@/types/comment';
 import { Dispatch, SetStateAction, useEffect, useState } from 'react';
-import { reactions, Reactions, ReactionType } from './CommentReaction';
 import { AiOutlineLike } from 'react-icons/ai';
 
 const ReactionButton = ({

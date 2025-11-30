@@ -1,5 +1,14 @@
 import { MemeberUser } from './user';
 
+export type Reactions = 'like' | 'love' | 'haha' | 'wow' | 'sad' | 'angry';
+
+export type ReactionType = {
+  name: Reactions;
+  arabicName: string;
+  Icon: IconType;
+  iconColor: string;
+};
+
 export interface CommentImage {
   id: number;
   commentType: 'comment' | 'reply';
