@@ -22,5 +22,10 @@ export const useChpaterComments = (chapterId: number) => {
     };
   }, [socket, chapterId]);
 
-  return { isLoading, error, chapterComments: data };
+  return {
+    isLoading,
+    error,
+    chapterComments: data?.data,
+    commentsPagination: data?.pagination,
+  };
 };
