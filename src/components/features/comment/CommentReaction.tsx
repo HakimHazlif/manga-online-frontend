@@ -10,7 +10,7 @@ const CommentReaction = () => {
   const [openReactions, setOpenReaction] = useState<boolean>(false);
 
   return (
-    <div className="mt-4 relative z-[100]">
+    <div className="relative z-[100]">
       <ReactionButton
         userReact={userReact}
         setUserReaction={setUserReaction}

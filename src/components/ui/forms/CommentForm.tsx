@@ -5,7 +5,13 @@ import { MAX_BIO_LENGTH } from '@/constants/lengths';
 import { Form, Formik } from 'formik';
 import CommentInput from '../inputs/CommentInput';
 
-const CommentForm = () => {
+const CommentForm = ({
+  rows = 4,
+  addCancelButton = false,
+}: {
+  rows?: number;
+  addCancelButton?: boolean;
+}) => {
   return (
     <Formik
       initialValues={{
@@ -23,6 +29,8 @@ const CommentForm = () => {
           id="comment"
           label="تعليق المستخدم"
           placeholder="شارك أفكارك حول هذا الفصل..."
+          addCancelButton={addCancelButton}
+          rows={rows}
           maxLength={MAX_BIO_LENGTH}
         />
       </Form>

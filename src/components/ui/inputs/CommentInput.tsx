@@ -18,6 +18,7 @@ type TextAreaProps = {
   label: string;
   placeholder: string;
   rows?: number;
+  addCancelButton?: boolean;
 };
 
 type Attachs = {
@@ -32,6 +33,7 @@ const CommentInput = ({
   label,
   placeholder,
   rows = 4,
+  addCancelButton = false,
   ...props
 }: TextAreaProps & InputHTMLAttributes<HTMLTextAreaElement>) => {
   const [isFocused, setIsFocused] = useState(false);
@@ -198,9 +200,17 @@ const CommentInput = ({
             ))}
           </FlexContainer>
 
-          <button className="px-6 py-2 bg-primary-500 hover:bg-primary-400 disabled:cursor-not-allowed text-white rounded-md transition font-medium">
-            نشر
-          </button>
+          <FlexContainer gap="gap-2">
+            <button className="px-6 py-2 bg-primary-500 hover:bg-primary-400 disabled:cursor-not-allowed text-white rounded-md transition font-medium">
+              نشر
+            </button>
+
+            {addCancelButton && (
+              <button className="px-6 py-2 bg-color-6/50 hover:bg-color-5/50 disabled:cursor-not-allowed text-color-1 rounded-md transition font-medium">
+                إلغاء
+              </button>
+            )}
+          </FlexContainer>
         </FlexContainer>
       </div>
     </div>
