@@ -1,3 +1,4 @@
+import { CommentStatus } from './enums';
 import { MemeberUser } from './user';
 
 export type Reactions = 'like' | 'love' | 'haha' | 'wow' | 'sad' | 'angry';
@@ -22,7 +23,7 @@ export interface Reply {
   id: number;
   content: string;
   commentId: number;
-  status: 'active' | 'inactive';
+  status: CommentStatus;
   userId: number;
   user: MemeberUser;
   images: CommentImage[];
@@ -35,7 +36,7 @@ export interface Comment {
   content: string;
   commentableType: 'manga' | 'chapters' | 'posts';
   commentableId: number;
-  status: 'active' | 'inactive';
+  status: CommentStatus;
   userId: number;
   user: {
     id: number;
@@ -51,5 +52,5 @@ export interface Comment {
 export interface CommentRequest {
   content: string;
   images: { imageUrl: string }[];
-  status?: 'active' | 'inactive';
+  status?: CommentStatus;
 }
