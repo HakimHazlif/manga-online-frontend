@@ -32,5 +32,5 @@ export const useAddComment = () => {
     },
   });
 
-  return { createComment: mutateAsync, isLodding: isPending };
+  return { createComment: mutateAsync, isLoading: isPending };
 };
