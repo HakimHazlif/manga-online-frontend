@@ -33,7 +33,7 @@ const ChapterPage = async ({
         <ChapterNavigationButtons hideHorizontalView />
       </section>
 
-      <Comments />
+      <Comments itemId={chapter.id} category="chapters" />
     </main>
   );
 };
