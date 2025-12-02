@@ -29,14 +29,15 @@ export const createComment = async ({
   itemId: number;
   category: CategoryType;
 }) => {
+  const formData = new FormData();
+  formData.append('content', comment.content);
+  comment.images?.forEach((file) => formData.append('images', file as File));
+
   return await fetchSingleItemData<Comment>({
     url: `${URL_API}/${category}/${itemId}/comments`,
     options: {
       method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify(comment),
+      body: formData,
       credentials: 'include',
     },
   });
