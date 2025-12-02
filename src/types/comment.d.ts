@@ -49,8 +49,14 @@ export interface Comment {
   updatedAt: Date;
 }
 
+export interface CreateCommentRequest {
+  content: string;
+  images: File[];
+  status?: CommentStatus;
+}
+
 export interface CommentRequest {
   content: string;
-  images: { imageUrl: string }[];
+  images?: (File | null | undefined)[];
   status?: CommentStatus;
 }
