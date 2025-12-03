@@ -3,7 +3,6 @@ import type { NextConfig } from 'next';
 const nextConfig: NextConfig = {
   /* config options here */
   reactStrictMode: true,
-  // swcMinify: true,
   env: {
     URL_BASE: 'http://localhost:3000',
     SITE_URL: 'https://www.onma.me',
@@ -12,6 +11,14 @@ const nextConfig: NextConfig = {
   },
   experimental: {
     optimizePackageImports: ['@chakra-ui/react'],
+  },
+  async rewrites() {
+    return [
+      {
+        source: '/img/:path*',
+        destination: 'http://localhost:8500/img/:path*',
+      },
+    ];
   },
   images: {
     remotePatterns: [

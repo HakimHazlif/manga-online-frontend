@@ -2,7 +2,7 @@
 
 import { useAppSelector } from '@/hooks/globalState.hook';
 import { user } from '@/store/slices/user.slice';
-import { MemeberUser, User } from '@/types/user';
+import { MemeberUser } from '@/types/user';
 import Image from 'next/image';
 import { useEffect, useState } from 'react';
 
@@ -17,8 +17,7 @@ const Avatar = ({
   const [avatarUrl, setAvatarUrl] = useState<string | null>(null);
 
   useEffect(() => {
-    if (!providerId && avatar)
-      setAvatarUrl(`${process.env.SERVER_URL}${avatar}`);
+    if (!providerId && avatar) setAvatarUrl(`${avatar}`);
     else setAvatarUrl(avatar);
   }, [avatar, providerId]);
 

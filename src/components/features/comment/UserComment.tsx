@@ -5,9 +5,10 @@ import Text from '@/components/ui/text/Text';
 import { getDateAgoFormat } from '@/lib/helper';
 import { Comment } from '@/types/comment';
 import CommentActions from './CommentActions';
+import CommentImagesDisplay from './CommentImagesDisplay';
 
 const UserComment = ({ comment }: { comment: Comment }) => {
-  const { user, createdAt, content, id } = comment;
+  const { user, createdAt, content, id, images } = comment;
 
   return (
     <div>
@@ -43,6 +44,8 @@ const UserComment = ({ comment }: { comment: Comment }) => {
               {content}
             </Text>
           </div>
+
+          {images?.length > 0 && <CommentImagesDisplay images={images} />}
         </div>
       </div>
 
