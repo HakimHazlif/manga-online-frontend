@@ -1,46 +1,18 @@
 import { PageTypes } from '@/types/chapter';
-import { CategoryType } from '@/types/general';
-import { useParams, useRouter } from 'next/navigation';
+import { ReaderContextValue } from '@/types/contextsValues';
+import { CategoryType, Slugs } from '@/types/general';
+import { useRouter, useSearchParams } from 'next/navigation';
 import {
   createContext,
-  Dispatch,
   ReactNode,
-  SetStateAction,
   useContext,
   useEffect,
   useState,
 } from 'react';
 
-type Slugs = {
-  prevSlug: string | null | undefined;
-  nextSlug: string | null | undefined;
-};
-
-type ReaderContextValue = {
-  currentPage: PageTypes | undefined;
-  setCurrentPage: Dispatch<SetStateAction<PageTypes | undefined>>;
-  isFirstPage: boolean;
-  setIsFirstPage: Dispatch<SetStateAction<boolean>>;
-  isLastPage: boolean;
-  setIsLastPage: Dispatch<SetStateAction<boolean>>;
-  viewMode: 'vertical' | 'horizontal';
-  setViewMode: Dispatch<SetStateAction<'vertical' | 'horizontal'>>;
-  pages: PageTypes[];
-  setPages: Dispatch<SetStateAction<PageTypes[]>>;
-  pageSlugs: Slugs;
-  setPageSlugs: Dispatch<SetStateAction<Slugs>>;
-  currentItemData: { itemId: number; category: CategoryType } | undefined;
-  setCurrentItemData: Dispatch<
-    SetStateAction<{ itemId: number; category: CategoryType } | undefined>
-  >;
-  goToPreviousPage: () => void;
-  goToNextPage: () => void;
-};
-
 const ReaderContext = createContext<ReaderContextValue | null>(null);
 
 const ReaderContextProvider = ({ children }: { children: ReactNode }) => {
-  // const pageNumber = Number(useParams().pageNumber);
   const router = useRouter();
 
   const [viewMode, setViewMode] = useState<'vertical' | 'horizontal'>(
@@ -84,6 +56,18 @@ const ReaderContextProvider = ({ children }: { children: ReactNode }) => {
     router.push(`./${currentPage.slug + 1}`);
   }
 
+  function handleViewModeToggle(view: 'vertical' | 'horizontal') {
+    localStorage.setItem('viewMode', view);
+    setViewMode(view);
+  }
+
+  useEffect(() => {
+    const storagedViewMode = localStorage.getItem('viewMode');
+
+    if (storagedViewMode === 'vertical' || storagedViewMode === 'horizontal')
+      setViewMode(storagedViewMode);
+  }, []);
+
   return (
     <ReaderContext.Provider
       value={{
@@ -103,6 +87,7 @@ const ReaderContextProvider = ({ children }: { children: ReactNode }) => {
         setCurrentItemData,
         goToPreviousPage,
         goToNextPage,
+        handleViewModeToggle,
       }}
     >
       {children}

@@ -1,0 +1,25 @@
+export type ThemeContextType = {
+  theme: ThemeStatus;
+};
+
+export type ReaderContextValue = {
+  currentPage: PageTypes | undefined;
+  setCurrentPage: Dispatch<SetStateAction<PageTypes | undefined>>;
+  isFirstPage: boolean;
+  setIsFirstPage: Dispatch<SetStateAction<boolean>>;
+  isLastPage: boolean;
+  setIsLastPage: Dispatch<SetStateAction<boolean>>;
+  viewMode: 'vertical' | 'horizontal';
+  setViewMode: Dispatch<SetStateAction<'vertical' | 'horizontal'>>;
+  pages: PageTypes[];
+  setPages: Dispatch<SetStateAction<PageTypes[]>>;
+  pageSlugs: Slugs;
+  setPageSlugs: Dispatch<SetStateAction<Slugs>>;
+  currentItemData: { itemId: number; category: CategoryType } | undefined;
+  setCurrentItemData: Dispatch<
+    SetStateAction<{ itemId: number; category: CategoryType } | undefined>
+  >;
+  goToPreviousPage: () => void;
+  goToNextPage: () => void;
+  handleViewModeToggle: (view: 'vertical' | 'horizontal') => void;
+};

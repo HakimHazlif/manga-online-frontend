@@ -3,14 +3,11 @@
 import { useAppDispatch, useAppSelector } from '@/hooks/globalState.hook';
 import { getMe } from '@/services/user.action';
 import { authStatus, isLoggedIn, theme } from '@/store/slices/user.slice';
+import { ThemeContextType } from '@/types/contextsValues';
 import { ThemeStatus } from '@/types/user.enum';
 import { createContext, ReactNode, useContext, useEffect } from 'react';
 
-type ThemeContextType = {
-  theme: ThemeStatus;
-};
-
-const SessionContext = createContext<ThemeContextType>({
+export const SessionContext = createContext<ThemeContextType>({
   theme: ThemeStatus.Dark,
 });
 
