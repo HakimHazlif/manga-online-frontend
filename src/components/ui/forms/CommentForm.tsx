@@ -18,9 +18,11 @@ const maxSizeByMB = MAX_AVATAR_SIZE / (1024 * 1024);
 const CommentForm = ({
   rows = 4,
   addCancelButton = false,
+  onClose,
 }: {
   rows?: number;
   addCancelButton?: boolean;
+  onClose?: () => void;
 }) => {
   const { currentItemData } = useReader();
 
@@ -161,7 +163,7 @@ const CommentForm = ({
 
             <FlexContainer gap="gap-2">
               <button
-                className="px-6 py-2 bg-primary-500 hover:bg-primary-400 disabled:cursor-not-allowed text-white rounded-md transition font-medium"
+                className="px-6 py-2 bg-primary-500 hover:bg-primary-400 disabled:cursor-not-allowed text-white rounded-md transition font-medium cusror-pointer"
                 type="submit"
                 disabled={isLoading}
               >
@@ -170,8 +172,9 @@ const CommentForm = ({
 
               {addCancelButton && (
                 <button
-                  className="px-6 py-2 bg-color-6/50 hover:bg-color-5/50 disabled:cursor-not-allowed text-color-1 rounded-md transition font-medium"
+                  className="px-6 py-2 bg-color-6/50 hover:bg-color-5/50 disabled:cursor-not-allowed text-color-1 rounded-md transition font-medium cusror-pointer"
                   disabled={isLoading}
+                  onClick={onClose}
                 >
                   إلغاء
                 </button>

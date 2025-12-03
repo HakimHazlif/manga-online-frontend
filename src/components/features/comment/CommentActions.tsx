@@ -25,7 +25,11 @@ const CommentActions = ({
 
       {openCommentField && (
         <div className="mt-3">
-          <CommentForm rows={2} addCancelButton />
+          <CommentForm
+            rows={2}
+            addCancelButton
+            onClose={() => setOpenCommentField(false)}
+          />
         </div>
       )}
     </div>

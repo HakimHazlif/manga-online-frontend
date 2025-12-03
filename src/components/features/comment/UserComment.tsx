@@ -11,7 +11,7 @@ const UserComment = ({ comment }: { comment: Comment }) => {
   const { user, createdAt, content, id, images } = comment;
 
   return (
-    <div>
+    <div className="mb-10">
       <div className="grid grid-cols-[2.2rem_1fr] items-start gap-2">
         <div className="flex items-center">
           <Avatar.MemberAvatar user={user} size={2} />
