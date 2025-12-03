@@ -10,22 +10,20 @@ import { MAX_AVATAR_SIZE } from '@/constants/fileSizes';
 import FlexContainer from '../containers/FlexContainer';
 import CommentAttachments from '@/components/features/comment/CommentAttachments';
 import CommentImagesGalury from '@/components/features/comment/CommentImagesGalury';
-import { CategoryType } from '@/types/general';
 import Spinner from '../loading/Spinner';
+import { useReader } from '@/context/ReaderProvider.context';
 
 const maxSizeByMB = MAX_AVATAR_SIZE / (1024 * 1024);
 
 const CommentForm = ({
-  itemId,
-  category,
   rows = 4,
   addCancelButton = false,
 }: {
-  itemId: number;
-  category: CategoryType;
   rows?: number;
   addCancelButton?: boolean;
 }) => {
+  const { currentItemData } = useReader();
+
   const [images, setImages] = useState<
     {
       file: File;
@@ -100,13 +98,12 @@ const CommentForm = ({
       }}
       validationSchema={commentSchema}
       onSubmit={(newUserComment: CommentFormData, { setSubmitting }) => {
-        // dispatch(updateUserData(user));
-
-        createComment({
-          comment: newUserComment,
-          itemId,
-          category,
-        });
+        if (currentItemData?.itemId && currentItemData?.category)
+          createComment({
+            comment: newUserComment,
+            itemId: currentItemData?.itemId,
+            category: currentItemData?.category,
+          });
 
         setSubmitting(false);
       }}
