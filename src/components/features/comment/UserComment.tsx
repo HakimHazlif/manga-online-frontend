@@ -4,15 +4,16 @@ import Avatar from '@/components/ui/images/Avatar';
 import Text from '@/components/ui/text/Text';
 import { getDateAgoFormat } from '@/lib/helper';
 import { Comment } from '@/types/comment';
-import CommentReplies from './CommentReplies';
 import CommentActions from './CommentActions';
 
 const UserComment = ({ comment }: { comment: Comment }) => {
+  const { user, createdAt, content, id } = comment;
+
   return (
     <div>
       <div className="grid grid-cols-[2.2rem_1fr] items-start gap-2">
         <div className="flex items-center">
-          <Avatar.MemberAvatar user={comment.user} size={2} />
+          <Avatar.MemberAvatar user={user} size={2} />
         </div>
         <div>
           <FlexContainer
@@ -25,7 +26,7 @@ const UserComment = ({ comment }: { comment: Comment }) => {
               fontWidth="font-semibold"
               color="text-color-1"
             >
-              {comment.user.username}
+              {user.username}
             </Heading.ThirdLevel>
 
             <Heading.FourthLevel
@@ -33,21 +34,21 @@ const UserComment = ({ comment }: { comment: Comment }) => {
               color="text-color-4"
               fontWidth="font-normal"
             >
-              {getDateAgoFormat(comment.createdAt)}
+              {getDateAgoFormat(createdAt)}
             </Heading.FourthLevel>
           </FlexContainer>
 
           <div className="mt-4">
             <Text color="text-color-1" fontSize="text-base">
-              {comment.content}
+              {content}
             </Text>
           </div>
         </div>
       </div>
 
-      <CommentActions />
+      <CommentActions user={user} commentId={id} />
 
-      <CommentReplies replies={comment.replies} />
+      {/* <CommentReplies replies={replies} /> */}
     </div>
   );
 };

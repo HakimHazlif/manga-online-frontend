@@ -32,5 +32,5 @@ export const useDeleteComment = () => {
     },
   });
 
-  return { deleteComment: mutateAsync, isLodding: isPending };
+  return { deleteComment: mutateAsync, isLoading: isPending };
 };

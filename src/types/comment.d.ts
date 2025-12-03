@@ -38,12 +38,8 @@ export interface Comment {
   commentableId: number;
   status: CommentStatus;
   userId: number;
-  user: {
-    id: number;
-    username: string;
-    avatar: string | null;
-  };
-  replies: Reply[];
+  user: MemeberUser;
+  repliesCount: number;
   images: CommentImage[];
   createdAt: Date;
   updatedAt: Date;
@@ -58,5 +54,4 @@ export interface CreateCommentRequest {
 export interface CommentRequest {
   content: string;
   images?: (File | null | undefined)[];
-  status?: CommentStatus;
 }

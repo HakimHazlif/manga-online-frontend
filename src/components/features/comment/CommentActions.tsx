@@ -3,8 +3,16 @@ import CommentReaction from './CommentReaction';
 import ReplyButton from './ReplyButton';
 import { useState } from 'react';
 import CommentForm from '@/components/ui/forms/CommentForm';
+import { MemeberUser } from '@/types/user';
+import CommentOptions from './CommentOptions';
 
-const CommentActions = () => {
+const CommentActions = ({
+  user,
+  commentId,
+}: {
+  user: MemeberUser;
+  commentId: number;
+}) => {
   const [openCommentField, setOpenCommentField] = useState<boolean>(false);
 
   return (
@@ -12,6 +20,7 @@ const CommentActions = () => {
       <FlexContainer jusifyContent="">
         <CommentReaction />
         <ReplyButton setOpenCommentField={setOpenCommentField} />
+        <CommentOptions user={user} commentId={commentId} />
       </FlexContainer>
 
       {openCommentField && (

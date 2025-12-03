@@ -49,6 +49,7 @@ const CommentAttachments = ({
             onClick={attach.onClick}
             className={`p-2 rounded-full hover:bg-surface-hover cursor-pointer`}
             title={attach.title}
+            type="button"
           >
             <attach.icon size={18} className="text-color-3" />
           </button>
