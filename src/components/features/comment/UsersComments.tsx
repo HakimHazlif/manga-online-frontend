@@ -1,10 +1,10 @@
 'use client';
 
-import { useChpaterComments } from '@/hooks/comment/useChapterComments.hook';
+import { useComments } from '@/hooks/comment/useComments.hook';
 import UserComment from './UserComment';
 
 const UsersComments = () => {
-  const { chapterComments, isLoading } = useChpaterComments(1);
+  const { chapterComments, isLoading } = useComments();
 
   return (
     <section className="mt-12">
