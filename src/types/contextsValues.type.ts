@@ -1,3 +1,8 @@
+import { Dispatch, SetStateAction } from 'react';
+import { PageTypes } from './chapter';
+import { ThemeStatus } from './user.enum';
+import { CategoryType, Slugs } from './general';
+
 export type ThemeContextType = {
   theme: ThemeStatus;
 };

@@ -12,6 +12,7 @@ const nextConfig: NextConfig = {
   experimental: {
     optimizePackageImports: ['@chakra-ui/react'],
   },
+  productionBrowserSourceMaps: false,
   async rewrites() {
     return [
       {

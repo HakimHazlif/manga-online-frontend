@@ -1,7 +1,7 @@
 import { PageTypes } from '@/types/chapter';
-import { ReaderContextValue } from '@/types/contextsValues';
+import { ReaderContextValue } from '@/types/contextsValues.type';
 import { CategoryType, Slugs } from '@/types/general';
-import { useRouter, useSearchParams } from 'next/navigation';
+import { useRouter } from 'next/navigation';
 import {
   createContext,
   ReactNode,
@@ -15,9 +15,15 @@ const ReaderContext = createContext<ReaderContextValue | null>(null);
 const ReaderContextProvider = ({ children }: { children: ReactNode }) => {
   const router = useRouter();
 
-  const [viewMode, setViewMode] = useState<'vertical' | 'horizontal'>(
-    'vertical',
-  );
+  const [viewMode, setViewMode] = useState<'vertical' | 'horizontal'>(() => {
+    if (typeof window !== 'undefined') {
+      const storagedViewMode = localStorage.getItem('viewMode');
+
+      if (storagedViewMode === 'vertical' || storagedViewMode === 'horizontal')
+        return storagedViewMode;
+    }
+    return 'vertical';
+  });
   const [pages, setPages] = useState<PageTypes[]>([]);
   const [currentPage, setCurrentPage] = useState<PageTypes | undefined>(
     undefined,
@@ -60,13 +66,6 @@ const ReaderContextProvider = ({ children }: { children: ReactNode }) => {
     localStorage.setItem('viewMode', view);
     setViewMode(view);
   }
-
-  useEffect(() => {
-    const storagedViewMode = localStorage.getItem('viewMode');
-
-    if (storagedViewMode === 'vertical' || storagedViewMode === 'horizontal')
-      setViewMode(storagedViewMode);
-  }, []);
 
   return (
     <ReaderContext.Provider
