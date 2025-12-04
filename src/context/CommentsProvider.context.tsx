@@ -1,3 +1,5 @@
+'use client';
+
 import { CommentsContextType } from '@/types/contextsValues.type';
 import { CategoryType } from '@/types/general';
 import { createContext, ReactNode, useContext, useState } from 'react';

@@ -1,6 +1,6 @@
 import { PageTypes } from '@/types/chapter';
 import { ReaderContextValue } from '@/types/contextsValues.type';
-import { CategoryType, Slugs } from '@/types/general';
+import { Slugs } from '@/types/general';
 import { useRouter } from 'next/navigation';
 import { createContext, ReactNode, useContext, useState } from 'react';
 
