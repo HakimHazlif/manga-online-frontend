@@ -43,9 +43,8 @@ const CommentAttachments = ({
   return (
     <FlexContainer jusifyContent="" gap="gap-2">
       {attaches.map((attach) => (
-        <>
+        <div key={attach.id}>
           <button
-            key={attach.id}
             onClick={attach.onClick}
             className={`p-2 rounded-full hover:bg-surface-hover cursor-pointer`}
             title={attach.title}
@@ -64,7 +63,7 @@ const CommentAttachments = ({
               className="hidden"
             />
           )}
-        </>
+        </div>
       ))}
     </FlexContainer>
   );
