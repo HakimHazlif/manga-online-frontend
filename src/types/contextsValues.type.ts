@@ -7,7 +7,7 @@ export type ThemeContextType = {
   theme: ThemeStatus;
 };
 
-export type ReaderContextValue = {
+export interface ReaderContextValue {
   currentPage: PageTypes | undefined;
   setCurrentPage: Dispatch<SetStateAction<PageTypes | undefined>>;
   isFirstPage: boolean;
@@ -20,11 +20,16 @@ export type ReaderContextValue = {
   setPages: Dispatch<SetStateAction<PageTypes[]>>;
   pageSlugs: Slugs;
   setPageSlugs: Dispatch<SetStateAction<Slugs>>;
+  goToPreviousPage: () => void;
+  goToNextPage: () => void;
+  handleViewModeToggle: (view: 'vertical' | 'horizontal') => void;
+}
+
+export interface CommentsContextType {
+  openCommentField: boolean;
+  setOpenCommentField: Dispatch<SetStateAction<boolean>>;
   currentItemData: { itemId: number; category: CategoryType } | undefined;
   setCurrentItemData: Dispatch<
     SetStateAction<{ itemId: number; category: CategoryType } | undefined>
   >;
-  goToPreviousPage: () => void;
-  goToNextPage: () => void;
-  handleViewModeToggle: (view: 'vertical' | 'horizontal') => void;
-};
+}

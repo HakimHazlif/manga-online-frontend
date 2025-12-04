@@ -1,4 +1,4 @@
-import { useReader } from '@/context/ReaderProvider.context';
+import { useCommentContext } from '@/context/CommentsProvider.context';
 import { useSocket } from '@/context/SocketProvider.context';
 import { getComments } from '@/services/comment.action';
 import { CategoryType } from '@/types/general';
@@ -7,7 +7,7 @@ import { useEffect } from 'react';
 
 export const useComments = () => {
   const { socket } = useSocket();
-  const { currentItemData } = useReader();
+  const { currentItemData } = useCommentContext();
 
   let itemId: number = 0,
     category: CategoryType = 'manga';

@@ -12,19 +12,23 @@ import CommentAttachments from '@/components/features/comment/CommentAttachments
 import CommentImagesGalury from '@/components/features/comment/CommentImagesGalury';
 import Spinner from '../loading/Spinner';
 import { useReader } from '@/context/ReaderProvider.context';
+import { useAddReply } from '@/hooks/reply/useAddReply.hook';
+import { useCommentContext } from '@/context/CommentsProvider.context';
 
 const maxSizeByMB = MAX_AVATAR_SIZE / (1024 * 1024);
 
 const CommentForm = ({
   rows = 4,
   addCancelButton = false,
-  onClose,
+  commentId = undefined,
+  isReply = false,
 }: {
   rows?: number;
   addCancelButton?: boolean;
-  onClose?: () => void;
+  commentId?: number;
+  isReply?: boolean;
 }) => {
-  const { currentItemData } = useReader();
+  const { setOpenCommentField, currentItemData } = useCommentContext();
 
   const [images, setImages] = useState<
     {
@@ -36,7 +40,9 @@ const CommentForm = ({
   const [imagesError, setImagesError] = useState<string>('');
   const [isFocused, setIsFocused] = useState<boolean>(false);
 
-  const { createComment, isLoading } = useAddComment();
+  const { createComment, isLoading: isCommentLoading } = useAddComment();
+  const { createReply, isLoading: isReplyLoading } = useAddReply();
+  const isLoading = isCommentLoading || isReplyLoading;
 
   function handleImageUpload(e: ChangeEvent<HTMLInputElement>) {
     setImagesError('');
@@ -103,19 +109,35 @@ const CommentForm = ({
         newUserComment: CommentFormData,
         { setSubmitting, resetForm },
       ) => {
-        if (currentItemData?.itemId && currentItemData?.category)
-          createComment(
-            {
-              comment: newUserComment,
-              itemId: currentItemData?.itemId,
-              category: currentItemData?.category,
-            },
-            {
-              onSuccess: () => {
-                resetForm();
+        if (currentItemData?.itemId && currentItemData?.category) {
+          if (commentId && isReply)
+            createReply(
+              {
+                comment: newUserComment,
+                commentId,
+                itemId: currentItemData?.itemId,
+                category: currentItemData?.category,
               },
-            },
-          );
+              {
+                onSuccess: () => {
+                  resetForm();
+                },
+              },
+            );
+          else
+            createComment(
+              {
+                comment: newUserComment,
+                itemId: currentItemData?.itemId,
+                category: currentItemData?.category,
+              },
+              {
+                onSuccess: () => {
+                  resetForm();
+                },
+              },
+            );
+        }
 
         setSubmitting(false);
       }}
@@ -184,7 +206,7 @@ const CommentForm = ({
                 <button
                   className="px-6 py-2 bg-color-6/50 hover:bg-color-5/50 disabled:cursor-not-allowed text-color-1 rounded-md transition font-medium cursor-pointer"
                   disabled={isLoading}
-                  onClick={onClose}
+                  onClick={() => setOpenCommentField(false)}
                 >
                   إلغاء
                 </button>

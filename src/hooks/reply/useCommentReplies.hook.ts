@@ -1,3 +1,4 @@
+import { useCommentContext } from '@/context/CommentsProvider.context';
 import { useSocket } from '@/context/SocketProvider.context';
 import { getReplies } from '@/services/comment.action';
 import { CategoryType } from '@/types/general';
@@ -5,12 +6,17 @@ import { useQuery } from '@tanstack/react-query';
 import { useEffect } from 'react';
 
 // itemId is serve as mangaId, chapterId, or postId
-export const useCommentReplies = (
-  commentId: number,
-  itemId: number,
-  category: CategoryType = 'chapters',
-) => {
+export const useCommentReplies = (commentId: number) => {
   const { socket } = useSocket();
+  const { currentItemData } = useCommentContext();
+
+  let itemId: number = 0,
+    category: CategoryType = 'manga';
+
+  if (currentItemData) {
+    itemId = currentItemData.itemId;
+    category = currentItemData.category;
+  }
 
   const { error, isLoading, data } = useQuery({
     queryKey: ['replies', commentId], // because commentId is unique, unlike the comments keys
@@ -31,7 +37,7 @@ export const useCommentReplies = (
   return {
     isLoading,
     error,
-    commentReplies: data?.data,
+    replies: data?.data,
     repliesPagination: data?.pagination,
   };
 };

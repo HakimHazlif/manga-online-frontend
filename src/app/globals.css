@@ -100,6 +100,7 @@
 
 body {
   background-color: var(--background);
+  color: var(--text-1);
   font-family: var(--font-cairo), sans-serif;
   direction: rtl;
   box-sizing: border-box;

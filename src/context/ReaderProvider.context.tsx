@@ -2,13 +2,7 @@ import { PageTypes } from '@/types/chapter';
 import { ReaderContextValue } from '@/types/contextsValues.type';
 import { CategoryType, Slugs } from '@/types/general';
 import { useRouter } from 'next/navigation';
-import {
-  createContext,
-  ReactNode,
-  useContext,
-  useEffect,
-  useState,
-} from 'react';
+import { createContext, ReactNode, useContext, useState } from 'react';
 
 const ReaderContext = createContext<ReaderContextValue | null>(null);
 
@@ -34,11 +28,6 @@ const ReaderContextProvider = ({ children }: { children: ReactNode }) => {
   });
   const [isFirstPage, setIsFirstPage] = useState<boolean>(false);
   const [isLastPage, setIsLastPage] = useState<boolean>(false);
-
-  // because we use slugs as params, we actually have to use State here to prevent any kind of prop drilling
-  const [currentItemData, setCurrentItemData] = useState<
-    { itemId: number; category: CategoryType } | undefined
-  >(undefined);
 
   function goToPreviousPage(): void {
     if (isFirstPage) {
@@ -82,8 +71,6 @@ const ReaderContextProvider = ({ children }: { children: ReactNode }) => {
         setPages,
         pageSlugs,
         setPageSlugs,
-        currentItemData,
-        setCurrentItemData,
         goToPreviousPage,
         goToNextPage,
         handleViewModeToggle,

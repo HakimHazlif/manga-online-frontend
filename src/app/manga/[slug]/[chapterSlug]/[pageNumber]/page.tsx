@@ -2,6 +2,7 @@ import ChapterInfo from '@/components/features/chapter/ChapterInfo';
 import ChapterNavigationButtons from '@/components/features/chapter/ChapterNavigationButtons';
 import ChapterReader from '@/components/features/chapter/ChapterReader';
 import Comments from '@/components/features/comment/Comments';
+import CommentsContextProvider from '@/context/CommentsProvider.context';
 import { getCachedChapter } from '@/services/chapter.action';
 
 const ChapterPage = async ({
@@ -33,7 +34,9 @@ const ChapterPage = async ({
         <ChapterNavigationButtons hideHorizontalView />
       </section>
 
-      <Comments itemId={chapter.id} category="chapters" />
+      <CommentsContextProvider>
+        <Comments itemId={chapter.id} category="chapters" />
+      </CommentsContextProvider>
     </main>
   );
 };
