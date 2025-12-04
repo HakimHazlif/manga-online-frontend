@@ -44,7 +44,7 @@ const CommentImagesDisplay = ({ images }: { images: CommentImage[] }) => {
             className="object-cover"
           />
 
-          <div className="absolute w-full h-full inset-0 bg-black/10 group-hover:bg-transparent duration-200 transition-colors"></div>
+          <div className="absolute w-full h-full inset-0 bg-black/40 group-hover:bg-black/10 duration-200 transition-colors"></div>
 
           <div className="top-1/2 left-1/2 -translate-1/2 absolute text-5xl text-white group-hover:text-[52px]  duration-200 transition-all">
             {images.length - 3}+

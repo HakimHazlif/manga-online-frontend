@@ -40,7 +40,11 @@ const UserComment = ({ comment }: { comment: Comment }) => {
           </FlexContainer>
 
           <div className="mt-4">
-            <Text color="text-color-1" fontSize="text-base">
+            <Text
+              color="text-color-1"
+              fontSize="text-base"
+              className="whitespace-pre-wrap"
+            >
               {content}
             </Text>
           </div>

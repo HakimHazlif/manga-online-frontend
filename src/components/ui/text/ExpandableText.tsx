@@ -26,7 +26,7 @@ const ExpandableText = ({
     <div className="w-full">
       <p
         ref={textRef}
-        className="whitespace-pre-wrap w-full md:text-base text-sm space-y-4"
+        className="whitespace-pre-wrap w-full md:text-base text-sm space-y-4 text-color-1"
         style={
           !isReadMore
             ? {
