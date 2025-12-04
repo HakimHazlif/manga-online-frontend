@@ -99,13 +99,23 @@ const CommentForm = ({
         images: [],
       }}
       validationSchema={commentSchema}
-      onSubmit={(newUserComment: CommentFormData, { setSubmitting }) => {
+      onSubmit={(
+        newUserComment: CommentFormData,
+        { setSubmitting, resetForm },
+      ) => {
         if (currentItemData?.itemId && currentItemData?.category)
-          createComment({
-            comment: newUserComment,
-            itemId: currentItemData?.itemId,
-            category: currentItemData?.category,
-          });
+          createComment(
+            {
+              comment: newUserComment,
+              itemId: currentItemData?.itemId,
+              category: currentItemData?.category,
+            },
+            {
+              onSuccess: () => {
+                resetForm();
+              },
+            },
+          );
 
         setSubmitting(false);
       }}
@@ -163,16 +173,16 @@ const CommentForm = ({
 
             <FlexContainer gap="gap-2">
               <button
-                className="px-6 py-2 bg-primary-500 hover:bg-primary-400 disabled:cursor-not-allowed text-white rounded-md transition font-medium cusror-pointer"
+                className="px-6 py-2 bg-primary-500 hover:bg-primary-400 disabled:cursor-not-allowed text-white rounded-md transition font-medium cursor-pointer"
                 type="submit"
                 disabled={isLoading}
               >
-                {isLoading ? <Spinner size={24} color="text-white" /> : 'نشر'}
+                {isLoading ? <Spinner size={22} color="text-white" /> : 'نشر'}
               </button>
 
               {addCancelButton && (
                 <button
-                  className="px-6 py-2 bg-color-6/50 hover:bg-color-5/50 disabled:cursor-not-allowed text-color-1 rounded-md transition font-medium cusror-pointer"
+                  className="px-6 py-2 bg-color-6/50 hover:bg-color-5/50 disabled:cursor-not-allowed text-color-1 rounded-md transition font-medium cursor-pointer"
                   disabled={isLoading}
                   onClick={onClose}
                 >
