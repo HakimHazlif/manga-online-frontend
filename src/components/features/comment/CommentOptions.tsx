@@ -11,7 +11,7 @@ import {
 } from '../../../store/slices/user.slice';
 import { useClickOutside } from '@/hooks/useClickOutside';
 import { useDeleteComment } from '@/hooks/comment/useDeleteComment';
-import { useReader } from '@/context/ReaderProvider.context';
+import { useCommentContext } from '@/context/CommentsProvider.context';
 
 const CommentOptions = ({
   user,
@@ -22,7 +22,7 @@ const CommentOptions = ({
 }) => {
   const isLoggedUser = useAppSelector(isLoggedIn);
   const { id } = useAppSelector(currentUser);
-  const { currentItemData } = useReader();
+  const { currentItemData } = useCommentContext();
   const [openOptions, setOpenOptions] = useState<boolean>(false);
   const optionsRef = useRef<HTMLDivElement | null>(null);
   const { deleteComment, isLoading } = useDeleteComment();
@@ -32,7 +32,7 @@ const CommentOptions = ({
   const commentOptions = [
     {
       forAll: true,
-      option: 'تبليغ',
+      option: 'الإبلاغ عن التعليق',
       onClick: () => {
         handleCloseOptions();
       },

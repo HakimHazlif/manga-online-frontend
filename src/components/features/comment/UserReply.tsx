@@ -1,50 +1,35 @@
-import FlexContainer from '@/components/ui/containers/FlexContainer';
-import Heading from '@/components/ui/headings/Heading';
 import Avatar from '@/components/ui/images/Avatar';
 import Text from '@/components/ui/text/Text';
-import { getDateAgoFormat } from '@/lib/helper';
 import { Reply } from '@/types/comment';
-import CommentActions from './CommentActions';
+import CommentImagesDisplay from './CommentImagesDisplay';
+import CommentHeader from './CommentHeader';
 
 const UserReply = ({ reply }: { reply: Reply }) => {
+  const { user, createdAt, content, images, id } = reply;
+
   return (
-    <div>
-      <div className="grid grid-cols-[2.2rem_1fr] items-start gap-2">
-        <div className="flex items-center">
-          <Avatar.MemberAvatar user={reply.user} size={2} />
-        </div>
-        <div>
-          <FlexContainer
-            alignItems="items-end"
-            jusifyContent=""
-            className="mt-0.5"
-          >
-            <Heading.ThirdLevel
-              fontSize="text-xl"
-              fontWidth="font-semibold"
-              color="text-color-1"
-            >
-              {reply.user.username}
-            </Heading.ThirdLevel>
-
-            <Heading.FourthLevel
-              fontSize="text-base"
-              color="text-color-4"
-              fontWidth="font-normal"
-            >
-              {getDateAgoFormat(reply.createdAt)}
-            </Heading.FourthLevel>
-          </FlexContainer>
-
-          <div className="mt-4">
-            <Text color="text-color-1" fontSize="text-base">
-              {reply.content}
-            </Text>
-          </div>
-        </div>
+    <div className="grid grid-cols-[2.2rem_1fr] items-start gap-2 mb-10">
+      <div className="flex items-center">
+        <Avatar.MemberAvatar user={user} size={2} />
       </div>
+      <div>
+        <CommentHeader username={user.username} createdAt={createdAt} />
 
-      <CommentActions />
+        <div className="mt-4">
+          <Text
+            color="text-color-1"
+            fontSize="text-base"
+            className="whitespace-pre-wrap"
+          >
+            {content}
+          </Text>
+        </div>
+
+        {images?.length > 0 && <CommentImagesDisplay images={images} />}
+
+        {/* I must to use other component for reply that opens CommentForm in the parent comment and uses the user tag */}
+        {/* <CommentActions user={user} commentId={id} /> */}
+      </div>
     </div>
   );
 };

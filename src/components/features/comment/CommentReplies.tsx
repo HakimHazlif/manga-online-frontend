@@ -1,12 +1,26 @@
-import { Reply } from '@/types/comment';
-import UserReply from './UserReply';
+'use client';
 
-const CommentReplies = ({ replies }: { replies: Reply[] }) => {
+import { useState } from 'react';
+import UsersReplies from './UsersReplies';
+
+const CommentReplies = ({
+  repliesCount,
+  commentId,
+}: {
+  repliesCount: number;
+  commentId: number;
+}) => {
+  const [showReplies, setShowReplies] = useState<boolean>(false);
+
   return (
-    <div>
-      {replies?.map((reply) => (
-        <UserReply key={reply.id} reply={reply} />
-      ))}
+    <div className="mt-4">
+      {!showReplies && (
+        <button onClick={() => setShowReplies(true)}>
+          عرض الردود ({repliesCount})
+        </button>
+      )}
+
+      {showReplies && <UsersReplies commentId={commentId} />}
     </div>
   );
 };
