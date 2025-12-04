@@ -4,7 +4,7 @@ import { useMutation, useQueryClient } from '@tanstack/react-query';
 export const useAddReply = () => {
   const queryClient = useQueryClient();
 
-  const { mutateAsync, isPending } = useMutation({
+  const { mutate, isPending } = useMutation({
     mutationFn: createReplyApi,
     onMutate: async (newComment) => {
       await queryClient.cancelQueries({
@@ -31,5 +31,5 @@ export const useAddReply = () => {
     },
   });
 
-  return { createReply: mutateAsync, isLodding: isPending };
+  return { createReply: mutate, isLoading: isPending };
 };

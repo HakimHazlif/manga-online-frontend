@@ -60,14 +60,21 @@ export const createReply = async ({
   itemId: number;
   category: CategoryType;
 }) => {
+  const formData = new FormData();
+  formData.append('content', comment.content);
+
+  if (comment.images)
+    comment.images?.forEach((file) => {
+      if (file instanceof File) {
+        formData.append('images', file);
+      }
+    });
+
   return await fetchSingleItemData<Comment>({
     url: `${URL_API}/${category}/${itemId}/comments/${commentId}/replies`,
     options: {
       method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify(comment),
+      body: formData,
       credentials: 'include',
     },
   });
