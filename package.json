@@ -33,7 +33,7 @@
     "yup": "^1.6.1"
   },
   "devDependencies": {
-    "@cypress/code-coverage": "^3.10.1",
+    "@cypress/code-coverage": "^3.10.0",
     "@eslint/eslintrc": "^3",
     "@tailwindcss/postcss": "^4",
     "@testing-library/cypress": "^10.1.0",
