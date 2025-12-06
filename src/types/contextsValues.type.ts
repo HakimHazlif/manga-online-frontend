@@ -26,8 +26,8 @@ export interface ReaderContextValue {
 }
 
 export interface CommentsContextType {
-  openCommentField: boolean;
-  setOpenCommentField: Dispatch<SetStateAction<boolean>>;
+  openCommentField: number | null;
+  setOpenCommentField: Dispatch<SetStateAction<number | null>>;
   currentItemData: { itemId: number; category: CategoryType } | undefined;
   setCurrentItemData: Dispatch<
     SetStateAction<{ itemId: number; category: CategoryType } | undefined>

@@ -7,7 +7,7 @@ import { createContext, ReactNode, useContext, useState } from 'react';
 const CommentsContext = createContext<CommentsContextType | null>(null);
 
 const CommentsContextProvider = ({ children }: { children: ReactNode }) => {
-  const [openCommentField, setOpenCommentField] = useState<boolean>(false);
+  const [openCommentField, setOpenCommentField] = useState<number | null>(null);
 
   // because we use slugs as params, we actually have to use State here to prevent any kind of prop drilling
   const [currentItemData, setCurrentItemData] = useState<
