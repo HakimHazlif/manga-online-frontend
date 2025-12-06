@@ -38,6 +38,8 @@ export async function fetchSingleItemData<T>({
   try {
     const res = await fetch(url, options);
 
+    if (res.status === 204) return {} as T;
+
     const data = await res.json();
 
     if (data.status === 'fail' || data.status === 'error') {
