@@ -15,8 +15,11 @@ const CommentReplies = ({
   return (
     <div className="mt-4">
       {!showReplies && (
-        <button onClick={() => setShowReplies(true)}>
-          عرض الردود ({repliesCount})
+        <button
+          onClick={() => setShowReplies(true)}
+          className="cursor-pointer hover:underline"
+        >
+          {repliesCount === 1 ? 'عرض رد واحد' : 'عرض الردود'} ({repliesCount})
         </button>
       )}
 

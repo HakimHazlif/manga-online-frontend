@@ -2,6 +2,6 @@ export {};
 
 declare global {
   interface String {
-    slugify(): string;
+    slugify(replaceBy: string = '-'): string;
   }
 }

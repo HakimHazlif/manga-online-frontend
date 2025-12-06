@@ -11,7 +11,6 @@ import FlexContainer from '../containers/FlexContainer';
 import CommentAttachments from '@/components/features/comment/CommentAttachments';
 import CommentImagesGalury from '@/components/features/comment/CommentImagesGalury';
 import Spinner from '../loading/Spinner';
-import { useReader } from '@/context/ReaderProvider.context';
 import { useAddReply } from '@/hooks/reply/useAddReply.hook';
 import { useCommentContext } from '@/context/CommentsProvider.context';
 
@@ -22,11 +21,13 @@ const CommentForm = ({
   addCancelButton = false,
   commentId = undefined,
   isReply = false,
+  username = undefined,
 }: {
   rows?: number;
   addCancelButton?: boolean;
   commentId?: number;
   isReply?: boolean;
+  username?: string;
 }) => {
   const { setOpenCommentField, currentItemData } = useCommentContext();
 
@@ -101,7 +102,7 @@ const CommentForm = ({
   return (
     <Formik
       initialValues={{
-        content: '',
+        content: isReply ? `@${username}` : '',
         images: [],
       }}
       validationSchema={commentSchema}
@@ -121,6 +122,7 @@ const CommentForm = ({
               {
                 onSuccess: () => {
                   resetForm();
+                  setOpenCommentField(null);
                 },
               },
             );
@@ -206,7 +208,7 @@ const CommentForm = ({
                 <button
                   className="px-6 py-2 bg-color-6/50 hover:bg-color-5/50 disabled:cursor-not-allowed text-color-1 rounded-md transition font-medium cursor-pointer"
                   disabled={isLoading}
-                  onClick={() => setOpenCommentField(false)}
+                  onClick={() => setOpenCommentField(null)}
                 >
                   إلغاء
                 </button>
