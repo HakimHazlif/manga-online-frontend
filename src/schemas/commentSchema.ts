@@ -1,13 +1,13 @@
 import * as yup from 'yup';
-import { MAX_BIO_LENGTH } from '@/constants/lengths';
+import { MAX_COMMENT_LENGTH } from '@/constants/lengths';
 
 export const commentSchema = yup.object({
   content: yup
     .string()
     .required('التعليق مطلوب')
     .max(
-      MAX_BIO_LENGTH,
-      `لا يجب أن يزيد التعليق عن ${MAX_BIO_LENGTH} ${MAX_BIO_LENGTH > 10 ? 'حرفا' : 'أحرف'}`,
+      MAX_COMMENT_LENGTH,
+      `لا يجب أن يزيد التعليق عن ${MAX_COMMENT_LENGTH} ${MAX_COMMENT_LENGTH > 10 ? 'حرفا' : 'أحرف'}`,
     ),
   images: yup
     .array()

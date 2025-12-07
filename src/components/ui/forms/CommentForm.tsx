@@ -5,7 +5,7 @@ import { CommentFormData } from '@/schemas/commentSchema';
 import { ErrorMessage, Form, useFormikContext } from 'formik';
 import { ChangeEvent, useState } from 'react';
 import CommentInput from '../inputs/CommentInput';
-import { MAX_BIO_LENGTH } from '@/constants/lengths';
+import { MAX_COMMENT_LENGTH } from '@/constants/lengths';
 import CommentImagesGalury from '@/components/features/comment/CommentImagesGalury';
 import FlexContainer from '../containers/FlexContainer';
 import CommentAttachments from '@/components/features/comment/CommentAttachments';
@@ -110,7 +110,7 @@ const CommentForm = ({
         placeholder="شارك أفكارك حول هذا الفصل..."
         setIsFocused={setIsFocused}
         rows={rows}
-        maxLength={MAX_BIO_LENGTH}
+        maxLength={MAX_COMMENT_LENGTH}
       />
 
       {images.length > 0 && (
