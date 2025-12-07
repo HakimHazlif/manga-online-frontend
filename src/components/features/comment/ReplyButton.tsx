@@ -1,12 +1,14 @@
 import CommentableButton from '@/components/ui/buttons/CommentableButton';
-import { useCommentContext } from '@/context/CommentsProvider.context';
+import { Dispatch, SetStateAction } from 'react';
 import { FaRegCommentDots } from 'react-icons/fa';
 
-const ReplyButton = ({ commentId }: { commentId: number }) => {
-  const { setOpenCommentField } = useCommentContext();
-
+const ReplyButton = ({
+  handleOpenCommentInput,
+}: {
+  handleOpenCommentInput: () => void;
+}) => {
   return (
-    <CommentableButton onClick={() => setOpenCommentField(commentId)}>
+    <CommentableButton onClick={handleOpenCommentInput}>
       <FaRegCommentDots size={24} />
       <span className="text-sm">رد</span>
     </CommentableButton>

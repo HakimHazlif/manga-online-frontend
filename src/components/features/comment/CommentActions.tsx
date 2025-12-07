@@ -5,6 +5,8 @@ import CommentReaction from './CommentReaction';
 import ReplyButton from './ReplyButton';
 import { MemeberUser } from '@/types/user';
 import CommentOptions from './CommentOptions';
+import CommentFormik from '@/components/ui/forms/CommentFormik';
+import { useCommentContext } from '@/context/CommentsProvider.context';
 
 const CommentActions = ({
   user,
@@ -13,13 +15,28 @@ const CommentActions = ({
   user: MemeberUser;
   commentId: number;
 }) => {
+  const { setOpenCommentField, openCommentField } = useCommentContext();
+
   return (
     <div className="mt-4 relative -right-4">
       <FlexContainer jusifyContent="">
         <CommentReaction />
-        <ReplyButton commentId={commentId} />
+        <ReplyButton
+          handleOpenCommentInput={() => setOpenCommentField(commentId)}
+        />
         <CommentOptions user={user} commentId={commentId} />
       </FlexContainer>
+
+      {openCommentField === commentId && (
+        <div className="mt-3">
+          <CommentFormik
+            rows={2}
+            commentId={commentId}
+            addCancelButton
+            isReply
+          />
+        </div>
+      )}
     </div>
   );
 };
