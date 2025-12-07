@@ -5,6 +5,7 @@ import { Formik } from 'formik';
 import { useAddComment } from '@/hooks/comment/useAddComment';
 import { useCommentContext } from '@/context/CommentsProvider.context';
 import CommentForm from './CommentForm';
+import toast from 'react-hot-toast';
 
 const CommentFormik = ({
   rows = 4,
@@ -31,22 +32,32 @@ const CommentFormik = ({
         newUserComment: CommentFormData,
         { setSubmitting, resetForm },
       ) => {
-        if (currentItemData?.itemId && currentItemData?.category) {
-          createComment(
-            {
-              comment: newUserComment,
-              commentId: commentId && isReply ? commentId : undefined,
-              itemId: currentItemData?.itemId,
-              category: currentItemData?.category,
-            },
-            {
-              onSuccess: () => {
-                resetForm();
-                setOpenCommentField(null);
-              },
-            },
-          );
+        if (isReply && !commentId) {
+          toast.error('حدث خطأ ما. رجاء أعد المحاولة');
+          setSubmitting(false);
+          return;
         }
+
+        if (!currentItemData?.itemId && !currentItemData?.category) {
+          toast.error('حدث خطأ ما. رجاء أعد المحاولة');
+          setSubmitting(false);
+          return;
+        }
+
+        createComment(
+          {
+            comment: newUserComment,
+            commentId: commentId && isReply ? commentId : undefined,
+            itemId: currentItemData?.itemId,
+            category: currentItemData?.category,
+          },
+          {
+            onSuccess: () => {
+              resetForm();
+              setOpenCommentField(null);
+            },
+          },
+        );
 
         setSubmitting(false);
       }}
