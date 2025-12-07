@@ -7,27 +7,31 @@ export const useUpdateComment = () => {
   const { mutateAsync, isPending } = useMutation({
     mutationFn: updateCommentApi,
     onMutate: async (newComment) => {
+      const queryKeys = newComment.commentId
+        ? ['replies', newComment.commentId]
+        : ['comments', newComment.category, newComment.itemId];
+
       await queryClient.cancelQueries({
-        queryKey: ['comments', newComment.category, newComment.itemId],
+        queryKey: queryKeys,
       });
 
-      const previousComments = queryClient.getQueryData([
-        'comments',
-        newComment.category,
-        newComment.itemId,
-      ]);
+      const previousComments = queryClient.getQueryData(queryKeys);
 
       return { previousComments };
     },
     onError: (err, newComment, context) => {
       queryClient.setQueryData(
-        ['comments', newComment.category, newComment.itemId],
+        newComment.commentId
+          ? ['replies', newComment.commentId]
+          : ['comments', newComment.category, newComment.itemId],
         context?.previousComments,
       );
     },
     onSuccess: (_, variables) => {
       queryClient.invalidateQueries({
-        queryKey: ['comments', variables.category, variables.itemId],
+        queryKey: variables.commentId
+          ? ['replies', variables.commentId]
+          : ['comments', variables.category, variables.itemId],
       });
     },
   });
