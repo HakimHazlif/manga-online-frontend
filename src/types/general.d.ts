@@ -1,4 +1,4 @@
-export type CategoryType = 'manga' | 'chapters' | 'posts';
+export type CategoryType = 'manga' | 'chapters' | 'posts' | 'reply';
 
 type Slugs = {
   prevSlug: string | null | undefined;

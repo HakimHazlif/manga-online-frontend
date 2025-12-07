@@ -1,22 +1,16 @@
 import { fetchMultipleItemsData, fetchSingleItemData } from '@/lib/fetchData';
-import { Comment, CommentRequest, Reply } from '@/types/comment';
+import { Comment, CommentImage, CommentRequest, Reply } from '@/types/comment';
 import { CategoryType } from '@/types/general';
 
 const URL_API = `${process.env.API_URL_BASE}`;
 
-export const getComments = async (itemId: number, category: CategoryType) => {
-  return await fetchMultipleItemsData<Comment[]>({
-    url: `${URL_API}/${category}/${itemId}/comments`,
-  });
-};
-
-export const getReplies = async (
-  commentId: number,
+export const getComments = async (
   itemId: number,
   category: CategoryType,
+  commentId: number | undefined = undefined,
 ) => {
-  return await fetchMultipleItemsData<Reply[]>({
-    url: `${URL_API}/${category}/${itemId}/comments/${commentId}/replies`,
+  return await fetchMultipleItemsData<Comment[]>({
+    url: `${URL_API}/${category}/${itemId}/comments${commentId ? `/${commentId}` : ''}`,
   });
 };
 
@@ -24,10 +18,12 @@ export const createComment = async ({
   comment,
   itemId,
   category,
+  commentId = undefined,
 }: {
   comment: CommentRequest;
   itemId: number;
   category: CategoryType;
+  commentId?: number;
 }) => {
   const formData = new FormData();
   formData.append('content', comment.content);
@@ -40,38 +36,7 @@ export const createComment = async ({
     });
 
   return await fetchSingleItemData<Comment>({
-    url: `${URL_API}/${category}/${itemId}/comments`,
-    options: {
-      method: 'POST',
-      body: formData,
-      credentials: 'include',
-    },
-  });
-};
-
-export const createReply = async ({
-  comment,
-  commentId,
-  itemId,
-  category,
-}: {
-  comment: CommentRequest;
-  commentId: number;
-  itemId: number;
-  category: CategoryType;
-}) => {
-  const formData = new FormData();
-  formData.append('content', comment.content);
-
-  if (comment.images)
-    comment.images?.forEach((file) => {
-      if (file instanceof File) {
-        formData.append('images', file);
-      }
-    });
-
-  return await fetchSingleItemData<Comment>({
-    url: `${URL_API}/${category}/${itemId}/comments/${commentId}/replies`,
+    url: `${URL_API}/${category}/${itemId}/comments${commentId ? `/${commentId}` : ''}`,
     options: {
       method: 'POST',
       body: formData,
@@ -104,32 +69,6 @@ export const updateComment = async ({
   });
 };
 
-export const updateReply = async ({
-  updatedComment,
-  commentId,
-  replyId,
-  itemId,
-  category,
-}: {
-  updatedComment: CommentRequest;
-  commentId: number;
-  replyId: number;
-  itemId: number;
-  category: CategoryType;
-}) => {
-  return await fetchSingleItemData<Comment>({
-    url: `${URL_API}/${category}/${itemId}/comments/${commentId}/replies/${replyId}`,
-    options: {
-      method: 'PATCH',
-      headers: {
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify(updatedComment),
-      credentials: 'include',
-    },
-  });
-};
-
 export const deleteComment = async ({
   commentId,
   itemId,
@@ -151,24 +90,60 @@ export const deleteComment = async ({
   });
 };
 
-export const deleteReply = async ({
+export const insertImagesToComment = async ({
+  updatedComment,
   commentId,
-  replyId,
   itemId,
   category,
 }: {
+  updatedComment: CommentRequest;
   commentId: number;
-  replyId: number;
   itemId: number;
   category: CategoryType;
 }) => {
+  if (!updatedComment?.images) throw new Error('لم تقم بإضافة أي صورة');
+
+  const formData = new FormData();
+  updatedComment.images?.forEach((file) => {
+    if (file instanceof File) {
+      formData.append('images', file);
+    }
+  });
+
+  // this request returns updated comment, doesn't only images
   return await fetchSingleItemData<Comment>({
-    url: `${URL_API}/${category}/${itemId}/comments/${commentId}/replies/${replyId}`,
+    url: `${URL_API}/${category}/${itemId}/comments/${commentId}/images`,
+    options: {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: formData,
+      credentials: 'include',
+    },
+  });
+};
+
+export const deleteImagesFromComment = async ({
+  updatedComment,
+  commentId,
+  itemId,
+  category,
+}: {
+  updatedComment: CommentImage[];
+  commentId: number;
+  itemId: number;
+  category: CategoryType;
+}) => {
+  // this request returns updated comment, doesn't only images
+  return await fetchSingleItemData<Comment>({
+    url: `${URL_API}/${category}/${itemId}/comments/${commentId}/images`,
     options: {
       method: 'DELETE',
       headers: {
         'Content-Type': 'application/json',
       },
+      body: JSON.stringify(updatedComment),
       credentials: 'include',
     },
   });

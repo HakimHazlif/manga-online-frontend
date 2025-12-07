@@ -12,7 +12,6 @@ export type ReactionType = {
 
 export interface CommentImage {
   id: number;
-  commentType: 'comment' | 'reply';
   commentId: number;
   imageUrl: string;
   createdAt: Date;
