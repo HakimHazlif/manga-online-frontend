@@ -26,24 +26,10 @@ export const useComments = () => {
   useEffect(() => {
     if (!socket || !itemId) return;
 
-    let eventName: string;
-
-    switch (category) {
-      case 'chapters':
-        eventName = 'join_chapter_room';
-        break;
-      case 'posts':
-        eventName = 'join_post_room';
-        break;
-      default:
-        eventName = 'join_manga_room';
-        break;
-    }
-
-    socket.emit(eventName, itemId);
+    socket.emit(`join_${category}_room`, itemId);
 
     return () => {
-      socket.emit(eventName, itemId);
+      socket.emit(`leave_${category}_room`, itemId);
     };
   }, [socket, itemId, category]);
 
