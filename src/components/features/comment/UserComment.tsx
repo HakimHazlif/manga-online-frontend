@@ -6,7 +6,7 @@ import CommentImagesDisplay from './CommentImagesDisplay';
 import CommentHeader from './CommentHeader';
 import CommentReplies from './CommentReplies';
 import { useCommentContext } from '@/context/CommentsProvider.context';
-import CommentForm from '@/components/ui/forms/CommentForm';
+import CommentFormik from '@/components/ui/forms/CommentFormik';
 
 const UserComment = ({ comment }: { comment: Comment }) => {
   const { user, createdAt, content, id, images, repliesCount } = comment;
@@ -35,13 +35,7 @@ const UserComment = ({ comment }: { comment: Comment }) => {
 
         {openCommentField === id && (
           <div className="mt-3">
-            <CommentForm
-              rows={2}
-              addCancelButton
-              commentId={id}
-              isReply
-              username={user.username}
-            />
+            <CommentFormik rows={2} commentId={id} addCancelButton isReply />
           </div>
         )}
 

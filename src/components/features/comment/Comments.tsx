@@ -1,11 +1,11 @@
 'use client';
 
-import CommentForm from '@/components/ui/forms/CommentForm';
 import Heading from '@/components/ui/headings/Heading';
 import UsersComments from './UsersComments';
 import { CategoryType } from '@/types/general';
 import { useEffect } from 'react';
 import { useCommentContext } from '@/context/CommentsProvider.context';
+import CommentFormik from '@/components/ui/forms/CommentFormik';
 
 const Comments = ({
   itemId,
@@ -25,7 +25,7 @@ const Comments = ({
       <Heading.SecondLevel className="flex gap-2">تعليقات</Heading.SecondLevel>
 
       <section>
-        <CommentForm />
+        <CommentFormik />
       </section>
 
       <UsersComments />
