@@ -15,7 +15,7 @@ const UserComment = ({ comment }: { comment: Comment }) => {
         <Avatar.MemberAvatar user={user} size={2} />
       </div>
       <div>
-        <CommentHeader username={user.username} createdAt={createdAt} />
+        <CommentHeader username={user?.username} createdAt={createdAt} />
 
         <div className="mt-4">
           <Text

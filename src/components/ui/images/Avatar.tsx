@@ -13,13 +13,12 @@ const Avatar = ({
   user: { avatar: string | null; username: string; providerId?: string | null };
   size?: number;
 }) => {
-  const { avatar, username, providerId } = user;
   const [avatarUrl, setAvatarUrl] = useState<string | null>(null);
 
   useEffect(() => {
-    if (!providerId && avatar) setAvatarUrl(`${avatar}`);
-    else setAvatarUrl(avatar);
-  }, [avatar, providerId]);
+    if (!user?.providerId && user?.avatar) setAvatarUrl(`${user?.avatar}`);
+    else setAvatarUrl(user?.avatar);
+  }, [user?.avatar, user?.providerId]);
 
   return (
     <div className="rounded-full overflow-hidden">
@@ -33,7 +32,7 @@ const Avatar = ({
         >
           <Image
             src={avatarUrl}
-            alt={username}
+            alt={user?.username}
             fill
             className="object-cover object-center"
           />
@@ -47,7 +46,7 @@ const Avatar = ({
             fontSize: `${size / 2}rem`,
           }}
         >
-          {username?.charAt(0)}
+          {user?.username?.charAt(0)}
         </div>
       )}
     </div>
@@ -67,9 +66,7 @@ const MemberAvatar = ({
   user: MemeberUser;
   size?: number;
 }) => {
-  const { avatar, username, providerId } = user;
-
-  return <Avatar user={{ avatar, username, providerId }} size={size} />;
+  return <Avatar user={user} size={size} />;
 };
 
 UserAvatar.displayName = 'UserAvatar';
