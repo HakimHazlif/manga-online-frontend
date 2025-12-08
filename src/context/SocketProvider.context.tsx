@@ -1,7 +1,8 @@
 'use client';
 
 import { getSocket } from '@/lib/socket';
-import { Comment, Reply } from '@/types/comment';
+import { Comment } from '@/types/comment';
+import { CommentableTypes } from '@/types/enums';
 import { useQueryClient } from '@tanstack/react-query';
 import {
   createContext,
@@ -54,10 +55,10 @@ const SocketProvider = ({ children }: { children: ReactNode }) => {
     });
 
     socketInstance.on(
-      'comment_deleted',
+      'comment_delete',
       (comment: {
         commentableId: number;
-        commentableType: 'manga' | 'chapters' | 'posts';
+        commentableType: CommentableTypes;
       }) => {
         const { commentableId, commentableType } = comment;
 
@@ -75,7 +76,7 @@ const SocketProvider = ({ children }: { children: ReactNode }) => {
       },
     );
 
-    socketInstance.on('comment_updated', (comment: Comment) => {
+    socketInstance.on('comment_update', (comment: Comment) => {
       const { commentableId, commentableType } = comment;
 
       queryClient.setQueryData(
@@ -90,47 +91,12 @@ const SocketProvider = ({ children }: { children: ReactNode }) => {
       );
     });
 
-    socketInstance.on('new_reply', (reply: Reply) => {
-      const { commentId } = reply;
-
-      queryClient.setQueryData(['replies', commentId], (oldData: Reply[]) => {
-        if (!oldData) return [reply];
-
-        return [reply, ...oldData];
-      });
-    });
-
-    socketInstance.on(
-      'reply_deleted',
-      (reply: { replyId: number; commentId: number }) => {
-        const { replyId, commentId } = reply;
-
-        queryClient.setQueryData(['replies', commentId], (oldData: Reply[]) => {
-          if (!oldData) return [];
-          return oldData.filter((c: Reply) => c.id !== replyId);
-        });
-      },
-    );
-
-    socketInstance.on('reply_updated', (reply: Reply) => {
-      const { commentId } = reply;
-
-      queryClient.setQueryData(['replies', commentId], (oldData: Reply[]) => {
-        if (!oldData) return [reply];
-
-        return oldData.map((c: Reply) => (c.id === reply.id ? reply : c));
-      });
-    });
-
     return () => {
       socketInstance.off('connect');
       socketInstance.off('disconnect');
       socketInstance.off('new_comment');
-      socketInstance.off('comment_deleted');
-      socketInstance.off('comment_updated');
-      socketInstance.off('new_reply');
-      socketInstance.off('reply_deleted');
-      socketInstance.off('reply_updated');
+      socketInstance.off('comment_delete');
+      socketInstance.off('comment_update');
     };
   }, [queryClient]);
 

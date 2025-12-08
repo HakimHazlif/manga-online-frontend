@@ -1,7 +1,7 @@
 import { useCommentContext } from '@/context/CommentsProvider.context';
 import { useSocket } from '@/context/SocketProvider.context';
 import { getReplies } from '@/services/comment.action';
-import { CategoryType } from '@/types/general';
+import { CommentableTypes } from '@/types/enums';
 import { useQuery } from '@tanstack/react-query';
 import { useEffect } from 'react';
 
@@ -11,7 +11,7 @@ export const useCommentReplies = (commentId: number) => {
   const { currentItemData } = useCommentContext();
 
   let itemId: number = 0,
-    category: CategoryType = 'manga';
+    category: CommentableTypes = CommentableTypes.manga;
 
   if (currentItemData) {
     itemId = currentItemData.itemId;
@@ -19,7 +19,7 @@ export const useCommentReplies = (commentId: number) => {
   }
 
   const { error, isLoading, data } = useQuery({
-    queryKey: ['replies', commentId], // because commentId is unique, unlike the comments keys
+    queryKey: ['comments', CommentableTypes.replies, commentId], // because commentId is unique, unlike the comments keys
     queryFn: () => getReplies(itemId, category, commentId),
     enabled: !!commentId && !!itemId,
   });
@@ -27,10 +27,10 @@ export const useCommentReplies = (commentId: number) => {
   useEffect(() => {
     if (!socket || !itemId || !commentId) return;
 
-    socket.emit('join_reply_room', commentId);
+    socket.emit(`join_${CommentableTypes.replies}_room`, commentId);
 
     return () => {
-      socket.emit('leave_reply_room', commentId);
+      socket.emit(`leave_${CommentableTypes.replies}_room`, commentId);
     };
   }, [socket, itemId, commentId]);
 

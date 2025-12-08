@@ -1,36 +1,19 @@
 import { updateComment as updateCommentApi } from '@/services/comment.action';
+import { CommentableTypes } from '@/types/enums';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 
-export const useUpdateComment = () => {
+export const useUpdateComment = ({
+  isReply = false,
+}: { isReply?: boolean } = {}) => {
   const queryClient = useQueryClient();
 
   const { mutateAsync, isPending } = useMutation({
     mutationFn: updateCommentApi,
-    onMutate: async (newComment) => {
-      const queryKeys = newComment.commentId
-        ? ['replies', newComment.commentId]
-        : ['comments', newComment.category, newComment.itemId];
-
-      await queryClient.cancelQueries({
-        queryKey: queryKeys,
-      });
-
-      const previousComments = queryClient.getQueryData(queryKeys);
-
-      return { previousComments };
-    },
-    onError: (err, newComment, context) => {
-      queryClient.setQueryData(
-        newComment.commentId
-          ? ['replies', newComment.commentId]
-          : ['comments', newComment.category, newComment.itemId],
-        context?.previousComments,
-      );
-    },
+    // onError: (err, ) => {},
     onSuccess: (_, variables) => {
       queryClient.invalidateQueries({
-        queryKey: variables.commentId
-          ? ['replies', variables.commentId]
+        queryKey: isReply
+          ? ['comments', CommentableTypes.replies, variables.commentId]
           : ['comments', variables.category, variables.itemId],
       });
     },
