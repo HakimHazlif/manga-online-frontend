@@ -36,7 +36,7 @@ export const useComments = () => {
   return {
     isLoading,
     error,
-    chapterComments: data?.data,
+    comments: data?.data,
     commentsPagination: data?.pagination,
   };
 };

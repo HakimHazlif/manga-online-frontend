@@ -18,17 +18,17 @@ export interface CommentImage {
   updatedAt: Date;
 }
 
-export interface Reply {
-  id: number;
-  content: string;
-  commentId: number;
-  status: CommentStatus;
-  userId: number;
-  user: MemeberUser;
-  images: CommentImage[];
-  createdAt: Date;
-  updatedAt: Date;
-}
+// export interface Reply {
+//   id: number;
+//   content: string;
+//   commentId: number;
+//   status: CommentStatus;
+//   userId: number;
+//   user: MemeberUser;
+//   images: CommentImage[];
+//   createdAt: Date;
+//   updatedAt: Date;
+// }
 
 export interface Comment {
   id: number;

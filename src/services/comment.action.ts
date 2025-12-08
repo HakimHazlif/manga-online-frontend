@@ -1,16 +1,32 @@
 import { fetchMultipleItemsData, fetchSingleItemData } from '@/lib/fetchData';
-import { Comment, CommentImage, CommentRequest, Reply } from '@/types/comment';
+import { Comment, CommentImage, CommentRequest } from '@/types/comment';
 import { CategoryType } from '@/types/general';
 
 const URL_API = `${process.env.API_URL_BASE}`;
 
-export const getComments = async (
+export const getComments = async (itemId: number, category: CategoryType) => {
+  return await fetchMultipleItemsData<Comment[]>({
+    url: `${URL_API}/${category}/${itemId}/comments`,
+  });
+};
+
+export const getComment = async (
   itemId: number,
   category: CategoryType,
-  commentId: number | undefined = undefined,
+  commentId: number,
+) => {
+  return await fetchSingleItemData<Comment>({
+    url: `${URL_API}/${category}/${itemId}/comments/${commentId}`,
+  });
+};
+
+export const getReplies = async (
+  itemId: number,
+  category: CategoryType,
+  commentId: number,
 ) => {
   return await fetchMultipleItemsData<Comment[]>({
-    url: `${URL_API}/${category}/${itemId}/comments${commentId ? `/${commentId}` : ''}`,
+    url: `${URL_API}/${category}/${itemId}/comments/${commentId}/replies`,
   });
 };
 

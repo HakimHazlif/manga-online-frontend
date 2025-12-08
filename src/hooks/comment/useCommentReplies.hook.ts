@@ -1,6 +1,6 @@
 import { useCommentContext } from '@/context/CommentsProvider.context';
 import { useSocket } from '@/context/SocketProvider.context';
-import { getComments } from '@/services/comment.action';
+import { getReplies } from '@/services/comment.action';
 import { CategoryType } from '@/types/general';
 import { useQuery } from '@tanstack/react-query';
 import { useEffect } from 'react';
@@ -20,7 +20,7 @@ export const useCommentReplies = (commentId: number) => {
 
   const { error, isLoading, data } = useQuery({
     queryKey: ['replies', commentId], // because commentId is unique, unlike the comments keys
-    queryFn: () => getComments(itemId, category, commentId),
+    queryFn: () => getReplies(itemId, category, commentId),
     enabled: !!commentId && !!itemId,
   });
 
