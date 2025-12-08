@@ -3,6 +3,7 @@
 import { getSocket } from '@/lib/socket';
 import { Comment } from '@/types/comment';
 import { CommentableTypes } from '@/types/enums';
+import { MetadataType } from '@/types/Metadata';
 import { useQueryClient } from '@tanstack/react-query';
 import {
   createContext,
@@ -33,6 +34,8 @@ const SocketProvider = ({ children }: { children: ReactNode }) => {
 
     setSocket(socketInstance);
 
+    if (!socketInstance) return;
+
     socketInstance.on('connect', () => {
       setIsConnected(true);
     });
@@ -43,15 +46,32 @@ const SocketProvider = ({ children }: { children: ReactNode }) => {
 
     socketInstance.on('new_comment', (comment: Comment) => {
       const { commentableId, commentableType } = comment;
+      console.log('new_comment', comment);
 
-      queryClient.setQueryData(
-        ['comments', commentableType, commentableId],
-        (oldData: Comment[]) => {
-          if (!oldData) return [comment];
+      queryClient.setQueryData<
+        { data: Comment[]; pagination: MetadataType } | undefined
+      >(['comments', commentableType, commentableId], (oldData) => {
+        if (!oldData) {
+          return {
+            data: [comment],
+            pagination: {
+              page: 1,
+              resultsNumber: 1,
+              pages: 1,
+              total: 1,
+            },
+          };
+        }
 
-          return [comment, ...oldData];
-        },
-      );
+        return {
+          data: [comment, ...oldData.data],
+          pagination: {
+            ...oldData.pagination,
+            resultsNumber: oldData.pagination.resultsNumber + 1,
+            total: oldData.pagination.total + 1,
+          },
+        };
+      });
     });
 
     socketInstance.on(
@@ -62,33 +82,60 @@ const SocketProvider = ({ children }: { children: ReactNode }) => {
       }) => {
         const { commentableId, commentableType } = comment;
 
-        queryClient.setQueryData(
-          ['comments', commentableType, commentableId],
-          (oldData: Comment[]) => {
-            if (!oldData) return [];
-            return oldData.filter(
+        queryClient.setQueryData<
+          { data: Comment[]; pagination: MetadataType } | undefined
+        >(['comments', commentableType, commentableId], (oldData) => {
+          if (!oldData)
+            return {
+              data: [],
+              pagination: {
+                page: 1,
+                resultsNumber: 0,
+                pages: 1,
+                total: 0,
+              },
+            };
+
+          return {
+            data: oldData.data.filter(
               (c: Comment) =>
                 c.commentableId !== commentableId &&
                 c.commentableType !== commentableType,
-            );
-          },
-        );
+            ),
+            pagination: {
+              ...oldData.pagination,
+              resultsNumber: oldData.pagination.resultsNumber - 1,
+              total: oldData.pagination.total - 1,
+            },
+          };
+        });
       },
     );
 
     socketInstance.on('comment_update', (comment: Comment) => {
       const { commentableId, commentableType } = comment;
 
-      queryClient.setQueryData(
-        ['comments', commentableType, commentableId],
-        (oldData: Comment[]) => {
-          if (!oldData) return [comment];
+      queryClient.setQueryData<
+        { data: Comment[]; pagination: MetadataType } | undefined
+      >(['comments', commentableType, commentableId], (oldData) => {
+        if (!oldData)
+          return {
+            data: [comment],
+            pagination: {
+              page: 1,
+              resultsNumber: 1,
+              pages: 1,
+              total: 1,
+            },
+          };
 
-          return oldData.map((c: Comment) =>
+        return {
+          data: oldData.data.map((c: Comment) =>
             c.id === comment.id ? comment : c,
-          );
-        },
-      );
+          ),
+          pagination: oldData.pagination,
+        };
+      });
     });
 
     return () => {
