@@ -1,7 +1,7 @@
 'use client';
 
 import { CommentsContextType } from '@/types/contextsValues.type';
-import { CategoryType } from '@/types/general';
+import { CommentableTypes } from '@/types/enums';
 import { createContext, ReactNode, useContext, useState } from 'react';
 
 const CommentsContext = createContext<CommentsContextType | null>(null);
@@ -11,7 +11,7 @@ const CommentsContextProvider = ({ children }: { children: ReactNode }) => {
 
   // because we use slugs as params, we actually have to use State here to prevent any kind of prop drilling
   const [currentItemData, setCurrentItemData] = useState<
-    { itemId: number; category: CategoryType } | undefined
+    { itemId: number; category: CommentableTypes } | undefined
   >(undefined);
 
   return (

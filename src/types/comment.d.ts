@@ -1,4 +1,4 @@
-import { CommentStatus } from './enums';
+import { CommentableTypes, CommentStatus } from './enums';
 import { MemeberUser } from './user';
 
 export type Reactions = 'like' | 'love' | 'haha' | 'wow' | 'sad' | 'angry';
@@ -33,7 +33,7 @@ export interface CommentImage {
 export interface Comment {
   id: number;
   content: string;
-  commentableType: 'manga' | 'chapters' | 'posts';
+  commentableType: CommentableTypes;
   commentableId: number;
   status: CommentStatus;
   userId: number;

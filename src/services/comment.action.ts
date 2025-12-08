@@ -1,10 +1,13 @@
 import { fetchMultipleItemsData, fetchSingleItemData } from '@/lib/fetchData';
 import { Comment, CommentImage, CommentRequest } from '@/types/comment';
-import { CategoryType } from '@/types/general';
+import { CommentableTypes } from '@/types/enums';
 
 const URL_API = `${process.env.API_URL_BASE}`;
 
-export const getComments = async (itemId: number, category: CategoryType) => {
+export const getComments = async (
+  itemId: number,
+  category: CommentableTypes,
+) => {
   return await fetchMultipleItemsData<Comment[]>({
     url: `${URL_API}/${category}/${itemId}/comments`,
   });
@@ -12,7 +15,7 @@ export const getComments = async (itemId: number, category: CategoryType) => {
 
 export const getComment = async (
   itemId: number,
-  category: CategoryType,
+  category: CommentableTypes,
   commentId: number,
 ) => {
   return await fetchSingleItemData<Comment>({
@@ -22,7 +25,7 @@ export const getComment = async (
 
 export const getReplies = async (
   itemId: number,
-  category: CategoryType,
+  category: CommentableTypes,
   commentId: number,
 ) => {
   return await fetchMultipleItemsData<Comment[]>({
@@ -38,7 +41,7 @@ export const createComment = async ({
 }: {
   comment: CommentRequest;
   itemId: number;
-  category: CategoryType;
+  category: CommentableTypes;
   commentId?: number;
 }) => {
   const formData = new FormData();
@@ -70,7 +73,7 @@ export const updateComment = async ({
   updatedComment: CommentRequest;
   commentId: number;
   itemId: number;
-  category: CategoryType;
+  category: CommentableTypes;
 }) => {
   return await fetchSingleItemData<Comment>({
     url: `${URL_API}/${category}/${itemId}/comments/${commentId}`,
@@ -92,7 +95,7 @@ export const deleteComment = async ({
 }: {
   commentId: number;
   itemId: number;
-  category: CategoryType;
+  category: CommentableTypes;
 }) => {
   return await fetchSingleItemData<Comment>({
     url: `${URL_API}/${category}/${itemId}/comments/${commentId}`,
@@ -115,7 +118,7 @@ export const insertImagesToComment = async ({
   updatedComment: CommentRequest;
   commentId: number;
   itemId: number;
-  category: CategoryType;
+  category: CommentableTypes;
 }) => {
   if (!updatedComment?.images) throw new Error('لم تقم بإضافة أي صورة');
 
@@ -149,7 +152,7 @@ export const deleteImagesFromComment = async ({
   updatedComment: CommentImage[];
   commentId: number;
   itemId: number;
-  category: CategoryType;
+  category: CommentableTypes;
 }) => {
   // this request returns updated comment, doesn't only images
   return await fetchSingleItemData<Comment>({

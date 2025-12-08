@@ -2,17 +2,17 @@
 
 import Heading from '@/components/ui/headings/Heading';
 import UsersComments from './UsersComments';
-import { CategoryType } from '@/types/general';
 import { useEffect } from 'react';
 import { useCommentContext } from '@/context/CommentsProvider.context';
 import CommentFormik from '@/components/ui/forms/CommentFormik';
+import { CommentableTypes } from '@/types/enums';
 
 const Comments = ({
   itemId,
   category,
 }: {
   itemId: number;
-  category: CategoryType;
+  category: CommentableTypes;
 }) => {
   const { setCurrentItemData } = useCommentContext();
 

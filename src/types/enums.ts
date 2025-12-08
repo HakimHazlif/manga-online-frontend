@@ -3,3 +3,10 @@ export enum CommentStatus {
   deleted = 'deleted',
   hidden = 'hidden',
 }
+
+export enum CommentableTypes {
+  manga = 'manga',
+  chapters = 'chapters',
+  posts = 'posts',
+  replies = 'replies',
+}

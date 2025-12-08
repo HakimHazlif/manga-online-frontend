@@ -1,7 +1,7 @@
 import { Dispatch, SetStateAction } from 'react';
 import { PageTypes } from './chapter';
 import { ThemeStatus } from './user.enum';
-import { CategoryType, Slugs } from './general';
+import { CommentableTypes } from './enums';
 
 export type ThemeContextType = {
   theme: ThemeStatus;
@@ -28,8 +28,8 @@ export interface ReaderContextValue {
 export interface CommentsContextType {
   openCommentField: number | null;
   setOpenCommentField: Dispatch<SetStateAction<number | null>>;
-  currentItemData: { itemId: number; category: CategoryType } | undefined;
+  currentItemData: { itemId: number; category: CommentableTypes } | undefined;
   setCurrentItemData: Dispatch<
-    SetStateAction<{ itemId: number; category: CategoryType } | undefined>
+    SetStateAction<{ itemId: number; category: CommentableTypes } | undefined>
   >;
 }

@@ -1,7 +1,7 @@
 import { useCommentContext } from '@/context/CommentsProvider.context';
 import { useSocket } from '@/context/SocketProvider.context';
 import { getComments } from '@/services/comment.action';
-import { CategoryType } from '@/types/general';
+import { CommentableTypes } from '@/types/enums';
 import { useQuery } from '@tanstack/react-query';
 import { useEffect } from 'react';
 
@@ -10,7 +10,7 @@ export const useComments = () => {
   const { currentItemData } = useCommentContext();
 
   let itemId: number = 0,
-    category: CategoryType = 'manga';
+    category: CommentableTypes = CommentableTypes.manga;
 
   if (currentItemData) {
     itemId = currentItemData.itemId;
