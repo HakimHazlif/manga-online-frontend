@@ -1,7 +1,7 @@
 'use client';
 
-import { useCommentReplies } from '@/hooks/reply/useCommentReplies.hook';
-import UserReply from './UserReply';
+import { useCommentReplies } from '@/hooks/comment/useCommentReplies.hook';
+import UserComment from './UserComment';
 
 const UsersReplies = ({ commentId }: { commentId: number }) => {
   const { replies } = useCommentReplies(commentId);
@@ -9,7 +9,7 @@ const UsersReplies = ({ commentId }: { commentId: number }) => {
   return (
     <div>
       {replies?.map((reply) => (
-        <UserReply key={reply.id} reply={reply} />
+        <UserComment key={reply.id} comment={reply} />
       ))}
     </div>
   );

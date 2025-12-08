@@ -5,7 +5,7 @@ import UserComment from './UserComment';
 import Spinner from '@/components/ui/loading/Spinner';
 
 const UsersComments = () => {
-  const { chapterComments, isLoading } = useComments();
+  const { comments, isLoading } = useComments();
 
   return (
     <section className="mt-12">
@@ -13,7 +13,7 @@ const UsersComments = () => {
         <Spinner />
       ) : (
         <div>
-          {chapterComments?.map((comment) => (
+          {comments?.map((comment) => (
             <UserComment key={comment.id} comment={comment} />
           ))}
         </div>
