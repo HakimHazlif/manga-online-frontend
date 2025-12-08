@@ -1,4 +1,6 @@
+import { useCommentContext } from '@/context/CommentsProvider.context';
 import { createComment as createCommentApi } from '@/services/comment.action';
+import { CommentableTypes } from '@/types/enums';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 
 export const useAddComment = ({
@@ -10,11 +12,13 @@ export const useAddComment = ({
     mutationFn: createCommentApi,
     // onError: (err,) => {},
     onSuccess: (_, variables) => {
+      if (isReply && variables.commentId)
+        queryClient.invalidateQueries({
+          queryKey: ['comments', CommentableTypes.replies, variables.commentId],
+        });
+
       queryClient.invalidateQueries({
-        queryKey:
-          isReply && variables.commentId
-            ? ['comments', 'reply', variables.commentId]
-            : ['comments', variables.category, variables.itemId],
+        queryKey: ['comments', variables.category, variables.itemId],
       });
     },
   });

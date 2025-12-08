@@ -19,7 +19,7 @@ const CommentFormik = ({
   isReply?: boolean;
 }) => {
   const { setOpenCommentField, currentItemData } = useCommentContext();
-  const { createComment } = useAddComment();
+  const { createComment } = useAddComment({ isReply });
 
   return (
     <Formik

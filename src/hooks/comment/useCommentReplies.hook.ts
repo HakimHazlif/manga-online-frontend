@@ -19,7 +19,7 @@ export const useCommentReplies = (commentId: number) => {
   }
 
   const { error, isLoading, data } = useQuery({
-    queryKey: ['comments', CommentableTypes.replies, commentId], // because commentId is unique, unlike the comments keys
+    queryKey: ['comments', CommentableTypes.replies, commentId],
     queryFn: () => getReplies(itemId, category, commentId),
     enabled: !!commentId && !!itemId,
   });

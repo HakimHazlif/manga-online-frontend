@@ -46,7 +46,6 @@ const SocketProvider = ({ children }: { children: ReactNode }) => {
 
     socketInstance.on('new_comment', (comment: Comment) => {
       const { commentableId, commentableType } = comment;
-      console.log('new_comment', comment);
 
       queryClient.setQueryData<
         { data: Comment[]; pagination: MetadataType } | undefined
