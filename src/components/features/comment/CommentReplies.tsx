@@ -8,11 +8,13 @@ const CommentReplies = ({
   commentId,
   showReplies,
   setShowReplies,
+  threadLineColor,
 }: {
   repliesCount: number;
   commentId: number;
   showReplies: boolean;
   setShowReplies: Dispatch<SetStateAction<boolean>>;
+  threadLineColor: string;
 }) => {
   return (
     <div className="relative mt-4">
@@ -26,7 +28,9 @@ const CommentReplies = ({
           </button>
 
           {/* horizonal line for above button */}
-          <div className="absolute border-gray-300 border-b border-r -right-7.5 bottom-2 w-6 h-4.5 rounded-br-xl"></div>
+          <div
+            className={`absolute ${threadLineColor} border-b-2 border-r-2 -right-7.5 bottom-2 w-6 h-4.5 rounded-br-xl`}
+          ></div>
         </>
       )}
 

@@ -21,6 +21,7 @@ const UserComment = ({
   const { openCommentField } = useCommentContext();
 
   const { user, createdAt, content, id, images, repliesCount } = comment;
+  const threadLineColor = 'dark:border-gray-700 border-gray-300';
 
   return (
     <div className="relative">
@@ -28,22 +29,26 @@ const UserComment = ({
         <>
           {/* this vertical line. they are necessary lines to covers the gaps that the main line doesn't (h-[calc(100%-50%)])*/}
           <div
-            className={`absolute border-orange-300 border-l -right-[30px] -top-[7rem] ${isLast && openCommentField === id ? 'h-[calc(100%-55%)]' : 'h-full'}`}
+            className={`absolute ${threadLineColor} border-l-2 -right-[30px] -top-[7rem] ${isLast && openCommentField === id ? 'h-[calc(100%-55%)]' : 'h-full'}`}
           ></div>
 
           {/* the horizontal line for children avatars */}
-          <div className="absolute border-gray-300 border-b border-r -right-[30px] top-0 w-7.5 h-4.5 rounded-br-xl"></div>
+          <div
+            className={`absolute ${threadLineColor} border-b-2 border-r-2 -right-[30px] top-0 w-7.5 h-4.5 rounded-br-xl`}
+          ></div>
 
           {/* this line covers the gaps of flex box between the comments */}
           {!isLast && (
-            <div className="absolute border-green-300 border-l -right-[30px] -top-[5rem] h-full"></div>
+            <div
+              className={`absolute ${threadLineColor} border-l-2 -right-[30px] -top-[5rem] h-full`}
+            ></div>
           )}
         </>
       )}
       {repliesCount > 0 && (
         // The main line. It's the solution to expand the line for event of the open reply field
         <div
-          className={`absolute border-primary-300 border-l right-3.5 top-0 ${!showReplies ? 'h-[calc(100%-20px)]' : 'h-[calc(100%-50%)]'} z-20`}
+          className={`absolute ${threadLineColor} border-l-2 right-3.5 top-0 ${!showReplies ? 'h-[calc(100%-20px)]' : 'h-[calc(100%-50%)]'} z-20`}
         ></div>
       )}
       <div className="flex-1">
@@ -74,6 +79,7 @@ const UserComment = ({
                 commentId={id}
                 showReplies={showReplies}
                 setShowReplies={setShowReplies}
+                threadLineColor={threadLineColor}
               />
             )}
           </div>
