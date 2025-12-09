@@ -3,7 +3,7 @@ import { useCommentContext } from '@/context/CommentsProvider.context';
 import { useAddComment } from '@/hooks/comment/useAddComment';
 import { CommentFormData } from '@/schemas/commentSchema';
 import { ErrorMessage, Form, useFormikContext } from 'formik';
-import { ChangeEvent, useState } from 'react';
+import { ChangeEvent, Dispatch, SetStateAction, useState } from 'react';
 import CommentInput from '../inputs/CommentInput';
 import { MAX_COMMENT_LENGTH } from '@/constants/lengths';
 import CommentImagesGalury from '@/components/features/comment/CommentImagesGalury';
@@ -14,17 +14,26 @@ import Spinner from '../loading/Spinner';
 const CommentForm = ({
   rows = 4,
   addCancelButton = false,
+  images,
+  setImages,
 }: {
   rows?: number;
   addCancelButton?: boolean;
+  images: {
+    file: File;
+    preview: string | ArrayBuffer | null | undefined;
+    id: number;
+  }[];
+  setImages: Dispatch<
+    SetStateAction<
+      {
+        file: File;
+        preview: string | ArrayBuffer | null | undefined;
+        id: number;
+      }[]
+    >
+  >;
 }) => {
-  const [images, setImages] = useState<
-    {
-      file: File;
-      preview: string | ArrayBuffer | null | undefined;
-      id: number;
-    }[]
-  >([]);
   const [isFocused, setIsFocused] = useState<boolean>(false);
 
   const { setOpenCommentField } = useCommentContext();
