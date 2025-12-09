@@ -7,9 +7,14 @@ const UsersReplies = ({ commentId }: { commentId: number }) => {
   const { replies } = useCommentReplies(commentId);
 
   return (
-    <div>
-      {replies?.map((reply) => (
-        <UserComment key={reply.id} comment={reply} />
+    <div className="flex flex-col gap-6">
+      {replies?.map((reply, index) => (
+        <UserComment
+          key={reply.id}
+          comment={reply}
+          depth={1}
+          isLast={replies.length - 1 === index}
+        />
       ))}
     </div>
   );

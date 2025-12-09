@@ -12,9 +12,13 @@ const UsersComments = () => {
       {isLoading ? (
         <Spinner />
       ) : (
-        <div>
-          {comments?.map((comment) => (
-            <UserComment key={comment.id} comment={comment} />
+        <div className="flex flex-col gap-6">
+          {comments?.map((comment, index) => (
+            <UserComment
+              key={comment.id}
+              comment={comment}
+              isLast={index === comments.length - 1}
+            />
           ))}
         </div>
       )}
