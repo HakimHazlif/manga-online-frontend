@@ -18,8 +18,8 @@ const CommentActions = ({
   const { setOpenCommentField, openCommentField } = useCommentContext();
 
   return (
-    <div className="mt-4 relative -right-4">
-      <FlexContainer jusifyContent="">
+    <div className="mt-4">
+      <FlexContainer jusifyContent="" className="relative -right-2.5">
         <CommentReaction />
         <ReplyButton
           handleOpenCommentInput={() => setOpenCommentField(commentId)}

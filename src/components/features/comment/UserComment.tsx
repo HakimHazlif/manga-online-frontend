@@ -58,6 +58,7 @@ const UserComment = ({
           </div>
 
           <div className="flex-1 min-w-0">
+            {/* <div className="px-6 py-4 bg-surface-3 rounded-xl"> */}
             <CommentHeader username={user?.username} createdAt={createdAt} />
 
             <div className="mt-4">
@@ -72,6 +73,7 @@ const UserComment = ({
 
             {images?.length > 0 && <CommentImagesDisplay images={images} />}
             <CommentActions user={user} commentId={id} />
+            {/* </div> */}
 
             {repliesCount > 0 && (
               <CommentReplies
