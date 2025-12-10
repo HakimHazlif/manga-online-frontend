@@ -2,6 +2,7 @@
 
 import { Dispatch, SetStateAction } from 'react';
 import UsersReplies from './UsersReplies';
+import ShowRepliesThread from '@/components/ui/lines/ShowRepliesThread';
 
 const CommentReplies = ({
   repliesCount,
@@ -27,10 +28,7 @@ const CommentReplies = ({
             {repliesCount === 1 ? 'عرض رد واحد' : 'عرض الردود'} ({repliesCount})
           </button>
 
-          {/* horizonal line for above button */}
-          <div
-            className={`absolute ${threadLineColor} border-b-2 border-r-2 -right-7.5 bottom-2 w-6 h-4.5 rounded-br-xl`}
-          ></div>
+          <ShowRepliesThread threadLineColor={threadLineColor} />
         </>
       )}
 
