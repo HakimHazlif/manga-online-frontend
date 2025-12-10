@@ -11,18 +11,24 @@ import { useCommentContext } from '@/context/CommentsProvider.context';
 const CommentActions = ({
   user,
   commentId,
+  parentCommentId,
 }: {
   user: MemeberUser;
   commentId: number;
+  parentCommentId?: number;
 }) => {
-  const { setOpenCommentField, openCommentField } = useCommentContext();
+  const { setOpenCommentField, openCommentField, setCurrentParentCommentId } =
+    useCommentContext();
 
   return (
     <div className="mt-4">
       <FlexContainer jusifyContent="" className="relative -right-2.5">
         <CommentReaction />
         <ReplyButton
-          handleOpenCommentInput={() => setOpenCommentField(commentId)}
+          handleOpenCommentInput={() => {
+            setOpenCommentField(commentId);
+            setCurrentParentCommentId(parentCommentId);
+          }}
         />
         <CommentOptions user={user} commentId={commentId} />
       </FlexContainer>

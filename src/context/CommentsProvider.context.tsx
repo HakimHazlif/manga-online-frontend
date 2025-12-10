@@ -8,6 +8,9 @@ const CommentsContext = createContext<CommentsContextType | null>(null);
 
 const CommentsContextProvider = ({ children }: { children: ReactNode }) => {
   const [openCommentField, setOpenCommentField] = useState<number | null>(null);
+  const [currentParentCommentId, setCurrentParentCommentId] = useState<
+    number | undefined
+  >(undefined);
 
   // because we use slugs as params, we actually have to use State here to prevent any kind of prop drilling
   const [currentItemData, setCurrentItemData] = useState<
@@ -21,6 +24,8 @@ const CommentsContextProvider = ({ children }: { children: ReactNode }) => {
         setOpenCommentField,
         currentItemData,
         setCurrentItemData,
+        currentParentCommentId,
+        setCurrentParentCommentId,
       }}
     >
       {children}

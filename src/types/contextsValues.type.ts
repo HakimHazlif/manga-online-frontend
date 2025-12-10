@@ -32,4 +32,6 @@ export interface CommentsContextType {
   setCurrentItemData: Dispatch<
     SetStateAction<{ itemId: number; category: CommentableTypes } | undefined>
   >;
+  currentParentCommentId: number | undefined;
+  setCurrentParentCommentId: Dispatch<SetStateAction<number | undefined>>;
 }

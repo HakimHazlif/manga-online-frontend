@@ -12,6 +12,7 @@ const UsersReplies = ({ commentId }: { commentId: number }) => {
         <UserComment
           key={reply.id}
           comment={reply}
+          parentCommentId={commentId}
           depth={1}
           isLast={replies.length - 1 === index}
         />

@@ -12,10 +12,12 @@ const UserComment = ({
   comment,
   depth = 0,
   isLast = false,
+  parentCommentId,
 }: {
   comment: Comment;
   depth?: number;
   isLast?: boolean;
+  parentCommentId?: number;
 }) => {
   const [showReplies, setShowReplies] = useState<boolean>(false);
   const { user, createdAt, content, id, images, repliesCount } = comment;
@@ -51,7 +53,11 @@ const UserComment = ({
             </div>
 
             {images?.length > 0 && <CommentImagesDisplay images={images} />}
-            <CommentActions user={user} commentId={id} />
+            <CommentActions
+              user={user}
+              commentId={id}
+              parentCommentId={parentCommentId}
+            />
             {/* </div> */}
 
             {repliesCount > 0 && (
