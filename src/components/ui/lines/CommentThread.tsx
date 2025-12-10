@@ -16,7 +16,7 @@ const CommentThread = ({
           {/* this line hides the excess tail of the main line. consider it as a child swallows his parent's tail */}
           {isLast && (
             <div
-              className={`absolute border-background border-l-2 -right-7.5 top-0 h-full z-10 `}
+              className={`absolute border-background border-l-4 -right-[31px] top-0 h-full z-10 `}
             ></div>
           )}
 
