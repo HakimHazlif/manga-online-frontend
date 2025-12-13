@@ -1,5 +1,6 @@
 import FlexContainer from '@/components/ui/containers/FlexContainer';
 import { CommentFormData } from '@/schemas/commentSchema';
+import { ClientImage } from '@/types/general';
 import { useFormikContext } from 'formik';
 import { ChangeEvent, useEffect, useRef } from 'react';
 import { IconType } from 'react-icons';
@@ -17,11 +18,7 @@ const CommentAttachments = ({
   images,
 }: {
   handleImageUpload: (e: ChangeEvent<HTMLInputElement>) => void;
-  images: {
-    file: File;
-    preview: string | ArrayBuffer | null | undefined;
-    id: number;
-  }[];
+  images: ClientImage[];
 }) => {
   const fileInputRef = useRef<HTMLInputElement | null>(null);
 

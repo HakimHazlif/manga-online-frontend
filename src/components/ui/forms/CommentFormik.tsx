@@ -7,6 +7,7 @@ import { useCommentContext } from '@/context/CommentsProvider.context';
 import CommentForm from './CommentForm';
 import toast from 'react-hot-toast';
 import { useState } from 'react';
+import { ClientImage } from '@/types/general';
 
 const CommentFormik = ({
   rows = 4,
@@ -21,13 +22,7 @@ const CommentFormik = ({
 }) => {
   const { setOpenCommentField, currentItemData } = useCommentContext();
   const { createComment } = useAddComment({ isReply });
-  const [images, setImages] = useState<
-    {
-      file: File;
-      preview: string | ArrayBuffer | null | undefined;
-      id: number;
-    }[]
-  >([]);
+  const [images, setImages] = useState<ClientImage[]>([]);
 
   return (
     <Formik

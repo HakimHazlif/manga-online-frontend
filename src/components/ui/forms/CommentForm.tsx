@@ -10,6 +10,7 @@ import CommentImagesGalury from '@/components/features/comment/CommentImagesGalu
 import FlexContainer from '../containers/FlexContainer';
 import CommentAttachments from '@/components/features/comment/CommentAttachments';
 import Spinner from '../loading/Spinner';
+import { ClientImage } from '@/types/general';
 
 const CommentForm = ({
   rows = 4,
@@ -19,20 +20,8 @@ const CommentForm = ({
 }: {
   rows?: number;
   addCancelButton?: boolean;
-  images: {
-    file: File;
-    preview: string | ArrayBuffer | null | undefined;
-    id: number;
-  }[];
-  setImages: Dispatch<
-    SetStateAction<
-      {
-        file: File;
-        preview: string | ArrayBuffer | null | undefined;
-        id: number;
-      }[]
-    >
-  >;
+  images: ClientImage[];
+  setImages: Dispatch<SetStateAction<ClientImage[]>>;
 }) => {
   const [isFocused, setIsFocused] = useState<boolean>(false);
 

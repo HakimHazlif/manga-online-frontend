@@ -1,3 +1,4 @@
+import { ClientImage } from '@/types/general';
 import Image from 'next/image';
 import { IoClose } from 'react-icons/io5';
 
@@ -5,11 +6,7 @@ const CommentImagesGalury = ({
   images,
   handleRemoveImage,
 }: {
-  images: {
-    file: File;
-    preview: string | ArrayBuffer | null | undefined;
-    id: number;
-  }[];
+  images: ClientImage[];
   handleRemoveImage: (id: number) => void;
 }) => {
   return (
