@@ -9,7 +9,6 @@ import { useComment } from '@/hooks/comment/useComment.hook';
 const UpdateCommentFormik = ({
   commentId,
   rows = 4,
-  addCancelButton = false,
   isReply = false,
 }: {
   rows?: number;
@@ -24,7 +23,7 @@ const UpdateCommentFormik = ({
   return (
     <Formik
       initialValues={{
-        content: comment.content,
+        content: comment?.content,
       }}
       validationSchema={commentSchema}
       onSubmit={(
@@ -38,7 +37,7 @@ const UpdateCommentFormik = ({
         }
 
         // it may a user changed only images
-        if (updatedComment.content.trim() === comment.content.trim()) {
+        if (updatedComment.content.trim() === comment?.content.trim()) {
           resetForm();
           setOpenCommentUpdate(null);
           setSubmitting(false);
@@ -67,6 +66,7 @@ const UpdateCommentFormik = ({
         isReply={isReply}
         comment={comment}
         isCommentLoading={isLoading}
+        rows={rows}
       />
     </Formik>
   );

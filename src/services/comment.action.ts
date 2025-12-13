@@ -52,7 +52,7 @@ export const createComment = async ({
   const formData = new FormData();
   formData.append('content', comment.content);
 
-  if (comment.images)
+  if (comment?.images)
     comment.images?.forEach((file) => {
       if (file instanceof File) {
         formData.append('images', file);

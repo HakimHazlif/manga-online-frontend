@@ -40,7 +40,7 @@ const UpdateCommentForm = ({
     const files = Array.from(e.target?.files || []);
     const maxSizeByMB = MAX_AVATAR_SIZE / (1024 * 1024);
 
-    if (comment.images.length > 10) {
+    if (comment?.images.length > 10) {
       setErrors({
         ...errors,
         images: 'الحد الأقصى لعدد الصور المرفوعة هو 10 صور',
@@ -48,7 +48,7 @@ const UpdateCommentForm = ({
       return;
     }
 
-    if (files.length + comment.images.length > 10) {
+    if (files.length + comment?.images.length > 10) {
       setErrors({
         ...errors,
         images: 'لا يمكنك رفع أكثر من 10 صور في المرة الواحدة',
@@ -92,7 +92,7 @@ const UpdateCommentForm = ({
   }
 
   function handleRemoveImage(id: number) {
-    const image = comment.images.find((img) => img.id === id);
+    const image = comment?.images.find((img) => img.id === id);
 
     if (image && currentItemData)
       deleteCommentImage({
@@ -120,9 +120,9 @@ const UpdateCommentForm = ({
         maxLength={MAX_COMMENT_LENGTH}
       />
 
-      {comment.images.length > 0 && (
+      {comment?.images.length > 0 && (
         <CommentImagesGalury
-          images={comment.images}
+          images={comment?.images}
           handleRemoveImage={handleRemoveImage}
         />
       )}
