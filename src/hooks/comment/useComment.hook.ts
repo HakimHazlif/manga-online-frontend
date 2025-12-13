@@ -1,5 +1,6 @@
 import { useCommentContext } from '@/context/CommentsProvider.context';
 import { getComment } from '@/services/comment.action';
+import { Comment } from '@/types/comment';
 import { CommentableTypes } from '@/types/enums';
 import { useQuery } from '@tanstack/react-query';
 
@@ -34,6 +35,6 @@ export const useComment = (commentId: number) => {
   return {
     isLoading,
     error,
-    comment: data,
+    comment: data as Comment,
   };
 };

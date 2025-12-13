@@ -31,6 +31,14 @@ export const useAddImageToComment = ({
         });
 
       queryClient.invalidateQueries({
+        queryKey: [
+          'comment',
+          variables.category,
+          variables.itemId,
+          variables.commentId,
+        ],
+      });
+      queryClient.invalidateQueries({
         queryKey: ['comments', variables.category, variables.itemId],
       });
     },

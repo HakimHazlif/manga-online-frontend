@@ -50,6 +50,11 @@ export interface CreateCommentRequest {
   status?: CommentStatus;
 }
 
+export interface UpdateCommentRequest {
+  content?: string;
+  status?: CommentStatus;
+}
+
 export interface CommentRequest {
   content: string;
   images?: (File | null | undefined)[];

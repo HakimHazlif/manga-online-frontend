@@ -31,6 +31,14 @@ export const useDeleteImageFromComment = ({
         });
 
       queryClient.invalidateQueries({
+        queryKey: [
+          'comment',
+          variables.category,
+          variables.itemId,
+          variables.commentId,
+        ],
+      });
+      queryClient.invalidateQueries({
         queryKey: ['comments', variables.category, variables.itemId],
       });
     },
@@ -45,7 +53,7 @@ async function deleteImangesFromComment({
   itemId,
   commentId,
 }: {
-  images: string[];
+  images: { id: number; imageUrl: string; commentId: number }[];
   itemId: number;
   category: CommentableTypes;
   commentId: number;

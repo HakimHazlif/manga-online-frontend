@@ -1,5 +1,10 @@
 import { fetchMultipleItemsData, fetchSingleItemData } from '@/lib/fetchData';
-import { Comment, CommentImage, CommentRequest } from '@/types/comment';
+import {
+  Comment,
+  CommentImage,
+  CommentRequest,
+  UpdateCommentRequest,
+} from '@/types/comment';
 import { CommentableTypes } from '@/types/enums';
 
 const URL_API = `${process.env.API_URL_BASE}`;
@@ -70,11 +75,13 @@ export const updateComment = async ({
   itemId,
   category,
 }: {
-  updatedComment: CommentRequest;
+  updatedComment: UpdateCommentRequest;
   commentId: number;
   itemId: number;
   category: CommentableTypes;
 }) => {
+  if (!updatedComment.content && !updatedComment.status) return;
+
   return await fetchSingleItemData<Comment>({
     url: `${URL_API}/${category}/${itemId}/comments/${commentId}`,
     options: {
