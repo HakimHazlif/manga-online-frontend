@@ -3,7 +3,13 @@ import { useCommentContext } from '@/context/CommentsProvider.context';
 import { useAddComment } from '@/hooks/comment/useAddComment';
 import { CommentFormData } from '@/schemas/commentSchema';
 import { ErrorMessage, Form, useFormikContext } from 'formik';
-import { ChangeEvent, Dispatch, SetStateAction, useState } from 'react';
+import {
+  ChangeEvent,
+  Dispatch,
+  SetStateAction,
+  useEffect,
+  useState,
+} from 'react';
 import CommentInput from '../inputs/CommentInput';
 import { MAX_COMMENT_LENGTH } from '@/constants/lengths';
 import CommentImagesGalury from '@/components/features/comment/CommentImagesGalury';
@@ -26,7 +32,8 @@ const CommentForm = ({
   const [isFocused, setIsFocused] = useState<boolean>(false);
 
   const { setOpenCommentField } = useCommentContext();
-  const { errors, touched, setErrors } = useFormikContext<CommentFormData>();
+  const { errors, touched, setErrors, values } =
+    useFormikContext<CommentFormData>();
   const { isLoading } = useAddComment();
 
   function handleImageUpload(e: ChangeEvent<HTMLInputElement>) {
@@ -78,7 +85,7 @@ const CommentForm = ({
           ...prevImage,
           {
             file,
-            preview: e.target?.result,
+            imageUrl: e.target?.result,
             id: Date.now() + Math.random(),
           },
         ]);
@@ -93,6 +100,10 @@ const CommentForm = ({
   function handleRemoveImage(id: number) {
     setImages((prev) => prev.filter((img) => img.id !== id));
   }
+
+  useEffect(() => {
+    values.images = images.map((img) => img.file);
+  }, [values, images]);
 
   return (
     <Form
@@ -136,10 +147,7 @@ const CommentForm = ({
         className=" mt-2 pt-2 w-full"
         gap="gap-1"
       >
-        <CommentAttachments
-          handleImageUpload={handleImageUpload}
-          images={images}
-        />
+        <CommentAttachments handleImageUpload={handleImageUpload} />
 
         <FlexContainer gap="gap-2">
           <button

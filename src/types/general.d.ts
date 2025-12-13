@@ -3,8 +3,8 @@ export type Slugs = {
   nextSlug: string | null | undefined;
 };
 
-export type ClientImage = {
+export interface ClientImage {
   file: File;
-  preview: string | ArrayBuffer | null | undefined;
+  imageUrl: string | ArrayBuffer | null | undefined;
   id: number;
-};
+}

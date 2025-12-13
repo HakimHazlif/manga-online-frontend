@@ -1,3 +1,4 @@
+import { CommentImage } from '@/types/comment';
 import { ClientImage } from '@/types/general';
 import Image from 'next/image';
 import { IoClose } from 'react-icons/io5';
@@ -6,7 +7,7 @@ const CommentImagesGalury = ({
   images,
   handleRemoveImage,
 }: {
-  images: ClientImage[];
+  images: (ClientImage | CommentImage)[];
   handleRemoveImage: (id: number) => void;
 }) => {
   return (
@@ -17,7 +18,7 @@ const CommentImagesGalury = ({
           className="relative group w-40 h-40 rounded border-2 border-gray-300"
         >
           <Image
-            src={img.preview as string}
+            src={img.imageUrl as string}
             alt="Preview"
             className="object-cover"
             fill

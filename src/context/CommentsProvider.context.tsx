@@ -8,6 +8,9 @@ const CommentsContext = createContext<CommentsContextType | null>(null);
 
 const CommentsContextProvider = ({ children }: { children: ReactNode }) => {
   const [openCommentField, setOpenCommentField] = useState<number | null>(null);
+  const [openCommentUpdate, setOpenCommentUpdate] = useState<number | null>(
+    null,
+  );
   const [currentParentCommentId, setCurrentParentCommentId] = useState<
     number | undefined
   >(undefined);
@@ -22,6 +25,8 @@ const CommentsContextProvider = ({ children }: { children: ReactNode }) => {
       value={{
         openCommentField,
         setOpenCommentField,
+        openCommentUpdate,
+        setOpenCommentUpdate,
         currentItemData,
         setCurrentItemData,
         currentParentCommentId,
