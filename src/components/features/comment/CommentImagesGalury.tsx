@@ -25,6 +25,7 @@ const CommentImagesGalury = ({
           />
           <button
             onClick={() => handleRemoveImage(img.id)}
+            type="button"
             className="absolute -top-2.5 -right-2.5 bg-red-500 text-white rounded-full flex justify-center items-center p-1 opacity-0 group-hover:opacity-100 transition cursor-pointer"
           >
             <IoClose className="text-lg" />

@@ -22,8 +22,9 @@ const UpdateCommentFormik = ({
 
   return (
     <Formik
+      enableReinitialize={true}
       initialValues={{
-        content: comment?.content,
+        content: comment?.content || '',
       }}
       validationSchema={commentSchema}
       onSubmit={(

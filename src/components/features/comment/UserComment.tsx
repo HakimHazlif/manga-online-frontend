@@ -7,6 +7,8 @@ import CommentHeader from './CommentHeader';
 import CommentReplies from './CommentReplies';
 import { useState } from 'react';
 import CommentThread from '@/components/ui/lines/CommentThread';
+import { useCommentContext } from '@/context/CommentsProvider.context';
+import UpdateCommentFormik from '@/components/ui/forms/UpdateCommentFormik';
 
 const UserComment = ({
   comment,
@@ -20,6 +22,7 @@ const UserComment = ({
   parentCommentId?: number;
 }) => {
   const [showReplies, setShowReplies] = useState<boolean>(false);
+  const { openCommentUpdate } = useCommentContext();
   const { user, createdAt, content, id, images, repliesCount } = comment;
   const threadLineColor = 'dark:border-gray-700 border-gray-300';
 
@@ -42,23 +45,33 @@ const UserComment = ({
             {/* <div className="px-6 py-4 bg-surface-3 rounded-xl"> */}
             <CommentHeader username={user?.username} createdAt={createdAt} />
 
-            <div className="mt-4">
-              <Text
-                color="text-color-1"
-                fontSize="text-base"
-                className="whitespace-pre-wrap"
-              >
-                {content}
-              </Text>
-            </div>
+            {openCommentUpdate === comment?.id ? (
+              <>
+                <UpdateCommentFormik
+                  commentId={comment.id}
+                  isReply={depth > 1}
+                />
+              </>
+            ) : (
+              <>
+                <div className="mt-4">
+                  <Text
+                    color="text-color-1"
+                    fontSize="text-base"
+                    className="whitespace-pre-wrap"
+                  >
+                    {content}
+                  </Text>
+                </div>
 
-            {images?.length > 0 && <CommentImagesDisplay images={images} />}
-            <CommentActions
-              user={user}
-              commentId={id}
-              parentCommentId={parentCommentId}
-            />
-            {/* </div> */}
+                {images?.length > 0 && <CommentImagesDisplay images={images} />}
+                <CommentActions
+                  user={user}
+                  commentId={id}
+                  parentCommentId={parentCommentId}
+                />
+              </>
+            )}
 
             {repliesCount > 0 && (
               <CommentReplies

@@ -14,8 +14,8 @@ export interface CommentImage {
   id: number;
   commentId: number;
   imageUrl: string;
-  createdAt: Date;
-  updatedAt: Date;
+  createdAt?: Date;
+  updatedAt?: Date;
 }
 
 // export interface Reply {

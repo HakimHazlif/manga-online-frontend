@@ -22,7 +22,7 @@ const CommentOptions = ({
 }) => {
   const isLoggedUser = useAppSelector(isLoggedIn);
   const { id } = useAppSelector(currentUser);
-  const { currentItemData } = useCommentContext();
+  const { currentItemData, setOpenCommentUpdate } = useCommentContext();
   const [openOptions, setOpenOptions] = useState<boolean>(false);
   const optionsRef = useRef<HTMLDivElement | null>(null);
   const { deleteComment, isLoading } = useDeleteComment();
@@ -40,6 +40,13 @@ const CommentOptions = ({
   ];
 
   const ownCommentOptions = [
+    {
+      forAll: false,
+      option: 'تعديل التعليق',
+      onClick: () => {
+        setOpenCommentUpdate(commentId);
+      },
+    },
     {
       forAll: false,
       option: 'مسح التعليق',
