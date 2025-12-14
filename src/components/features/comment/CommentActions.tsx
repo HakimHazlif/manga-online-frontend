@@ -12,10 +12,12 @@ const CommentActions = ({
   user,
   commentId,
   parentCommentId,
+  isHidden = false,
 }: {
   user: MemeberUser;
   commentId: number;
   parentCommentId?: number;
+  isHidden?: boolean;
 }) => {
   const { setOpenCommentField, openCommentField, setCurrentParentCommentId } =
     useCommentContext();
@@ -30,7 +32,12 @@ const CommentActions = ({
             setCurrentParentCommentId(parentCommentId);
           }}
         />
-        <CommentOptions user={user} commentId={commentId} />
+        <CommentOptions
+          user={user}
+          commentId={commentId}
+          parentCommentId={parentCommentId}
+          isHidden={isHidden}
+        />
       </FlexContainer>
 
       {openCommentField === commentId && (

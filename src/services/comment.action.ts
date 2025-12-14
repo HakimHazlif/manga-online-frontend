@@ -15,6 +15,7 @@ export const getComments = async (
 ) => {
   return await fetchMultipleItemsData<Comment[]>({
     url: `${URL_API}/${category}/${itemId}/comments`,
+    options: { credentials: 'include' },
   });
 };
 
@@ -25,6 +26,7 @@ export const getComment = async (
 ) => {
   return await fetchSingleItemData<Comment>({
     url: `${URL_API}/${category}/${itemId}/comments/${commentId}`,
+    options: { credentials: 'include' },
   });
 };
 
@@ -35,6 +37,7 @@ export const getReplies = async (
 ) => {
   return await fetchMultipleItemsData<Comment[]>({
     url: `${URL_API}/${category}/${itemId}/comments/${commentId}/replies`,
+    options: { credentials: 'include' },
   });
 };
 

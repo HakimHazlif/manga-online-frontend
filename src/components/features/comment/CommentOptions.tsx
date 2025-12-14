@@ -12,19 +12,27 @@ import {
 import { useClickOutside } from '@/hooks/useClickOutside';
 import { useDeleteComment } from '@/hooks/comment/useDeleteComment';
 import { useCommentContext } from '@/context/CommentsProvider.context';
+import { useUpdateComment } from '@/hooks/comment/useUpdateComment';
+import { CommentStatus } from '@/types/enums';
 
 const CommentOptions = ({
   user,
   commentId,
+  parentCommentId,
+  isHidden = false,
 }: {
   user: MemeberUser;
   commentId: number;
+  parentCommentId?: number;
+  isHidden?: boolean;
 }) => {
   const { id } = useAppSelector(currentUser);
-  const { currentItemData, setOpenCommentUpdate } = useCommentContext();
+  const { currentItemData, setOpenCommentUpdate, setCurrentParentCommentId } =
+    useCommentContext();
   const [openOptions, setOpenOptions] = useState<boolean>(false);
   const optionsRef = useRef<HTMLDivElement | null>(null);
   const { deleteComment, isLoading } = useDeleteComment();
+  const { updateComment } = useUpdateComment();
 
   const handleCloseOptions = () => setOpenOptions(false);
 
@@ -44,15 +52,37 @@ const CommentOptions = ({
       option: 'تعديل التعليق',
       onClick: () => {
         setOpenCommentUpdate(commentId);
+        handleCloseOptions();
+      },
+    },
+    {
+      forAll: false,
+      option: isHidden ? 'إظهار التعليق' : 'إخفاء التعليق',
+      onClick: () => {
+        if (currentItemData) {
+          const { itemId, category } = currentItemData;
+
+          updateComment(
+            {
+              updatedComment: {
+                status: isHidden ? CommentStatus.active : CommentStatus.hidden,
+              },
+              commentId,
+              itemId,
+              category,
+            },
+            {
+              onSuccess: handleCloseOptions,
+            },
+          );
+        }
       },
     },
     {
       forAll: false,
       option: 'مسح التعليق',
       onClick: () => {
-        console.log('delete start');
         if (currentItemData) {
-          console.log('true');
           const { itemId, category } = currentItemData;
 
           deleteComment(
@@ -73,10 +103,13 @@ const CommentOptions = ({
   useClickOutside([optionsRef], handleCloseOptions);
 
   return (
-    <div className="relative">
+    <div className="relative z-[80]">
       <CommentableButton
         padding="p-2"
-        onClick={() => setOpenOptions((prev) => !prev)}
+        onClick={() => {
+          setCurrentParentCommentId(parentCommentId);
+          setOpenOptions((prev) => !prev);
+        }}
       >
         <SlOptions />
       </CommentableButton>
@@ -86,7 +119,7 @@ const CommentOptions = ({
           className="absolute top-full bg-surface-3 z-20 text-nowrap rounded flex flex-col overflow-hidden py-2 w-[8rem] text-color-1"
           ref={optionsRef}
         >
-          {user.id !== id &&
+          {user?.id !== id &&
             commentOptions.map((op) => (
               <button
                 key={op.option}
@@ -97,7 +130,7 @@ const CommentOptions = ({
               </button>
             ))}
 
-          {user.id === id &&
+          {user?.id === id &&
             ownCommentOptions.map((op) => (
               <button
                 key={op.option}

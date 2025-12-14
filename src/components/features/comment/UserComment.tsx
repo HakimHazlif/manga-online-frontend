@@ -23,7 +23,8 @@ const UserComment = ({
 }) => {
   const [showReplies, setShowReplies] = useState<boolean>(false);
   const { openCommentUpdate } = useCommentContext();
-  const { user, createdAt, content, id, images, repliesCount } = comment;
+  const { user, createdAt, content, id, images, repliesCount, status } =
+    comment;
   const threadLineColor = 'dark:border-gray-700 border-gray-300';
 
   return (
@@ -35,7 +36,11 @@ const UserComment = ({
         threadLineColor={threadLineColor}
       />
 
-      <div className="flex-1">
+      <div className="flex-1 relative">
+        {status === 'hidden' && (
+          <div className="absolute inset-0 w-full h-full bg-background/30 z-[70]"></div>
+        )}
+
         <div className="flex gap-3">
           <div className="flex-shrink-0 relative z-50">
             <Avatar.MemberAvatar user={user} size={2} />
@@ -66,6 +71,7 @@ const UserComment = ({
                   user={user}
                   commentId={id}
                   parentCommentId={parentCommentId}
+                  isHidden={status === 'hidden'}
                 />
               </>
             )}
