@@ -21,7 +21,7 @@ const CommentFormik = ({
   isReply?: boolean;
 }) => {
   const { setOpenCommentField, currentItemData } = useCommentContext();
-  const { createComment } = useAddComment({ isReply });
+  const { createComment } = useAddComment();
   const [images, setImages] = useState<ClientImage[]>([]);
 
   return (

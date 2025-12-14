@@ -9,16 +9,14 @@ import { useComment } from '@/hooks/comment/useComment.hook';
 const UpdateCommentFormik = ({
   commentId,
   rows = 4,
-  isReply = false,
 }: {
   rows?: number;
   addCancelButton?: boolean;
   commentId: number;
-  isReply?: boolean;
 }) => {
   const { comment, isLoading } = useComment(commentId);
   const { setOpenCommentUpdate, currentItemData } = useCommentContext();
-  const { updateComment } = useUpdateComment({ isReply });
+  const { updateComment } = useUpdateComment();
 
   return (
     <Formik
@@ -64,7 +62,6 @@ const UpdateCommentFormik = ({
       }}
     >
       <UpdateCommentForm
-        isReply={isReply}
         comment={comment}
         isCommentLoading={isLoading}
         rows={rows}

@@ -20,7 +20,6 @@ const CommentOptions = ({
   user: MemeberUser;
   commentId: number;
 }) => {
-  const isLoggedUser = useAppSelector(isLoggedIn);
   const { id } = useAppSelector(currentUser);
   const { currentItemData, setOpenCommentUpdate } = useCommentContext();
   const [openOptions, setOpenOptions] = useState<boolean>(false);
@@ -51,7 +50,9 @@ const CommentOptions = ({
       forAll: false,
       option: 'مسح التعليق',
       onClick: () => {
-        if (id === user.id && isLoggedUser && currentItemData) {
+        console.log('delete start');
+        if (currentItemData) {
+          console.log('true');
           const { itemId, category } = currentItemData;
 
           deleteComment(

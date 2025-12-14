@@ -14,12 +14,10 @@ import CommentAttachments from '@/components/features/comment/CommentAttachments
 import Spinner from '../loading/Spinner';
 
 const UpdateCommentForm = ({
-  isReply,
   comment,
   rows = 4,
   isCommentLoading,
 }: {
-  isReply: boolean;
   comment: Comment;
   rows?: number;
   isCommentLoading: boolean;
@@ -29,11 +27,9 @@ const UpdateCommentForm = ({
 
   const { errors, touched, setErrors } = useFormikContext<CommentFormData>();
 
-  const { addCommentImage, isLoading: isAddingImages } = useAddImageToComment({
-    isReply,
-  });
+  const { addCommentImage, isLoading: isAddingImages } = useAddImageToComment();
   const { deleteCommentImage, isLoading: isDeletingImages } =
-    useDeleteImageFromComment({ isReply });
+    useDeleteImageFromComment();
   const isLoading = isAddingImages || isDeletingImages || isCommentLoading;
 
   function handleImageUpload(e: ChangeEvent<HTMLInputElement>) {

@@ -47,10 +47,7 @@ const UserComment = ({
 
             {openCommentUpdate === comment?.id ? (
               <>
-                <UpdateCommentFormik
-                  commentId={comment.id}
-                  isReply={depth > 1}
-                />
+                <UpdateCommentFormik commentId={comment.id} />
               </>
             ) : (
               <>

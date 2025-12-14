@@ -3,9 +3,7 @@ import { CommentableTypes } from '@/types/enums';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useCommentContext } from '@/context/CommentsProvider.context';
 
-export const useAddComment = ({
-  isReply = false,
-}: { isReply?: boolean } = {}) => {
+export const useAddComment = () => {
   const queryClient = useQueryClient();
   const { currentParentCommentId } = useCommentContext();
 
@@ -13,13 +11,9 @@ export const useAddComment = ({
     mutationFn: createCommentApi,
     // onError: (err,) => {},
     onSuccess: (_, variables) => {
-      if (isReply && variables.commentId) {
-        queryClient.invalidateQueries({
-          queryKey: ['comments', CommentableTypes.replies, variables.commentId],
-        });
-      }
-
+      // invalide the container data that update the repliesCount
       if (currentParentCommentId)
+        // currentParentCommentId serves as the parent container that updates all replies data. why don't we use data.commentableId instead? that because the it the id of comment that itself one of the replies of parent comment.
         queryClient.invalidateQueries({
           queryKey: [
             'comments',
@@ -27,10 +21,10 @@ export const useAddComment = ({
             currentParentCommentId,
           ],
         });
-
-      queryClient.invalidateQueries({
-        queryKey: ['comments', variables.category, variables.itemId],
-      });
+      else
+        queryClient.invalidateQueries({
+          queryKey: ['comments', variables.category, variables.itemId],
+        });
     },
   });
 

@@ -6,28 +6,25 @@ import { useMutation, useQueryClient } from '@tanstack/react-query';
 
 const URL_API = `${process.env.API_URL_BASE}`;
 
-export const useAddImageToComment = ({
-  isReply = false,
-}: { isReply?: boolean } = {}) => {
+export const useAddImageToComment = () => {
   const queryClient = useQueryClient();
   const { currentParentCommentId } = useCommentContext();
 
   const { isPending, error, mutate } = useMutation({
     mutationFn: addImangesToComment,
     onSuccess: (_, variables) => {
-      if (isReply && variables.commentId) {
-        queryClient.invalidateQueries({
-          queryKey: ['comments', CommentableTypes.replies, variables.commentId],
-        });
-      }
-
       if (currentParentCommentId)
+        // currentParentCommentId serves as the parent container that updates all replies data. why don't we use data.commentableId instead? that because the it the id of comment that itself one of the replies of parent comment.
         queryClient.invalidateQueries({
           queryKey: [
             'comments',
             CommentableTypes.replies,
             currentParentCommentId,
           ],
+        });
+      else
+        queryClient.invalidateQueries({
+          queryKey: ['comments', variables.category, variables.itemId],
         });
 
       queryClient.invalidateQueries({
@@ -37,9 +34,6 @@ export const useAddImageToComment = ({
           variables.itemId,
           variables.commentId,
         ],
-      });
-      queryClient.invalidateQueries({
-        queryKey: ['comments', variables.category, variables.itemId],
       });
     },
   });
