@@ -3,9 +3,21 @@
 import { useComments } from '@/hooks/comment/useComments.hook';
 import UserComment from './UserComment';
 import Spinner from '@/components/ui/loading/Spinner';
+import { getMorphologyExpression } from '@/lib/helper';
 
 const UsersComments = () => {
-  const { comments, isLoading } = useComments();
+  const {
+    comments,
+    isLoading,
+    remainingComments,
+    isFetchingNextPage,
+    fetchNextPage,
+    hasNextPage,
+  } = useComments();
+
+  function handleShowMoreComments() {
+    fetchNextPage();
+  }
 
   return (
     <section className="mt-12">
@@ -21,6 +33,17 @@ const UsersComments = () => {
             />
           ))}
         </div>
+      )}
+
+      {hasNextPage && !isFetchingNextPage && (
+        <button
+          onClick={handleShowMoreComments}
+          className="mt-6 text-color-2 hover:text-color-1 hover:underline cursor-pointer"
+        >
+          {isFetchingNextPage
+            ? 'جاري تحميل المزيد...'
+            : ` عرض المزيد من التعليقات (${getMorphologyExpression(remainingComments, 'تعليق', 'تعليقين', 'تعليقات')})`}
+        </button>
       )}
     </section>
   );

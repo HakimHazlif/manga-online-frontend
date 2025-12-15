@@ -23,7 +23,7 @@ const CommentReplies = ({
         <>
           <button
             onClick={() => setShowReplies(true)}
-            className="cursor-pointer hover:underline relative z-[70]"
+            className="cursor-pointer text-color-2 hover:text-color-1 hover:underline relative z-[70]"
           >
             {repliesCount === 1 ? 'عرض رد واحد' : 'عرض الردود'} ({repliesCount})
           </button>

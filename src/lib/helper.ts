@@ -45,43 +45,44 @@ export function getDateDiffInSeconds(date: Date | string): number {
 export function getDateAgoFormat(date: Date | string): string {
   const diff = getDateDiffInSeconds(date);
 
-  if (diff < 60) return getDateAgoExpression(diff, 'ثانية', 'ثانيتين', 'ثوان');
+  if (diff < 60)
+    return getMorphologyExpression(diff, 'ثانية', 'ثانيتين', 'ثوان');
   if (diff < 3600)
-    return getDateAgoExpression(
+    return getMorphologyExpression(
       Math.floor(diff / 60),
       'دقيقة',
       'دقيقتين',
       'دقائق',
     );
   if (diff < 86400)
-    return getDateAgoExpression(
+    return getMorphologyExpression(
       Math.floor(diff / 3600),
       'ساعة',
       'ساعتين',
       'ساعات',
     );
   if (diff < 604800)
-    return getDateAgoExpression(
+    return getMorphologyExpression(
       Math.floor(diff / 86400),
-      'يوما',
+      'يوم',
       'يومين',
       'أيام',
     );
   if (diff < 2629800)
-    return getDateAgoExpression(
+    return getMorphologyExpression(
       Math.floor(diff / 604800),
-      'أسبوعا',
+      'أسبوع',
       'أسبوعين',
       'أسابيع',
     );
   if (diff < 31557600)
-    return getDateAgoExpression(
+    return getMorphologyExpression(
       Math.floor(diff / 2629800),
-      'شهرا',
+      'شهر',
       'شهرين',
       'أشهر',
     );
-  return getDateAgoExpression(
+  return getMorphologyExpression(
     Math.floor(diff / 31557600),
     'سنة',
     'سنتين',
@@ -97,18 +98,27 @@ export function isNewItemExpired(date: Date | string): boolean {
   return false;
 }
 
-function getDateAgoExpression(
-  dateCount: number,
+export function getMorphologyExpression(
+  itemsCount: number,
   singleExpression: string,
   doubleExpression: string,
   severalExpression: string,
 ): string {
   const daySyntaxt =
-    dateCount <= 10 && dateCount !== 1
-      ? dateCount === 2
+    itemsCount <= 10 && itemsCount !== 1
+      ? itemsCount === 2
         ? doubleExpression
         : severalExpression
       : singleExpression;
 
-  return `منذ ${dateCount === 2 ? '' : dateCount} ${daySyntaxt}`;
+  return `${itemsCount === 2 ? '' : itemsCount} ${daySyntaxt}`;
+}
+
+export function getMorphologDate(
+  dateCount: number,
+  singleExpression: string,
+  doubleExpression: string,
+  severalExpression: string,
+): string {
+  return `منذ ${getMorphologyExpression(dateCount, singleExpression, doubleExpression, severalExpression)}`;
 }

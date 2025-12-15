@@ -12,9 +12,10 @@ const URL_API = `${process.env.API_URL_BASE}`;
 export const getComments = async (
   itemId: number,
   category: CommentableTypes,
+  page: number,
 ) => {
   return await fetchMultipleItemsData<Comment[]>({
-    url: `${URL_API}/${category}/${itemId}/comments`,
+    url: `${URL_API}/${category}/${itemId}/comments?page=${page}&limit=5`,
     options: { credentials: 'include' },
   });
 };
