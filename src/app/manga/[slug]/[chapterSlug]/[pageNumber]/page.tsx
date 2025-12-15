@@ -4,6 +4,7 @@ import ChapterReader from '@/components/features/chapter/ChapterReader';
 import Comments from '@/components/features/comment/Comments';
 import CommentsContextProvider from '@/context/CommentsProvider.context';
 import { getCachedChapter } from '@/services/chapter.action';
+import { CommentableTypes } from '@/types/enums';
 
 const ChapterPage = async ({
   params,
@@ -35,7 +36,7 @@ const ChapterPage = async ({
       </section>
 
       <CommentsContextProvider>
-        <Comments itemId={chapter.id} category="chapters" />
+        <Comments itemId={chapter.id} category={CommentableTypes.chapters} />
       </CommentsContextProvider>
     </main>
   );

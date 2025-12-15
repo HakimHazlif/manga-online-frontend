@@ -40,7 +40,7 @@ const CommentReplies = ({
         </div>
       )}
 
-      {hasNextPage && (
+      {showReplies && hasNextPage && (
         <div className="mt-4 relative">
           <>
             <button
@@ -49,7 +49,7 @@ const CommentReplies = ({
             >
               {isFetchingNextPage
                 ? 'جاري تحميل المزيد...'
-                : ` عرض المزيد من التعليقات (${getMorphologyExpression(remainingReplies, 'تعليق', 'تعليقين', 'تعليقات')})`}
+                : ` عرض المزيد من الردود (${getMorphologyExpression(remainingReplies, 'رد', 'ردين', 'ردود')})`}
             </button>
 
             <ShowRepliesThread />
