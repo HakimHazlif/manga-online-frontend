@@ -35,7 +35,7 @@ const UsersComments = () => {
         </div>
       )}
 
-      {hasNextPage && !isFetchingNextPage && (
+      {hasNextPage && (
         <button
           onClick={handleShowMoreComments}
           className="mt-6 text-color-2 hover:text-color-1 hover:underline cursor-pointer"

@@ -9,6 +9,7 @@ import { useState } from 'react';
 import CommentThread from '@/components/ui/lines/CommentThread';
 import { useCommentContext } from '@/context/CommentsProvider.context';
 import UpdateCommentFormik from '@/components/ui/forms/UpdateCommentFormik';
+import Thread from '@/components/ui/lines/Thread';
 
 const UserComment = ({
   comment,
@@ -25,15 +26,10 @@ const UserComment = ({
   const { openCommentUpdate } = useCommentContext();
   const { user, createdAt, content, id, images, repliesCount, status } =
     comment;
-  const threadLineColor = 'dark:border-gray-700 border-gray-300';
 
   return (
     <div className="relative">
-      <CommentThread
-        depth={depth}
-        isLast={isLast}
-        threadLineColor={threadLineColor}
-      />
+      <CommentThread depth={depth} isLast={isLast} />
 
       <div className="flex-1 relative">
         {status === 'hidden' && (
@@ -48,11 +44,7 @@ const UserComment = ({
               className="z-50 relative"
             />
 
-            {repliesCount > 0 && (
-              <div
-                className={`absolute ${threadLineColor} border-l-2 right-3.5 top-0 h-full z-10`}
-              ></div>
-            )}
+            {repliesCount > 0 && <Thread.VerticalThread />}
           </div>
 
           <div className="flex-1 min-w-0">
@@ -91,7 +83,6 @@ const UserComment = ({
                 commentId={id}
                 showReplies={showReplies}
                 setShowReplies={setShowReplies}
-                threadLineColor={threadLineColor}
               />
             )}
           </div>
