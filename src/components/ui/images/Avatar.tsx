@@ -9,9 +9,11 @@ import { useEffect, useState } from 'react';
 const Avatar = ({
   user,
   size = 2,
+  className = '',
 }: {
   user: { avatar: string | null; username: string; providerId?: string | null };
   size?: number;
+  className?: string;
 }) => {
   const [avatarUrl, setAvatarUrl] = useState<string | null>(null);
 
@@ -21,7 +23,7 @@ const Avatar = ({
   }, [user?.avatar, user?.providerId]);
 
   return (
-    <div className="rounded-full overflow-hidden">
+    <div className={`rounded-full overflow-hidden ${className}`}>
       {avatarUrl ? (
         <div
           className="relative"
@@ -62,11 +64,13 @@ const UserAvatar = ({ size = 2 }: { size?: number }) => {
 const MemberAvatar = ({
   user,
   size = 2,
+  className = '',
 }: {
   user: MemeberUser;
   size?: number;
+  className?: string;
 }) => {
-  return <Avatar user={user} size={size} />;
+  return <Avatar user={user} size={size} className={className} />;
 };
 
 UserAvatar.displayName = 'UserAvatar';

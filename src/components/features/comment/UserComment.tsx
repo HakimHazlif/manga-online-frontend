@@ -32,7 +32,6 @@ const UserComment = ({
       <CommentThread
         depth={depth}
         isLast={isLast}
-        repliesCount={repliesCount}
         threadLineColor={threadLineColor}
       />
 
@@ -42,8 +41,18 @@ const UserComment = ({
         )}
 
         <div className="flex gap-3">
-          <div className="flex-shrink-0 relative z-50">
-            <Avatar.MemberAvatar user={user} size={2} />
+          <div className="flex-shrink-0 relative">
+            <Avatar.MemberAvatar
+              user={user}
+              size={2}
+              className="z-50 relative"
+            />
+
+            {repliesCount > 0 && (
+              <div
+                className={`absolute ${threadLineColor} border-l-2 right-3.5 top-0 h-full z-10`}
+              ></div>
+            )}
           </div>
 
           <div className="flex-1 min-w-0">
