@@ -35,9 +35,10 @@ export const getReplies = async (
   itemId: number,
   category: CommentableTypes,
   commentId: number,
+  page: number,
 ) => {
   return await fetchMultipleItemsData<Comment[]>({
-    url: `${URL_API}/${category}/${itemId}/comments/${commentId}/replies`,
+    url: `${URL_API}/${category}/${itemId}/comments/${commentId}/replies?page=${page}&limit=5`,
     options: { credentials: 'include' },
   });
 };
