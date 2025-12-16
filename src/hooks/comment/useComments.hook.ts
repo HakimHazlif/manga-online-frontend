@@ -54,7 +54,6 @@ export const useComments = () => {
 
   useEffect(() => {
     const lastPage = data?.pages?.at(-1);
-    console.log(lastPage);
 
     if (lastPage?.pagination?.resultsNumber) {
       setRemainingComments((prev) => {

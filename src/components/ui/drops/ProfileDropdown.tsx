@@ -54,7 +54,7 @@ const ProfileDropdown = ({
   useClickOutside([dorpdownRef, buttonRef], onClose);
 
   return (
-    <div className="absolute top-full left-0 z-20" ref={dorpdownRef}>
+    <div className="absolute top-full left-0 z-[1000]" ref={dorpdownRef}>
       <Surface width="" background="bg-surface-2" padding="px-2">
         <FlexContainer
           gap="gap-3"

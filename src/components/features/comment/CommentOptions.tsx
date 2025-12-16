@@ -118,7 +118,7 @@ const CommentOptions = ({
 
       {openOptions && (
         <div
-          className="absolute top-full bg-surface-3 text-nowrap rounded flex flex-col overflow-hidden py-2 w-[10rem] text-color-1 z-[60]"
+          className="absolute top-full bg-surface-3 text-nowrap rounded flex flex-col overflow-hidden py-2 w-[10rem] text-color-1 z-[100]"
           ref={optionsRef}
         >
           {user?.id !== id &&

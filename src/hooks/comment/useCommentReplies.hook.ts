@@ -56,7 +56,6 @@ export const useCommentReplies = (commentId: number) => {
 
   useEffect(() => {
     const lastPage = data?.pages?.at(-1);
-    console.log(lastPage);
 
     if (lastPage?.pagination?.resultsNumber) {
       setRemainingReplies((prev) => {
