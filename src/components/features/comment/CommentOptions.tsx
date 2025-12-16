@@ -31,6 +31,7 @@ const CommentOptions = ({
     useCommentContext();
   const [openOptions, setOpenOptions] = useState<boolean>(false);
   const optionsRef = useRef<HTMLDivElement | null>(null);
+  const buttonRef = useRef<HTMLButtonElement | null>(null);
   const { deleteComment, isLoading } = useDeleteComment();
   const { updateComment } = useUpdateComment();
 
@@ -100,23 +101,24 @@ const CommentOptions = ({
     },
   ];
 
-  useClickOutside([optionsRef], handleCloseOptions);
+  useClickOutside([buttonRef, optionsRef], handleCloseOptions);
 
   return (
-    <div className="relative z-[80]">
+    <div className="relative">
       <CommentableButton
         padding="p-2"
         onClick={() => {
           setCurrentParentCommentId(parentCommentId);
           setOpenOptions((prev) => !prev);
         }}
+        buttonRef={buttonRef}
       >
         <SlOptions />
       </CommentableButton>
 
       {openOptions && (
         <div
-          className="absolute top-full bg-surface-3 z-20 text-nowrap rounded flex flex-col overflow-hidden py-2 w-[8rem] text-color-1"
+          className="absolute top-full bg-surface-3 text-nowrap rounded flex flex-col overflow-hidden py-2 w-[10rem] text-color-1 z-[60]"
           ref={optionsRef}
         >
           {user?.id !== id &&
