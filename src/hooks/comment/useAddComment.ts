@@ -20,10 +20,12 @@ export const useAddComment = () => {
             CommentableTypes.replies,
             currentParentCommentId,
           ],
+          refetchType: 'none',
         });
       else
         queryClient.invalidateQueries({
           queryKey: ['comments', variables.category, variables.itemId],
+          refetchType: 'none',
         });
     },
   });
