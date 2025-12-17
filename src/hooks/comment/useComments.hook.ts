@@ -38,7 +38,7 @@ export const useComments = () => {
       return undefined;
     },
     refetchOnWindowFocus: false,
-    refetchOnMount: false,
+    refetchOnMount: true,
     enabled: !!currentItemData && !!itemId && !!category,
   });
 

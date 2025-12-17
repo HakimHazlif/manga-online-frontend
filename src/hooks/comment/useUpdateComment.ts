@@ -13,20 +13,17 @@ export const useUpdateComment = ({
     mutationFn: updateCommentApi,
     // onError: (err, ) => {},
     onSuccess: (_, variables) => {
-      if (currentParentCommentId)
-        // currentParentCommentId serves as the parent container that updates all replies data. why don't we use data.commentableId instead? that because the it the id of comment that itself one of the replies of parent comment.
-        queryClient.invalidateQueries({
-          queryKey: [
-            'comments',
-            CommentableTypes.replies,
-            currentParentCommentId,
-          ],
-        });
-      else
-        // we don't need currentParentCommentId here because first itemId doesn't refer to a reply, and second itemId asociates with mangaId, chapterId, or postId.
-        queryClient.invalidateQueries({
-          queryKey: ['comments', variables.category, variables.itemId],
-        });
+      // currentParentCommentId serves as the parent container that updates all replies data. why don't we use data.commentableId instead? that because the it the id of comment that itself one of the replies of parent comment.
+      const queryKey = currentParentCommentId
+        ? ['comments', CommentableTypes.replies, currentParentCommentId]
+        : ['comments', variables.category, variables.itemId];
+
+      queryClient.cancelQueries({
+        queryKey,
+      });
+      queryClient.invalidateQueries({
+        queryKey,
+      });
     },
   });
 

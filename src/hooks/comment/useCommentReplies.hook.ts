@@ -40,7 +40,7 @@ export const useCommentReplies = (commentId: number) => {
       return undefined;
     },
     refetchOnWindowFocus: false,
-    refetchOnMount: false,
+    refetchOnMount: true,
     enabled: !!commentId && !!itemId,
   });
 
