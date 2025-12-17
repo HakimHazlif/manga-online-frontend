@@ -1,13 +1,14 @@
 'use client';
 
 import { getSocket } from '@/lib/socket';
-import { Comment } from '@/types/comment';
+import { Comment, ContainerComment } from '@/types/comment';
 import { CommentableTypes } from '@/types/enums';
 import { MetadataType } from '@/types/Metadata';
 import { useQueryClient } from '@tanstack/react-query';
 import {
   createContext,
   ReactNode,
+  useCallback,
   useContext,
   useEffect,
   useState,
@@ -29,6 +30,31 @@ const SocketProvider = ({ children }: { children: ReactNode }) => {
   const [isConnected, setIsConnected] = useState<boolean>(false);
   const queryClient = useQueryClient();
 
+  const invalidateQueries = useCallback(
+    (
+      comment: Comment & {
+        commentableId: number;
+        commentableType: CommentableTypes;
+        containerComment: ContainerComment | null;
+      },
+    ) => {
+      const { commentableId, commentableType, containerComment } = comment;
+
+      if (containerComment)
+        queryClient.invalidateQueries({
+          queryKey: [
+            'comments',
+            containerComment.commentableType,
+            containerComment.commentableId,
+          ],
+        });
+      queryClient.invalidateQueries({
+        queryKey: ['comments', commentableType, commentableId],
+      });
+    },
+    [queryClient],
+  );
+
   useEffect(() => {
     const socketInstance = getSocket();
 
@@ -44,35 +70,11 @@ const SocketProvider = ({ children }: { children: ReactNode }) => {
       setIsConnected(false);
     });
 
-    socketInstance.on('new_comment', (comment: Comment) => {
-      const { commentableId, commentableType } = comment;
+    socketInstance.on('new_comment', invalidateQueries);
 
-      queryClient.invalidateQueries({
-        queryKey: ['comments', commentableType, commentableId],
-      });
-    });
+    socketInstance.on('comment_delete', invalidateQueries);
 
-    socketInstance.on(
-      'comment_delete',
-      (comment: {
-        commentableId: number;
-        commentableType: CommentableTypes;
-      }) => {
-        const { commentableId, commentableType } = comment;
-
-        queryClient.invalidateQueries({
-          queryKey: ['comments', commentableType, commentableId],
-        });
-      },
-    );
-
-    socketInstance.on('comment_update', (comment: Comment) => {
-      const { commentableId, commentableType } = comment;
-
-      queryClient.invalidateQueries({
-        queryKey: ['comments', commentableType, commentableId],
-      });
-    });
+    socketInstance.on('comment_update', invalidateQueries);
 
     return () => {
       socketInstance.off('connect');
@@ -81,7 +83,7 @@ const SocketProvider = ({ children }: { children: ReactNode }) => {
       socketInstance.off('comment_delete');
       socketInstance.off('comment_update');
     };
-  }, [queryClient]);
+  }, [invalidateQueries]);
 
   return (
     <SocketContext.Provider value={{ socket, isConnected }}>
