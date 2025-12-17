@@ -6,7 +6,7 @@ import { useInfiniteQuery } from '@tanstack/react-query';
 import { useEffect, useState } from 'react';
 
 export const useComments = () => {
-  const [remainingComments, setRemainingComments] = useState<number>(-1);
+  const [remainingCount, setRemainingCount] = useState<number>(-1);
   const { socket } = useSocket();
   const { currentItemData } = useCommentContext();
 
@@ -42,6 +42,8 @@ export const useComments = () => {
     enabled: !!currentItemData && !!itemId && !!category,
   });
 
+  const comments = data?.pages?.flatMap((page) => page.data) ?? [];
+
   useEffect(() => {
     if (!socket || !itemId) return;
 
@@ -56,21 +58,16 @@ export const useComments = () => {
     const lastPage = data?.pages?.at(-1);
 
     if (lastPage?.pagination?.resultsNumber) {
-      setRemainingComments((prev) => {
-        if (prev === -1) {
-          return lastPage.pagination.total - lastPage.pagination.resultsNumber;
-        }
-
-        return Math.max(prev - lastPage.pagination.resultsNumber, 0);
-      });
+      setRemainingCount(lastPage.pagination.total - comments.length);
     }
-  }, [data?.pages]);
+  }, [comments.length, data?.pages]);
 
   return {
     isLoading,
     error,
-    comments: data?.pages?.flatMap((page) => page.data) ?? [],
-    remainingComments,
+    comments,
+    commentsCount: data?.pages[0]?.pagination?.total ?? 0,
+    remainingCount,
     fetchNextPage,
     hasNextPage,
     isFetchingNextPage,

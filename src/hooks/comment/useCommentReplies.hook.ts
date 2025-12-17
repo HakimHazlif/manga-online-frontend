@@ -7,7 +7,7 @@ import { useEffect, useState } from 'react';
 
 // itemId is serve as mangaId, chapterId, or postId
 export const useCommentReplies = (commentId: number) => {
-  const [remainingReplies, setRemainingReplies] = useState<number>(-1);
+  const [remainingCount, setRemainingCount] = useState<number>(-1);
   const { socket } = useSocket();
   const { currentItemData } = useCommentContext();
 
@@ -44,6 +44,8 @@ export const useCommentReplies = (commentId: number) => {
     enabled: !!commentId && !!itemId,
   });
 
+  const replies = data?.pages?.flatMap((page) => page.data) ?? [];
+
   useEffect(() => {
     if (!socket || !itemId || !commentId) return;
 
@@ -58,22 +60,16 @@ export const useCommentReplies = (commentId: number) => {
     const lastPage = data?.pages?.at(-1);
 
     if (lastPage?.pagination?.resultsNumber) {
-      setRemainingReplies((prev) => {
-        if (prev === -1) {
-          return lastPage.pagination.total - lastPage.pagination.resultsNumber;
-        }
-
-        return Math.max(prev - lastPage.pagination.resultsNumber, 0);
-      });
+      setRemainingCount(lastPage.pagination.total - replies.length);
     }
-  }, [data?.pages]);
+  }, [replies.length, data?.pages]);
 
   return {
     isLoading,
     error,
-    replies: data?.pages?.flatMap((page) => page.data) ?? [],
+    replies,
     repliesCount: data?.pages[0]?.pagination?.total ?? 0,
-    remainingReplies,
+    remainingCount,
     fetchNextPage,
     hasNextPage,
     isFetchingNextPage,

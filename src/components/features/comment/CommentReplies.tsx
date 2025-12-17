@@ -17,7 +17,7 @@ const CommentReplies = ({
   showReplies: boolean;
   setShowReplies: Dispatch<SetStateAction<boolean>>;
 }) => {
-  const { hasNextPage, isFetchingNextPage, fetchNextPage, remainingReplies } =
+  const { hasNextPage, isFetchingNextPage, fetchNextPage, remainingCount } =
     useCommentReplies(commentId);
 
   return (
@@ -49,7 +49,7 @@ const CommentReplies = ({
             >
               {isFetchingNextPage
                 ? 'جاري تحميل المزيد...'
-                : ` عرض المزيد من الردود (${getMorphologyExpression(remainingReplies, 'رد', 'ردين', 'ردود')})`}
+                : ` عرض المزيد من الردود (${getMorphologyExpression(remainingCount, 'رد', 'ردين', 'ردود')})`}
             </button>
 
             <ShowRepliesThread />

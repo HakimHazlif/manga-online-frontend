@@ -9,7 +9,7 @@ const UsersComments = () => {
   const {
     comments,
     isLoading,
-    remainingComments,
+    remainingCount,
     isFetchingNextPage,
     fetchNextPage,
     hasNextPage,
@@ -42,7 +42,7 @@ const UsersComments = () => {
         >
           {isFetchingNextPage
             ? 'جاري تحميل المزيد...'
-            : ` عرض المزيد من التعليقات (${getMorphologyExpression(remainingComments, 'تعليق', 'تعليقين', 'تعليقات')})`}
+            : ` عرض المزيد من التعليقات (${getMorphologyExpression(remainingCount, 'تعليق', 'تعليقين', 'تعليقات')})`}
         </button>
       )}
     </section>
