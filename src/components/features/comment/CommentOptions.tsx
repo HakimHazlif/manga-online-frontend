@@ -104,9 +104,9 @@ const CommentOptions = ({
   useClickOutside([buttonRef, optionsRef], handleCloseOptions);
 
   return (
-    <div className="relative">
+    <div className="">
       <CommentableButton
-        padding="p-2"
+        padding="p-2 relative z-[80]"
         onClick={() => {
           setCurrentParentCommentId(parentCommentId);
           setOpenOptions((prev) => !prev);
@@ -116,34 +116,36 @@ const CommentOptions = ({
         <SlOptions />
       </CommentableButton>
 
-      {openOptions && (
-        <div
-          className="absolute top-full bg-surface-3 text-nowrap rounded flex flex-col overflow-hidden py-2 w-[10rem] text-color-1 z-[100]"
-          ref={optionsRef}
-        >
-          {user?.id !== id &&
-            commentOptions.map((op) => (
-              <button
-                key={op.option}
-                className="px-4 py-2 hover:bg-surface-hover duration-200 transition-colors text-start cursor-pointer"
-                onClick={op.onClick}
-              >
-                {op.option}
-              </button>
-            ))}
+      <div className="relative z-[90]">
+        {openOptions && (
+          <div
+            className="absolute top-full bg-surface-3 text-nowrap rounded flex flex-col overflow-hidden py-2 w-[10rem] text-color-1"
+            ref={optionsRef}
+          >
+            {user?.id !== id &&
+              commentOptions.map((op) => (
+                <button
+                  key={op.option}
+                  className="px-4 py-2 hover:bg-surface-hover duration-200 transition-colors text-start cursor-pointer"
+                  onClick={op.onClick}
+                >
+                  {op.option}
+                </button>
+              ))}
 
-          {user?.id === id &&
-            ownCommentOptions.map((op) => (
-              <button
-                key={op.option}
-                className="px-4 py-2 hover:bg-surface-hover duration-200 transition-colors text-start cursor-pointer"
-                onClick={op.onClick}
-              >
-                {op.option}
-              </button>
-            ))}
-        </div>
-      )}
+            {user?.id === id &&
+              ownCommentOptions.map((op) => (
+                <button
+                  key={op.option}
+                  className="px-4 py-2 hover:bg-surface-hover duration-200 transition-colors text-start cursor-pointer"
+                  onClick={op.onClick}
+                >
+                  {op.option}
+                </button>
+              ))}
+          </div>
+        )}
+      </div>
     </div>
   );
 };
