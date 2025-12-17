@@ -30,6 +30,11 @@ export interface CommentImage {
 //   updatedAt: Date;
 // }
 
+export interface ContainerComment {
+  commentableType: CommentableTypes;
+  commentableId: number;
+}
+
 export interface Comment {
   id: number;
   content: string;
@@ -42,6 +47,7 @@ export interface Comment {
   images: CommentImage[];
   createdAt: Date;
   updatedAt: Date;
+  containerComment?: ContainerComment | null;
 }
 
 export interface CreateCommentRequest {
