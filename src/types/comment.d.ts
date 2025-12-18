@@ -10,6 +10,15 @@ export type ReactionType = {
   iconColor: string;
 };
 
+export interface ReactionResponse {
+  id: number;
+  reactionType: Reactions;
+  userId: number;
+  commentId: number;
+  createdAt?: Date;
+  updatedAt?: Date;
+}
+
 export interface CommentImage {
   id: number;
   commentId: number;
@@ -17,18 +26,6 @@ export interface CommentImage {
   createdAt?: Date;
   updatedAt?: Date;
 }
-
-// export interface Reply {
-//   id: number;
-//   content: string;
-//   commentId: number;
-//   status: CommentStatus;
-//   userId: number;
-//   user: MemeberUser;
-//   images: CommentImage[];
-//   createdAt: Date;
-//   updatedAt: Date;
-// }
 
 export interface ContainerComment {
   commentableType: CommentableTypes;
@@ -45,6 +42,7 @@ export interface Comment {
   user: MemeberUser;
   repliesCount: number;
   images: CommentImage[];
+  reactions: ReactionResponse[];
   createdAt: Date;
   updatedAt: Date;
   containerComment?: ContainerComment | null;
