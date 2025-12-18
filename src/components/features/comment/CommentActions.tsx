@@ -7,15 +7,18 @@ import { MemeberUser } from '@/types/user';
 import CommentOptions from './CommentOptions';
 import CommentFormik from '@/components/ui/forms/CommentFormik';
 import { useCommentContext } from '@/context/CommentsProvider.context';
+import { ReactionResponse } from '@/types/comment';
 
 const CommentActions = ({
   user,
   commentId,
+  userReact,
   parentCommentId,
   isHidden = false,
 }: {
   user: MemeberUser;
   commentId: number;
+  userReact: ReactionResponse | undefined;
   parentCommentId?: number;
   isHidden?: boolean;
 }) => {
@@ -25,7 +28,11 @@ const CommentActions = ({
   return (
     <div className="mt-4">
       <FlexContainer jusifyContent="" className="relative -right-2.5">
-        <CommentReaction />
+        <CommentReaction
+          commentId={commentId}
+          parentCommentId={parentCommentId}
+          userReact={userReact}
+        />
         <ReplyButton
           handleOpenCommentInput={() => {
             setOpenCommentField(commentId);

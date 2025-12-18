@@ -3,10 +3,10 @@ import { Reactions } from '@/types/comment';
 import { Dispatch, SetStateAction, useState } from 'react';
 
 const ReactionPopup = ({
-  setUserReaction,
+  handleUpdatingOrAddingReaction,
   setOpenReaction,
 }: {
-  setUserReaction: Dispatch<SetStateAction<Reactions | null>>;
+  handleUpdatingOrAddingReaction: (react: Reactions) => void;
   setOpenReaction: Dispatch<SetStateAction<boolean>>;
 }) => {
   const [tooltip, setTooltip] = useState<Reactions | null>(null);
@@ -31,7 +31,7 @@ const ReactionPopup = ({
                 onMouseEnter={() => setTooltip(name)}
                 onMouseLeave={() => setTooltip(null)}
                 onClick={() => {
-                  setUserReaction(name);
+                  handleUpdatingOrAddingReaction(name);
                   setTooltip(null);
                 }}
               >

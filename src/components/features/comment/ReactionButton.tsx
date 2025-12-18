@@ -5,21 +5,24 @@ import { Dispatch, SetStateAction, useEffect, useState } from 'react';
 import { AiOutlineLike } from 'react-icons/ai';
 
 const ReactionButton = ({
-  userReact,
-  setUserReaction,
+  currentReaction,
   setOpenReaction,
+  handleAddingOrDeletingReaction,
 }: {
-  userReact: Reactions | null;
-  setUserReaction: Dispatch<SetStateAction<Reactions | null>>;
+  currentReaction: Reactions | undefined;
   setOpenReaction: Dispatch<SetStateAction<boolean>>;
+  handleAddingOrDeletingReaction: (react: Reactions) => void;
 }) => {
   const [currentIcon, setCurrentIcon] = useState<ReactionType | undefined>(
     undefined,
   );
 
   useEffect(() => {
-    setCurrentIcon(() => reactions.find((r) => r.name === userReact));
-  }, [userReact]);
+    if (currentReaction)
+      setCurrentIcon(() => reactions.find((r) => r.name === currentReaction));
+
+    setCurrentIcon(undefined);
+  }, [currentReaction]);
 
   return (
     <CommentableButton
@@ -30,11 +33,11 @@ const ReactionButton = ({
         setOpenReaction(false);
       }}
       onClick={() => {
-        setUserReaction((prev) => (prev ? null : 'like'));
+        handleAddingOrDeletingReaction('like');
         setOpenReaction(false);
       }}
     >
-      {currentIcon && userReact ? (
+      {currentIcon && currentReaction ? (
         <>
           <currentIcon.Icon
             size={24}

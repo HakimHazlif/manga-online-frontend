@@ -1,6 +1,6 @@
 import Avatar from '@/components/ui/images/Avatar';
 import Text from '@/components/ui/text/Text';
-import { Comment } from '@/types/comment';
+import { Comment, ReactionResponse } from '@/types/comment';
 import CommentActions from './CommentActions';
 import CommentImagesDisplay from './CommentImagesDisplay';
 import CommentHeader from './CommentHeader';
@@ -10,6 +10,8 @@ import CommentThread from '@/components/ui/lines/CommentThread';
 import { useCommentContext } from '@/context/CommentsProvider.context';
 import UpdateCommentFormik from '@/components/ui/forms/UpdateCommentFormik';
 import Thread from '@/components/ui/lines/Thread';
+import { useAppSelector } from '@/hooks/globalState.hook';
+import { user as currentUser } from '@/store/slices/user.slice';
 
 const UserComment = ({
   comment,
@@ -22,10 +24,23 @@ const UserComment = ({
   isLast?: boolean;
   parentCommentId?: number;
 }) => {
+  const { id: userId } = useAppSelector(currentUser);
   const [showReplies, setShowReplies] = useState<boolean>(false);
   const { openCommentUpdate } = useCommentContext();
-  const { user, createdAt, content, id, images, repliesCount, status } =
-    comment;
+  const {
+    user,
+    createdAt,
+    content,
+    id,
+    images,
+    repliesCount,
+    status,
+    reactions,
+  } = comment;
+
+  const userReact: ReactionResponse | undefined = reactions.find(
+    (r) => r.userId === userId,
+  );
 
   return (
     <div className="relative">
@@ -71,6 +86,7 @@ const UserComment = ({
                 <CommentActions
                   user={user}
                   commentId={id}
+                  userReact={userReact}
                   parentCommentId={parentCommentId}
                   isHidden={status === 'hidden'}
                 />

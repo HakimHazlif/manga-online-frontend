@@ -3,24 +3,98 @@
 import { useState } from 'react';
 import ReactionPopup from './ReactionPopup';
 import ReactionButton from './ReactionButton';
-import { Reactions } from '@/types/comment';
+import { ReactionResponse, Reactions } from '@/types/comment';
+import { useQueryClient } from '@tanstack/react-query';
+import { useAddReaction } from '@/hooks/reaction/useAddReaction.hook';
+import { CommentableTypes } from '@/types/enums';
+import { useCommentContext } from '@/context/CommentsProvider.context';
+import { useDeleteReaction } from '@/hooks/reaction/useDeleteReaction.hook';
+import { useUpdateReaction } from '@/hooks/reaction/useUpdateReaction.hook';
 
-const CommentReaction = () => {
-  const [userReact, setUserReaction] = useState<Reactions | null>(null);
+const CommentReaction = ({
+  commentId,
+  parentCommentId,
+  userReact,
+}: {
+  commentId: number;
+  parentCommentId?: number;
+  userReact: ReactionResponse | undefined;
+}) => {
   const [openReactions, setOpenReaction] = useState<boolean>(false);
+  const queryClient = useQueryClient();
+  const { currentItemData } = useCommentContext();
+  const { addReaction } = useAddReaction();
+  const { updateReaction } = useUpdateReaction();
+  const { deleteReaction } = useDeleteReaction();
+
+  function invalidateComments() {
+    // why didn't I use ['comment', commentId] instead? that because during the initial render, sends six requests at once isn't the same of sends one request.
+    // I know that more complacited than using clear ['comment', commentId].
+    // I use ['comment', commentId] only during comment updating. in sense I use it when the update form has opened
+    if (parentCommentId) {
+      queryClient.invalidateQueries({
+        queryKey: ['comments', CommentableTypes.replies, parentCommentId],
+      });
+    } else
+      queryClient.invalidateQueries({
+        queryKey: [
+          'comments',
+          currentItemData?.category,
+          currentItemData?.itemId,
+        ],
+      });
+  }
+
+  function handleAddingReaction(reactionType: Reactions) {
+    addReaction(
+      { commentId, reactionType },
+      {
+        onSuccess: invalidateComments,
+      },
+    );
+  }
+
+  function handleUpdatingReaction(reactionType: Reactions) {
+    updateReaction(
+      { commentId, reactionType },
+      {
+        onSuccess: invalidateComments,
+      },
+    );
+  }
+
+  function handleDeletingReaction() {
+    if (userReact)
+      deleteReaction(
+        { commentId },
+        {
+          onSuccess: invalidateComments,
+        },
+      );
+  }
+
+  function handleAddingOrDeletingReaction(reactionType: Reactions) {
+    if (userReact) handleDeletingReaction();
+    else handleAddingReaction(reactionType);
+  }
+
+  function handleUpdatingOrAddingReaction(reactionType: Reactions) {
+    if (userReact) handleUpdatingReaction(reactionType);
+    else handleAddingReaction(reactionType);
+  }
 
   return (
     <div className="relative z-[50]">
       <ReactionButton
-        userReact={userReact}
-        setUserReaction={setUserReaction}
+        currentReaction={userReact?.reactionType ?? undefined}
+        handleAddingOrDeletingReaction={handleAddingOrDeletingReaction}
         setOpenReaction={setOpenReaction}
       />
 
       {openReactions && (
         <ReactionPopup
           setOpenReaction={setOpenReaction}
-          setUserReaction={setUserReaction}
+          handleUpdatingOrAddingReaction={handleUpdatingOrAddingReaction}
         />
       )}
     </div>
