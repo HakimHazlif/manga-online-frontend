@@ -20,6 +20,9 @@ const CommentReaction = ({
   parentCommentId?: number;
   userReact: ReactionResponse | undefined;
 }) => {
+  const [currentReact, setCurrentReact] = useState<Reactions | undefined>(
+    userReact?.reactionType,
+  );
   const [openReactions, setOpenReaction] = useState<boolean>(false);
   const queryClient = useQueryClient();
   const { currentItemData } = useCommentContext();
@@ -46,6 +49,7 @@ const CommentReaction = ({
   }
 
   function handleAddingReaction(reactionType: Reactions) {
+    setCurrentReact(reactionType);
     addReaction(
       { commentId, reactionType },
       {
@@ -55,6 +59,8 @@ const CommentReaction = ({
   }
 
   function handleUpdatingReaction(reactionType: Reactions) {
+    setCurrentReact(reactionType);
+    console.log('updating');
     updateReaction(
       { commentId, reactionType },
       {
@@ -64,6 +70,8 @@ const CommentReaction = ({
   }
 
   function handleDeletingReaction() {
+    setCurrentReact(undefined);
+    console.log('deleting');
     if (userReact)
       deleteReaction(
         { commentId },
@@ -86,7 +94,7 @@ const CommentReaction = ({
   return (
     <div className="relative z-[50]">
       <ReactionButton
-        currentReaction={userReact?.reactionType ?? undefined}
+        currentReaction={currentReact}
         handleAddingOrDeletingReaction={handleAddingOrDeletingReaction}
         setOpenReaction={setOpenReaction}
       />

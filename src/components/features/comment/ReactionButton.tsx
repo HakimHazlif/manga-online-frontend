@@ -18,11 +18,11 @@ const ReactionButton = ({
   );
 
   useEffect(() => {
-    if (currentReaction)
-      setCurrentIcon(() => reactions.find((r) => r.name === currentReaction));
-
-    setCurrentIcon(undefined);
+    const icon = reactions.find((r) => r.name === currentReaction);
+    setCurrentIcon(icon);
   }, [currentReaction]);
+
+  console.log({ currentIcon, currentReaction });
 
   return (
     <CommentableButton
