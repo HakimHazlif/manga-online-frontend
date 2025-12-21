@@ -5,6 +5,7 @@ import UsersReplies from './UsersReplies';
 import ShowRepliesThread from '@/components/ui/lines/ShowRepliesThread';
 import { useCommentReplies } from '@/hooks/comment/useCommentReplies.hook';
 import { getMorphologyExpression } from '@/lib/helper';
+import LoadingUserComment from '@/components/ui/loading/LoadingUserComment';
 
 const CommentReplies = ({
   repliesCount,
@@ -37,6 +38,14 @@ const CommentReplies = ({
 
             <ShowRepliesThread />
           </>
+        </div>
+      )}
+
+      {isFetchingNextPage && (
+        <div className="flex flex-col gap-6 mt-4">
+          {Array.from({ length: 3 }, (_, i) => i).map((sk) => (
+            <LoadingUserComment key={sk} />
+          ))}
         </div>
       )}
 

@@ -1,5 +1,3 @@
-import { TbCapRounded } from 'react-icons/tb';
-
 const Skeleton = ({
   width,
   height,
