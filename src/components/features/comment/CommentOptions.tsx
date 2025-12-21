@@ -15,6 +15,7 @@ import { useCommentContext } from '@/context/CommentsProvider.context';
 import { useUpdateComment } from '@/hooks/comment/useUpdateComment';
 import { CommentStatus } from '@/types/enums';
 import toast from 'react-hot-toast';
+import DeleteConfirmation from '@/components/ui/DeleteConfirmation';
 
 const CommentOptions = ({
   user,
@@ -30,6 +31,8 @@ const CommentOptions = ({
   const { id } = useAppSelector(currentUser);
   const { currentItemData, setOpenCommentUpdate, setCurrentParentCommentId } =
     useCommentContext();
+  const [openDeleteConfirmation, setOpenDeleteConfirmation] =
+    useState<boolean>(false);
   const [openOptions, setOpenOptions] = useState<boolean>(false);
   const optionsRef = useRef<HTMLDivElement | null>(null);
   const buttonRef = useRef<HTMLButtonElement | null>(null);
@@ -49,6 +52,60 @@ const CommentOptions = ({
     },
   ];
 
+  function handleUpdateCommetnStatus() {
+    if (!currentItemData) {
+      toast.error('حدث خطأ ما. رجاء المحاولة لاحقا');
+      return;
+    }
+
+    const { itemId, category } = currentItemData;
+
+    updateComment(
+      {
+        updatedComment: {
+          status: isHidden ? CommentStatus.active : CommentStatus.hidden,
+        },
+        commentId,
+        itemId,
+        category,
+      },
+      {
+        onSuccess: () => {
+          toast.success(
+            isHidden
+              ? 'تم إعادة إظهار التعليق بنجاح'
+              : 'تم إخفاء التعليق بنجاح',
+          );
+          handleCloseOptions();
+        },
+      },
+    );
+  }
+
+  function handleDeleteComment() {
+    if (!currentItemData) {
+      toast.error('حدث خطأ ما. رجاء المحاولة لاحقا');
+      return;
+    }
+
+    const { itemId, category } = currentItemData;
+
+    deleteComment(
+      {
+        commentId,
+        itemId,
+        category,
+      },
+      {
+        onSuccess: () => {
+          toast.success('تم حذف التعليق بنجاح');
+          setOpenDeleteConfirmation(false);
+          handleCloseOptions();
+        },
+      },
+    );
+  }
+
   const ownCommentOptions = [
     {
       forAll: false,
@@ -61,61 +118,12 @@ const CommentOptions = ({
     {
       forAll: false,
       option: isHidden ? 'إظهار التعليق' : 'إخفاء التعليق',
-      onClick: () => {
-        if (!currentItemData) {
-          toast.error('حدث خطأ ما. رجاء المحاولة لاحقا');
-          return;
-        }
-
-        const { itemId, category } = currentItemData;
-
-        updateComment(
-          {
-            updatedComment: {
-              status: isHidden ? CommentStatus.active : CommentStatus.hidden,
-            },
-            commentId,
-            itemId,
-            category,
-          },
-          {
-            onSuccess: () => {
-              toast.success(
-                isHidden
-                  ? 'تم إعادة إظهار التعليق بنجاح'
-                  : 'تم إخفاء التعليق بنجاح',
-              );
-              handleCloseOptions();
-            },
-          },
-        );
-      },
+      onClick: handleUpdateCommetnStatus,
     },
     {
       forAll: false,
       option: 'حذف التعليق',
-      onClick: () => {
-        if (!currentItemData) {
-          toast.error('حدث خطأ ما. رجاء المحاولة لاحقا');
-          return;
-        }
-
-        const { itemId, category } = currentItemData;
-
-        deleteComment(
-          {
-            commentId,
-            itemId,
-            category,
-          },
-          {
-            onSuccess: () => {
-              toast.success('تم حذف التعليق بنجاح');
-              handleCloseOptions();
-            },
-          },
-        );
-      },
+      onClick: () => setOpenDeleteConfirmation(true),
     },
   ];
 
@@ -166,6 +174,18 @@ const CommentOptions = ({
           </div>
         )}
       </div>
+
+      {openDeleteConfirmation && (
+        <DeleteConfirmation
+          onClose={() => {
+            setOpenDeleteConfirmation(false);
+            handleCloseOptions();
+          }}
+          onDelete={handleDeleteComment}
+          isDeleting={isDeleting}
+          itemName="هذا التعليق"
+        />
+      )}
     </div>
   );
 };
