@@ -7,6 +7,7 @@ import {
   BsFillEmojiTearFill,
 } from 'react-icons/bs';
 import { FaHeart } from 'react-icons/fa';
+import { FaFaceLaughSquint } from 'react-icons/fa6';
 
 export const reactions: ReactionType[] = [
   {
@@ -24,7 +25,7 @@ export const reactions: ReactionType[] = [
   {
     name: 'haha',
     arabicName: 'أضحكني',
-    Icon: BsEmojiGrinFill,
+    Icon: FaFaceLaughSquint,
     iconColor: 'oklch(79.5% 0.184 86.047)',
   },
   {

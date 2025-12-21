@@ -1,4 +1,5 @@
 import CommentableButton from '@/components/ui/buttons/CommentableButton';
+import ReactionIcon from '@/components/ui/icons/ReactionIcon';
 import { reactions } from '@/constants/elements';
 import { Reactions, ReactionType } from '@/types/comment';
 import { Dispatch, SetStateAction, useEffect, useState } from 'react';
@@ -39,12 +40,7 @@ const ReactionButton = ({
     >
       {currentIcon && currentReaction ? (
         <>
-          <currentIcon.Icon
-            size={24}
-            style={{
-              color: currentIcon.iconColor,
-            }}
-          />
+          <ReactionIcon currentIcon={currentIcon} />
           <span
             className="text-sm"
             style={{
