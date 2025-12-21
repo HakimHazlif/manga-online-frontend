@@ -24,7 +24,7 @@ const CommentHeader = ({
         color="text-color-4"
         fontWidth="font-normal"
       >
-        {getDateAgoFormat(createdAt)}
+        منذ {getDateAgoFormat(createdAt)}
       </Heading.FourthLevel>
     </FlexContainer>
   );
