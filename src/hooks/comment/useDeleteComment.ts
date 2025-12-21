@@ -2,6 +2,7 @@ import { useCommentContext } from '@/context/CommentsProvider.context';
 import { deleteComment as deleteCommentApi } from '@/services/comment.action';
 import { CommentableTypes } from '@/types/enums';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
+import toast from 'react-hot-toast';
 
 export const useDeleteComment = () => {
   const queryClient = useQueryClient();
@@ -22,6 +23,9 @@ export const useDeleteComment = () => {
       queryClient.invalidateQueries({
         queryKey,
       });
+    },
+    onError: (error) => {
+      toast.error(error.message);
     },
   });
 

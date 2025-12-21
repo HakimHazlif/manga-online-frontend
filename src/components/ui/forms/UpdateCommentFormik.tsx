@@ -61,9 +61,6 @@ const UpdateCommentFormik = ({
               setOpenCommentUpdate(null);
               toast.success('تم تعديل التعليق بنجاح');
             },
-            onError: (error) => {
-              toast.success(error.message);
-            },
           },
         );
 

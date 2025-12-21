@@ -2,10 +2,9 @@ import { useCommentContext } from '@/context/CommentsProvider.context';
 import { updateComment as updateCommentApi } from '@/services/comment.action';
 import { CommentableTypes } from '@/types/enums';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
+import toast from 'react-hot-toast';
 
-export const useUpdateComment = ({
-  isReply = false,
-}: { isReply?: boolean } = {}) => {
+export const useUpdateComment = () => {
   const queryClient = useQueryClient();
   const { currentParentCommentId } = useCommentContext();
 
@@ -24,6 +23,9 @@ export const useUpdateComment = ({
       queryClient.invalidateQueries({
         queryKey,
       });
+    },
+    onError: (error) => {
+      toast.error(error.message);
     },
   });
 

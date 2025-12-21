@@ -14,6 +14,7 @@ import { useDeleteComment } from '@/hooks/comment/useDeleteComment';
 import { useCommentContext } from '@/context/CommentsProvider.context';
 import { useUpdateComment } from '@/hooks/comment/useUpdateComment';
 import { CommentStatus } from '@/types/enums';
+import toast from 'react-hot-toast';
 
 const CommentOptions = ({
   user,
@@ -32,8 +33,9 @@ const CommentOptions = ({
   const [openOptions, setOpenOptions] = useState<boolean>(false);
   const optionsRef = useRef<HTMLDivElement | null>(null);
   const buttonRef = useRef<HTMLButtonElement | null>(null);
-  const { deleteComment, isLoading } = useDeleteComment();
-  const { updateComment } = useUpdateComment();
+  const { deleteComment, isLoading: isDeleting } = useDeleteComment();
+  const { updateComment, isLodding: isUpdating } = useUpdateComment();
+  const isLoading = isDeleting || isUpdating;
 
   const handleCloseOptions = () => setOpenOptions(false);
 
@@ -60,43 +62,59 @@ const CommentOptions = ({
       forAll: false,
       option: isHidden ? 'إظهار التعليق' : 'إخفاء التعليق',
       onClick: () => {
-        if (currentItemData) {
-          const { itemId, category } = currentItemData;
-
-          updateComment(
-            {
-              updatedComment: {
-                status: isHidden ? CommentStatus.active : CommentStatus.hidden,
-              },
-              commentId,
-              itemId,
-              category,
-            },
-            {
-              onSuccess: handleCloseOptions,
-            },
-          );
+        if (!currentItemData) {
+          toast.error('حدث خطأ ما. رجاء المحاولة لاحقا');
+          return;
         }
+
+        const { itemId, category } = currentItemData;
+
+        updateComment(
+          {
+            updatedComment: {
+              status: isHidden ? CommentStatus.active : CommentStatus.hidden,
+            },
+            commentId,
+            itemId,
+            category,
+          },
+          {
+            onSuccess: () => {
+              toast.success(
+                isHidden
+                  ? 'تم إعادة إظهار التعليق بنجاح'
+                  : 'تم إخفاء التعليق بنجاح',
+              );
+              handleCloseOptions();
+            },
+          },
+        );
       },
     },
     {
       forAll: false,
-      option: 'مسح التعليق',
+      option: 'حذف التعليق',
       onClick: () => {
-        if (currentItemData) {
-          const { itemId, category } = currentItemData;
-
-          deleteComment(
-            {
-              commentId,
-              itemId,
-              category,
-            },
-            {
-              onSuccess: handleCloseOptions,
-            },
-          );
+        if (!currentItemData) {
+          toast.error('حدث خطأ ما. رجاء المحاولة لاحقا');
+          return;
         }
+
+        const { itemId, category } = currentItemData;
+
+        deleteComment(
+          {
+            commentId,
+            itemId,
+            category,
+          },
+          {
+            onSuccess: () => {
+              toast.success('تم حذف التعليق بنجاح');
+              handleCloseOptions();
+            },
+          },
+        );
       },
     },
   ];
@@ -112,6 +130,7 @@ const CommentOptions = ({
           setOpenOptions((prev) => !prev);
         }}
         buttonRef={buttonRef}
+        disabled={isLoading}
       >
         <SlOptions />
       </CommentableButton>
@@ -128,6 +147,7 @@ const CommentOptions = ({
                   key={op.option}
                   className="px-4 py-2 hover:bg-surface-hover duration-200 transition-colors text-start cursor-pointer"
                   onClick={op.onClick}
+                  disabled={isLoading}
                 >
                   {op.option}
                 </button>
