@@ -18,6 +18,10 @@ const UpdateCommentFormik = ({
   const { setOpenCommentUpdate, currentItemData } = useCommentContext();
   const { updateComment } = useUpdateComment();
 
+  if (!comment && !isLoading) {
+    toast.error('حدث خطأ ما. أعد المحاولة لاحقا');
+  }
+
   return (
     <Formik
       enableReinitialize={true}
@@ -30,7 +34,7 @@ const UpdateCommentFormik = ({
         { setSubmitting, resetForm },
       ) => {
         if (!currentItemData?.itemId && !currentItemData?.category) {
-          toast.error('حدث خطأ ما. رجاء أعد المحاولة');
+          toast.error('حدث خطأ ما. رجاء أعد المحاولة لاحقا');
           setSubmitting(false);
           return;
         }
@@ -40,6 +44,7 @@ const UpdateCommentFormik = ({
           resetForm();
           setOpenCommentUpdate(null);
           setSubmitting(false);
+          toast.success('تم تعديل التعليق بنجاح');
           return;
         }
 
@@ -54,6 +59,10 @@ const UpdateCommentFormik = ({
             onSuccess: () => {
               resetForm();
               setOpenCommentUpdate(null);
+              toast.success('تم تعديل التعليق بنجاح');
+            },
+            onError: (error) => {
+              toast.success(error.message);
             },
           },
         );

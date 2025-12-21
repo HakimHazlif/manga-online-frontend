@@ -1,4 +1,5 @@
 import FlexContainer from '@/components/ui/containers/FlexContainer';
+import Spinner from '@/components/ui/loading/Spinner';
 import { ChangeEvent, useRef } from 'react';
 import { IconType } from 'react-icons';
 import { IoIosImages } from 'react-icons/io';
@@ -12,8 +13,10 @@ type Attachs = {
 
 const CommentAttachments = ({
   handleImageUpload,
+  isLoading = false,
 }: {
   handleImageUpload: (e: ChangeEvent<HTMLInputElement>) => void;
+  isLoading?: boolean;
 }) => {
   const fileInputRef = useRef<HTMLInputElement | null>(null);
 
@@ -35,8 +38,13 @@ const CommentAttachments = ({
             className={`p-2 rounded-full hover:bg-surface-hover cursor-pointer`}
             title={attach.title}
             type="button"
+            disabled={isLoading}
           >
-            <attach.icon size={18} className="text-color-3" />
+            {isLoading ? (
+              <Spinner size={18} />
+            ) : (
+              <attach.icon size={18} className="text-color-3" />
+            )}
           </button>
 
           {attach.id === 'image' && (

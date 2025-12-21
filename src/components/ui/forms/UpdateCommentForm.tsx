@@ -110,7 +110,11 @@ const UpdateCommentForm = ({
       <CommentInput
         id="content"
         label="تعليق المستخدم"
-        placeholder="شارك أفكارك حول هذا الفصل..."
+        placeholder={
+          isCommentLoading
+            ? 'جاري تحميل تعليقك...'
+            : 'شارك أفكارك حول هذا الفصل...'
+        }
         setIsFocused={setIsFocused}
         rows={rows}
         maxLength={MAX_COMMENT_LENGTH}
@@ -141,7 +145,10 @@ const UpdateCommentForm = ({
         className=" mt-2 pt-2 w-full"
         gap="gap-1"
       >
-        <CommentAttachments handleImageUpload={handleImageUpload} />
+        <CommentAttachments
+          handleImageUpload={handleImageUpload}
+          isLoading={isLoading}
+        />
 
         <FlexContainer gap="gap-2">
           <button

@@ -3,6 +3,7 @@ import { fetchSingleItemData } from '@/lib/fetchData';
 import { Comment } from '@/types/comment';
 import { CommentableTypes } from '@/types/enums';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
+import toast from 'react-hot-toast';
 
 const URL_API = `${process.env.API_URL_BASE}`;
 
@@ -33,6 +34,9 @@ export const useAddImageToComment = () => {
           variables.commentId,
         ],
       });
+    },
+    onError: (error) => {
+      toast.error(error.message);
     },
   });
 
