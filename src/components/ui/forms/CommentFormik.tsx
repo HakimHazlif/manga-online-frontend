@@ -59,6 +59,10 @@ const CommentFormik = ({
               resetForm();
               setImages([]);
               setOpenCommentField(null);
+              toast.success('تم إضافة التعليق بنجاح');
+            },
+            onError: (error) => {
+              toast.error(error.message);
             },
           },
         );
