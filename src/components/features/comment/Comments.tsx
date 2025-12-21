@@ -6,6 +6,7 @@ import { useEffect } from 'react';
 import { useCommentContext } from '@/context/CommentsProvider.context';
 import CommentFormik from '@/components/ui/forms/CommentFormik';
 import { CommentableTypes } from '@/types/enums';
+import { useComments } from '@/hooks/comment/useComments.hook';
 
 const Comments = ({
   itemId,
@@ -15,6 +16,7 @@ const Comments = ({
   category: CommentableTypes;
 }) => {
   const { setCurrentItemData } = useCommentContext();
+  const { commentsCount } = useComments();
 
   useEffect(() => {
     setCurrentItemData({ itemId, category });
@@ -22,8 +24,6 @@ const Comments = ({
 
   return (
     <article id="comments" className="padding-x mb-20">
-      <Heading.SecondLevel className="flex gap-2">تعليقات</Heading.SecondLevel>
-
       <section>
         <CommentFormik />
       </section>
