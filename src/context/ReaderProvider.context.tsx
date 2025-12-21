@@ -1,3 +1,5 @@
+'use client';
+
 import { PageTypes } from '@/types/chapter';
 import { ReaderContextValue } from '@/types/contextsValues.type';
 import { Slugs } from '@/types/general';
