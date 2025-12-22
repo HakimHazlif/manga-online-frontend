@@ -4,7 +4,7 @@ import ChapterItem from '@/components/features/chapter/ChapterItem';
 import ChaptersControlBar from '@/components/features/chapter/ChaptersControlBar';
 import Spinner from '@/components/ui/loading/Spinner';
 import Pagination from '@/components/ui/Pagination';
-import { useMangaChapters } from '@/hooks/chapter/useChapter.hook';
+import { useMangaChapters } from '@/hooks/chapter/useMangaChapters.hook';
 import { Chapter } from '@/types/chapter';
 
 const ChaptersPage = () => {

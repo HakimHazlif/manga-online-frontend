@@ -6,12 +6,12 @@ import { unstable_cache } from 'next/cache';
 const URL_API = `${process.env.API_URL_BASE}/chapters`;
 
 export const getChapterOfManga = async (
-  mangaId: number,
+  mangaSlug: string,
   currentPage: number,
   sortOrder: string,
 ): Promise<{ data: Chapter[]; pagination: MetadataType }> => {
   return await fetchMultipleItemsData<Chapter[]>({
-    url: `${URL_API}?mangaId=${mangaId}&sortBy=number&sortOrder=${sortOrder}&page=${currentPage}`,
+    url: `${URL_API}/mangaSlug/${mangaSlug}?&sortBy=number&sortOrder=${sortOrder}&page=${currentPage}`,
   });
 };
 
