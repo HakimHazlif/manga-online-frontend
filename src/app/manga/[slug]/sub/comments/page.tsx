@@ -1,20 +1,23 @@
-'use client';
-
 import Comments from '@/components/features/comment/Comments';
 import CommentsContextProvider from '@/context/CommentsProvider.context';
+import { getManga } from '@/services/manga.action';
 import { CommentableTypes } from '@/types/enums';
-import { useSearchParams } from 'next/navigation';
+import { Manga } from '@/types/manga';
 
-const MangaCommentsPage = () => {
-  const searchParams = useSearchParams();
-  const mangaId = Number(searchParams.get('mangaId'));
-
-  // if (!mangaId) return <Empty />
+const MangaCommentsPage = async ({
+  params,
+}: {
+  params: Promise<{
+    slug: string;
+  }>;
+}) => {
+  const { slug } = await params;
+  const manga: Manga = await getManga(slug);
 
   return (
     <article>
       <CommentsContextProvider>
-        <Comments itemId={mangaId} category={CommentableTypes.manga} />
+        <Comments itemId={manga.id} category={CommentableTypes.manga} />
       </CommentsContextProvider>
     </article>
   );
