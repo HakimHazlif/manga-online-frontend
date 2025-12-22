@@ -11,6 +11,7 @@ export function useFavoritedManga(mangaId: number) {
     queryKey: ['userFavoritedManga', mangaId],
     queryFn: () => getFavoritedManga(mangaId),
     enabled: !!mangaId && isLoggedUser,
+    retry: 1,
   });
 
   return { favoritedManga: data as Favorite, isLoading, error };

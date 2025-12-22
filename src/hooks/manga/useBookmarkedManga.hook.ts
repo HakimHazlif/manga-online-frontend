@@ -11,6 +11,7 @@ export function useBookmarkedManga(mangaId: number) {
     queryKey: ['userBookmarkedManga', mangaId],
     queryFn: () => getBookmarkedManga(mangaId),
     enabled: !!mangaId && isLoggedUser,
+    retry: 1,
   });
 
   return { bookmarkedManga: data as Bookmark, isLoading, error };
