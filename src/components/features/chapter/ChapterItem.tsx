@@ -3,6 +3,7 @@ import Heading from '@/components/ui/headings/Heading';
 import Text from '@/components/ui/text/Text';
 import { getDateAgoFormat, isNewItemExpired } from '@/lib/helper';
 import { Chapter } from '@/types/chapter';
+import Link from 'next/link';
 import { FaDownload } from 'react-icons/fa';
 
 const ChapterItem = ({ chapter }: { chapter: Chapter }) => {
@@ -14,22 +15,26 @@ const ChapterItem = ({ chapter }: { chapter: Chapter }) => {
       className="px-4 py-2 rounded-lg bg-surface-1 hover:bg-surface-hover transition-colors cursor-pointer group"
       data-testid="chapter-element"
     >
-      <FlexContainer jusifyContent="" gap="gap-4">
-        <div className="w-10 h-8 bg-gradient-to-br from-primary-300 to-primary-500 rounded-lg flex items-center justify-center font-bold text-sm">
-          {chapter.number}
-        </div>
-        <div>
-          <Heading.FourthLevel
-            fontSize="text-base"
-            color="text-color-1 group-hover:text-primary-400"
-            className="transition-colors"
-          >
-            الفصل {chapter.number}: {chapter.name}
-          </Heading.FourthLevel>
+      <Link href={`../${chapter.slug}/1`} className="flex-1">
+        <FlexContainer jusifyContent="" gap="gap-4">
+          <div className="w-10 h-8 bg-gradient-to-br from-primary-300 to-primary-500 rounded-lg flex items-center justify-center font-bold text-sm">
+            {chapter.number}
+          </div>
+          <div>
+            <Heading.FourthLevel
+              fontSize="text-base"
+              color="text-color-1 group-hover:text-primary-400"
+              className="transition-colors"
+            >
+              الفصل {chapter.number}: {chapter.name}
+            </Heading.FourthLevel>
 
-          <Text fontSize="text-sm">{getDateAgoFormat(chapter.createdAt)}</Text>
-        </div>
-      </FlexContainer>
+            <Text fontSize="text-sm">
+              {getDateAgoFormat(chapter.createdAt)}
+            </Text>
+          </div>
+        </FlexContainer>
+      </Link>
 
       <div
         className="grid gap-3 items-center"
@@ -43,7 +48,7 @@ const ChapterItem = ({ chapter }: { chapter: Chapter }) => {
           </span>
         )}
 
-        <div>
+        <div className="px-2">
           <FaDownload size={17} />
         </div>
       </div>
