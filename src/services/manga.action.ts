@@ -38,9 +38,9 @@ export const getManga = async (slug: string): Promise<Manga> => {
   })) as Manga;
 };
 
-export const getSimilarManga = async (mangaId: number) => {
+export const getSimilarManga = async (slug: string) => {
   const items = await fetchMultipleItemsData<Manga[]>({
-    url: `${URL_API}/${mangaId}/similar`,
+    url: `${URL_API}/slug/${slug}/similar`,
     defaultErrorMsg,
   });
 
