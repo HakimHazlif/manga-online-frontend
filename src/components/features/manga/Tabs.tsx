@@ -24,18 +24,17 @@ const Tabs = () => {
         }}
       >
         {tabs.map((tab) => (
-          <li
-            key={tab.id}
-            className={`pb-3 font-medium transition-colors duration-300 cursor-pointer w-full flex items-center justify-center  border-b-2 ${
-              activeTab === tab.id
-                ? 'border-primary-400 text-primary-400'
-                : 'border-color-4 text-color-3 hover:text-color-1 hover:border-color-1'
-            }`}
-          >
-            <Link href={`./${tab.id}`} data-testid="tab-button">
+          <Link key={tab.id} href={`./${tab.id}`} data-testid="tab-button">
+            <li
+              className={`pb-3 font-medium transition-colors duration-300 cursor-pointer w-full flex items-center justify-center  border-b-2 ${
+                activeTab === tab.id
+                  ? 'border-primary-400 text-primary-400'
+                  : 'border-color-4 text-color-3 hover:text-color-1 hover:border-color-1'
+              }`}
+            >
               {tab.label}
-            </Link>
-          </li>
+            </li>
+          </Link>
         ))}
       </ul>
     </nav>
