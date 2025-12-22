@@ -12,7 +12,13 @@ import { Provider } from 'react-redux';
 let store: AppStore;
 
 // react query
-const queryClient = new QueryClient();
+const queryClient = new QueryClient({
+  defaultOptions: {
+    queries: {
+      staleTime: 1000 * 60 * 10,
+    },
+  },
+});
 
 // if (typeof window !== 'undefined') {
 //   (window as any).__REACT_QUERY_CLIENT__ = queryClient;
