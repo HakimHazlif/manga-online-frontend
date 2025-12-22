@@ -21,6 +21,15 @@ const nextConfig: NextConfig = {
       },
     ];
   },
+  async redirects() {
+    return [
+      {
+        source: '/manga/:slug',
+        destination: '/manga/:slug/sub/chapters',
+        permanent: true,
+      },
+    ];
+  },
   images: {
     remotePatterns: [
       {
