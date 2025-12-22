@@ -15,17 +15,15 @@ import { useRemoveMangaFromBookmarks } from '@/hooks/manga/useRemoveMangaFromBoo
 // import { useUpdateBookmarkedManga } from '@/hooks/manga/useUpdateBookmarkedManga.hook';
 import { isLoggedIn } from '@/store/slices/user.slice';
 import { BookmarkStatus } from '@/types/bookmark.type';
-import { useParams } from 'next/navigation';
 import { useState } from 'react';
 import toast from 'react-hot-toast';
 import { BsBookmarkCheckFill } from 'react-icons/bs';
 import { CiBookmarkPlus } from 'react-icons/ci';
 
-const MangaBookmarkButton = () => {
-  const mangaId = Number(useParams().mangaId) as number;
+const MangaBookmarkButton = ({ mangaId }: { mangaId: number }) => {
   const isLoggedUser = useAppSelector(isLoggedIn);
 
-  const { bookmarkedManga, isLoading } = useBookmarkedManga();
+  const { bookmarkedManga, isLoading } = useBookmarkedManga(mangaId);
   const isBookmarked: boolean = !!bookmarkedManga?.id;
   const { addMangaToBookmarks, isLoading: isAdding } = useAddMangaToBookmarks();
   const { removeMangaFromBookmarks, isLoading: isRemoving } =

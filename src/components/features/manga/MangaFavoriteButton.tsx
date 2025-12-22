@@ -8,16 +8,14 @@ import { useAddMangaToFavorites } from '@/hooks/manga/useAddMangaToFavorites.hoo
 import { useFavoritedManga } from '@/hooks/manga/useFavoritedManga.hook';
 import { useRemoveMangaFromFavorites } from '@/hooks/manga/useRemoveMangaFromFavorites.hook';
 import { isLoggedIn } from '@/store/slices/user.slice';
-import { useParams } from 'next/navigation';
 import toast from 'react-hot-toast';
 import { CiHeart } from 'react-icons/ci';
 import { FaHeart } from 'react-icons/fa';
 
-const MangaFavoriteButton = () => {
-  const mangaId = Number(useParams().mangaId) as number;
+const MangaFavoriteButton = ({ mangaId }: { mangaId: number }) => {
   const isLoggedUser = useAppSelector(isLoggedIn);
 
-  const { favoritedManga, isLoading } = useFavoritedManga();
+  const { favoritedManga, isLoading } = useFavoritedManga(mangaId);
   const isFavorited: boolean = !!favoritedManga?.id;
   const { addMangaToFavorites, isLoading: isAdding } = useAddMangaToFavorites();
   const { removeMangaFromFavorites, isLoading: isRemoving } =

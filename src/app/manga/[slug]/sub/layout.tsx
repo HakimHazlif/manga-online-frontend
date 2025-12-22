@@ -54,7 +54,7 @@ const MangaLayout = async ({
         <FlexContainer direction="flex-col" gap="gap-3">
           <MangaPoster slug={slug} name={name} status={status} />
 
-          <UserRating />
+          <UserRating mangaId={id} />
         </FlexContainer>
 
         <div className="grid grid-rows-2">
@@ -66,6 +66,7 @@ const MangaLayout = async ({
             <MangaCategories categories={categories} />
 
             <MangaStats
+              mangaId={id}
               rating={rating}
               views={views || 0}
               bookmarks={bookmarksCount}
@@ -73,8 +74,8 @@ const MangaLayout = async ({
             />
 
             <MangaButtons
-              chapterSlug={firstChapter.data[0].slug}
-              mangaSlug={slug}
+              firstChapterLink={`/manga/${slug}/${firstChapter.data[0].slug}/1`}
+              mangaId={id}
             />
           </div>
 

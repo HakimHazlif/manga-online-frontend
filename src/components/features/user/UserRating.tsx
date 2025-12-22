@@ -4,21 +4,30 @@ import Backdrop from '@/components/ui/containers/Backdrop';
 import Heading from '@/components/ui/headings/Heading';
 import Rating from '@/components/ui/rating/Rating';
 import { useMangaRating } from '@/hooks/manga/useMangaRating.hook';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import RatingPopup from '../manga/RatingPopup';
+import { trimRatingDecimals } from '@/lib/helper';
 
-const UserRating = () => {
+const UserRating = ({ mangaId }: { mangaId: number }) => {
   const [isPopupOpen, setIsPopupOpen] = useState<boolean>(false);
 
-  const { mangaRating } = useMangaRating();
+  const { mangaRating } = useMangaRating(mangaId);
   const [rating, setRating] = useState<number>(mangaRating?.score || 0);
 
-  const isRated = mangaRating?.id && rating > 0;
+  console.log(mangaRating);
+  const isRated = useRef(false);
+
+  useEffect(() => {
+    isRated.current = !!mangaRating?.id && rating > 0;
+    setRating(mangaRating?.score || 0);
+  }, [mangaRating, rating]);
 
   return (
     <div>
       <Heading.FourthLevel fontSize="text-sm" className="text-center mb-1.5">
-        {isRated ? 'تقييمي' : 'أضف تقييمك'}
+        {isRated.current
+          ? `تقييمي (${trimRatingDecimals(rating)})`
+          : 'أضف تقييمك'}
       </Heading.FourthLevel>
 
       <button
@@ -26,7 +35,7 @@ const UserRating = () => {
         onClick={() => setIsPopupOpen((prev) => !prev)}
       >
         <Rating
-          value={mangaRating?.score || 0}
+          value={rating}
           precision={0.5}
           onChange={setRating}
           size={20}
@@ -36,7 +45,10 @@ const UserRating = () => {
 
       {isPopupOpen && (
         <Backdrop onClose={() => setIsPopupOpen(false)}>
-          <RatingPopup onClose={() => setIsPopupOpen(false)} />
+          <RatingPopup
+            mangaId={mangaId}
+            onClose={() => setIsPopupOpen(false)}
+          />
         </Backdrop>
       )}
     </div>

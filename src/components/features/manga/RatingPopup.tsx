@@ -7,14 +7,18 @@ import { useAddMangaRating } from '@/hooks/manga/useAddMangaRating.hook';
 import { useMangaRating } from '@/hooks/manga/useMangaRating.hook';
 import { useUpdateMangaRating } from '@/hooks/manga/useUpateMangaRating.hook';
 import { isLoggedIn } from '@/store/slices/user.slice';
-import { useParams } from 'next/navigation';
 import { useState } from 'react';
 
-const RatingPopup = ({ onClose }: { onClose: () => void }) => {
-  const mangaId = Number(useParams().mangaId);
+const RatingPopup = ({
+  mangaId,
+  onClose,
+}: {
+  mangaId: number;
+  onClose: () => void;
+}) => {
   const isLoggedUser = useAppSelector(isLoggedIn);
 
-  const { mangaRating } = useMangaRating();
+  const { mangaRating } = useMangaRating(mangaId);
 
   const { addMangaRating, isLoading: isAdding } = useAddMangaRating();
   const { updateMangaRating, isLoading: isUpdating } = useUpdateMangaRating();

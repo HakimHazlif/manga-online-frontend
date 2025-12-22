@@ -1,14 +1,11 @@
 import { getBookmarkedManga } from '@/services/manga.action';
 import { Bookmark } from '@/types/bookmark.type';
 import { useQuery } from '@tanstack/react-query';
-import { useSearchParams } from 'next/navigation';
 import { useAppSelector } from '../globalState.hook';
 import { isLoggedIn } from '@/store/slices/user.slice';
 
-export function useBookmarkedManga() {
+export function useBookmarkedManga(mangaId: number) {
   const isLoggedUser = useAppSelector(isLoggedIn);
-  const searchParams = useSearchParams();
-  const mangaId = Number(searchParams.get('mangaId'));
 
   const { data, error, isLoading } = useQuery({
     queryKey: ['userBookmarkedManga', mangaId],
