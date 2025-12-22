@@ -86,7 +86,7 @@ const MangaLayout = async ({
         </div>
       </div>
 
-      <MangaContentSection mangaId={id}>{children}</MangaContentSection>
+      <MangaContentSection>{children}</MangaContentSection>
     </Page>
   );
 };

@@ -1,13 +1,7 @@
 import { ReactNode } from 'react';
 import Tabs from './Tabs';
 
-const MangaContentSection = ({
-  children,
-  mangaId,
-}: {
-  children: ReactNode;
-  mangaId: number;
-}) => {
+const MangaContentSection = ({ children }: { children: ReactNode }) => {
   // let CurrentComponent: ReactNode;
   // switch (activeTab) {
   //   case 'chapters':
@@ -20,7 +14,7 @@ const MangaContentSection = ({
 
   return (
     <section className="max-w-7xl mx-auto px-4 pb-8 pt-14">
-      <Tabs mangaId={mangaId} />
+      <Tabs />
 
       {children}
     </section>

@@ -11,7 +11,7 @@ export const tabs: MangaTab[] = [
   { id: 'similar', label: 'مماثلة' },
 ];
 
-const Tabs = ({ mangaId }: { mangaId: number }) => {
+const Tabs = () => {
   const pathArr = usePathname().split('/');
   const activeTab = pathArr[pathArr.length - 1];
 
@@ -32,10 +32,7 @@ const Tabs = ({ mangaId }: { mangaId: number }) => {
                 : 'border-color-4 text-color-3 hover:text-color-1 hover:border-color-1'
             }`}
           >
-            <Link
-              href={`./${tab.id}?mangaId=${mangaId}`}
-              data-testid="tab-button"
-            >
+            <Link href={`./${tab.id}`} data-testid="tab-button">
               {tab.label}
             </Link>
           </li>
