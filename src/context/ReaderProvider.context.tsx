@@ -4,14 +4,53 @@ import { PageTypes } from '@/types/chapter';
 import { ReaderContextValue } from '@/types/contextsValues.type';
 import { Slugs } from '@/types/general';
 import { useRouter } from 'next/navigation';
-import { createContext, ReactNode, useContext, useState } from 'react';
+import {
+  createContext,
+  ReactNode,
+  useContext,
+  useReducer,
+  useState,
+} from 'react';
 
-const ReaderContext = createContext<ReaderContextValue | null>(null);
+export type ReaderState = {
+  pages: PageTypes[];
+  viewMode: 'vertical' | 'horizontal' | (() => 'vertical' | 'horizontal');
+  currentPage: PageTypes | undefined;
+  pageSlugs: Slugs;
+  isFirstPage: boolean;
+  isLastPage: boolean;
+};
 
-const ReaderContextProvider = ({ children }: { children: ReactNode }) => {
-  const router = useRouter();
+export type ReaderTogglesState = {
+  showFooter: boolean;
+  showHeader: boolean;
+  preventMouseEvents: boolean;
+};
 
-  const [viewMode, setViewMode] = useState<'vertical' | 'horizontal'>(() => {
+export type ReaderAction =
+  | { type: 'change-view-mode' }
+  | {
+      type: 'assign-pages';
+      payload: {
+        pages: PageTypes[];
+        pageNumber: number;
+        prevSlug: string | null | undefined;
+        nextSlug: string | null | undefined;
+      };
+    };
+
+export type ReaderTogglesAction = {
+  type:
+    | 'toggle-both'
+    | 'close-footer'
+    | 'open-footer'
+    | 'close-header'
+    | 'open-header';
+};
+
+const initialReacderState: ReaderState = {
+  pages: [],
+  viewMode: () => {
     if (typeof window !== 'undefined') {
       const storagedViewMode = localStorage.getItem('viewMode');
 
@@ -19,63 +58,130 @@ const ReaderContextProvider = ({ children }: { children: ReactNode }) => {
         return storagedViewMode;
     }
     return 'vertical';
-  });
-  const [pages, setPages] = useState<PageTypes[]>([]);
-  const [currentPage, setCurrentPage] = useState<PageTypes | undefined>(
-    undefined,
-  );
-  const [pageSlugs, setPageSlugs] = useState<Slugs>({
+  },
+  currentPage: undefined,
+  pageSlugs: {
     prevSlug: null,
     nextSlug: null,
-  });
-  const [isFirstPage, setIsFirstPage] = useState<boolean>(false);
-  const [isLastPage, setIsLastPage] = useState<boolean>(false);
+  },
+  isFirstPage: false,
+  isLastPage: false,
+};
+
+const initialReaderToggles: ReaderTogglesState = {
+  showFooter: false,
+  showHeader: false,
+  preventMouseEvents: false,
+};
+
+function reducerReader(state: ReaderState, action: ReaderAction): ReaderState {
+  switch (action.type) {
+    case 'change-view-mode':
+      const viewMode =
+        state.viewMode === 'vertical' ? 'horizontal' : 'vertical';
+
+      localStorage.setItem('viewMode', viewMode);
+      return { ...state, viewMode };
+
+    case 'assign-pages':
+      const { pages, pageNumber, prevSlug, nextSlug } = action.payload;
+
+      return {
+        ...state,
+        pages,
+        currentPage: pages.find((p) => p.slug === pageNumber),
+        pageSlugs: {
+          prevSlug,
+          nextSlug,
+        },
+        isFirstPage: pages.findIndex((el) => el.slug === pageNumber) === 0,
+        isLastPage:
+          pages.findIndex((el) => el.slug === pageNumber) === pages.length - 1,
+      };
+  }
+}
+
+function reducerReaderToggles(
+  state: ReaderTogglesState,
+  action: ReaderTogglesAction,
+): ReaderTogglesState {
+  switch (action.type) {
+    case 'open-header':
+      return {
+        ...state,
+        showHeader: state.preventMouseEvents ? state.showHeader : true,
+      };
+    case 'close-header':
+      return {
+        ...state,
+        showHeader: state.preventMouseEvents ? state.showHeader : false,
+      };
+    case 'open-footer':
+      return {
+        ...state,
+        showFooter: state.preventMouseEvents ? state.showFooter : true,
+      };
+    case 'close-footer':
+      return {
+        ...state,
+        showFooter: state.preventMouseEvents ? state.showFooter : false,
+      };
+    case 'toggle-both':
+      return {
+        showHeader: !state.showHeader,
+        showFooter: !state.showFooter,
+        preventMouseEvents: !state.preventMouseEvents,
+      };
+  }
+}
+
+const ReaderContext = createContext<ReaderContextValue | null>(null);
+
+const ReaderContextProvider = ({ children }: { children: ReactNode }) => {
+  const router = useRouter();
+
+  const [readerState, dispatchReader] = useReducer(
+    reducerReader,
+    initialReacderState,
+  );
+  const [readerToggles, dispatchToggles] = useReducer(
+    reducerReaderToggles,
+    initialReaderToggles,
+  );
 
   function goToPreviousPage(): void {
-    if (isFirstPage) {
-      if (pageSlugs.prevSlug) router.push(`../${pageSlugs.prevSlug}/1`);
+    if (readerState.isFirstPage) {
+      if (readerState.pageSlugs.prevSlug)
+        router.push(`../${readerState.pageSlugs.prevSlug}/1`);
       return;
     }
 
-    if (!currentPage?.slug) return;
+    if (!readerState.currentPage?.slug) return;
 
-    router.push(`./${currentPage.slug - 1}`);
+    router.push(`./${readerState.currentPage.slug - 1}`);
   }
 
   function goToNextPage(): void {
-    if (isLastPage) {
-      if (pageSlugs.nextSlug) router.push(`../${pageSlugs.nextSlug}/1`);
+    if (readerState.isLastPage) {
+      if (readerState.pageSlugs.nextSlug)
+        router.push(`../${readerState.pageSlugs.nextSlug}/1`);
       return;
     }
 
-    if (!currentPage?.slug) return;
+    if (!readerState.currentPage?.slug) return;
 
-    router.push(`./${currentPage.slug + 1}`);
-  }
-
-  function handleViewModeToggle(view: 'vertical' | 'horizontal') {
-    localStorage.setItem('viewMode', view);
-    setViewMode(view);
+    router.push(`./${readerState.currentPage.slug + 1}`);
   }
 
   return (
     <ReaderContext.Provider
       value={{
-        currentPage,
-        setCurrentPage,
-        isFirstPage,
-        setIsFirstPage,
-        isLastPage,
-        setIsLastPage,
-        viewMode,
-        setViewMode,
-        pages,
-        setPages,
-        pageSlugs,
-        setPageSlugs,
+        readerState,
+        dispatchReader,
+        readerToggles,
+        dispatchToggles,
         goToPreviousPage,
         goToNextPage,
-        handleViewModeToggle,
       }}
     >
       {children}

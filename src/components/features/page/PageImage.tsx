@@ -11,7 +11,7 @@ import HorizontalPagesNavigation from './HorizontalPagesNavigation';
 
 const PageImage = ({ page }: { page: PageTypes }) => {
   const [imageError, setImageError] = useState<boolean>(false);
-  const { viewMode } = useReader();
+  const { readerState } = useReader();
   const { slug, chapterSlug } = useParams();
 
   const { image, slug: pageSlug } = page;
@@ -40,9 +40,9 @@ const PageImage = ({ page }: { page: PageTypes }) => {
           setImageError(true);
         }}
       />
-      {viewMode === 'horizontal' && <HorizontalPagesNavigation />}
+      {readerState.viewMode === 'horizontal' && <HorizontalPagesNavigation />}
 
-      {viewMode === 'vertical' && (
+      {readerState.viewMode === 'vertical' && (
         <div className="w-full h-2 bg-transparent"></div>
       )}
       <ImageAura imageUrl={chapterPageImageUrl} />

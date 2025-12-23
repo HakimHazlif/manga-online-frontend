@@ -1,29 +1,26 @@
-import { Dispatch, SetStateAction } from 'react';
+import { ActionDispatch, Dispatch, SetStateAction } from 'react';
 import { PageTypes } from './chapter';
 import { ThemeStatus } from './user.enum';
 import { CommentableTypes } from './enums';
 import { Slugs } from './general';
+import {
+  ReaderAction,
+  ReaderState,
+  ReaderTogglesAction,
+  ReaderTogglesState,
+} from '@/context/ReaderProvider.context';
 
 export type ThemeContextType = {
   theme: ThemeStatus;
 };
 
 export interface ReaderContextValue {
-  currentPage: PageTypes | undefined;
-  setCurrentPage: Dispatch<SetStateAction<PageTypes | undefined>>;
-  isFirstPage: boolean;
-  setIsFirstPage: Dispatch<SetStateAction<boolean>>;
-  isLastPage: boolean;
-  setIsLastPage: Dispatch<SetStateAction<boolean>>;
-  viewMode: 'vertical' | 'horizontal';
-  setViewMode: Dispatch<SetStateAction<'vertical' | 'horizontal'>>;
-  pages: PageTypes[];
-  setPages: Dispatch<SetStateAction<PageTypes[]>>;
-  pageSlugs: Slugs;
-  setPageSlugs: Dispatch<SetStateAction<Slugs>>;
+  readerState: ReaderState;
+  dispatchReader: ActionDispatch<[action: ReaderAction]>;
+  readerToggles: ReaderTogglesState;
+  dispatchToggles: ActionDispatch<[action: ReaderTogglesAction]>;
   goToPreviousPage: () => void;
   goToNextPage: () => void;
-  handleViewModeToggle: (view: 'vertical' | 'horizontal') => void;
 }
 
 export interface CommentsContextType {

@@ -1,4 +1,4 @@
-import { ReactNode } from 'react';
+import { Attributes, HTMLAttributes, ReactNode } from 'react';
 
 const FlexContainer = ({
   children,
@@ -9,6 +9,7 @@ const FlexContainer = ({
   jusifyContent = 'justify-center',
   flexWrap = 'flex-nowrap',
   className = '',
+  ...props
 }: {
   children: ReactNode;
   role?: string;
@@ -18,11 +19,12 @@ const FlexContainer = ({
   jusifyContent?: string;
   flexWrap?: string;
   className?: string;
-}) => {
+} & HTMLAttributes<HTMLElement>) => {
   return (
     <div
       role={role}
       className={`flex ${direction} ${gap} ${alignItems} ${jusifyContent} ${flexWrap} ${className}`}
+      {...props}
     >
       {children}
     </div>

@@ -1,28 +1,30 @@
+'use client';
+
 import { useReader } from '@/context/ReaderProvider.context';
 import { getChapterPageImageURLFormat } from '@/lib/helper';
 import Image from 'next/image';
-import { notFound, useParams, useRouter } from 'next/navigation';
-import { useState } from 'react';
+import { useParams, useRouter } from 'next/navigation';
 
 const PagesListScroll = () => {
   const router = useRouter();
-  const { pages, currentPage } = useReader();
+  const { readerState, dispatchToggles, readerToggles } = useReader();
   const { slug, chapterSlug } = useParams();
+  const { showFooter } = readerToggles;
+  const { pages, currentPage } = readerState;
 
   // const containerRef = useRef<HTMLUListElement | null>(null);
   // const currentRef = useRef<HTMLLIElement | null>(null);
 
-  const [showPages, setShowPages] = useState<boolean>(false);
-
-  if (!currentPage) return notFound();
+  // if (!currentPage) return notFound();
+  console.log(pages);
 
   return (
     <div
-      className={`w-full overflow-hidden transition-[height] duration-400 ease-out ${showPages ? 'h-32 bg-black/60' : 'h-4'}   absolute bottom-0 z-[500]`}
-      onMouseEnter={() => setShowPages(true)}
-      onMouseLeave={() => setShowPages(false)}
+      className={`w-full overflow-hidden transition-[height] duration-400 ease-out  ${showFooter ? 'h-32 bg-black/60' : 'h-8'} fixed bottom-0 z-[500]`}
+      onMouseEnter={() => dispatchToggles({ type: 'open-footer' })}
+      onMouseLeave={() => dispatchToggles({ type: 'close-footer' })}
     >
-      {showPages && (
+      {showFooter && (
         <div className="relative -bottom-2 padding-x">
           <ul
             className="grid gap-2 grid-flow-col overflow-x-auto scrollbar-custom scroll-smooth"
@@ -32,15 +34,15 @@ const PagesListScroll = () => {
             {pages.map((p) => (
               <li
                 key={p.id}
-                className={`mb-3 h-[80%] pt-1 ${p.slug === currentPage.slug ? '' : 'cursor-pointer'}`}
+                className={`mb-3 h-[80%] pt-1 ${p.slug === currentPage?.slug ? '' : 'cursor-pointer'}`}
                 // ref={p.slug === page.slug ? currentRef : null}
                 onClick={() => {
-                  if (p.slug !== currentPage.slug) router.push(`./${p.slug}`);
+                  if (p.slug !== currentPage?.slug) router.push(`./${p.slug}`);
                 }}
                 id={String(p.slug)}
               >
                 <div
-                  className={`relative h-[97px] w-[62px] mb-0.5 overflow-hidden ${p.slug === currentPage.slug ? 'ring-2 ring-primary-300 ' : 'cursor-pointer'}`}
+                  className={`relative h-[97px] w-[62px] mb-0.5 overflow-hidden ${p.slug === currentPage?.slug ? 'ring-2 ring-primary-300 ' : 'cursor-pointer'}`}
                 >
                   <Image
                     src={getChapterPageImageURLFormat(

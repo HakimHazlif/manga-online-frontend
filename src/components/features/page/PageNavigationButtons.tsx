@@ -13,15 +13,8 @@ import {
 
 const PageNavigationButtons = () => {
   const router = useRouter();
-  const {
-    goToNextPage,
-    goToPreviousPage,
-    pages,
-    pageSlugs,
-    isFirstPage,
-    isLastPage,
-    currentPage,
-  } = useReader();
+  const { goToNextPage, goToPreviousPage, readerState } = useReader();
+  const { pages, pageSlugs, isFirstPage, isLastPage } = readerState;
   const { nextSlug, prevSlug } = pageSlugs;
 
   const [isSelectorOpen, setIsSelectorOpen] = useState<boolean>(false);
@@ -44,7 +37,7 @@ const PageNavigationButtons = () => {
       <div>
         <label className="hidden text-base font-medium mb-2">اختر الصفحة</label>
 
-        <div className="relative">
+        <div className="relative z-[1000]">
           <button
             ref={buttonRef}
             className="text-white bg-surface-3 w-full px-2 py-2 rounded-md font-medium flex items-center justify-between gap-3 cursor-pointer text-nowrap"
@@ -53,7 +46,7 @@ const PageNavigationButtons = () => {
               setIsSelectorOpen((prev) => !prev);
             }}
           >
-            <span>{currentPage?.slug}</span>
+            <span>{readerState.currentPage?.slug}</span>
             <IoMdArrowDropdown />
           </button>
 

@@ -15,8 +15,8 @@ const ChapterNavigationButtons = ({
 }: {
   hideHorizontalView?: boolean;
 }) => {
-  const { viewMode, pageSlugs } = useReader();
-  const { prevSlug, nextSlug } = pageSlugs;
+  const { readerState } = useReader();
+  const { prevSlug, nextSlug } = readerState.pageSlugs;
 
   return (
     <FlexContainer jusifyContent="justify-between" className="pb-8">
@@ -29,10 +29,6 @@ const ChapterNavigationButtons = ({
         </SolidButton>
       ) : (
         <div className="w-20"></div>
-      )}
-
-      {viewMode === 'horizontal' && !hideHorizontalView && (
-        <PageNavigationButtons />
       )}
 
       {prevSlug ? (

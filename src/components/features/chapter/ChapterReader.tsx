@@ -9,37 +9,30 @@ import { useParams } from 'next/navigation';
 
 const ChapterReader = ({ chapter }: { chapter: Chapter }) => {
   const pageNumber = Number(useParams().pageNumber);
-  const {
-    viewMode,
-    setPages,
-    setPageSlugs,
-    setCurrentPage,
-    setIsFirstPage,
-    setIsLastPage,
-  } = useReader();
-  const { prevSlug, nextSlug } = chapter;
+  const { readerState, dispatchReader, dispatchToggles } = useReader();
   const pages = chapter?.pages as PageTypes[];
+  const { prevSlug, nextSlug } = chapter;
 
   useEffect(() => {
-    setPageSlugs({
-      prevSlug,
-      nextSlug,
+    dispatchReader({
+      type: 'assign-pages',
+      payload: {
+        pages,
+        pageNumber,
+        prevSlug,
+        nextSlug,
+      },
     });
-    setPages(pages || []);
-  }, [pages, setPages, prevSlug, nextSlug, setPageSlugs]);
-
-  useEffect(() => {
-    setIsFirstPage(pages.findIndex((el) => el.slug === pageNumber) === 0);
-    setIsLastPage(
-      pages.findIndex((el) => el.slug === pageNumber) === pages.length - 1,
-    );
-
-    setCurrentPage(pages.find((p) => p.slug === pageNumber));
-  }, [pageNumber, pages, setCurrentPage, setIsFirstPage, setIsLastPage]);
+  }, [pageNumber, dispatchReader, nextSlug, prevSlug, pages]);
 
   return (
-    <section>
-      {viewMode === 'vertical' ? <PagesGrid /> : <PageReader />}
+    <section className="mt-5 relative">
+      {readerState.viewMode === 'vertical' ? <PagesGrid /> : <PageReader />}
+
+      <button
+        className="absolute inset-0 z-[70]"
+        onClick={() => dispatchToggles({ type: 'toggle-both' })}
+      ></button>
     </section>
   );
 };
