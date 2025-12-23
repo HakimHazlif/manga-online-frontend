@@ -9,7 +9,7 @@ const PageReader = () => {
   if (!readerState.currentPage) return null;
 
   return (
-    <div className="relative">
+    <div>
       <PageImage page={readerState.currentPage} />
     </div>
   );
