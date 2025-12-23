@@ -3,6 +3,8 @@
 import ArrowButton from '@/components/ui/buttons/ArrowButton';
 import FlexContainer from '@/components/ui/containers/FlexContainer';
 import { useReader } from '@/context/ReaderProvider.context';
+import { useAllMangaChapters } from '@/hooks/chapter/useAllMangaChapters.hook';
+import { Chapter } from '@/types/chapter';
 import { useParams, useRouter } from 'next/navigation';
 import { useRef, useState } from 'react';
 import {
@@ -13,6 +15,7 @@ import {
 
 const PageNavigationButtons = () => {
   const router = useRouter();
+  const { chapters } = useAllMangaChapters();
   const { goToNextPage, goToPreviousPage, readerState } = useReader();
   const { pages, pageSlugs, isFirstPage, isLastPage } = readerState;
   const { nextSlug, prevSlug } = pageSlugs;
@@ -28,19 +31,20 @@ const PageNavigationButtons = () => {
 
   return (
     <FlexContainer>
-      {!(isLastPage && !nextSlug) && (
+      {/* {!(isLastPage && !nextSlug) && (
         <ArrowButton handleClick={goToNextPage} padding="p-2">
           <IoIosArrowForward className="text-color-2" size={20} />
         </ArrowButton>
-      )}
+      )} */}
 
       <div>
-        <label className="hidden text-base font-medium mb-2">اختر الصفحة</label>
-
         <div className="relative z-[1000]">
+          <label className="hidden text-base font-medium mb-2">
+            اختر الفصل
+          </label>
           <button
             ref={buttonRef}
-            className="text-white bg-surface-3 w-full px-2 py-2 rounded-md font-medium flex items-center justify-between gap-3 cursor-pointer text-nowrap"
+            className="text-white bg-black/60 w-20 px-2 py-2 rounded-md font-medium flex items-center justify-between gap-3 cursor-pointer text-nowrap"
             onClick={(e) => {
               e.stopPropagation();
               setIsSelectorOpen((prev) => !prev);
@@ -50,19 +54,19 @@ const PageNavigationButtons = () => {
             <IoMdArrowDropdown />
           </button>
 
-          {isSelectorOpen && (
+          {isSelectorOpen && chapters?.length && (
             <div ref={popupRef}>
-              <ul className="absolute w-full z-[1000] top-full right-0 mt-2 bg-surface-3 shadow-lg rounded-lg min-w-12 overflow-auto scrollbar-custom max-h-[300px]">
-                {pages.map((page) => (
+              <ul className="absolute z-[1000] top-full left-1/2 -translate-x-1/2 mt-2 bg-black/80 shadow-lg rounded-lg w-20 overflow-y-auto scrollbar-custom max-h-[300px]">
+                {chapters?.map((chapter: Chapter) => (
                   <li
-                    key={page?.id}
+                    key={chapter?.id}
                     className="px-4 py-2 hover:bg-surface-hover cursor-pointer text-white"
                     onClick={() => {
-                      router.push(`./${page?.slug}`);
+                      router.push(`../${chapter?.slug}/1`);
                       handleCloseSelector();
                     }}
                   >
-                    {page?.slug}
+                    {chapter?.slug}
                   </li>
                 ))}
               </ul>
@@ -71,11 +75,11 @@ const PageNavigationButtons = () => {
         </div>
       </div>
 
-      {!(isFirstPage && !prevSlug) && (
+      {/* {!(isFirstPage && !prevSlug) && (
         <ArrowButton handleClick={goToPreviousPage} padding="p-2">
           <IoIosArrowBack className="text-color-2" size={20} />
         </ArrowButton>
-      )}
+      )} */}
     </FlexContainer>
   );
 };
