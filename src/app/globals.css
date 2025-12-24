@@ -152,11 +152,13 @@ body {
   }
 }
 
-.scrollbar-custom {
+.scrollbar-custom,
+.scrollbar-custom-1 {
   overflow-y: auto;
 }
 
-.scrollbar-custom::-webkit-scrollbar {
+.scrollbar-custom::-webkit-scrollbar,
+.scrollbar-custom-1::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
@@ -165,12 +167,21 @@ body {
   background: #feaab1;
   border-radius: 10px;
 }
+.scrollbar-custom-1::-webkit-scrollbar-track {
+  background: transparent;
+  border-radius: 10px;
+}
 
 .scrollbar-custom::-webkit-scrollbar-thumb {
   background: #85212a;
   border-radius: 10px;
 }
+.scrollbar-custom-1::-webkit-scrollbar-thumb {
+  background: #696969;
+  border-radius: 10px;
+}
 
-.scrollbar-custom::-webkit-scrollbar-button {
+.scrollbar-custom::-webkit-scrollbar-button,
+.scrollbar-custom-1::-webkit-scrollbar-button {
   display: none;
 }

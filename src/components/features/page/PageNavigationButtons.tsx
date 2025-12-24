@@ -14,11 +14,10 @@ import {
 } from 'react-icons/io';
 
 const PageNavigationButtons = () => {
+  const chapterSlug = useParams().chapterSlug;
   const router = useRouter();
   const { chapters } = useAllMangaChapters();
-  const { goToNextPage, goToPreviousPage, readerState } = useReader();
-  const { pages, pageSlugs, isFirstPage, isLastPage } = readerState;
-  const { nextSlug, prevSlug } = pageSlugs;
+  const { readerState } = useReader();
 
   const [isSelectorOpen, setIsSelectorOpen] = useState<boolean>(false);
 
@@ -56,11 +55,11 @@ const PageNavigationButtons = () => {
 
           {isSelectorOpen && chapters?.length && (
             <div ref={popupRef}>
-              <ul className="absolute z-[1000] top-full left-1/2 -translate-x-1/2 mt-2 bg-black/80 shadow-lg rounded-lg w-20 overflow-y-auto scrollbar-custom max-h-[300px]">
+              <ul className="absolute z-[1000] top-full left-1/2 -translate-x-1/2 mt-2 bg-black/90 shadow-lg rounded-lg w-20 overflow-y-auto scrollbar-custom-1 max-h-[300px]">
                 {chapters?.map((chapter: Chapter) => (
                   <li
                     key={chapter?.id}
-                    className="px-4 py-2 hover:bg-surface-hover cursor-pointer text-white"
+                    className={`px-4 py-2 cursor-pointer text-white ${chapterSlug === chapter.slug ? 'bg-gray-600/60' : 'hover:bg-gray-600/60'}`}
                     onClick={() => {
                       router.push(`../${chapter?.slug}/1`);
                       handleCloseSelector();
