@@ -1,18 +1,17 @@
 'use client';
 
 import FlexContainer from '@/components/ui/containers/FlexContainer';
-import { useReader } from '@/context/ReaderProvider.context';
 import { useAllMangaChapters } from '@/hooks/chapter/useAllMangaChapters.hook';
 import { Chapter } from '@/types/chapter';
-import { useParams, useRouter } from 'next/navigation';
 import { useRef, useState } from 'react';
 import { IoMdArrowDropdown } from 'react-icons/io';
+import ChapterListItem from '../chapter/ChapterListItem';
+import { useClickOutside } from '@/hooks/useClickOutside';
+import { useParams } from 'next/navigation';
 
 const ChaptersNavigations = () => {
   const chapterSlug = useParams().chapterSlug;
-  const router = useRouter();
   const { chapters } = useAllMangaChapters();
-  const { readerState } = useReader();
 
   const [isSelectorOpen, setIsSelectorOpen] = useState<boolean>(false);
 
@@ -22,6 +21,8 @@ const ChaptersNavigations = () => {
   function handleCloseSelector() {
     setIsSelectorOpen(false);
   }
+
+  useClickOutside([popupRef, buttonRef], handleCloseSelector);
 
   return (
     <FlexContainer>
@@ -38,13 +39,13 @@ const ChaptersNavigations = () => {
           </label>
           <button
             ref={buttonRef}
-            className="text-white bg-black/60 w-20 px-2 py-2 rounded-md font-medium flex items-center justify-between gap-3 cursor-pointer text-nowrap"
+            className="text-white bg-black/70 w-20 px-2 py-2 rounded-md font-medium flex items-center justify-between gap-3 cursor-pointer text-nowrap hover:bg-gray-900/50 duration-200 transition-colors"
             onClick={(e) => {
               e.stopPropagation();
               setIsSelectorOpen((prev) => !prev);
             }}
           >
-            <span>{readerState.currentPage?.slug}</span>
+            <span>{chapterSlug}</span>
             <IoMdArrowDropdown />
           </button>
 
@@ -52,16 +53,12 @@ const ChaptersNavigations = () => {
             <div ref={popupRef}>
               <ul className="absolute z-[1000] top-full left-1/2 -translate-x-1/2 mt-2 bg-black/90 shadow-lg rounded-lg w-20 overflow-y-auto scrollbar-custom-1 max-h-[300px]">
                 {chapters?.map((chapter: Chapter) => (
-                  <li
+                  <ChapterListItem
                     key={chapter?.id}
-                    className={`px-4 py-2 cursor-pointer text-white ${chapterSlug === chapter.slug ? 'bg-gray-600/60' : 'hover:bg-gray-600/60'}`}
-                    onClick={() => {
-                      router.push(`../${chapter?.slug}/1`);
-                      handleCloseSelector();
-                    }}
-                  >
-                    {chapter?.slug}
-                  </li>
+                    isCurrentSlug={chapter.slug === chapterSlug}
+                    chapter={chapter}
+                    handleCloseSelector={handleCloseSelector}
+                  />
                 ))}
               </ul>
             </div>

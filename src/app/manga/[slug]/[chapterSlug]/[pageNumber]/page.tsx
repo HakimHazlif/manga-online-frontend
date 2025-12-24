@@ -1,14 +1,9 @@
-import ChapterInfo from '@/components/features/chapter/ChapterInfo';
-import ChapterNavigationButtons from '@/components/features/chapter/ChapterNavigationButtons';
 import ChapterReader from '@/components/features/chapter/ChapterReader';
 import ReaderHeader from '@/components/features/chapter/ReaderHeader';
-import Comments from '@/components/features/comment/Comments';
 import PagesListScroll from '@/components/features/page/PagesListScroll';
-import FlexContainer from '@/components/ui/containers/FlexContainer';
-import Logo from '@/components/ui/images/Logo';
-import CommentsContextProvider from '@/context/CommentsProvider.context';
 import { getCachedChapter } from '@/services/chapter.action';
-import { CommentableTypes } from '@/types/enums';
+import { getManga } from '@/services/manga.action';
+import { Manga } from '@/types/manga';
 
 const ChapterPage = async ({
   params,
@@ -21,6 +16,7 @@ const ChapterPage = async ({
 }) => {
   const pageParams = await params;
 
+  const manga: Manga = await getManga(pageParams.slug);
   const chapter = await getCachedChapter(
     pageParams.chapterSlug,
     pageParams.slug,
@@ -28,7 +24,7 @@ const ChapterPage = async ({
 
   return (
     <main className="absolute bg-background inset-0">
-      <ReaderHeader />
+      <ReaderHeader mangaName={manga.name} chapter={chapter} />
 
       <ChapterReader chapter={chapter} />
 
