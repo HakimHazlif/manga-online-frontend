@@ -2,7 +2,7 @@
 
 import FlexContainer from '@/components/ui/containers/FlexContainer';
 import Logo from '@/components/ui/images/Logo';
-import PageNavigationButtons from '../page/PageNavigationButtons';
+import ChaptersNavigations from '../page/ChaptersNavigations';
 import { FaRegCommentDots } from 'react-icons/fa';
 import { IoSettingsOutline } from 'react-icons/io5';
 import { useReader } from '@/context/ReaderProvider.context';
@@ -22,7 +22,7 @@ const ReaderHeader = () => {
         <>
           <Logo />
 
-          <PageNavigationButtons />
+          <ChaptersNavigations />
 
           <FlexContainer gap="gap-5">
             <button className="">

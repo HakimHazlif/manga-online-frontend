@@ -8,7 +8,6 @@ import {
   MdKeyboardDoubleArrowLeft,
   MdKeyboardDoubleArrowRight,
 } from 'react-icons/md';
-import PageNavigationButtons from '../page/PageNavigationButtons';
 
 const ChapterNavigationButtons = ({
   hideHorizontalView = false,

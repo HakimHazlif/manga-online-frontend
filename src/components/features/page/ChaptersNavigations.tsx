@@ -1,19 +1,14 @@
 'use client';
 
-import ArrowButton from '@/components/ui/buttons/ArrowButton';
 import FlexContainer from '@/components/ui/containers/FlexContainer';
 import { useReader } from '@/context/ReaderProvider.context';
 import { useAllMangaChapters } from '@/hooks/chapter/useAllMangaChapters.hook';
 import { Chapter } from '@/types/chapter';
 import { useParams, useRouter } from 'next/navigation';
 import { useRef, useState } from 'react';
-import {
-  IoIosArrowBack,
-  IoIosArrowForward,
-  IoMdArrowDropdown,
-} from 'react-icons/io';
+import { IoMdArrowDropdown } from 'react-icons/io';
 
-const PageNavigationButtons = () => {
+const ChaptersNavigations = () => {
   const chapterSlug = useParams().chapterSlug;
   const router = useRouter();
   const { chapters } = useAllMangaChapters();
@@ -83,4 +78,4 @@ const PageNavigationButtons = () => {
   );
 };
 
-export default PageNavigationButtons;
+export default ChaptersNavigations;
