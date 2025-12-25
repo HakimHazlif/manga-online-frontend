@@ -129,6 +129,33 @@ body {
   -webkit-mask-image: linear-gradient(black, black, transparent);
   filter: drop-shadow(0px 5px 10px rgba(0, 0, 0, 0.5));
 }
+.top-masking {
+  mask-image: linear-gradient(to top, black, black, transparent);
+  -webkit-mask-image: linear-gradient(to top, black, black, black, transparent);
+  filter: drop-shadow(0px 5px 10px rgba(0, 0, 0, 0.5));
+}
+.right-masking {
+  mask-image: linear-gradient(to right, black, black, transparent);
+  -webkit-mask-image: linear-gradient(to right, black, black, transparent);
+}
+.left-masking {
+  mask-image: linear-gradient(to left, black, black, transparent);
+  -webkit-mask-image: linear-gradient(to left, black, black, transparent);
+}
+
+.edge-masking {
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent,
+    black,
+    black,
+    transparent
+  );
+  mask-image: linear-gradient(to right, transparent, black, black, transparent);
+}
+.mask-shadow {
+  filter: drop-shadow(0px 5px 10px rgba(0, 0, 0, 0.5));
+}
 
 .header-gradient {
   background-image: linear-gradient(to bottom, var(--foreground), transparent);

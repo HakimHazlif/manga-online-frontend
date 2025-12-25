@@ -1,6 +1,6 @@
 import ChapterReader from '@/components/features/chapter/ChapterReader';
 import ReaderHeader from '@/components/features/chapter/ReaderHeader';
-import PagesListScroll from '@/components/features/page/PagesListScroll';
+import PagesListNavigation from '@/components/features/page/PagesListNavigation';
 import { getCachedChapter } from '@/services/chapter.action';
 import { getManga } from '@/services/manga.action';
 import { Manga } from '@/types/manga';
@@ -28,7 +28,7 @@ const ChapterPage = async ({
 
       <ChapterReader chapter={chapter} />
 
-      <PagesListScroll />
+      <PagesListNavigation />
 
       {/* <section className="padding-x">
         <ChapterInfo chapter={chapter} />
