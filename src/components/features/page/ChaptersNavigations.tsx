@@ -46,7 +46,13 @@ const ChaptersNavigations = () => {
             }}
           >
             <span>{chapterSlug}</span>
-            <IoMdArrowDropdown />
+            <IoMdArrowDropdown
+              className={
+                isSelectorOpen
+                  ? 'rotate-180 transform transition-transform duration-200'
+                  : 'rotate-0 transform transition-transform duration-200'
+              }
+            />
           </button>
 
           {isSelectorOpen && chapters?.length && (
