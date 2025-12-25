@@ -27,7 +27,7 @@ const PageListItem = ({
 
   return (
     <li
-      className={`mb-3 h-[80%] pt-1 ${isCurrentPage ? '' : 'cursor-pointer'}`}
+      className={`mb-1 h-4/5 ${isCurrentPage ? '' : 'cursor-pointer'}`}
       onClick={() => {
         if (!isCurrentPage) router.push(`./${page.slug}`);
       }}
@@ -35,7 +35,7 @@ const PageListItem = ({
       ref={pageItemRef}
     >
       <div
-        className={`relative h-[72px] w-[55px] mb-0.5 ${isCurrentPage ? 'ring-2 ring-primary-300 ' : 'cursor-pointer'}`}
+        className={`mb-0.5 relative h-13 w-9 ${isCurrentPage ? 'ring-2 ring-primary-300' : 'cursor-pointer'}`}
       >
         <Image
           src={getChapterPageImageURLFormat(
@@ -45,10 +45,10 @@ const PageListItem = ({
           )}
           alt={`page ${page.slug}`}
           fill
-          className="object-fill"
+          className="object-fill h-full w-full"
         />
       </div>
-      <span className="text-color-2 font-semibold text-sm text-center block">
+      <span className="text-color-2 font-semibold text-xs text-center block">
         [{page.slug}]
       </span>
     </li>

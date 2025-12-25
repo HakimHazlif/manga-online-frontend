@@ -64,13 +64,13 @@ const PagesListNavigation = () => {
 
   return (
     <FlexContainer
-      className={`w-full transition-[height,background-color] duration-400 ease-out ${showFooter ? 'h-32 bg-black/60' : 'h-8'} fixed bottom-0 z-[500] top-masking`}
+      className={`w-full pt-3 transition-[height,background-color] duration-400 ease-out ${showFooter ? 'h-19 bg-black/60' : 'h-8'} fixed bottom-0 z-[500]`}
       onMouseEnter={() => dispatchToggles({ type: 'open-footer' })}
       onMouseLeave={() => dispatchToggles({ type: 'close-footer' })}
     >
       {showFooter && (
         <FlexContainer
-          className={`relative -bottom-6 w-1/2 transition-opacity duration-200 delay-100 ${showFooter ? 'opacity-100' : 'opacity-0'}`}
+          className={`relative md:w-2/3 w-full transition-opacity duration-200 delay-100 ${showFooter ? 'opacity-100' : 'opacity-0'}`}
           gap="gap-2"
         >
           {prevSlug && (
@@ -79,7 +79,7 @@ const PagesListNavigation = () => {
               className={navigatorStyle + ' ml-5'}
               title="الفصل السابق"
             >
-              <MdKeyboardDoubleArrowRight size={50} />
+              <MdKeyboardDoubleArrowRight size={35} />
             </Link>
           )}
 
@@ -92,11 +92,11 @@ const PagesListNavigation = () => {
             disabled={!prevSlug && !isFirstPage}
             title="الصفحة السابقة"
           >
-            <MdOutlineArrowForwardIos size={32} />
+            <MdOutlineArrowForwardIos size={20} />
           </button>
 
           <ul
-            className={`grid gap-2 grid-flow-col overflow-x-auto scrollbar-custom-1 scroll-smooth w-full mask-shadow px-2 ${
+            className={`grid gap-2 grid-flow-col overflow-x-auto scrollbar-custom-1 scroll-smooth w-full mask-shadow py-1 px-2 ${
               showLeftFade && showRightFade
                 ? 'edge-masking'
                 : showLeftFade
@@ -124,7 +124,7 @@ const PagesListNavigation = () => {
             disabled={!nextSlug && !isLastPage}
             title="الصفحة التالية"
           >
-            <MdOutlineArrowBackIos size={32} />
+            <MdOutlineArrowBackIos size={20} />
           </button>
 
           {nextSlug && (
@@ -133,7 +133,7 @@ const PagesListNavigation = () => {
               className={navigatorStyle + ' mr-5'}
               title="الفصل التالي"
             >
-              <MdKeyboardDoubleArrowLeft size={50} />
+              <MdKeyboardDoubleArrowLeft size={35} />
             </Link>
           )}
         </FlexContainer>
