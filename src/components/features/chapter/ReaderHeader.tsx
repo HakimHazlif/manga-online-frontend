@@ -22,7 +22,7 @@ const ReaderHeader = ({
     <FlexContainer
       role="section"
       jusifyContent="justify-between"
-      className={`transition-[height] duration-400 ease-out fixed padding-x inset-0 z-[500] ${readerToggles.showHeader ? 'h-24 bg-black/70' : 'h-6'}`}
+      className={`transition-[height,background-color] duration-400 ease-out fixed padding-x inset-0 z-[500] ${readerToggles.showHeader ? 'h-24 bg-black/70' : 'h-6'}`}
       onMouseEnter={() => dispatchToggles({ type: 'open-header' })}
       onMouseLeave={() => dispatchToggles({ type: 'close-header' })}
     >
