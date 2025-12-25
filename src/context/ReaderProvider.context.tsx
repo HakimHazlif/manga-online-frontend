@@ -9,6 +9,7 @@ import {
   ReactNode,
   useContext,
   useReducer,
+  useRef,
   useState,
 } from 'react';
 
@@ -140,6 +141,13 @@ const ReaderContext = createContext<ReaderContextValue | null>(null);
 const ReaderContextProvider = ({ children }: { children: ReactNode }) => {
   const router = useRouter();
 
+  const [commentsPopup, setCommentsPopup] = useState<boolean>(false);
+  const [settingsPopup, setSettingsPopup] = useState<boolean>(false);
+  const commentsPopupRef = useRef<HTMLDivElement | null>(null);
+  const settingsPopupRef = useRef<HTMLDivElement | null>(null);
+  const commentsButtonRef = useRef<HTMLButtonElement | null>(null);
+  const settingsButtonRef = useRef<HTMLButtonElement | null>(null);
+
   const [readerState, dispatchReader] = useReducer(
     reducerReader,
     initialReacderState,
@@ -173,6 +181,13 @@ const ReaderContextProvider = ({ children }: { children: ReactNode }) => {
     router.push(`./${readerState.currentPage.slug + 1}`);
   }
 
+  function handleCloseCommentsPopup() {
+    setCommentsPopup(false);
+  }
+  function handleCloseSettingsPopup() {
+    setSettingsPopup(false);
+  }
+
   return (
     <ReaderContext.Provider
       value={{
@@ -182,6 +197,16 @@ const ReaderContextProvider = ({ children }: { children: ReactNode }) => {
         dispatchToggles,
         goToPreviousPage,
         goToNextPage,
+        handleCloseSettingsPopup,
+        handleCloseCommentsPopup,
+        commentsPopup,
+        setCommentsPopup,
+        settingsPopup,
+        setSettingsPopup,
+        settingsPopupRef,
+        commentsPopupRef,
+        commentsButtonRef,
+        settingsButtonRef,
       }}
     >
       {children}

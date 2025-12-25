@@ -16,13 +16,20 @@ const ReaderHeader = ({
   mangaName: string;
   chapter: Chapter;
 }) => {
-  const { readerToggles, dispatchToggles } = useReader();
+  const {
+    readerToggles,
+    dispatchToggles,
+    setCommentsPopup,
+    setSettingsPopup,
+    commentsButtonRef,
+    settingsButtonRef,
+  } = useReader();
 
   return (
     <FlexContainer
       role="section"
       jusifyContent="justify-between"
-      className={`transition-[height,background-color] duration-400 ease-out fixed padding-x inset-0 z-[500] ${readerToggles.showHeader ? 'h-24 bg-black/70' : 'h-6'}`}
+      className={`w-full transition-[height,background-color] duration-400 ease-out fixed padding-x inset-0 z-[1000] ${readerToggles.showHeader ? 'h-18 bg-black/70' : 'h-6'}`}
       onMouseEnter={() => dispatchToggles({ type: 'open-header' })}
       onMouseLeave={() => dispatchToggles({ type: 'close-header' })}
     >
@@ -36,10 +43,18 @@ const ReaderHeader = ({
 
           <FlexContainer gap="gap-5">
             <ChaptersNavigations />
-            <button className="cursor-pointer text-gray-300 hover:text-white duration-200 transition-colors">
+            <button
+              className="cursor-pointer text-gray-300 hover:text-white duration-200 transition-colors"
+              onClick={() => setCommentsPopup((prev) => !prev)}
+              ref={commentsButtonRef}
+            >
               <FaRegCommentDots size={28} />
             </button>
-            <button className="cursor-pointer text-gray-300 hover:text-white duration-200 transition-colors">
+            <button
+              className="cursor-pointer text-gray-300 hover:text-white duration-200 transition-colors"
+              onClick={() => setSettingsPopup((prev) => !prev)}
+              ref={settingsButtonRef}
+            >
               <IoSettingsOutline size={28} />
             </button>
           </FlexContainer>

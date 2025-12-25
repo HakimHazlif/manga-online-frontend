@@ -1,3 +1,4 @@
+import ChapterDropdowns from '@/components/features/chapter/ChapterDropdowns';
 import ChapterReader from '@/components/features/chapter/ChapterReader';
 import ReaderHeader from '@/components/features/chapter/ReaderHeader';
 import PagesListNavigation from '@/components/features/page/PagesListNavigation';
@@ -29,6 +30,8 @@ const ChapterPage = async ({
       <ChapterReader chapter={chapter} />
 
       <PagesListNavigation />
+
+      <ChapterDropdowns chapter={chapter} />
 
       {/* <section className="padding-x">
         <ChapterInfo chapter={chapter} />

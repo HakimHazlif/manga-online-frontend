@@ -1,4 +1,4 @@
-import { ActionDispatch, Dispatch, SetStateAction } from 'react';
+import { ActionDispatch, Dispatch, RefObject, SetStateAction } from 'react';
 import { PageTypes } from './chapter';
 import { ThemeStatus } from './user.enum';
 import { CommentableTypes } from './enums';
@@ -21,6 +21,16 @@ export interface ReaderContextValue {
   dispatchToggles: ActionDispatch<[action: ReaderTogglesAction]>;
   goToPreviousPage: () => void;
   goToNextPage: () => void;
+  handleCloseCommentsPopup: () => void;
+  handleCloseSettingsPopup: () => void;
+  commentsPopup: boolean;
+  setCommentsPopup: Dispatch<SetStateAction<boolean>>;
+  settingsPopup: boolean;
+  setSettingsPopup: Dispatch<SetStateAction<boolean>>;
+  settingsPopupRef: RefObject<HTMLDivElement | null>;
+  commentsPopupRef: RefObject<HTMLDivElement | null>;
+  commentsButtonRef: RefObject<HTMLButtonElement | null>;
+  settingsButtonRef: RefObject<HTMLButtonElement | null>;
 }
 
 export interface CommentsContextType {
