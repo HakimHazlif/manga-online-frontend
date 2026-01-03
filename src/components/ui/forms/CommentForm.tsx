@@ -102,7 +102,7 @@ const CommentForm = ({
         label="تعليق المستخدم"
         placeholder="شارك أفكارك حول هذا الفصل..."
         rows={1}
-        maxLength={MAX_COMMENT_LENGTH}
+        // maxLength={MAX_COMMENT_LENGTH}
         handleImageUpload={handleImageUpload}
         addCancelButton={addCancelButton}
       />

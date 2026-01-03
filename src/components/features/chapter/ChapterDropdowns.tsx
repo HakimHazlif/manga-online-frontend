@@ -39,7 +39,7 @@ const ChapterDropdowns = ({ chapter }: { chapter: Chapter }) => {
             width="w-full"
             padding="py-4 px-8"
             background="bg-background"
-            className="border border-color-6 flex-1 flex flex-col overflow-hidden"
+            className="border border-color-6 flex-1 flex flex-col overflow-auto scrollbar-custom-1"
             radius="rounded-tl-xl rounded-tr-xl"
           >
             <CommentsContextProvider>
