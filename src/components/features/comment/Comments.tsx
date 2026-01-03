@@ -9,9 +9,11 @@ import { CommentableTypes } from '@/types/enums';
 const Comments = ({
   itemId,
   category,
+  isPopup = false,
 }: {
   itemId: number;
   category: CommentableTypes;
+  isPopup?: boolean;
 }) => {
   const { setCurrentItemData } = useCommentContext();
 
@@ -20,12 +22,12 @@ const Comments = ({
   }, [itemId, category, setCurrentItemData]);
 
   return (
-    <article id="comments" className="padding-x mb-20">
+    <article id="comments" className="">
+      <UsersComments isPopup={isPopup} />
+
       <section>
         <CommentFormik />
       </section>
-
-      <UsersComments />
     </article>
   );
 };

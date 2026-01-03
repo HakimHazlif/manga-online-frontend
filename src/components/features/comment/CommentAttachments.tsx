@@ -35,7 +35,7 @@ const CommentAttachments = ({
         <div key={attach.id}>
           <button
             onClick={attach.onClick}
-            className={`p-2 rounded-full hover:bg-surface-hover cursor-pointer`}
+            className={`rounded-full hover:bg-surface-hover cursor-pointer`}
             title={attach.title}
             type="button"
             disabled={isLoading}
