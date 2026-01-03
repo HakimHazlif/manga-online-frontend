@@ -3,11 +3,11 @@
 import { useAddComment } from '@/hooks/comment/useAddComment';
 import { CommentFormData } from '@/schemas/commentSchema';
 import { Field, useFormikContext } from 'formik';
-import { Dispatch, InputHTMLAttributes, SetStateAction, useState } from 'react';
+import { InputHTMLAttributes, useState } from 'react';
 import FlexContainer from '../containers/FlexContainer';
 import CommentAttachments from '@/components/features/comment/CommentAttachments';
 import Spinner from '../loading/Spinner';
-import { IoSendSharp } from 'react-icons/io5';
+import { IoClose, IoSendSharp } from 'react-icons/io5';
 import { useCommentContext } from '@/context/CommentsProvider.context';
 
 type FormId = keyof CommentFormData;
@@ -61,10 +61,8 @@ const CommentInput = ({
         />
       </div>
 
-      <FlexContainer jusifyContent="justify-between" gap="gap-1">
-        <CommentAttachments handleImageUpload={handleImageUpload} />
-      </FlexContainer>
-      <FlexContainer gap="gap-2">
+      <CommentAttachments handleImageUpload={handleImageUpload} />
+      <FlexContainer gap="gap-1">
         <button
           className="p-2 bg-primary-500 hover:bg-primary-400 disabled:cursor-not-allowed text-white rounded-full transition font-medium cursor-pointer"
           type="submit"
@@ -79,11 +77,11 @@ const CommentInput = ({
 
         {addCancelButton && (
           <button
-            className="px-6 py-2 bg-color-6/50 hover:bg-color-5/50 disabled:cursor-not-allowed text-color-1 rounded-md transition font-medium cursor-pointer"
+            className="bg-color-6/20 hover:bg-color-6/50 duration-200 transition-colors disabled:cursor-not-allowed rounded-full cursor-pointer flex items-center justify-center p-2"
             disabled={isLoading}
             onClick={() => setOpenCommentField(null)}
           >
-            إلغاء
+            <IoClose size={22} />
           </button>
         )}
       </FlexContainer>

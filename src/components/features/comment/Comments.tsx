@@ -5,6 +5,7 @@ import { useEffect } from 'react';
 import { useCommentContext } from '@/context/CommentsProvider.context';
 import CommentFormik from '@/components/ui/forms/CommentFormik';
 import { CommentableTypes } from '@/types/enums';
+import CommentsHeader from './CommentsHeader';
 
 const Comments = ({
   itemId,
@@ -22,10 +23,19 @@ const Comments = ({
   }, [itemId, category, setCurrentItemData]);
 
   return (
-    <article id="comments" className="">
+    <article
+      id="comments"
+      className={
+        isPopup
+          ? 'flex flex-col h-full'
+          : `rounded-xl p-6 border border-color-6/50`
+      }
+    >
+      <CommentsHeader isPopup={isPopup} />
+
       <UsersComments isPopup={isPopup} />
 
-      <section>
+      <section className={`${isPopup ? '' : 'mt-10'}`}>
         <CommentFormik />
       </section>
     </article>

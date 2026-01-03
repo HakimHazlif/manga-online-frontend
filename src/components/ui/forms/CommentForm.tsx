@@ -1,26 +1,13 @@
 import { MAX_AVATAR_SIZE } from '@/constants/fileSizes';
-import { useCommentContext } from '@/context/CommentsProvider.context';
-import { useAddComment } from '@/hooks/comment/useAddComment';
 import { CommentFormData } from '@/schemas/commentSchema';
 import { ErrorMessage, Form, useFormikContext } from 'formik';
-import {
-  ChangeEvent,
-  Dispatch,
-  SetStateAction,
-  useEffect,
-  useState,
-} from 'react';
+import { ChangeEvent, Dispatch, SetStateAction, useEffect } from 'react';
 import CommentInput from '../inputs/CommentInput';
 import { MAX_COMMENT_LENGTH } from '@/constants/lengths';
 import CommentImagesGalury from '@/components/features/comment/CommentImagesGalury';
-import FlexContainer from '../containers/FlexContainer';
-import CommentAttachments from '@/components/features/comment/CommentAttachments';
-import Spinner from '../loading/Spinner';
 import { ClientImage } from '@/types/general';
-import { IoSendSharp } from 'react-icons/io5';
 
 const CommentForm = ({
-  rows = 4,
   addCancelButton = false,
   images,
   setImages,
@@ -30,9 +17,7 @@ const CommentForm = ({
   images: ClientImage[];
   setImages: Dispatch<SetStateAction<ClientImage[]>>;
 }) => {
-  const { errors, touched, setErrors, values } =
-    useFormikContext<CommentFormData>();
-  const { isLoading } = useAddComment();
+  const { errors, setErrors, values } = useFormikContext<CommentFormData>();
 
   function handleImageUpload(e: ChangeEvent<HTMLInputElement>) {
     const files = Array.from(e.target?.files || []);
@@ -122,18 +107,20 @@ const CommentForm = ({
         addCancelButton={addCancelButton}
       />
 
-      <ErrorMessage
-        name="content"
-        component="p"
-        className="mt-1 text-sm text-red-600"
-      />
-      {!errors.content && (
+      <div className="m-5 mt-1">
         <ErrorMessage
-          name="images"
+          name="content"
           component="p"
-          className="mt-1 text-sm text-red-600"
+          className="text-sm text-red-600"
         />
-      )}
+        {!errors.content && (
+          <ErrorMessage
+            name="images"
+            component="p"
+            className="text-sm text-red-600"
+          />
+        )}
+      </div>
     </Form>
   );
 };

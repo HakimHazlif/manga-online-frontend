@@ -32,14 +32,14 @@ const ChapterDropdowns = ({ chapter }: { chapter: Chapter }) => {
     <>
       {commentsPopup && (
         <div
-          className="fixed bottom-0 left-1/2 -translate-x-1/2 z-[1002] md:w-3/4 sm:w-4/5 w-full"
+          className="fixed bottom-0 left-1/2 -translate-x-1/2 z-[1002] md:w-3/4 sm:w-4/5 w-full h-[90vh] flex flex-col"
           ref={commentsPopupRef}
         >
           <Popup
             width="w-full"
             padding="py-4 px-8"
             background="bg-background"
-            className="border border-color-6"
+            className="border border-color-6 flex-1 flex flex-col overflow-hidden"
             radius="rounded-tl-xl rounded-tr-xl"
           >
             <CommentsContextProvider>

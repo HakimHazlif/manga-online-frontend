@@ -35,15 +35,15 @@ const CommentAttachments = ({
         <div key={attach.id}>
           <button
             onClick={attach.onClick}
-            className={`rounded-full hover:bg-surface-hover cursor-pointer`}
+            className={`rounded-full hover:bg-surface-hover cursor-pointer mt-1.5`}
             title={attach.title}
             type="button"
             disabled={isLoading}
           >
             {isLoading ? (
-              <Spinner size={18} />
+              <Spinner size={22} />
             ) : (
-              <attach.icon size={18} className="text-color-3" />
+              <attach.icon size={22} className="text-color-3" />
             )}
           </button>
 
