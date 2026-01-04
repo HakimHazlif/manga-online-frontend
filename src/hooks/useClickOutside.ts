@@ -8,7 +8,7 @@ export function useClickOutside(
     const listener = (e: MouseEvent) => {
       const target = e.target as Node;
 
-      if (refs.every((ref) => ref.current && !ref.current.contains(target)))
+      if (refs.every((ref) => ref?.current && !ref.current.contains(target)))
         handler();
     };
 
