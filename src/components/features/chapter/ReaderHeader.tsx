@@ -9,6 +9,9 @@ import { useReader } from '@/context/ReaderProvider.context';
 import ChapterInfo from './ChapterInfo';
 import { Chapter } from '@/types/chapter';
 import { useComments } from '@/hooks/comment/useComments.hook';
+import { useEffect } from 'react';
+import { useCommentContext } from '@/context/CommentsProvider.context';
+import { CommentableTypes } from '@/types/enums';
 
 const ReaderHeader = ({
   mangaName,
@@ -26,6 +29,14 @@ const ReaderHeader = ({
     settingsButtonRef,
   } = useReader();
   const { commentsCount } = useComments();
+  const { setCurrentItemData } = useCommentContext();
+
+  useEffect(() => {
+    setCurrentItemData({
+      itemId: chapter.id,
+      category: CommentableTypes.chapters,
+    });
+  }, [chapter.id, setCurrentItemData]);
 
   return (
     <FlexContainer
@@ -52,7 +63,7 @@ const ReaderHeader = ({
             >
               <FaRegCommentDots size={28} />
               <span className="absolute -top-1 -right-1 bg-red-500 text-white rounded-full px-1 flex items-center justify-center text-xs">
-                {commentsCount || 0}
+                {commentsCount}
               </span>
             </button>
             <button

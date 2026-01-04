@@ -1,7 +1,6 @@
 'use client';
 
 import Popup from '@/components/ui/containers/Popup';
-import CommentsContextProvider from '@/context/CommentsProvider.context';
 import { useReader } from '@/context/ReaderProvider.context';
 import Comments from '../comment/Comments';
 import { Chapter } from '@/types/chapter';
