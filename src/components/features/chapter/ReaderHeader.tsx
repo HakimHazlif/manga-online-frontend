@@ -8,6 +8,7 @@ import { IoSettingsOutline } from 'react-icons/io5';
 import { useReader } from '@/context/ReaderProvider.context';
 import ChapterInfo from './ChapterInfo';
 import { Chapter } from '@/types/chapter';
+import { useComments } from '@/hooks/comment/useComments.hook';
 
 const ReaderHeader = ({
   mangaName,
@@ -24,6 +25,7 @@ const ReaderHeader = ({
     commentsButtonRef,
     settingsButtonRef,
   } = useReader();
+  const { commentsCount } = useComments();
 
   return (
     <FlexContainer
@@ -44,11 +46,14 @@ const ReaderHeader = ({
           <FlexContainer gap="gap-5">
             <ChaptersNavigations />
             <button
-              className="cursor-pointer text-gray-300 hover:text-white duration-200 transition-colors"
+              className="cursor-pointer text-gray-300 hover:text-white duration-200 transition-colors relative"
               onClick={() => setCommentsPopup((prev) => !prev)}
               ref={commentsButtonRef}
             >
               <FaRegCommentDots size={28} />
+              <span className="absolute -top-1 -right-1 bg-red-500 text-white rounded-full px-1 flex items-center justify-center text-xs">
+                {commentsCount || 0}
+              </span>
             </button>
             <button
               className="cursor-pointer text-gray-300 hover:text-white duration-200 transition-colors"

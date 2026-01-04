@@ -2,6 +2,7 @@ import ChapterDropdowns from '@/components/features/chapter/ChapterDropdowns';
 import ChapterReader from '@/components/features/chapter/ChapterReader';
 import ReaderHeader from '@/components/features/chapter/ReaderHeader';
 import PagesListNavigation from '@/components/features/page/PagesListNavigation';
+import CommentsContextProvider from '@/context/CommentsProvider.context';
 import { getCachedChapter } from '@/services/chapter.action';
 import { getManga } from '@/services/manga.action';
 import { Manga } from '@/types/manga';
@@ -25,13 +26,15 @@ const ChapterPage = async ({
 
   return (
     <main className="absolute bg-background inset-0">
-      <ReaderHeader mangaName={manga.name} chapter={chapter} />
+      <CommentsContextProvider>
+        <ReaderHeader mangaName={manga.name} chapter={chapter} />
 
-      <ChapterReader chapter={chapter} />
+        <ChapterReader chapter={chapter} />
 
-      <PagesListNavigation />
+        <PagesListNavigation />
 
-      <ChapterDropdowns chapter={chapter} />
+        <ChapterDropdowns chapter={chapter} />
+      </CommentsContextProvider>
 
       {/* <section className="padding-x">
         <ChapterInfo chapter={chapter} />
