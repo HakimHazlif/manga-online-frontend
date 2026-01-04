@@ -32,7 +32,7 @@ const ChapterDropdowns = ({ chapter }: { chapter: Chapter }) => {
     <>
       {commentsPopup && (
         <div
-          className="fixed bottom-0 left-1/2 -translate-x-1/2 z-[1002] md:w-3/4 sm:w-4/5 w-full h-[90vh] flex flex-col"
+          className="fixed bottom-0 left-0 right-0 mx-auto z-[1002] md:w-3/4 sm:w-4/5 w-full h-[90vh] flex flex-col"
           ref={commentsPopupRef}
         >
           <Popup
