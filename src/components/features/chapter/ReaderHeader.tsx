@@ -9,9 +9,11 @@ import { useReader } from '@/context/ReaderProvider.context';
 import ChapterInfo from './ChapterInfo';
 import { Chapter } from '@/types/chapter';
 import { useComments } from '@/hooks/comment/useComments.hook';
-import { useEffect } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useCommentContext } from '@/context/CommentsProvider.context';
 import { CommentableTypes } from '@/types/enums';
+import ViewModeToggle from '@/components/ui/buttons/ViewModeToggle';
+import { useClickOutside } from '@/hooks/useClickOutside';
 
 const ReaderHeader = ({
   mangaName,
@@ -24,12 +26,19 @@ const ReaderHeader = ({
     readerToggles,
     dispatchToggles,
     setCommentsPopup,
-    setSettingsPopup,
     commentsButtonRef,
-    settingsButtonRef,
   } = useReader();
   const { commentsCount } = useComments();
   const { setCurrentItemData } = useCommentContext();
+
+  const [settingsPopup, setSettingsPopup] = useState<boolean>(false);
+
+  const settingsDropdownRef = useRef<HTMLDivElement>(null);
+  const settingsButtonRef = useRef<HTMLButtonElement>(null);
+
+  useClickOutside([settingsDropdownRef, settingsButtonRef], () =>
+    setSettingsPopup(false),
+  );
 
   useEffect(() => {
     setCurrentItemData({
@@ -66,13 +75,31 @@ const ReaderHeader = ({
                 {commentsCount}
               </span>
             </button>
-            <button
-              className="cursor-pointer text-gray-300 hover:text-white duration-200 transition-colors"
-              onClick={() => setSettingsPopup((prev) => !prev)}
-              ref={settingsButtonRef}
-            >
-              <IoSettingsOutline size={28} />
-            </button>
+            <div className="relative">
+              <button
+                className="cursor-pointer text-gray-300 hover:text-white duration-200 transition-colors"
+                onClick={() => setSettingsPopup((prev) => !prev)}
+                ref={settingsButtonRef}
+              >
+                <IoSettingsOutline size={28} />
+              </button>
+
+              {settingsPopup && (
+                <div
+                  className="absolute top-10 left-0 bg-black/70 w-52 rounded-lg shadow-lg p-4"
+                  ref={settingsDropdownRef}
+                >
+                  <dl>
+                    <dt className="text-sm text-gray-300 px-2 py-1">
+                      اتجاه القراءة
+                    </dt>
+                    <dd className="text-sm text-white px-2 py-1">
+                      <ViewModeToggle />
+                    </dd>
+                  </dl>
+                </div>
+              )}
+            </div>
           </FlexContainer>
         </>
       )}

@@ -28,8 +28,6 @@ const ChapterInfo = ({
           <Heading.ThirdLevel fontSize="text-base">{name}</Heading.ThirdLevel>
         </FlexContainer>
       </div>
-
-      {/* <ViewModeToggle /> */}
     </FlexContainer>
   );
 };

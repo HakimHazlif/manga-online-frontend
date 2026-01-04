@@ -42,9 +42,6 @@ const PageImage = ({ page }: { page: PageTypes }) => {
       />
       {readerState.viewMode === 'horizontal' && <HorizontalPagesNavigation />}
 
-      {readerState.viewMode === 'vertical' && (
-        <div className="w-full h-2 bg-transparent"></div>
-      )}
       {/* <ImageAura imageUrl={chapterPageImageUrl} /> */}
     </FlexContainer>
   );
