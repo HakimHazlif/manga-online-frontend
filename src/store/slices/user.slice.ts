@@ -50,7 +50,8 @@ export type InitialState = {
 const getInitialTheme = (): ThemeStatus => {
   if (typeof window !== 'undefined') {
     return (
-      (localStorage.getItem('theme') as ThemeStatus | null) ?? ThemeStatus.Dark
+      (localStorage.getItem('theme') as ThemeStatus | undefined) ??
+      ThemeStatus.Dark
     );
   }
   return ThemeStatus.Dark;

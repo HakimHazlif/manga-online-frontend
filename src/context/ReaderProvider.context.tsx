@@ -49,25 +49,30 @@ export type ReaderTogglesAction = {
     | 'open-header';
 };
 
-const initialReacderState: ReaderState = {
-  pages: [],
-  viewMode: () => {
-    if (typeof window !== 'undefined') {
-      const storagedViewMode = localStorage.getItem('viewMode');
+const initReaderState = (): ReaderState => {
+  let viewMode: 'vertical' | 'horizontal' = 'vertical';
 
-      if (storagedViewMode === 'vertical' || storagedViewMode === 'horizontal')
-        return storagedViewMode;
+  if (typeof window !== 'undefined') {
+    const stored = localStorage.getItem('viewMode');
+    if (stored === 'vertical' || stored === 'horizontal') {
+      viewMode = stored;
     }
-    return 'vertical';
-  },
-  currentPage: undefined,
-  pageSlugs: {
-    prevSlug: null,
-    nextSlug: null,
-  },
-  isFirstPage: false,
-  isLastPage: false,
+  }
+
+  return {
+    pages: [],
+    viewMode,
+    currentPage: undefined,
+    pageSlugs: {
+      prevSlug: null,
+      nextSlug: null,
+    },
+    isFirstPage: false,
+    isLastPage: false,
+  };
 };
+
+const initialReacderState: ReaderState = initReaderState();
 
 const initialReaderToggles: ReaderTogglesState = {
   showFooter: false,
@@ -142,11 +147,8 @@ const ReaderContextProvider = ({ children }: { children: ReactNode }) => {
   const router = useRouter();
 
   const [commentsPopup, setCommentsPopup] = useState<boolean>(false);
-  const [settingsPopup, setSettingsPopup] = useState<boolean>(false);
   const commentsPopupRef = useRef<HTMLDivElement | null>(null);
-  const settingsPopupRef = useRef<HTMLDivElement | null>(null);
   const commentsButtonRef = useRef<HTMLButtonElement | null>(null);
-  const settingsButtonRef = useRef<HTMLButtonElement | null>(null);
 
   const [readerState, dispatchReader] = useReducer(
     reducerReader,
@@ -184,9 +186,6 @@ const ReaderContextProvider = ({ children }: { children: ReactNode }) => {
   function handleCloseCommentsPopup() {
     setCommentsPopup(false);
   }
-  function handleCloseSettingsPopup() {
-    setSettingsPopup(false);
-  }
 
   return (
     <ReaderContext.Provider
@@ -197,16 +196,11 @@ const ReaderContextProvider = ({ children }: { children: ReactNode }) => {
         dispatchToggles,
         goToPreviousPage,
         goToNextPage,
-        handleCloseSettingsPopup,
         handleCloseCommentsPopup,
         commentsPopup,
         setCommentsPopup,
-        settingsPopup,
-        setSettingsPopup,
-        settingsPopupRef,
         commentsPopupRef,
         commentsButtonRef,
-        settingsButtonRef,
       }}
     >
       {children}
