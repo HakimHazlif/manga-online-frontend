@@ -107,7 +107,7 @@ const CommentForm = ({
         addCancelButton={addCancelButton}
       />
 
-      <div className="m-5 mt-1">
+      <div className="mx-5 mt-1">
         <ErrorMessage
           name="content"
           component="p"

@@ -7,7 +7,7 @@ const CommentsHeader = ({ isPopup = false }: { isPopup?: boolean }) => {
   return (
     <FlexContainer
       jusifyContent=""
-      className={`${isPopup ? 'mb-5' : 'mb-10'} text-color-1`}
+      className={`${isPopup ? 'mb-5' : 'mb-10'} text-color-1 border-b border-color-6/50 pb-2`}
       gap="gap-4"
     >
       <Heading.ThirdLevel>تعليقات</Heading.ThirdLevel>

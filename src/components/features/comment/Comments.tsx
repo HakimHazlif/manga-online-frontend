@@ -27,15 +27,17 @@ const Comments = ({
       id="comments"
       className={
         isPopup
-          ? 'flex flex-col h-full'
+          ? 'flex flex-col h-full justify-between'
           : `rounded-xl p-6 border border-color-6/50`
       }
     >
-      <CommentsHeader isPopup={isPopup} />
+      <div>
+        <CommentsHeader isPopup={isPopup} />
 
-      <UsersComments isPopup={isPopup} />
+        <UsersComments isPopup={isPopup} />
+      </div>
 
-      <section className={`${isPopup ? '' : 'mt-10'}`}>
+      <section className={`mt-10 border-t border-color-6/50 pt-2`}>
         <CommentFormik />
       </section>
     </article>

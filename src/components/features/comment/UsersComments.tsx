@@ -20,9 +20,7 @@ const UsersComments = ({ isPopup = false }: { isPopup?: boolean }) => {
   }
 
   return (
-    <section
-      className={`${isPopup ? 'overflow-y-scroll min-h-0 scrollbar-custom-1 p-4 rounded-xl border border-color-6/50' : ''} bg-background`}
-    >
+    <section className={`bg-background`}>
       <div className="flex flex-col gap-6">
         {isLoading
           ? Array.from({ length: 3 }, (_, i) => i).map((sk) => (
