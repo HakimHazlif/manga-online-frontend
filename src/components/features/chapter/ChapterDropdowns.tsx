@@ -10,23 +10,16 @@ import { useClickOutside } from '@/hooks/useClickOutside';
 const ChapterDropdowns = ({ chapter }: { chapter: Chapter }) => {
   const {
     commentsPopup,
-    settingsPopup,
     commentsPopupRef,
-    settingsPopupRef,
     commentsButtonRef,
-    settingsButtonRef,
     handleCloseCommentsPopup,
-    handleCloseSettingsPopup,
   } = useReader();
 
   useClickOutside(
     [commentsButtonRef, commentsPopupRef],
     handleCloseCommentsPopup,
   );
-  useClickOutside(
-    [settingsButtonRef, settingsPopupRef],
-    handleCloseSettingsPopup,
-  );
+
   return (
     <>
       {commentsPopup && (
@@ -49,7 +42,6 @@ const ChapterDropdowns = ({ chapter }: { chapter: Chapter }) => {
           </Popup>
         </div>
       )}
-      {settingsPopup && <></>}
     </>
   );
 };
