@@ -11,11 +11,11 @@ const CommentImagesGalury = ({
   handleRemoveImage: (id: number) => void;
 }) => {
   return (
-    <div className="flex flex-wrap md:gap-4 gap-2 mt-1.5 mb-1 overflow-y-auto max-h-52 p-5 scrollbar-custom-1">
+    <div className="flex flex-wrap md:gap-4 gap-2 overflow-y-auto max-h-40 px-5 py-2 scrollbar-custom-1">
       {images.map((img) => (
         <div
           key={img.id}
-          className="relative group w-40 h-40 rounded border-2 border-gray-300"
+          className="relative group w-28 h-28 rounded border-2 border-gray-300"
         >
           <Image
             src={img.imageUrl as string}
