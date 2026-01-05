@@ -13,12 +13,12 @@ const CommentImagesDisplay = ({ images }: { images: CommentImage[] }) => {
   };
 
   return (
-    <div className="flex flex-wrap md:gap-4 gap-2 mt-6 mb-2">
+    <div className="flex flex-wrap md:gap-4 gap-2 mt-4 mb-2">
       {images.slice(0, 3).map((img, index) => {
         return (
           <button
             key={img.id}
-            className="relative group w-40 h-40 rounded border-2 border-gray-300 cursor-pointer"
+            className="relative group w-32 h-32 rounded border-2 border-gray-300 cursor-pointer"
             onClick={() => handleImageClick(index)}
           >
             <Image
@@ -34,7 +34,7 @@ const CommentImagesDisplay = ({ images }: { images: CommentImage[] }) => {
 
       {images.length > 3 && (
         <button
-          className="relative group w-40 h-40 rounded border-2 border-gray-300  cursor-pointer group"
+          className="relative group w-32 h-32 rounded border-2 border-gray-300  cursor-pointer group"
           onClick={() => handleImageClick(3)}
         >
           <Image

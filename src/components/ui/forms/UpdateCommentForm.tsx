@@ -107,6 +107,13 @@ const UpdateCommentForm = ({
           : ''
       } ${isFocused ? 'outline-primary-500' : 'outline-0'}`}
     >
+      {comment?.images.length > 0 && (
+        <CommentImagesGalury
+          images={comment?.images}
+          handleRemoveImage={handleRemoveImage}
+        />
+      )}
+
       <CommentInput
         id="content"
         label="تعليق المستخدم"
@@ -115,17 +122,9 @@ const UpdateCommentForm = ({
             ? 'جاري تحميل تعليقك...'
             : 'شارك أفكارك حول هذا الفصل...'
         }
-        setIsFocused={setIsFocused}
-        rows={rows}
-        maxLength={MAX_COMMENT_LENGTH}
+        handleImageUpload={handleImageUpload}
+        addCancelButton
       />
-
-      {comment?.images.length > 0 && (
-        <CommentImagesGalury
-          images={comment?.images}
-          handleRemoveImage={handleRemoveImage}
-        />
-      )}
 
       <ErrorMessage
         name="content"
@@ -139,35 +138,6 @@ const UpdateCommentForm = ({
           className="mt-1 text-sm text-red-600"
         />
       )}
-
-      <FlexContainer
-        jusifyContent="justify-between"
-        className=" mt-2 pt-2 w-full"
-        gap="gap-1"
-      >
-        <CommentAttachments
-          handleImageUpload={handleImageUpload}
-          isLoading={isLoading}
-        />
-
-        <FlexContainer gap="gap-2">
-          <button
-            className="px-6 py-2 bg-primary-500 hover:bg-primary-400 disabled:cursor-not-allowed text-white rounded-md transition font-medium cursor-pointer"
-            type="submit"
-            disabled={isLoading}
-          >
-            {isLoading ? <Spinner size={22} color="text-white" /> : 'نشر'}
-          </button>
-
-          <button
-            className="px-6 py-2 bg-color-6/50 hover:bg-color-5/50 disabled:cursor-not-allowed text-color-1 rounded-md transition font-medium cursor-pointer"
-            disabled={isLoading}
-            onClick={() => setOpenCommentUpdate(null)}
-          >
-            إلغاء
-          </button>
-        </FlexContainer>
-      </FlexContainer>
     </Form>
   );
 };
