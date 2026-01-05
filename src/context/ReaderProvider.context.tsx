@@ -146,6 +146,7 @@ const ReaderContext = createContext<ReaderContextValue | null>(null);
 const ReaderContextProvider = ({ children }: { children: ReactNode }) => {
   const router = useRouter();
 
+  const [isScrolling, setIsScrolling] = useState<boolean>(false);
   const [commentsPopup, setCommentsPopup] = useState<boolean>(false);
   const commentsPopupRef = useRef<HTMLDivElement | null>(null);
   const commentsButtonRef = useRef<HTMLButtonElement | null>(null);
@@ -201,6 +202,8 @@ const ReaderContextProvider = ({ children }: { children: ReactNode }) => {
         setCommentsPopup,
         commentsPopupRef,
         commentsButtonRef,
+        isScrolling,
+        setIsScrolling,
       }}
     >
       {children}

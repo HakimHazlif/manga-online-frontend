@@ -1,3 +1,4 @@
+import { useReader } from '@/context/ReaderProvider.context';
 import { getChapterPageImageURLFormat } from '@/lib/helper';
 import { PageTypes } from '@/types/chapter';
 import Image from 'next/image';
@@ -13,6 +14,7 @@ const PageListItem = ({
 }) => {
   const router = useRouter();
   const { slug, chapterSlug } = useParams();
+  const { setIsScrolling } = useReader();
 
   const pageItemRef = useRef<HTMLLIElement | null>(null);
 
@@ -30,6 +32,7 @@ const PageListItem = ({
       className={`mb-1 h-4/5 ${isCurrentPage ? '' : 'cursor-pointer'}`}
       onClick={() => {
         if (!isCurrentPage) router.push(`./${page.slug}`);
+        setIsScrolling(false);
       }}
       id={String(page.slug)}
       ref={pageItemRef}

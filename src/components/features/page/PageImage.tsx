@@ -1,7 +1,6 @@
 'use client';
 
 import FlexContainer from '@/components/ui/containers/FlexContainer';
-import ImageAura from '@/components/ui/images/ImageAura';
 import { useReader } from '@/context/ReaderProvider.context';
 import { getChapterPageImageURLFormat } from '@/lib/helper';
 import { PageTypes } from '@/types/chapter';
@@ -9,7 +8,13 @@ import { useParams } from 'next/navigation';
 import { useState } from 'react';
 import HorizontalPagesNavigation from './HorizontalPagesNavigation';
 
-const PageImage = ({ page }: { page: PageTypes }) => {
+const PageImage = ({
+  page,
+  pageRef = undefined,
+}: {
+  page: PageTypes;
+  pageRef?: (el: HTMLDivElement | null) => void;
+}) => {
   const [imageError, setImageError] = useState<boolean>(false);
   const { readerState } = useReader();
   const { slug, chapterSlug } = useParams();
@@ -29,6 +34,7 @@ const PageImage = ({ page }: { page: PageTypes }) => {
       direction="flex-col"
       className="relative w-full"
       data-page={pageSlug}
+      ref={pageRef}
     >
       <img
         src={chapterPageImageUrl}
