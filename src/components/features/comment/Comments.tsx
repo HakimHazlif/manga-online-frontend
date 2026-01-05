@@ -31,11 +31,11 @@ const Comments = ({
           : `rounded-xl p-6 border border-color-6/50`
       }
     >
-      <div>
+      <section>
         <CommentsHeader isPopup={isPopup} />
 
         <UsersComments isPopup={isPopup} />
-      </div>
+      </section>
 
       <section className={`mt-10 border-t border-color-6/50 pt-2`}>
         <CommentFormik />
