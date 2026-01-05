@@ -10,14 +10,14 @@ const HorizontalPagesNavigation = () => {
       {!(isLastPage && !nextSlug) && (
         <button
           onClick={goToNextPage}
-          className="absolute h-full w-1/3 z-[100] top-0 right-0 
+          className="absolute h-full w-1/3 z-[100] top-0 left-0 
       "
         ></button>
       )}
       {!(isFirstPage && !prevSlug) && (
         <button
           onClick={goToPreviousPage}
-          className="absolute h-full w-1/3 z-[100] top-0 left-0 
+          className="absolute h-full w-1/3 z-[100] top-0 right-0 
       "
         ></button>
       )}
