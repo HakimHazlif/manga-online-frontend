@@ -51,16 +51,6 @@ const CommentInput = ({
         <label htmlFor={id} className="hidden">
           {label}
         </label>
-        {/* <Field
-          // as="textarea"
-          id={id}
-          name={id}
-          placeholder={placeholder}
-          className="block w-full pl-3 py-2 sm:text-base outline-0 text-color-1 placeholder:text-color-3"
-          onFocus={() => setIsFocused(true)}
-          onBlur={() => setIsFocused(false)}
-          {...props}
-        /> */}
         <ExpandTextarea
           id={id}
           name={id}
@@ -81,7 +71,9 @@ const CommentInput = ({
           {isLoading ? (
             <Spinner size={22} color="text-white" />
           ) : (
-            <IoSendSharp size={22} color="text-white" />
+            <span className="rotate-180 block">
+              <IoSendSharp size={22} color="text-white" />
+            </span>
           )}
         </button>
 
