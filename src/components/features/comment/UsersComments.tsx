@@ -5,7 +5,7 @@ import UserComment from './UserComment';
 import { getMorphologyExpression } from '@/lib/helper';
 import LoadingUserComment from '@/components/ui/loading/LoadingUserComment';
 
-const UsersComments = ({ isPopup = false }: { isPopup?: boolean }) => {
+const UsersComments = () => {
   const {
     comments,
     isLoading,
@@ -20,7 +20,7 @@ const UsersComments = ({ isPopup = false }: { isPopup?: boolean }) => {
   }
 
   return (
-    <section className={`bg-background`}>
+    <section className="bg-background py-8">
       <div className="flex flex-col gap-6">
         {isLoading
           ? Array.from({ length: 3 }, (_, i) => i).map((sk) => (

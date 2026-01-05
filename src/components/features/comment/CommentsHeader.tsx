@@ -2,12 +2,13 @@ import FlexContainer from '@/components/ui/containers/FlexContainer';
 import Heading from '@/components/ui/headings/Heading';
 import { useComments } from '@/hooks/comment/useComments.hook';
 
-const CommentsHeader = ({ isPopup = false }: { isPopup?: boolean }) => {
+const CommentsHeader = () => {
   const { commentsCount } = useComments();
   return (
     <FlexContainer
+      role="section"
       jusifyContent=""
-      className={`${isPopup ? 'mb-5' : 'mb-10'} text-color-1 border-b border-color-6/50 pb-2`}
+      className="text-color-1 border-b border-color-6/50 pb-2"
       gap="gap-4"
     >
       <Heading.ThirdLevel>تعليقات</Heading.ThirdLevel>
