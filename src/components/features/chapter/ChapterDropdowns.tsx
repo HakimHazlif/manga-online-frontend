@@ -7,6 +7,7 @@ import { Chapter } from '@/types/chapter';
 import { CommentableTypes } from '@/types/enums';
 import { useClickOutside } from '@/hooks/useClickOutside';
 import { IoClose } from 'react-icons/io5';
+import Backdrop from '@/components/ui/containers/Backdrop';
 
 const ChapterDropdowns = ({ chapter }: { chapter: Chapter }) => {
   const {
@@ -25,31 +26,33 @@ const ChapterDropdowns = ({ chapter }: { chapter: Chapter }) => {
   return (
     <>
       {commentsPopup && (
-        <div
-          className="fixed bottom-0 left-0 right-0 mx-auto z-[1002] md:w-3/4 sm:w-4/5 w-full h-[90vh] flex flex-col"
-          ref={commentsPopupRef}
-        >
-          <Popup
-            width="w-full"
-            padding="py-4 px-8"
-            background="bg-background"
-            className="relative border border-color-6 flex-1 flex flex-col overflow-auto scrollbar-custom-1"
-            radius="rounded-tl-xl rounded-tr-xl"
+        <Backdrop onClose={() => setCommentsPopup(false)}>
+          <div
+            className="fixed bottom-0 left-0 right-0 mx-auto z-[1002] md:w-3/4 sm:w-4/5 w-full h-[90vh] flex flex-col"
+            ref={commentsPopupRef}
           >
-            <Comments
-              itemId={chapter.id}
-              category={CommentableTypes.chapters}
-              isPopup
-            />
-
-            <button
-              className="absolute top-1 left-1 hover:bg-surface-hover duration-200 transition-colors p-0.5 rounded-full cursor-pointer"
-              onClick={() => setCommentsPopup(false)}
+            <Popup
+              width="w-full"
+              padding="py-4 px-8"
+              background="bg-background"
+              className="relative border border-color-6 flex-1 flex flex-col overflow-auto scrollbar-custom-1"
+              radius="rounded-tl-xl rounded-tr-xl"
             >
-              <IoClose size={30} />
-            </button>
-          </Popup>
-        </div>
+              <Comments
+                itemId={chapter.id}
+                category={CommentableTypes.chapters}
+                isPopup
+              />
+
+              <button
+                className="absolute top-1 left-1 hover:bg-surface-hover duration-200 transition-colors p-0.5 rounded-full cursor-pointer"
+                onClick={() => setCommentsPopup(false)}
+              >
+                <IoClose size={30} />
+              </button>
+            </Popup>
+          </div>
+        </Backdrop>
       )}
     </>
   );
