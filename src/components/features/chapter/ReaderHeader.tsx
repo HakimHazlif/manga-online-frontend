@@ -75,7 +75,7 @@ const ReaderHeader = ({
                 {commentsCount}
               </span>
             </button>
-            <div className="relative">
+            <div className="relative flex items-center justify-center">
               <button
                 className="cursor-pointer text-gray-300 hover:text-white duration-200 transition-colors"
                 onClick={() => setSettingsPopup((prev) => !prev)}

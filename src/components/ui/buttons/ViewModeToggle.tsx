@@ -8,7 +8,7 @@ const ViewModeToggle = () => {
   return (
     <div className="flex flex-col gap-1 items-center ">
       <button
-        className="w-32 h-8 bg-primary-100/20 border border-primary-600 rounded-full relative overflow-hidden"
+        className="cursor-pointer w-32 h-8 bg-primary-100/20 border border-primary-600 rounded-full relative overflow-hidden"
         onClick={() => dispatchReader({ type: 'change-view-mode' })}
       >
         <div
