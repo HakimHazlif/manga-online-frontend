@@ -35,20 +35,6 @@ const ChapterPage = async ({
 
         <ChapterDropdowns chapter={chapter} />
       </CommentsContextProvider>
-
-      {/* <section className="padding-x">
-        <ChapterInfo chapter={chapter} />
-        <ChapterNavigationButtons />
-      </section>
-
-
-      <section className="padding-x mt-10">
-        <ChapterNavigationButtons hideHorizontalView />
-      </section>
-
-      <CommentsContextProvider>
-        <Comments itemId={chapter.id} category={CommentableTypes.chapters} />
-      </CommentsContextProvider> */}
     </main>
   );
 };
