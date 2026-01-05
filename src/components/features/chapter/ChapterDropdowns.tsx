@@ -6,10 +6,12 @@ import Comments from '../comment/Comments';
 import { Chapter } from '@/types/chapter';
 import { CommentableTypes } from '@/types/enums';
 import { useClickOutside } from '@/hooks/useClickOutside';
+import { IoClose } from 'react-icons/io5';
 
 const ChapterDropdowns = ({ chapter }: { chapter: Chapter }) => {
   const {
     commentsPopup,
+    setCommentsPopup,
     commentsPopupRef,
     commentsButtonRef,
     handleCloseCommentsPopup,
@@ -31,7 +33,7 @@ const ChapterDropdowns = ({ chapter }: { chapter: Chapter }) => {
             width="w-full"
             padding="py-4 px-8"
             background="bg-background"
-            className="border border-color-6 flex-1 flex flex-col overflow-auto scrollbar-custom-1"
+            className="relative border border-color-6 flex-1 flex flex-col overflow-auto scrollbar-custom-1"
             radius="rounded-tl-xl rounded-tr-xl"
           >
             <Comments
@@ -39,6 +41,13 @@ const ChapterDropdowns = ({ chapter }: { chapter: Chapter }) => {
               category={CommentableTypes.chapters}
               isPopup
             />
+
+            <button
+              className="absolute top-1 left-1 hover:bg-surface-hover duration-200 transition-colors p-0.5 rounded-full cursor-pointer"
+              onClick={() => setCommentsPopup(false)}
+            >
+              <IoClose size={30} />
+            </button>
           </Popup>
         </div>
       )}
