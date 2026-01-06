@@ -4,20 +4,23 @@ import FlexContainer from '@/components/ui/containers/FlexContainer';
 import { useReader } from '@/context/ReaderProvider.context';
 import { getChapterPageImageURLFormat } from '@/lib/helper';
 import { PageTypes } from '@/types/chapter';
-import { useParams } from 'next/navigation';
-import { useState } from 'react';
+import { useParams, useRouter } from 'next/navigation';
+import { useEffect, useRef, useState } from 'react';
 import HorizontalPagesNavigation from './HorizontalPagesNavigation';
 
 const PageImage = ({
   page,
-  pageRef = undefined,
+  // pageRef = undefined,
 }: {
   page: PageTypes;
-  pageRef?: (el: HTMLDivElement | null) => void;
+  // pageRef?: (el: HTMLDivElement | null) => void;
 }) => {
   const [imageError, setImageError] = useState<boolean>(false);
   const { readerState } = useReader();
+  const { viewMode, currentPage } = readerState;
   const { slug, chapterSlug } = useParams();
+
+  const pageRef = useRef<HTMLDivElement>(null);
 
   const { image, slug: pageSlug } = page;
 
@@ -26,6 +29,17 @@ const PageImage = ({
     chapterSlug as string,
     image,
   );
+
+  useEffect(() => {
+    if (viewMode === 'horizontal') return;
+
+    if (currentPage?.slug === pageSlug) {
+      pageRef.current?.scrollIntoView({
+        behavior: 'instant',
+        block: 'start',
+      });
+    }
+  }, [pageSlug, currentPage?.slug, viewMode]);
 
   if (imageError) return null;
 
