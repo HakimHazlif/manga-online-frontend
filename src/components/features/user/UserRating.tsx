@@ -14,7 +14,6 @@ const UserRating = ({ mangaId }: { mangaId: number }) => {
   const { mangaRating } = useMangaRating(mangaId);
   const [rating, setRating] = useState<number>(mangaRating?.score || 0);
 
-  console.log(mangaRating);
   const isRated = useRef(false);
 
   useEffect(() => {

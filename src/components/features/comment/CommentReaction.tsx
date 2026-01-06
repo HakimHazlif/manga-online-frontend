@@ -60,7 +60,6 @@ const CommentReaction = ({
 
   function handleUpdatingReaction(reactionType: Reactions) {
     setCurrentReact(reactionType);
-    console.log('updating');
     updateReaction(
       { commentId, reactionType },
       {
@@ -71,7 +70,6 @@ const CommentReaction = ({
 
   function handleDeletingReaction() {
     setCurrentReact(undefined);
-    console.log('deleting');
     if (userReact)
       deleteReaction(
         { commentId },

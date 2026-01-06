@@ -51,7 +51,6 @@ const BookmarksCount = ({
 }: StatUnitProps & { bookmarks: number; mangaId: number }) => {
   const { bookmarksCount } = useMangaBookmarksCount(mangaId);
 
-  console.log({ bookmarks, bookmarksCount });
   return (
     <MangaStatUnit fontSize={fontSize}>
       <BsBookmarkCheckFill size={iconSize} className="text-amber-500" />
@@ -68,7 +67,6 @@ const LikesCount = ({
 }: StatUnitProps & { likes: number; mangaId: number }) => {
   const { favoritesCount } = useMangaFavoritesCount(mangaId);
 
-  console.log({ likes, favoritesCount });
   return (
     <MangaStatUnit fontSize={fontSize}>
       <FaHeart size={iconSize} className=" text-red-600 fill-current" />
@@ -90,7 +88,6 @@ const Rating = ({
 }) => {
   const { ratingsAvrage } = useMangaRatingAvrage(mangaId);
 
-  console.log({ rating, ratingsAvrage });
   return (
     <MangaStatUnit fontSize={fontSize}>
       <FaStar size={iconSize} className="text-yellow-400 fill-current" />

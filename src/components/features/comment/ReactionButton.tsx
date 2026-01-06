@@ -23,8 +23,6 @@ const ReactionButton = ({
     setCurrentIcon(icon);
   }, [currentReaction]);
 
-  console.log({ currentIcon, currentReaction });
-
   return (
     <CommentableButton
       onMouseEnter={() => {
