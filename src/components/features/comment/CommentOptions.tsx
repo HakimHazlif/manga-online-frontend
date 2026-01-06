@@ -16,6 +16,11 @@ import { useUpdateComment } from '@/hooks/comment/useUpdateComment';
 import { CommentStatus } from '@/types/enums';
 import toast from 'react-hot-toast';
 import DeleteConfirmation from '@/components/ui/DeleteConfirmation';
+import { IoFlagOutline } from 'react-icons/io5';
+import { BsPencil } from 'react-icons/bs';
+import { AiOutlineEye, AiOutlineEyeInvisible } from 'react-icons/ai';
+import { FiTrash2 } from 'react-icons/fi';
+import { LuPencilLine } from 'react-icons/lu';
 
 const CommentOptions = ({
   user,
@@ -46,6 +51,7 @@ const CommentOptions = ({
     {
       forAll: true,
       option: 'الإبلاغ عن التعليق',
+      Icon: IoFlagOutline,
       onClick: () => {
         handleCloseOptions();
       },
@@ -110,6 +116,7 @@ const CommentOptions = ({
     {
       forAll: false,
       option: 'تعديل التعليق',
+      Icon: LuPencilLine,
       onClick: () => {
         setOpenCommentUpdate(commentId);
         handleCloseOptions();
@@ -118,11 +125,13 @@ const CommentOptions = ({
     {
       forAll: false,
       option: isHidden ? 'إظهار التعليق' : 'إخفاء التعليق',
+      Icon: isHidden ? AiOutlineEye : AiOutlineEyeInvisible,
       onClick: handleUpdateCommetnStatus,
     },
     {
       forAll: false,
       option: 'حذف التعليق',
+      Icon: FiTrash2,
       onClick: () => setOpenDeleteConfirmation(true),
     },
   ];
@@ -153,11 +162,12 @@ const CommentOptions = ({
               commentOptions.map((op) => (
                 <button
                   key={op.option}
-                  className="px-4 py-2 hover:bg-surface-hover duration-200 transition-colors text-start cursor-pointer"
+                  className="px-4 py-2 hover:bg-surface-hover duration-200 transition-colors text-start cursor-pointer flex gap-2 items-center"
                   onClick={op.onClick}
                   disabled={isLoading}
                 >
-                  {op.option}
+                  <op.Icon size={18} />
+                  <span>{op.option}</span>
                 </button>
               ))}
 
@@ -165,10 +175,11 @@ const CommentOptions = ({
               ownCommentOptions.map((op) => (
                 <button
                   key={op.option}
-                  className="px-4 py-2 hover:bg-surface-hover duration-200 transition-colors text-start cursor-pointer"
+                  className="px-4 py-2 hover:bg-surface-hover duration-200 transition-colors text-start cursor-pointer flex gap-2 items-center"
                   onClick={op.onClick}
                 >
-                  {op.option}
+                  <op.Icon size={18} />
+                  <span>{op.option}</span>
                 </button>
               ))}
           </div>
