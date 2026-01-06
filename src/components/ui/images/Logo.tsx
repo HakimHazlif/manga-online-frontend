@@ -3,8 +3,14 @@ import Link from 'next/link';
 
 const Logo = () => {
   return (
-    <Link href="/" className="relative w-[11rem] h-[2.5rem]">
-      <Image src="/logo-dark.png" alt="Logo" fill className="object-contain" />
+    <Link href="/" className="">
+      <Image
+        src="/logo-dark.png"
+        alt="Logo"
+        width={176}
+        height={40}
+        className="object-cover"
+      />
     </Link>
   );
 };
