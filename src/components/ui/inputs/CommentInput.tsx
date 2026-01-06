@@ -7,9 +7,10 @@ import { InputHTMLAttributes, useState } from 'react';
 import FlexContainer from '../containers/FlexContainer';
 import CommentAttachments from '@/components/features/comment/CommentAttachments';
 import Spinner from '../loading/Spinner';
-import { IoClose, IoSendSharp } from 'react-icons/io5';
+import { IoClose, IoSend, IoSendSharp } from 'react-icons/io5';
 import { useCommentContext } from '@/context/CommentsProvider.context';
 import ExpandTextarea from './ExpandTextarea';
+import { IoMdSend } from 'react-icons/io';
 
 type FormId = keyof CommentFormData;
 
@@ -41,7 +42,7 @@ const CommentInput = ({
     <FlexContainer
       jusifyContent=""
       alignItems="items-end"
-      className={`mt-1 ${isExpanded ? 'rounded-2xl' : 'rounded-full'} shadow-sm p-1 pr-5 pl-2 bg-surface-1 border ${
+      className={`mt-1 ${isExpanded ? 'rounded-2xl' : 'rounded-full'} shadow-sm p-1 pr-5 pl-1 bg-surface-1 border ${
         (errors.content && touched.content) || (errors.images && touched.images)
           ? 'border-red-500'
           : 'border-color-6 focus:border-color-1'
@@ -64,14 +65,14 @@ const CommentInput = ({
       <CommentAttachments handleImageUpload={handleImageUpload} />
       <FlexContainer gap="gap-1">
         <button
-          className="p-2 bg-primary-500 hover:bg-primary-400 disabled:cursor-not-allowed text-white rounded-full transition font-medium cursor-pointer"
+          className="w-9 h-9 flex items-center justify-center bg-primary-500 hover:bg-primary-400 disabled:cursor-not-allowed text-white rounded-full transition font-medium cursor-pointer overflow-hidden"
           type="submit"
           disabled={isLoading}
         >
           {isLoading ? (
             <Spinner size={22} color="text-white" />
           ) : (
-            <span className="rotate-180 block">
+            <span className="rotate-180 block mr-1">
               <IoSendSharp size={22} color="text-white" />
             </span>
           )}
