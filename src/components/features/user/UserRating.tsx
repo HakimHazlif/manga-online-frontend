@@ -10,23 +10,20 @@ import { trimRatingDecimals } from '@/lib/helper';
 
 const UserRating = ({ mangaId }: { mangaId: number }) => {
   const [isPopupOpen, setIsPopupOpen] = useState<boolean>(false);
+  const [isRated, setIsRated] = useState<boolean>(false);
 
   const { mangaRating } = useMangaRating(mangaId);
   const [rating, setRating] = useState<number>(mangaRating?.score || 0);
 
-  const isRated = useRef(false);
-
   useEffect(() => {
-    isRated.current = !!mangaRating?.id && rating > 0;
+    setIsRated(!!mangaRating?.id && rating > 0);
     setRating(mangaRating?.score || 0);
-  }, [mangaRating, rating]);
+  }, [mangaRating, rating, setRating]);
 
   return (
     <div>
       <Heading.FourthLevel fontSize="text-sm" className="text-center mb-1.5">
-        {isRated.current
-          ? `تقييمي (${trimRatingDecimals(rating)})`
-          : 'أضف تقييمك'}
+        {isRated ? `تقييمي (${trimRatingDecimals(rating)})` : 'أضف تقييمك'}
       </Heading.FourthLevel>
 
       <button
