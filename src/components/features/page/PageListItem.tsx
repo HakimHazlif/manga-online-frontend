@@ -14,7 +14,6 @@ const PageListItem = ({
 }) => {
   const router = useRouter();
   const { slug, chapterSlug } = useParams();
-  const { setIsScrolling } = useReader();
 
   const pageItemRef = useRef<HTMLLIElement | null>(null);
 
@@ -31,8 +30,7 @@ const PageListItem = ({
     <li
       className={`mb-1 h-4/5 ${isCurrentPage ? '' : 'cursor-pointer'}`}
       onClick={() => {
-        if (!isCurrentPage) router.push(`./${page.slug}`);
-        setIsScrolling(false);
+        if (!isCurrentPage) router.replace(`./${page.slug}`, { scroll: false });
       }}
       id={String(page.slug)}
       ref={pageItemRef}

@@ -26,8 +26,6 @@ export interface ReaderContextValue {
   setCommentsPopup: Dispatch<SetStateAction<boolean>>;
   commentsPopupRef: RefObject<HTMLDivElement | null>;
   commentsButtonRef: RefObject<HTMLButtonElement | null>;
-  isScrolling: boolean;
-  setIsScrolling: Dispatch<SetStateAction<boolean>>;
 }
 
 export interface CommentsContextType {
