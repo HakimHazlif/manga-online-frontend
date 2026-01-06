@@ -39,7 +39,7 @@ const ChaptersNavigations = () => {
           </label>
           <button
             ref={buttonRef}
-            className="text-white bg-black/70 w-20 px-2 py-2 rounded-md font-medium flex items-center justify-between gap-3 cursor-pointer text-nowrap hover:bg-gray-900/50 duration-200 transition-colors"
+            className="text-white bg-black/70 w-20 px-2 py-2 rounded-md font-medium flex items-center justify-between gap-3 cursor-pointer text-nowrap hover:bg-stone-900/50 duration-200 transition-colors"
             onClick={(e) => {
               e.stopPropagation();
               setIsSelectorOpen((prev) => !prev);

@@ -44,8 +44,8 @@ const CommentInput = ({
       className={`mt-1 ${isExpanded ? 'rounded-2xl' : 'rounded-full'} shadow-sm p-1 pr-5 pl-2 bg-surface-1 border ${
         (errors.content && touched.content) || (errors.images && touched.images)
           ? 'border-red-500'
-          : ''
-      } ${isFocused ? 'outline-primary-500' : 'outline-0'}`}
+          : 'border-color-6 focus:border-color-1'
+      } ${isFocused ? 'border-color-1' : 'outline-0'}`}
     >
       <div className="w-full">
         <label htmlFor={id} className="hidden">

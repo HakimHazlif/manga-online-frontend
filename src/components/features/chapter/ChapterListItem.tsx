@@ -27,7 +27,7 @@ const ChapterListItem = ({
   return (
     <li
       ref={chapterRef}
-      className={`px-4 py-2 cursor-pointer text-white ${isCurrentSlug ? 'bg-gray-900/60' : 'hover:bg-gray-900/60'}`}
+      className={`px-4 py-2 cursor-pointer text-white ${isCurrentSlug ? 'bg-stone-900' : 'hover:bg-stone-900/50'}`}
       onClick={() => {
         router.push(`../${chapter?.slug}/1`);
         handleCloseSelector();
