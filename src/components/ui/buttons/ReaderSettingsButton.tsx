@@ -30,14 +30,14 @@ const ReaderSettingsButton = () => {
 
       {settingsPopup && (
         <div
-          className="absolute top-10 left-0 bg-black/70 w-52 rounded-lg shadow-lg p-4"
+          className="absolute top-13 left-0 bg-black/90 w-52 rounded-lg shadow-lg p-4"
           ref={settingsDropdownRef}
         >
           <div>
             <div className="text-sm text-gray-300">
               <p className="mb-2 text-base">طريقة العرض</p>
               <button
-                className="px-4 py-2 w-full bg-stone-900/40 hover:bg-stone-900/70 duration-200 transition-colors rounded-lg flex gap-2 items-center cursor-pointer text-[13px]"
+                className="px-4 py-2 w-full bg-zinc-700/40 hover:bg-zinc-700/70 duration-200 transition-colors rounded-lg flex gap-2 items-center cursor-pointer text-[13px]"
                 onClick={() => dispatchReader({ type: 'change-view-mode' })}
               >
                 {readerState.viewMode === 'horizontal' ? (

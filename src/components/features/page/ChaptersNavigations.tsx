@@ -39,7 +39,7 @@ const ChaptersNavigations = () => {
           </label>
           <button
             ref={buttonRef}
-            className="text-white bg-black/70 w-20 px-2 py-2 rounded-md font-medium flex items-center justify-between gap-3 cursor-pointer text-nowrap hover:bg-stone-900/50 duration-200 transition-colors"
+            className="text-white bg-black/70 w-20 px-2 py-2 rounded-md font-medium flex items-center justify-between gap-3 cursor-pointer text-nowrap hover:bg-zinc-700/50 duration-200 transition-colors"
             onClick={(e) => {
               e.stopPropagation();
               setIsSelectorOpen((prev) => !prev);
@@ -57,7 +57,7 @@ const ChaptersNavigations = () => {
 
           {isSelectorOpen && chapters?.length && (
             <div ref={popupRef}>
-              <ul className="absolute z-[1000] top-full left-1/2 -translate-x-1/2 mt-2 bg-black/90 shadow-lg rounded-lg w-20 overflow-y-auto scrollbar-custom-1 max-h-[300px]">
+              <ul className="absolute z-[1000] top-12 left-1/2 -translate-x-1/2 mt-2 bg-black/90 shadow-lg rounded-lg w-20 overflow-y-auto scrollbar-custom-1 max-h-[300px]">
                 {chapters?.map((chapter: Chapter) => (
                   <ChapterListItem
                     key={chapter?.id}
