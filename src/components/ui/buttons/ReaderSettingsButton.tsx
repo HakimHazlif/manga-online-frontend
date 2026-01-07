@@ -4,9 +4,10 @@ import { useClickOutside } from '@/hooks/useClickOutside';
 import { useRef, useState } from 'react';
 import FlexContainer from '../containers/FlexContainer';
 import { IoSettingsOutline } from 'react-icons/io5';
-import ViewModeToggle from './ViewModeToggle';
 import { useReader } from '@/context/ReaderProvider.context';
 import { LuGalleryHorizontal, LuGalleryVertical } from 'react-icons/lu';
+import ViewModeToggle from './ViewModeToggle';
+import ThemeToggle from './ThemeToggle';
 
 const ReaderSettingsButton = () => {
   const { readerState, dispatchReader } = useReader();
@@ -53,9 +54,9 @@ const ReaderSettingsButton = () => {
 
             <hr className="border-white/20 my-4" />
             <div>
-              <p className="text-sm text-gray-300 px-2 py-1"></p>
-              <div className="text-sm text-white px-2 py-1">
-                <ViewModeToggle />
+              <p className="text-sm text-gray-300 px-2 py-1">الوضع</p>
+              <div className="text-sm text-white px-2 py-1 flex justify-center items-center">
+                <ThemeToggle.Labeled />
               </div>
             </div>
           </div>

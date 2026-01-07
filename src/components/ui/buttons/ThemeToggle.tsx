@@ -11,20 +11,17 @@ import {
 import { ThemeStatus } from '@/types/user.enum';
 import { MdOutlineDarkMode, MdOutlineLightMode } from 'react-icons/md';
 import Spinner from '../loading/Spinner';
-import { ReactElement, useEffect, useState } from 'react';
-import { IconType } from 'react-icons';
+import { ReactNode } from 'react';
 
-const ThemeToggle = () => {
-  const [themeIcon, setThemeIcon] = useState<ReactElement<IconType>>(
-    <MdOutlineDarkMode
-      size={24}
-      className="text-white"
-      data-testid="dark-mode-icon"
-    />,
-  );
+const ThemeToggle = ({
+  children,
+  className = 'p-1.5 hover:bg-surface-1/50 rounded-md duration-300 transition-colors cursor-pointer',
+}: {
+  children: ReactNode;
+  className?: string;
+}) => {
   const theme = useSession();
   const dispatch = useAppDispatch();
-  const status = useAppSelector(authStatus);
   const isLogged = useAppSelector(isLoggedIn);
 
   const otherTheme =
@@ -40,36 +37,68 @@ const ThemeToggle = () => {
     else dispatch(themeToggleByGuest(otherTheme));
   };
 
-  useEffect(() => {
-    if (theme === ThemeStatus.Dark) {
-      setThemeIcon(
+  return (
+    <button
+      onClick={handleClick}
+      className={className}
+      data-testid="theme-toggle"
+    >
+      {children}
+    </button>
+  );
+};
+
+const Compact = () => {
+  const theme = useSession();
+  const status = useAppSelector(authStatus);
+
+  return (
+    <ThemeToggle>
+      {status === 'loading' ? (
+        <Spinner size={22} />
+      ) : theme === ThemeStatus.Dark ? (
         <MdOutlineDarkMode
           size={24}
           className="text-white"
           data-testid="dark-mode-icon"
-        />,
-      );
-    } else {
-      setThemeIcon(
+        />
+      ) : (
         <MdOutlineLightMode
           size={24}
           className="text-black"
           data-testid="light-mode-icon"
-        />,
-      );
-    }
-  }, [theme]);
-
-  return (
-    <button
-      onClick={handleClick}
-      className="p-1.5 hover:bg-surface-1/50 rounded-md duration-300 transition-colors cursor-pointer"
-      data-testid="theme-toggle"
-    >
-      {/* must sperate the loading of auth operation from update operation */}
-      {status === 'loading' ? <Spinner size={22} /> : themeIcon}
-    </button>
+        />
+      )}
+    </ThemeToggle>
   );
 };
+
+const Labeled = () => {
+  const theme = useSession();
+  const status = useAppSelector(authStatus);
+
+  return (
+    <ThemeToggle
+      className={`${theme === ThemeStatus.Dark ? 'bg-zinc-200' : 'bg-zinc-800'} h-8 w-24 rounded-full relative`}
+    >
+      <div
+        className={`h-7 w-7 relative z-10 rounded-full  transform transition-all duration-500 ease-in ${theme === ThemeStatus.Dark ? '-translate-x-0.5 bg-zinc-900' : '-translate-x-16.5 bg-zinc-200'} flex justify-center items-center`}
+      >
+        {status === 'loading' && <Spinner size={20} />}
+      </div>
+      <p
+        className={`inline absolute z-0 top-1/2 -translate-y-1/2 opacity-0 -translate-20 transition-all duration-700 ease-out ${theme === ThemeStatus.Dark ? 'opacity-100 translate-0 text-zinc-900' : 'opacity-100 translate-7 text-white'}`}
+      >
+        {theme === ThemeStatus.Dark ? 'ليلي' : 'نهاري'}
+      </p>
+    </ThemeToggle>
+  );
+};
+
+Compact.dispalyName = 'Compact';
+Labeled.dispalyName = 'Labeled';
+
+ThemeToggle.Compact = Compact;
+ThemeToggle.Labeled = Labeled;
 
 export default ThemeToggle;

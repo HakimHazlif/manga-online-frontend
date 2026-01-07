@@ -26,7 +26,7 @@ const NavbarAuth = () => {
           </SolidButton>
         </div>
       )}
-      <ThemeToggle />
+      <ThemeToggle.Compact />
     </div>
   );
 };
