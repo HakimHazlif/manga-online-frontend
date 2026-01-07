@@ -16,6 +16,7 @@ import {
 export type ReaderState = {
   pages: PageTypes[];
   viewMode: 'vertical' | 'horizontal' | (() => 'vertical' | 'horizontal');
+  fitSize: number;
   currentPage: PageTypes | undefined;
   pageSlugs: Slugs;
   isFirstPage: boolean;
@@ -29,7 +30,7 @@ export type ReaderTogglesState = {
 };
 
 export type ReaderAction =
-  | { type: 'change-view-mode' }
+  | { type: 'toggle-view-mode' }
   | {
       type: 'assign-pages';
       payload: {
@@ -38,7 +39,9 @@ export type ReaderAction =
         prevSlug: string | null | undefined;
         nextSlug: string | null | undefined;
       };
-    };
+    }
+  | { type: 'decrease-fit-size' }
+  | { type: 'increase-fit-size' };
 
 export type ReaderTogglesAction = {
   type:
@@ -51,17 +54,22 @@ export type ReaderTogglesAction = {
 
 const initReaderState = (): ReaderState => {
   let viewMode: 'vertical' | 'horizontal' = 'vertical';
+  let fitSize: number = 4;
 
   if (typeof window !== 'undefined') {
-    const stored = localStorage.getItem('viewMode');
-    if (stored === 'vertical' || stored === 'horizontal') {
-      viewMode = stored;
+    const storedView = localStorage.getItem('viewMode');
+    const storedFitSize = Number(localStorage.getItem('fitSize'));
+
+    if (storedView === 'vertical' || storedView === 'horizontal') {
+      viewMode = storedView;
     }
+    if (storedFitSize >= 1 && storedFitSize <= 5) fitSize = storedFitSize;
   }
 
   return {
     pages: [],
     viewMode,
+    fitSize,
     currentPage: undefined,
     pageSlugs: {
       prevSlug: null,
@@ -72,7 +80,7 @@ const initReaderState = (): ReaderState => {
   };
 };
 
-const initialReacderState: ReaderState = initReaderState();
+const initialReaderState: ReaderState = initReaderState();
 
 const initialReaderToggles: ReaderTogglesState = {
   showFooter: false,
@@ -82,7 +90,7 @@ const initialReaderToggles: ReaderTogglesState = {
 
 function reducerReader(state: ReaderState, action: ReaderAction): ReaderState {
   switch (action.type) {
-    case 'change-view-mode':
+    case 'toggle-view-mode':
       const viewMode =
         state.viewMode === 'vertical' ? 'horizontal' : 'vertical';
 
@@ -104,6 +112,24 @@ function reducerReader(state: ReaderState, action: ReaderAction): ReaderState {
         isLastPage:
           pages.findIndex((el) => el.slug === pageNumber) === pages.length - 1,
       };
+
+    case 'decrease-fit-size':
+      console.log(state.fitSize, state.fitSize <= 1);
+      if (state.fitSize < 1) return state;
+
+      const decFitSize = state.fitSize--;
+
+      localStorage.setItem('fitSize', String(decFitSize));
+      return { ...state, fitSize: decFitSize };
+
+    case 'increase-fit-size':
+      console.log(state.fitSize, state.fitSize >= 5);
+      if (state.fitSize > 5) return state;
+
+      const incFitSize = state.fitSize++;
+
+      localStorage.setItem('fitSize', String(incFitSize));
+      return { ...state, fitSize: incFitSize };
   }
 }
 
@@ -152,7 +178,7 @@ const ReaderContextProvider = ({ children }: { children: ReactNode }) => {
 
   const [readerState, dispatchReader] = useReducer(
     reducerReader,
-    initialReacderState,
+    initialReaderState,
   );
   const [readerToggles, dispatchToggles] = useReducer(
     reducerReaderToggles,

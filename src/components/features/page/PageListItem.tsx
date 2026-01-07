@@ -49,7 +49,7 @@ const PageListItem = ({
           className="object-fill h-full w-full"
         />
       </div>
-      <span className="text-color-2 font-semibold text-xs text-center block">
+      <span className="text-white font-semibold text-xs text-center block">
         [{page.slug}]
       </span>
     </li>

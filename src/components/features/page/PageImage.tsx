@@ -4,9 +4,17 @@ import FlexContainer from '@/components/ui/containers/FlexContainer';
 import { useReader } from '@/context/ReaderProvider.context';
 import { getChapterPageImageURLFormat } from '@/lib/helper';
 import { PageTypes } from '@/types/chapter';
-import { useParams, useRouter } from 'next/navigation';
+import { useParams } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import HorizontalPagesNavigation from './HorizontalPagesNavigation';
+
+const fitSizeMap: Record<number, string> = {
+  1: '24rem',
+  2: '32rem',
+  3: '38rem',
+  4: '48rem',
+  5: '60rem',
+};
 
 const PageImage = ({
   page,
@@ -17,7 +25,7 @@ const PageImage = ({
 }) => {
   const [imageError, setImageError] = useState<boolean>(false);
   const { readerState } = useReader();
-  const { viewMode, currentPage } = readerState;
+  const { viewMode, currentPage, fitSize } = readerState;
   const { slug, chapterSlug } = useParams();
 
   const pageRef = useRef<HTMLDivElement>(null);
@@ -41,19 +49,24 @@ const PageImage = ({
     }
   }, [pageSlug, currentPage?.slug, viewMode]);
 
+  console.log({ fitSize });
+
   if (imageError) return null;
 
   return (
     <FlexContainer
-      direction="flex-col"
-      className="relative w-full"
+      className="relative w-full overflow-auto"
       data-page={pageSlug}
       ref={pageRef}
     >
       <img
         src={chapterPageImageUrl}
         alt={`${slug}: ${pageSlug}`}
-        className="h-auto max-w-[90%] block m-auto z-50"
+        className="block m-auto z-50"
+        style={{
+          width: fitSizeMap[fitSize],
+          height: 'auto',
+        }}
         loading="lazy"
         onError={(e) => {
           e.currentTarget.style.display = 'none';
