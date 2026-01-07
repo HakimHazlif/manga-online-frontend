@@ -9,7 +9,7 @@ const PageReader = () => {
   if (!readerState.currentPage) return null;
 
   return (
-    <div>
+    <div className="max-[400px]:h-screen grid place-items-center">
       <PageImage page={readerState.currentPage} />
     </div>
   );
