@@ -25,7 +25,7 @@ const ChapterPage = async ({
   )();
 
   return (
-    <main className="absolute bg-black inset-0 h-full w-full">
+    <main className="absolute dark:bg-black bg-background inset-0 h-full w-full">
       <CommentsContextProvider>
         <ReaderHeader mangaName={manga.name} chapter={chapter} />
 

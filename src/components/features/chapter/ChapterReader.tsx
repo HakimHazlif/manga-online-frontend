@@ -26,7 +26,7 @@ const ChapterReader = ({ chapter }: { chapter: Chapter }) => {
   }, [pageNumber, dispatchReader, nextSlug, prevSlug, pages]);
 
   return (
-    <section className="py-5 relative bg-black">
+    <section className="py-5 relative dark:bg-black bg-background">
       {readerState.viewMode === 'vertical' ? <PagesGrid /> : <PageReader />}
 
       <button

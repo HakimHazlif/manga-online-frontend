@@ -15,17 +15,17 @@ const ChapterInfo = ({
     <FlexContainer jusifyContent="justify-between" alignItems="items-start">
       <div className="border-r-2 border-primary-400 pr-2">
         <Link href={'../'}>
-          <Heading.FirstLevel fontSize="text-xl">
+          <Heading.FirstLevel fontSize="text-xl" color="text-white">
             {mangaName}
           </Heading.FirstLevel>
         </Link>
 
         <FlexContainer jusifyContent="justify-start">
-          <Heading.SecondLevel fontSize="text-base">
+          <Heading.SecondLevel fontSize="text-base" color="text-gray-200">
             الفصل {number}
             <span>&#58;</span>
+            {name}
           </Heading.SecondLevel>
-          <Heading.ThirdLevel fontSize="text-base">{name}</Heading.ThirdLevel>
         </FlexContainer>
       </div>
     </FlexContainer>
