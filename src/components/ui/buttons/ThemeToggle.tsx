@@ -79,15 +79,15 @@ const Labeled = () => {
 
   return (
     <ThemeToggle
-      className={`${theme === ThemeStatus.Dark ? 'bg-zinc-200' : 'bg-zinc-800'} h-8 w-24 rounded-full relative`}
+      className={`${theme === ThemeStatus.Dark ? 'bg-zinc-800' : 'bg-zinc-200'} h-8 w-24 rounded-full relative`}
     >
       <div
-        className={`h-7 w-7 relative z-10 rounded-full  transform transition-all duration-500 ease-in ${theme === ThemeStatus.Dark ? '-translate-x-0.5 bg-zinc-900' : '-translate-x-16.5 bg-zinc-200'} flex justify-center items-center`}
+        className={`h-7 w-7 relative z-10 rounded-full  transform transition-all duration-500 ease-in ${theme === ThemeStatus.Dark ? '-translate-x-0.5 bg-zinc-200' : '-translate-x-16.5 bg-zinc-900'} flex justify-center items-center`}
       >
         {status === 'loading' && <Spinner size={20} />}
       </div>
       <p
-        className={`inline absolute z-0 top-1/2 -translate-y-1/2 opacity-0 -translate-20 transition-all duration-700 ease-out ${theme === ThemeStatus.Dark ? 'opacity-100 translate-0 text-zinc-900' : 'opacity-100 translate-7 text-white'}`}
+        className={`inline absolute z-0 top-1/2 -translate-y-1/2 opacity-0 -translate-20 transition-all duration-700 ease-out ${theme === ThemeStatus.Dark ? 'opacity-100 translate-0 text-white' : 'opacity-100 translate-7 text-zinc-800'}`}
       >
         {theme === ThemeStatus.Dark ? 'ليلي' : 'نهاري'}
       </p>
