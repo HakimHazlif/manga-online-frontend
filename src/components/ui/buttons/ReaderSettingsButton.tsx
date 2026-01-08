@@ -3,10 +3,13 @@
 import { useClickOutside } from '@/hooks/useClickOutside';
 import { useRef, useState } from 'react';
 import FlexContainer from '../containers/FlexContainer';
-import { IoSettingsOutline } from 'react-icons/io5';
+import {
+  IoArrowBackCircleOutline,
+  IoArrowForwardCircleOutline,
+  IoSettingsOutline,
+} from 'react-icons/io5';
 import { useReader } from '@/context/ReaderProvider.context';
 import { LuGalleryHorizontal, LuGalleryVertical } from 'react-icons/lu';
-import ViewModeToggle from './ViewModeToggle';
 import ThemeToggle from './ThemeToggle';
 
 const ReaderSettingsButton = () => {
@@ -51,23 +54,44 @@ const ReaderSettingsButton = () => {
             </button>
           </div>
 
+          <hr className="border-white/20 my-4" />
+
+          <div>
+            <p className="mb-2 text-base">اتجاه القراءة</p>
+            <button
+              className="p-2 w-full rounded bg-zinc-700/40 hover:bg-zinc-700/70 flex gap-2 items-center justify-center text-[13px]"
+              onClick={() => dispatchReader({ type: 'toggle-read-direction' })}
+            >
+              {readerState.readDirection === 'to-left' ? (
+                <IoArrowBackCircleOutline size={22} />
+              ) : (
+                <IoArrowForwardCircleOutline size={22} />
+              )}
+              <span>
+                {readerState.readDirection === 'to-left'
+                  ? 'من اليمين إلى اليسار'
+                  : 'من اليسار إلى اليمين'}
+              </span>
+            </button>
+          </div>
+
           <hr className="border-white/20 my-4 max-[400px]:hidden" />
 
           <div className="max-[400px]:hidden">
             <p className="mb-2 text-base">حجم الصفحة</p>
             <div className="grid grid-cols-[2rem_1fr_2rem] gap-2">
               <button
-                className="p-2 bg-zinc-700/40 hover:bg-zinc-700/70 rounded cursor-pointer disabled:opacity-20 disabled:cursor-not-allowed"
+                className="p-2 bg-zinc-700/40 hover:bg-zinc-700/70 rounded cursor-pointer disabled:opacity-20 disabled:cursor-not-allowed text-[13px]"
                 onClick={() => dispatchReader({ type: 'decrease-fit-size' })}
                 disabled={readerState.fitSize <= 1}
               >
                 -
               </button>
-              <div className="p-2 w-full rounded bg-zinc-700/40 text-center">
+              <div className="p-2 w-full rounded bg-zinc-700/40 text-center text-[13px]">
                 {readerState.fitSize}
               </div>
               <button
-                className="p-2 bg-zinc-700/40 hover:bg-zinc-700/70 rounded cursor-pointer disabled:opacity-20 disabled:cursor-not-allowed"
+                className="p-2 bg-zinc-700/40 hover:bg-zinc-700/70 rounded cursor-pointer disabled:opacity-20 disabled:cursor-not-allowed text-[13px]"
                 onClick={() => dispatchReader({ type: 'increase-fit-size' })}
                 disabled={readerState.fitSize >= 5}
               >

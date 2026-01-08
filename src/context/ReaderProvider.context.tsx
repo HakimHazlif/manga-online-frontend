@@ -17,6 +17,7 @@ export type ReaderState = {
   pages: PageTypes[];
   viewMode: 'vertical' | 'horizontal' | (() => 'vertical' | 'horizontal');
   fitSize: number;
+  readDirection: 'to-left' | 'to-right';
   currentPage: PageTypes | undefined;
   pageSlugs: Slugs;
   isFirstPage: boolean;
@@ -41,7 +42,8 @@ export type ReaderAction =
       };
     }
   | { type: 'decrease-fit-size' }
-  | { type: 'increase-fit-size' };
+  | { type: 'increase-fit-size' }
+  | { type: 'toggle-read-direction' };
 
 export type ReaderTogglesAction = {
   type:
@@ -55,21 +57,26 @@ export type ReaderTogglesAction = {
 const initReaderState = (): ReaderState => {
   let viewMode: 'vertical' | 'horizontal' = 'vertical';
   let fitSize: number = 4;
+  let readDirection: 'to-left' | 'to-right' = 'to-left';
 
   if (typeof window !== 'undefined') {
     const storedView = localStorage.getItem('viewMode');
     const storedFitSize = Number(localStorage.getItem('fitSize'));
+    const storedReadDirection = localStorage.getItem('readDirection');
 
     if (storedView === 'vertical' || storedView === 'horizontal') {
       viewMode = storedView;
     }
     if (storedFitSize >= 1 && storedFitSize <= 5) fitSize = storedFitSize;
+    if (storedReadDirection === 'to-left' || storedReadDirection === 'to-right')
+      readDirection = storedReadDirection;
   }
 
   return {
     pages: [],
     viewMode,
     fitSize,
+    readDirection,
     currentPage: undefined,
     pageSlugs: {
       prevSlug: null,
@@ -96,6 +103,13 @@ function reducerReader(state: ReaderState, action: ReaderAction): ReaderState {
 
       localStorage.setItem('viewMode', viewMode);
       return { ...state, viewMode };
+
+    case 'toggle-read-direction':
+      const readDirection =
+        state.readDirection === 'to-left' ? 'to-right' : 'to-left';
+
+      localStorage.setItem('readDirection', readDirection);
+      return { ...state, readDirection };
 
     case 'assign-pages':
       const { pages, pageNumber, prevSlug, nextSlug } = action.payload;

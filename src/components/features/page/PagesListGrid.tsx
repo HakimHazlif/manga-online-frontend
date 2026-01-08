@@ -7,7 +7,7 @@ import PageListItem from './PageListItem';
 const PagesListGrid = () => {
   const { readerState, readerToggles } = useReader();
   const { showFooter } = readerToggles;
-  const { pages, currentPage } = readerState;
+  const { pages, currentPage, readDirection } = readerState;
   const [showLeftFade, setShowLeftFade] = useState(true);
   const [showRightFade, setShowRightFade] = useState(true);
 
@@ -17,14 +17,20 @@ const PagesListGrid = () => {
     const container = containerRef.current;
     if (!container) return;
 
-    const isAtRight = container.scrollLeft >= 0;
+    const isAtRight =
+      readDirection === 'to-left'
+        ? container.scrollLeft >= 0
+        : Math.abs(container.scrollLeft) + container.offsetWidth + 1 >=
+          container.scrollWidth;
     const isAtLeft =
-      Math.abs(container.scrollLeft) + container.offsetWidth + 1 >=
-      container.scrollWidth;
+      readDirection === 'to-left'
+        ? Math.abs(container.scrollLeft) + container.offsetWidth + 1 >=
+          container.scrollWidth
+        : container.scrollLeft <= 0;
 
     setShowLeftFade(!isAtLeft);
     setShowRightFade(!isAtRight);
-  }, []);
+  }, [readDirection]);
 
   useEffect(() => {
     const container = containerRef.current;

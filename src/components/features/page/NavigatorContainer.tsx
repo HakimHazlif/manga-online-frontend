@@ -15,7 +15,7 @@ const NavigatorContainer = ({ children }: { children: ReactNode }) => {
   const { readerState, readerToggles, goToNextPage, goToPreviousPage } =
     useReader();
   const { showFooter } = readerToggles;
-  const { pageSlugs, isFirstPage, isLastPage } = readerState;
+  const { pageSlugs, isFirstPage, isLastPage, readDirection } = readerState;
   const { nextSlug, prevSlug } = pageSlugs;
 
   return (
@@ -29,34 +29,46 @@ const NavigatorContainer = ({ children }: { children: ReactNode }) => {
         isInvisible={!prevSlug}
         marginX="ml-5"
       >
-        <MdKeyboardDoubleArrowRight size={35} />
+        {readDirection === 'to-left' ? (
+          <MdKeyboardDoubleArrowRight size={35} />
+        ) : (
+          <MdKeyboardDoubleArrowLeft size={35} />
+        )}
       </PageNavigationButton>
-
       <PageNavigationButton
         title="الصفحة السابقة"
         isInvisible={!prevSlug && isFirstPage}
         handleNavigation={() => goToPreviousPage()}
       >
-        <MdOutlineArrowForwardIos size={20} />
+        {readDirection === 'to-left' ? (
+          <MdOutlineArrowForwardIos size={20} />
+        ) : (
+          <MdOutlineArrowBackIos size={20} />
+        )}
       </PageNavigationButton>
-
       {children}
-
       <PageNavigationButton
         title="الصفحة التالية"
         isInvisible={!nextSlug && isLastPage}
         handleNavigation={() => goToNextPage()}
       >
-        <MdOutlineArrowBackIos size={20} />
+        {readDirection === 'to-left' ? (
+          <MdOutlineArrowBackIos size={20} />
+        ) : (
+          <MdOutlineArrowForwardIos size={20} />
+        )}
       </PageNavigationButton>
-
       <PageNavigationButton
         title="الفصل التالي"
         handleNavigation={() => router.push(`../${nextSlug}/1`)}
         isInvisible={!nextSlug}
         marginX="mr-5"
       >
-        <MdKeyboardDoubleArrowLeft size={35} />
+        {readDirection === 'to-left' ? (
+          <MdKeyboardDoubleArrowLeft size={35} />
+        ) : (
+          <MdKeyboardDoubleArrowRight size={35} />
+        )}
       </PageNavigationButton>
     </FlexContainer>
   );

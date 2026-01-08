@@ -49,8 +49,6 @@ const PageImage = ({
     }
   }, [pageSlug, currentPage?.slug, viewMode]);
 
-  console.log({ fitSize });
-
   if (imageError) return null;
 
   return (
