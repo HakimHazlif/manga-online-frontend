@@ -208,7 +208,7 @@ const ReaderContextProvider = ({ children }: { children: ReactNode }) => {
 
     if (!readerState.currentPage?.slug) return;
 
-    router.push(`./${readerState.currentPage.slug - 1}`);
+    router.push(`./${readerState.currentPage.slug - 1}`, { scroll: false });
   }
 
   function goToNextPage(): void {
@@ -220,7 +220,7 @@ const ReaderContextProvider = ({ children }: { children: ReactNode }) => {
 
     if (!readerState.currentPage?.slug) return;
 
-    router.push(`./${readerState.currentPage.slug + 1}`);
+    router.push(`./${readerState.currentPage.slug + 1}`, { scroll: false });
   }
 
   function handleCloseCommentsPopup() {
