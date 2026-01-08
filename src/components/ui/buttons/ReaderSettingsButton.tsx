@@ -11,6 +11,8 @@ import {
 import { useReader } from '@/context/ReaderProvider.context';
 import { LuGalleryHorizontal, LuGalleryVertical } from 'react-icons/lu';
 import ThemeToggle from './ThemeToggle';
+import { FaMinus, FaPlus } from 'react-icons/fa';
+import { RiSubtractLine } from 'react-icons/ri';
 
 const ReaderSettingsButton = () => {
   const { readerState, dispatchReader } = useReader();
@@ -63,9 +65,9 @@ const ReaderSettingsButton = () => {
               onClick={() => dispatchReader({ type: 'toggle-read-direction' })}
             >
               {readerState.readDirection === 'to-left' ? (
-                <IoArrowBackCircleOutline size={22} />
+                <IoArrowBackCircleOutline size={26} />
               ) : (
-                <IoArrowForwardCircleOutline size={22} />
+                <IoArrowForwardCircleOutline size={26} />
               )}
               <span>
                 {readerState.readDirection === 'to-left'
@@ -85,7 +87,7 @@ const ReaderSettingsButton = () => {
                 onClick={() => dispatchReader({ type: 'decrease-fit-size' })}
                 disabled={readerState.fitSize <= 1}
               >
-                -
+                <FaMinus size={10} />
               </button>
               <div className="p-2 w-full rounded bg-zinc-700/40 text-center text-[13px]">
                 {readerState.fitSize}
@@ -95,7 +97,7 @@ const ReaderSettingsButton = () => {
                 onClick={() => dispatchReader({ type: 'increase-fit-size' })}
                 disabled={readerState.fitSize >= 5}
               >
-                +
+                <FaPlus size={10} />
               </button>
             </div>
           </div>
