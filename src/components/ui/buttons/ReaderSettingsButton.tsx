@@ -40,7 +40,7 @@ const ReaderSettingsButton = () => {
           <div>
             <p className="mb-2 text-base">طريقة العرض</p>
             <button
-              className="px-4 py-2 w-full bg-zinc-700/40 hover:bg-zinc-700/70 duration-200 transition-colors rounded-lg flex gap-2 items-center cursor-pointer text-[13px]"
+              className="px-4 py-2 w-full bg-zinc-700/40 hover:bg-zinc-700/70 duration-200 transition-colors rounded-lg flex gap-2 items-center justify-center cursor-pointer text-[13px]"
               onClick={() => dispatchReader({ type: 'toggle-view-mode' })}
             >
               {readerState.viewMode === 'horizontal' ? (
@@ -59,7 +59,7 @@ const ReaderSettingsButton = () => {
           <div>
             <p className="mb-2 text-base">اتجاه القراءة</p>
             <button
-              className="p-2 w-full rounded bg-zinc-700/40 hover:bg-zinc-700/70 flex gap-2 items-center justify-center text-[13px]"
+              className="p-2 w-full rounded bg-zinc-700/40 hover:bg-zinc-700/70 flex gap-2 items-center justify-center text-[13px] cursor-pointer"
               onClick={() => dispatchReader({ type: 'toggle-read-direction' })}
             >
               {readerState.readDirection === 'to-left' ? (

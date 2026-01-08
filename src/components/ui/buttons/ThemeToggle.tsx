@@ -79,10 +79,10 @@ const Labeled = () => {
 
   return (
     <ThemeToggle
-      className={`${theme === ThemeStatus.Dark ? 'bg-zinc-800' : 'bg-zinc-200'} h-8 w-24 rounded-full relative`}
+      className={`${theme === ThemeStatus.Dark ? 'bg-zinc-800' : 'bg-zinc-200'} h-8 w-24 rounded-full relative cursor-pointer`}
     >
       <div
-        className={`h-7 w-7 relative z-10 rounded-full  transform transition-all duration-500 ease-in ${theme === ThemeStatus.Dark ? '-translate-x-0.5 bg-zinc-200' : '-translate-x-16.5 bg-zinc-900'} flex justify-center items-center`}
+        className={`h-7 w-7 relative z-10 rounded-full  transform transition-all duration-500 ease-in ${theme === ThemeStatus.Dark ? '-translate-x-0.5 bg-zinc-200' : '-translate-x-16.5 bg-zinc-900'} flex justify-center items-center `}
       >
         {status === 'loading' && <Spinner size={20} />}
       </div>
