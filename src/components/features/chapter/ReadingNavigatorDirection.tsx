@@ -1,10 +1,7 @@
 'use client';
 
 import { useReader } from '@/context/ReaderProvider.context';
-import {
-  IoArrowBackCircleOutline,
-  IoArrowForwardCircleOutline,
-} from 'react-icons/io5';
+import { LuArrowLeftFromLine, LuArrowRightFromLine } from 'react-icons/lu';
 
 const ReadingNavigatorDirection = () => {
   const { dispatchReader, readerState } = useReader();
@@ -16,9 +13,9 @@ const ReadingNavigatorDirection = () => {
         onClick={() => dispatchReader({ type: 'toggle-read-direction' })}
       >
         {readerState.readDirection === 'to-left' ? (
-          <IoArrowBackCircleOutline size={26} />
+          <LuArrowLeftFromLine size={25} />
         ) : (
-          <IoArrowForwardCircleOutline size={26} />
+          <LuArrowRightFromLine size={25} />
         )}
         <span>
           {readerState.readDirection === 'to-left'
