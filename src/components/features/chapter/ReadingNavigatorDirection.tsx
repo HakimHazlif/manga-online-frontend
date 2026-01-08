@@ -12,9 +12,7 @@ const ReadingNavigatorDirection = () => {
         className="p-2 w-full rounded bg-zinc-700/40 hover:bg-zinc-700/70 flex gap-2 items-center justify-center text-[13px] cursor-pointer"
         onClick={() => dispatchReader({ type: 'toggle-read-direction' })}
       >
-        {readerState.readDirection === 'to-left' ? (
-          <LuArrowLeftFromLine size={25} />
-        ) : (
+        {readerState.readDirection === 'to-right' && (
           <LuArrowRightFromLine size={25} />
         )}
         <span>
@@ -22,6 +20,9 @@ const ReadingNavigatorDirection = () => {
             ? 'من اليمين إلى اليسار'
             : 'من اليسار إلى اليمين'}
         </span>
+        {readerState.readDirection === 'to-left' && (
+          <LuArrowLeftFromLine size={25} />
+        )}
       </button>
     </div>
   );
