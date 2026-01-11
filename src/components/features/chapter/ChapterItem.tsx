@@ -26,7 +26,8 @@ const ChapterItem = ({ chapter }: { chapter: Chapter }) => {
               color="text-color-1 group-hover:text-primary-400"
               className="transition-colors"
             >
-              الفصل {chapter.number}: {chapter.name}
+              الفصل {chapter?.number}
+              {chapter?.name && ':'} {chapter?.name}
             </Heading.FourthLevel>
 
             <Text fontSize="text-sm">
