@@ -15,7 +15,7 @@ import { ReactNode } from 'react';
 
 const ThemeToggle = ({
   children,
-  className = 'p-1.5 hover:bg-surface-1/50 rounded-md duration-300 transition-colors cursor-pointer',
+  className = 'h-9 w-9 flex justify-center items-center hover:bg-surface-1/50 rounded-md duration-300 transition-colors cursor-pointer',
 }: {
   children: ReactNode;
   className?: string;

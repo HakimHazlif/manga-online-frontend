@@ -7,6 +7,9 @@ import { useAppSelector } from '@/hooks/globalState.hook';
 import { isLoggedIn } from '@/store/slices/user.slice';
 import ProfileBadge from '@/components/features/profile/ProfileBadge';
 import { useRouter } from 'next/navigation';
+import { FaRegBell } from 'react-icons/fa';
+import FlexContainer from '@/components/ui/containers/FlexContainer';
+import NotificationButton from '@/components/ui/buttons/NotificationButton';
 
 const NavbarAuth = () => {
   const router = useRouter();
@@ -17,7 +20,7 @@ const NavbarAuth = () => {
       {isUserLoggedIn ? (
         <ProfileBadge />
       ) : (
-        <div className="flex gap-3">
+        <div className="flex gap-2">
           <OutlineButton onClick={() => router.push('/login')}>
             تسجيل الدخول
           </OutlineButton>
@@ -26,7 +29,11 @@ const NavbarAuth = () => {
           </SolidButton>
         </div>
       )}
-      <ThemeToggle.Compact />
+
+      <FlexContainer gap="gap-1">
+        <NotificationButton />
+        <ThemeToggle.Compact />
+      </FlexContainer>
     </div>
   );
 };
