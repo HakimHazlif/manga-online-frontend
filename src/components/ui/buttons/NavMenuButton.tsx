@@ -2,8 +2,7 @@
 
 import UnloggedDropdown from '@/components/layout/header/UnloggedDropdown';
 import { useClickOutside } from '@/hooks/useClickOutside';
-import { Fragment, useRef, useState } from 'react';
-import { IoMenu } from 'react-icons/io5';
+import { useRef, useState } from 'react';
 import { LuMenu } from 'react-icons/lu';
 
 const NavMenuButton = () => {

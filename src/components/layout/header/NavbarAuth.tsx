@@ -22,7 +22,7 @@ const NavbarAuth = () => {
         </div>
       )}
 
-      <FlexContainer gap="gap-1">
+      <FlexContainer gap="sm:gap-1 gap-0">
         {!isUserLoggedIn && <NavMenuButton />}
         <NotificationButton />
         <ThemeToggle.Compact />
