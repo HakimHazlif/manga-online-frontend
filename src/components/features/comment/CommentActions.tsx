@@ -7,44 +7,97 @@ import { MemeberUser } from '@/types/user';
 import CommentOptions from './CommentOptions';
 import CommentFormik from '@/components/ui/forms/CommentFormik';
 import { useCommentContext } from '@/context/CommentsProvider.context';
-import { ReactionResponse } from '@/types/comment';
+import { ReactionResponse, ReactionType } from '@/types/comment';
+import { user as currentUser } from '@/store/slices/user.slice';
+import { useAppSelector } from '@/hooks/globalState.hook';
+import { useMemo } from 'react';
+import { reactions } from '@/constants/elements';
+import ReactionIcon from '@/components/ui/icons/ReactionIcon';
 
 const CommentActions = ({
   user,
   commentId,
-  userReact,
+  usersReaction,
   parentCommentId,
   isHidden = false,
 }: {
   user: MemeberUser;
   commentId: number;
-  userReact: ReactionResponse | undefined;
+  usersReaction: ReactionResponse[];
   parentCommentId?: number;
   isHidden?: boolean;
 }) => {
+  const { id: userId } = useAppSelector(currentUser);
   const { setOpenCommentField, openCommentField, setCurrentParentCommentId } =
     useCommentContext();
 
+  const userReact: ReactionResponse | undefined = useMemo(
+    () => usersReaction.find((r) => r.userId === userId),
+    [usersReaction, userId],
+  );
+
+  const othersReaction: ReactionResponse[] = useMemo(() => {
+    return usersReaction.filter((r) => r.userId !== userId);
+  }, [usersReaction, userId]);
+
+  const reactionsCount: number = useMemo(() => {
+    return othersReaction.length + (userReact ? 1 : 0);
+  }, [othersReaction.length, userReact]);
+
+  const topThreeReactions: ReactionType[] = useMemo(() => {
+    const reactionCounts: Record<string, number> = {};
+
+    othersReaction.forEach((r) => {
+      if (reactionCounts[r.reactionType]) reactionCounts[r.reactionType]++;
+      else reactionCounts[r.reactionType] = 1;
+    });
+
+    const top3 = Object.entries(reactionCounts)
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, 3)
+      .map((el) => el[0]);
+
+    return reactions.filter((el) => top3.includes(el.name));
+  }, [othersReaction]);
+
   return (
     <div className="mt-4">
-      <FlexContainer jusifyContent="" className="relative -right-2.5">
-        <CommentReaction
-          commentId={commentId}
-          parentCommentId={parentCommentId}
-          userReact={userReact}
-        />
-        <ReplyButton
-          handleOpenCommentInput={() => {
-            setOpenCommentField(commentId);
-            setCurrentParentCommentId(parentCommentId);
-          }}
-        />
-        <CommentOptions
-          user={user}
-          commentId={commentId}
-          parentCommentId={parentCommentId}
-          isHidden={isHidden}
-        />
+      <FlexContainer
+        jusifyContent="justify-between"
+        className="relative -right-2.5"
+      >
+        <FlexContainer>
+          <CommentReaction
+            commentId={commentId}
+            parentCommentId={parentCommentId}
+            userReact={userReact}
+          />
+
+          {reactionsCount > 0 && (
+            <div>
+              <p>{reactionsCount}</p>
+            </div>
+          )}
+
+          <ReplyButton
+            handleOpenCommentInput={() => {
+              setOpenCommentField(commentId);
+              setCurrentParentCommentId(parentCommentId);
+            }}
+          />
+          <CommentOptions
+            user={user}
+            commentId={commentId}
+            parentCommentId={parentCommentId}
+            isHidden={isHidden}
+          />
+        </FlexContainer>
+
+        <div className="flex relative z-10">
+          {topThreeReactions.map((el) => (
+            <ReactionIcon key={el.name} currentIcon={el} size={18} />
+          ))}
+        </div>
       </FlexContainer>
 
       {openCommentField === commentId && (
