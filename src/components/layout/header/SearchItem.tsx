@@ -4,18 +4,19 @@ import EmptyCover from '../../ui/empty/EmptyCover';
 import Image from 'next/image';
 
 const SearchItem = ({
-  id,
   title,
   slug,
+  closeDropDown,
 }: {
-  id: number;
   title: string;
   slug: string;
+  closeDropDown: () => void;
 }) => {
   return (
     <li>
       <Link
-        href={`manga/${id}`}
+        href={`/manga/${slug}`}
+        onClick={closeDropDown}
         className="flex justify-between px-6 max-sm:px-3 items-center w-full cursor-pointer py-3 text-color-1 hover:bg-surface-hover"
       >
         <div className="flex gap-5 items-center w-[85%]">

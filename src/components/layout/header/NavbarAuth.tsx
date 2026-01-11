@@ -7,7 +7,6 @@ import { useAppSelector } from '@/hooks/globalState.hook';
 import { isLoggedIn } from '@/store/slices/user.slice';
 import ProfileBadge from '@/components/features/profile/ProfileBadge';
 import { useRouter } from 'next/navigation';
-import { FaRegBell } from 'react-icons/fa';
 import FlexContainer from '@/components/ui/containers/FlexContainer';
 import NotificationButton from '@/components/ui/buttons/NotificationButton';
 

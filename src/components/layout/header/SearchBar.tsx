@@ -92,8 +92,8 @@ const SearchBar = ({ closeSearchBar }: { closeSearchBar: () => void }) => {
               <SearchItem
                 key={result.id}
                 title={result.name}
-                id={result.id}
                 slug={result.slug}
+                closeDropDown={closeDropDown}
               />
             ))
           ) : (
