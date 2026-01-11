@@ -25,7 +25,7 @@ const nextConfig: NextConfig = {
     return [
       {
         source: '/manga/:slug',
-        destination: '/manga/:slug/sub/chapters',
+        destination: '/manga/:slug/sub/chapters#chapter-info',
         permanent: true,
       },
     ];

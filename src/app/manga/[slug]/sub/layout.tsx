@@ -43,12 +43,10 @@ const MangaLayout = async ({
   } = manga;
 
   return (
-    <Page>
-      {/* <div className="overflow-hidden absolute inset-0 max-h-[300px]"> */}
+    <Page id="chapter-info">
       <div className="blur-md absolute inset-0 max-h-[600px] -z-[1000]">
         <HeaderCover backdrop={slug} alt={`${name} cover`} height="h-[600px]" />
       </div>
-      {/* </div> */}
 
       <div className="grid grid-cols-[236px_1fr] gap-5">
         <FlexContainer direction="flex-col" gap="gap-3">
