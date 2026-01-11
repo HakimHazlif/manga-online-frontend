@@ -90,9 +90,9 @@ const SearchBar = ({ closeSearchBar }: { closeSearchBar: () => void }) => {
           {!isLoading ? (
             results?.map((result) => (
               <SearchItem
-                key={result.id}
-                title={result.name}
-                slug={result.slug}
+                key={result?.id}
+                title={result?.name}
+                slug={result?.slug}
                 closeDropDown={closeDropDown}
               />
             ))

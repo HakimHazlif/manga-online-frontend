@@ -74,7 +74,7 @@ const MangaLayout = async ({
             />
 
             <MangaButtons
-              firstChapterLink={`/manga/${slug}/${firstChapter.data[0].slug}/1`}
+              firstChapterLink={`/manga/${slug}/${firstChapter?.data?.[0]?.slug}/1`}
               mangaId={id}
             />
           </div>
