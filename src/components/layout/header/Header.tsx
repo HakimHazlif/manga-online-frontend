@@ -10,7 +10,7 @@ const Header = () => {
         <Logo />
       </div>
 
-      <div className="w-full mt-1.5 flex justify-between items-center gap-20 relative">
+      <div className="w-full mt-1.5 flex justify-end min-[59.375rem]:justify-between items-center gap-20 relative">
         <Navbar />
         <SearchHeader />
       </div>

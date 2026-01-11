@@ -1,36 +1,14 @@
+import { navigations } from '@/constants/elements';
 import Link from 'next/link';
-
-const navigations = [
-  {
-    id: 'm1',
-    label: 'الرئيسية',
-    link: '/',
-  },
-  {
-    id: 'm2',
-    label: 'قائمة المانجا',
-    link: '/manga-list',
-  },
-  {
-    id: 'm3',
-    label: 'أحدث الفصول',
-    link: '/latest-release',
-  },
-  {
-    id: 'm4',
-    label: 'أخبار',
-    link: '/latest-news',
-  },
-];
 
 const Navbar = () => {
   return (
-    <nav className="text-color-3 w-full">
-      <ul className="flex justify-between items-center max-md:hidden whitespace-nowrap gap-2">
+    <nav className="text-color-3 w-full min-[59.375rem]:flex hidden">
+      <ul className="flex flex-row justify-between items-center whitespace-nowrap gap-2">
         {navigations.map((nav) => (
           <li
             key={nav.id}
-            className="text-sm px-0 py-0 w-full h-full cursor-pointer duration-300 transition hover:text-color-1 text-color-3 group  flex flex-col justify-between items-center text-shadow-lg"
+            className="text-sm px-0 py-0 w-full h-full cursor-pointer duration-300 transition hover:text-color-1 text-color-3 group flex flex-col justify-between items-center text-shadow-lg"
           >
             <Link href={nav.link} className="py-5 lg:px-4 px-2">
               {nav.label}

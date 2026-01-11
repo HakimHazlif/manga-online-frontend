@@ -7,6 +7,41 @@ import {
 } from 'react-icons/bs';
 import { FaHeart } from 'react-icons/fa';
 import { FaFaceLaughSquint } from 'react-icons/fa6';
+import { ImFilePicture } from 'react-icons/im';
+import { IoHomeOutline, IoNewspaperOutline } from 'react-icons/io5';
+import { MdOutlineListAlt } from 'react-icons/md';
+import { PiNewspaperClippingLight } from 'react-icons/pi';
+
+export const navigations = [
+  {
+    id: 'm1',
+    label: 'الرئيسية',
+    link: '/',
+    Icon: IoHomeOutline,
+    iconSize: 20,
+  },
+  {
+    id: 'm2',
+    label: 'قائمة المانجا',
+    link: '/manga-list',
+    Icon: MdOutlineListAlt,
+    iconSize: 22,
+  },
+  {
+    id: 'm3',
+    label: 'أحدث الفصول',
+    link: '/latest-release',
+    Icon: ImFilePicture,
+    iconSize: 17,
+  },
+  {
+    id: 'm4',
+    label: 'أخبار',
+    link: '/latest-news',
+    Icon: IoNewspaperOutline,
+    iconSize: 19,
+  },
+];
 
 export const reactions: ReactionType[] = [
   {
