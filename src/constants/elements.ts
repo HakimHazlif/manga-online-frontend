@@ -1,7 +1,6 @@
 import { ReactionType } from '@/types/comment';
-import { AiFillLike } from 'react-icons/ai';
+import { BiSolidLike } from 'react-icons/bi';
 import {
-  BsEmojiGrinFill,
   BsFillEmojiAngryFill,
   BsFillEmojiSurpriseFill,
   BsFillEmojiTearFill,
@@ -13,7 +12,7 @@ export const reactions: ReactionType[] = [
   {
     name: 'like',
     arabicName: 'أعجبني',
-    Icon: AiFillLike,
+    Icon: BiSolidLike,
     iconColor: 'oklch(62.3% 0.214 259.815)',
   },
   {
