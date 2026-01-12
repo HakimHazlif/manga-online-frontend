@@ -11,38 +11,48 @@ const HeroCarouselSlide = ({ currentItem }: { currentItem: Manga }) => {
   const mangaLink = `manga/${slug}/sub/chapters`;
 
   return (
-    <div className="flex gap-5 justify-between w-full transform transition-all duration-700 ease-out">
-      <Link
-        href={mangaLink}
-        className="relative w-[236px] h-[320px] rounded-md overflow-hidden"
-      >
-        <Image
-          src={getPictureUrlFormat(slug, 'manga')}
-          alt={`${name} cover`}
-          fill
-          className="object-cover rounded-md"
-        />
-      </Link>
-      <div className="flex-1">
-        <Heading.SecondLevel className="mb-2">
-          <Link href={mangaLink} data-testid="heading-title">
-            {name}
-          </Link>
-        </Heading.SecondLevel>
-        <Text color="text-color-3 dark:text-shadow-lg" className="pb-4">
-          {otherNames}
-        </Text>
-
-        <MangaCategories categories={categories} />
-
-        <Text
-          fontSize="text-sm md:text-base"
-          color="text-color-1"
-          className="font-medium mb-8 text-shadow-xl"
+    <div>
+      <div className="flex xs:flex-row flex-col items-start gap-5 xs:justify-between justify-start w-full transform transition-all duration-700 ease-out">
+        <Link
+          href={mangaLink}
+          className="relative md:w-[236px] md:h-[320px] sm:w-[206.5px] sm:h-[280px] w-[162.25px] h-[220px] rounded-md overflow-hidden"
         >
-          {summary}
-        </Text>
+          <Image
+            src={getPictureUrlFormat(slug, 'manga')}
+            alt={`${name} cover`}
+            fill
+            className="object-cover rounded-md"
+          />
+        </Link>
+        <div className="flex-1">
+          <Heading.SecondLevel className="mb-2">
+            <Link href={mangaLink} data-testid="heading-title">
+              {name}
+            </Link>
+          </Heading.SecondLevel>
+          <Text color="text-color-3 dark:text-shadow-lg" className="pb-4">
+            {otherNames}
+          </Text>
+
+          <MangaCategories categories={categories} />
+
+          <Text
+            fontSize="text-sm md:text-base"
+            color="text-color-1"
+            className="font-medium mb-8 text-shadow-xl max-sm:hidden max-xs:block"
+          >
+            {summary}
+          </Text>
+        </div>
       </div>
+
+      <Text
+        fontSize="text-sm md:text-base"
+        color="text-color-1"
+        className="font-medium my-4 text-shadow-xl sm:hidden max-xs:hidden"
+      >
+        {summary}
+      </Text>
     </div>
   );
 };

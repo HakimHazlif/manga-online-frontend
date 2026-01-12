@@ -97,8 +97,8 @@
   --text-lg: 16px;
   --text-xl: 18px;
 
-  --breakpoint-xs: 26.5625rem;
-  --breakpoint-base: 51.875rem;
+  --breakpoint-xs: 26.5625rem; /* 425px */
+  --breakpoint-base: 51.875rem; /* 830px */
 }
 
 body {
