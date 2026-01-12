@@ -22,9 +22,6 @@ const ProfileBadge = () => {
         }}
       >
         <Avatar.UserAvatar />
-        {/* <span className="max-sm:hidden group-hover:text-primary-500 duration-150 transition-colors text-nowrap text-color-1 font-bold text-xl">
-        {username}
-        </span> */}
       </button>
       {isDropdown && (
         <ProfileDropdown buttonRef={buttonRef} onClose={handleClose} />
