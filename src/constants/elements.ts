@@ -1,4 +1,5 @@
 import { ReactionType } from '@/types/comment';
+import { NavigationDropdownOption } from '@/types/general';
 import { BiSolidLike } from 'react-icons/bi';
 import {
   BsFillEmojiAngryFill,
@@ -7,39 +8,39 @@ import {
 } from 'react-icons/bs';
 import { FaHeart } from 'react-icons/fa';
 import { FaFaceLaughSquint } from 'react-icons/fa6';
+import { HiOutlineHome } from 'react-icons/hi';
 import { ImFilePicture } from 'react-icons/im';
-import { IoHomeOutline, IoNewspaperOutline } from 'react-icons/io5';
-import { MdOutlineListAlt } from 'react-icons/md';
-import { PiNewspaperClippingLight } from 'react-icons/pi';
+import { IoNewspaperOutline } from 'react-icons/io5';
+import { RiFileListLine } from 'react-icons/ri';
 
-export const navigations = [
+export const navigations: NavigationDropdownOption[] = [
   {
     id: 'm1',
     label: 'الرئيسية',
     link: '/',
-    Icon: IoHomeOutline,
-    iconSize: 20,
+    Icon: HiOutlineHome,
+    iconSize: 19,
   },
   {
     id: 'm2',
     label: 'قائمة المانجا',
     link: '/manga-list',
-    Icon: MdOutlineListAlt,
-    iconSize: 22,
+    Icon: RiFileListLine,
+    iconSize: 18,
   },
   {
     id: 'm3',
     label: 'أحدث الفصول',
     link: '/latest-release',
     Icon: ImFilePicture,
-    iconSize: 17,
+    iconSize: 15,
   },
   {
     id: 'm4',
     label: 'أخبار',
     link: '/latest-news',
     Icon: IoNewspaperOutline,
-    iconSize: 19,
+    iconSize: 16,
   },
 ];
 
