@@ -4,9 +4,11 @@ import Image from 'next/image';
 import Link from 'next/link';
 import Heading from '@/components/ui/headings/Heading';
 import MangaCategories from '@/components/features/manga/MangaCategories';
+import Text from '@/components/ui/text/Text';
 
 const HeroCarouselSlide = ({ currentItem }: { currentItem: Manga }) => {
-  const mangaLink = `manga/${currentItem.slug}/sub/chapters?chapterId=${currentItem.id}`;
+  const { slug, name, otherNames, categories, summary } = currentItem;
+  const mangaLink = `manga/${slug}/sub/chapters`;
 
   return (
     <div className="flex gap-5 justify-between w-full transform transition-all duration-700 ease-out">
@@ -15,8 +17,8 @@ const HeroCarouselSlide = ({ currentItem }: { currentItem: Manga }) => {
         className="relative w-[236px] h-[320px] rounded-md overflow-hidden"
       >
         <Image
-          src={getPictureUrlFormat(currentItem.slug, 'manga')}
-          alt={`${currentItem.name} cover`}
+          src={getPictureUrlFormat(slug, 'manga')}
+          alt={`${name} cover`}
           fill
           className="object-cover rounded-md"
         />
@@ -24,17 +26,22 @@ const HeroCarouselSlide = ({ currentItem }: { currentItem: Manga }) => {
       <div className="flex-1">
         <Heading.SecondLevel className="mb-2">
           <Link href={mangaLink} data-testid="heading-title">
-            {currentItem.name}
+            {name}
           </Link>
         </Heading.SecondLevel>
-        <Heading.ThirdLevel className="mb-2" color="text-color-2">
-          {currentItem.otherNames}
-        </Heading.ThirdLevel>
-        <MangaCategories categories={currentItem.categories} />
+        <Text color="text-color-3 dark:text-shadow-lg" className="pb-4">
+          {otherNames}
+        </Text>
 
-        <p className="text-xs md:text-sm font-medium mb-8 text-shadow-xl text-color-1">
-          {currentItem.summary}
-        </p>
+        <MangaCategories categories={categories} />
+
+        <Text
+          fontSize="text-sm md:text-base"
+          color="text-color-1"
+          className="font-medium mb-8 text-shadow-xl"
+        >
+          {summary}
+        </Text>
       </div>
     </div>
   );

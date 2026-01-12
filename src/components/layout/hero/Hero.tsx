@@ -8,7 +8,10 @@ const Hero = async () => {
 
   return (
     <section>
-      <Heading.FirstLevel className="mb-8 drop-shadow-md">
+      <Heading.FirstLevel
+        fontSize="text-xl md:text-2xl"
+        className="mb-8 drop-shadow-md"
+      >
         العناوين الأكثر شعبية
       </Heading.FirstLevel>
       <PopularManga manga={manga} />
