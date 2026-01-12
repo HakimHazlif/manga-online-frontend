@@ -9,7 +9,7 @@ const SearchHeader = () => {
 
   return (
     <div
-      className={`${isSearchExpanded ? 'w-full flex justify-end md:px-0 px-4 absolute left-0 min-[59.375rem]:top-2 md:-top-5 top-4' : ''}`}
+      className={`${isSearchExpanded ? 'w-full flex justify-end md:px-0 px-4 md:py-0 py-2.5 absolute left-0 base:top-2 md:-top-5 top-0 md:bg-transparent bg-background' : ''}`}
     >
       <button
         onClick={() => setIsSearchExpanded(true)}

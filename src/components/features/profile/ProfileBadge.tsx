@@ -15,7 +15,7 @@ const ProfileBadge = () => {
   return (
     <div className="relative ">
       <button
-        className="flex flex-row-reverse items-center gap-2 group cursor-pointer ml-5 mr-10 mt-0.5"
+        className="flex flex-row-reverse items-center gap-2 group cursor-pointer mx-3 mt-0.5"
         ref={buttonRef}
         onClick={() => {
           setIsDropdown((prev) => !prev);

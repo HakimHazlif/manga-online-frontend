@@ -3,7 +3,7 @@ import Link from 'next/link';
 
 const Navbar = () => {
   return (
-    <nav className="text-color-3 w-full min-[59.375rem]:flex hidden">
+    <nav className="text-color-3 w-ful base:flex hidden">
       <ul className="flex flex-row justify-between items-center whitespace-nowrap gap-2">
         {navigations.map((nav) => (
           <li

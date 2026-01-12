@@ -20,7 +20,7 @@ const NavMenuButton = () => {
   return (
     <div className="relative">
       <button
-        className="min-[59.375rem]:hidden p-1.5 cursor-pointer"
+        className="base:hidden p-1.5 cursor-pointer"
         onClick={() => setOpenDropdown((prev) => !prev)}
         ref={buttonRef}
       >
