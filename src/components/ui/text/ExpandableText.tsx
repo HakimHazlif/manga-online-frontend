@@ -1,6 +1,7 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useIsOverflowing } from '@/hooks/useIsOverflowing';
+import { useState } from 'react';
 import { IoIosArrowDown, IoIosArrowUp } from 'react-icons/io';
 
 const ExpandableText = ({
@@ -11,16 +12,8 @@ const ExpandableText = ({
   maxLines?: number;
 }) => {
   const [isReadMore, setIsReadMore] = useState<boolean>(false);
-  const [isOverflowing, setIsOverflowing] = useState<boolean>(false);
-  const textRef = useRef<HTMLParagraphElement | null>(null);
 
-  useEffect(() => {
-    const el = textRef.current;
-
-    if (el) {
-      setIsOverflowing(el.scrollHeight > el.clientHeight + 3);
-    }
-  }, [content]);
+  const [textRef, isOverflowing] = useIsOverflowing<HTMLParagraphElement>();
 
   return (
     <div className="w-full">
@@ -44,7 +37,7 @@ const ExpandableText = ({
       {isOverflowing && (
         <button
           onClick={() => setIsReadMore(!isReadMore)}
-          className="mt-1 text-primary-300 hover:text-primary-400 font-medium transition-colors duration-200 cursor-pointer flex items-center gap-1 w-full justify-end"
+          className="mt-1 text-primary-300 hover:text-primary-400 font-medium transition-colors duration-200 cursor-pointer flex items-center gap-1 w-full justify-end sm:text-base text-sm"
         >
           {isReadMore ? (
             <>
