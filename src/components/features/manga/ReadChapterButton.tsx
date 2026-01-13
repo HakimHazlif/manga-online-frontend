@@ -1,5 +1,7 @@
+'use client';
+
 import SolidButton from '@/components/ui/buttons/SolidButton';
-import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { CiPlay1 } from 'react-icons/ci';
 
 const ReadChapterButton = ({
@@ -7,13 +9,17 @@ const ReadChapterButton = ({
 }: {
   firstChapterLink: string;
 }) => {
+  const router = useRouter();
+
   return (
-    <Link href={firstChapterLink}>
-      <SolidButton paddings="px-5" className="h-11 text-base md:text-lg">
-        <CiPlay1 size={27} />
-        <span>ابدأ القراءة</span>
-      </SolidButton>
-    </Link>
+    <SolidButton
+      paddings="px-5"
+      className="w-full flex justify-center text-base md:text-lg h-11"
+      onClick={() => router.push(firstChapterLink)}
+    >
+      <CiPlay1 size={27} />
+      <span>ابدأ القراءة</span>
+    </SolidButton>
   );
 };
 
