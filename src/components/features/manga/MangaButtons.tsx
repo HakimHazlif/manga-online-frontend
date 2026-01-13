@@ -11,13 +11,15 @@ const MangaButtons = ({
   mangaId: number;
 }) => {
   return (
-    <FlexContainer jusifyContent="">
+    <div className="grid xs:grid-cols-[1fr_2fr] grid-flow-row sm:max-w-80 max-w-full gap-2">
       <ReadChapterButton firstChapterLink={firstChapterLink} />
 
-      <MangaBookmarkButton mangaId={mangaId} />
+      <FlexContainer className="w-full flex-1">
+        <MangaBookmarkButton mangaId={mangaId} />
 
-      <MangaFavoriteButton mangaId={mangaId} />
-    </FlexContainer>
+        <MangaFavoriteButton mangaId={mangaId} />
+      </FlexContainer>
+    </div>
   );
 };
 
