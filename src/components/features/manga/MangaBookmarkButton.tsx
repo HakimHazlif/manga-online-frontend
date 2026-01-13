@@ -59,7 +59,7 @@ const MangaBookmarkButton = ({ mangaId }: { mangaId: number }) => {
       {isBookmarked ? (
         <SolidButton
           paddings="px-5"
-          className=" text-base md:text-lg h-11"
+          className="w-full flex justify-center text-base md:text-lg h-11"
           background="bg-amber-500"
           onClick={handleRemoveBookmarkedManga}
         >
@@ -75,7 +75,7 @@ const MangaBookmarkButton = ({ mangaId }: { mangaId: number }) => {
       ) : (
         <OutlineButton
           paddings="px-5"
-          className="text-base md:text-lg h-11"
+          className="w-full text-base md:text-lg h-11"
           onClick={handleOpenPopup}
         >
           <>
