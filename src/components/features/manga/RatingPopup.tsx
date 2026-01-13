@@ -2,13 +2,8 @@ import PopupButtons from '@/components/ui/buttons/PopupButtons';
 import Popup from '@/components/ui/containers/Popup';
 import Spinner from '@/components/ui/loading/Spinner';
 import Rating from '@/components/ui/rating/Rating';
-import { useAppSelector } from '@/hooks/globalState.hook';
-import { useAddMangaRating } from '@/hooks/manga/useAddMangaRating.hook';
-import { useMangaRating } from '@/hooks/manga/useMangaRating.hook';
-import { useUpdateMangaRating } from '@/hooks/manga/useUpateMangaRating.hook';
+import { useRating } from '@/hooks/useRating';
 import { useResizeStars } from '@/hooks/useResizeStars';
-import { isLoggedIn } from '@/store/slices/user.slice';
-import { useState } from 'react';
 
 const RatingPopup = ({
   mangaId,
@@ -17,30 +12,10 @@ const RatingPopup = ({
   mangaId: number;
   onClose: () => void;
 }) => {
-  const isLoggedUser = useAppSelector(isLoggedIn);
-
-  const { mangaRating } = useMangaRating(mangaId);
-
-  const { addMangaRating, isLoading: isAdding } = useAddMangaRating();
-  const { updateMangaRating, isLoading: isUpdating } = useUpdateMangaRating();
-
-  const [rating, setRating] = useState<number>(mangaRating?.score || 0);
-  const isRatingActionLoading = isAdding || isUpdating;
-  const isRated = mangaRating?.id && rating > 0;
-
-  function handleClickOnRating() {
-    const ratingMutationObj = {
-      mangaId,
-      score: rating,
-      byGuest: isLoggedUser ? false : true,
-    };
-    const mutationOptions = {
-      onSuccess: () => onClose(),
-    };
-
-    if (isRated) updateMangaRating(ratingMutationObj, mutationOptions);
-    else addMangaRating(ratingMutationObj, mutationOptions);
-  }
+  const { isLoading, handleRating, rating, setRating, isRated } = useRating(
+    mangaId,
+    onClose,
+  );
 
   const starSize = useResizeStars([45, 40, 36]);
 
@@ -64,11 +39,11 @@ const RatingPopup = ({
           <div className="text-lg font-medium text-white">{rating}/5</div>
 
           <PopupButtons
-            onClick={handleClickOnRating}
+            onClick={handleRating}
             onClose={onClose}
-            disabled={isRatingActionLoading}
+            disabled={isLoading}
           >
-            {isRatingActionLoading ? (
+            {isLoading ? (
               <Spinner size={24} color="text-white" />
             ) : isRated ? (
               'حدث تقييمك'
