@@ -9,12 +9,13 @@ import RatingPopup from '../manga/RatingPopup';
 import { trimRatingDecimals } from '@/lib/helper';
 import FlexContainer from '@/components/ui/containers/FlexContainer';
 import { useResizeStars } from '@/hooks/useResizeStars';
+import { usePopup } from '@/hooks/usePopup';
 
 const UserRating = ({ mangaId }: { mangaId: number }) => {
-  const [isPopupOpen, setIsPopupOpen] = useState<boolean>(false);
-  const [isRated, setIsRated] = useState<boolean>(false);
+  const { isOpen, onClose, onToggle } = usePopup();
 
   const { mangaRating } = useMangaRating(mangaId);
+  const [isRated, setIsRated] = useState<boolean>(false);
   const [rating, setRating] = useState<number>(mangaRating?.score || 0);
 
   const starSize = useResizeStars([20, 18, 18]);
@@ -37,10 +38,7 @@ const UserRating = ({ mangaId }: { mangaId: number }) => {
         {isRated ? `تقييمي (${trimRatingDecimals(rating)})` : 'أضف تقييمك'}
       </Heading.FourthLevel>
 
-      <button
-        className="direction-ltr cursor-pointer"
-        onClick={() => setIsPopupOpen((prev) => !prev)}
-      >
+      <button className="direction-ltr cursor-pointer" onClick={onToggle}>
         <Rating
           value={rating}
           precision={0.5}
@@ -50,12 +48,9 @@ const UserRating = ({ mangaId }: { mangaId: number }) => {
         />
       </button>
 
-      {isPopupOpen && (
-        <Backdrop onClose={() => setIsPopupOpen(false)}>
-          <RatingPopup
-            mangaId={mangaId}
-            onClose={() => setIsPopupOpen(false)}
-          />
+      {isOpen && (
+        <Backdrop onClose={onClose}>
+          <RatingPopup mangaId={mangaId} onClose={onClose} />
         </Backdrop>
       )}
     </FlexContainer>

@@ -10,14 +10,15 @@ import Spinner from '@/components/ui/loading/Spinner';
 import { bookmarkStatusOptions } from '@/constants/selectorOptions';
 import { useAppSelector } from '@/hooks/globalState.hook';
 import { useBookmark } from '@/hooks/useBookmark';
+import { usePopup } from '@/hooks/usePopup';
 import { isLoggedIn } from '@/store/slices/user.slice';
-import { useState } from 'react';
-import toast from 'react-hot-toast';
 import { BsBookmarkCheckFill } from 'react-icons/bs';
 import { CiBookmarkPlus } from 'react-icons/ci';
 
 const MangaBookmarkButton = ({ mangaId }: { mangaId: number }) => {
   const isLoggedUser = useAppSelector(isLoggedIn);
+
+  const { isOpen, onClose, onToggle } = usePopup({ checkIsLoggedUser: true });
 
   const {
     isBookmarked,
@@ -27,19 +28,7 @@ const MangaBookmarkButton = ({ mangaId }: { mangaId: number }) => {
     isActionPending,
     bookmarkStatus,
     setBookmarkStatus,
-  } = useBookmark(mangaId, handleClosePopup);
-
-  const [isPopupOpen, setIsPopupOpen] = useState<boolean>(false);
-
-  function handleClosePopup() {
-    setIsPopupOpen(false);
-  }
-
-  function handleOpenPopup() {
-    if (!isLoggedUser) toast.error('أنت غير مسجل الدخول بعد');
-
-    setIsPopupOpen(!isPopupOpen);
-  }
+  } = useBookmark(mangaId, onClose);
 
   return (
     <>
@@ -63,7 +52,7 @@ const MangaBookmarkButton = ({ mangaId }: { mangaId: number }) => {
         <OutlineButton
           paddings="px-5"
           className="w-full text-base md:text-lg h-11"
-          onClick={handleOpenPopup}
+          onClick={onToggle}
         >
           <>
             {isLoading ? (
@@ -76,8 +65,8 @@ const MangaBookmarkButton = ({ mangaId }: { mangaId: number }) => {
         </OutlineButton>
       )}
 
-      {isPopupOpen && isLoggedUser && (
-        <Backdrop onClose={handleClosePopup}>
+      {isOpen && isLoggedUser && (
+        <Backdrop onClose={onClose}>
           <Popup>
             <div>
               <h2 className="text-2xl font-bold mb-8 text-center">
@@ -92,7 +81,7 @@ const MangaBookmarkButton = ({ mangaId }: { mangaId: number }) => {
 
               <PopupButtons
                 onClick={onAddToBookmark}
-                onClose={handleClosePopup}
+                onClose={onClose}
                 disabled={isActionPending}
               >
                 {isActionPending ? (
