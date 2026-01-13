@@ -48,41 +48,74 @@ const MangaLayout = async ({
         <HeaderCover backdrop={slug} alt={`${name} cover`} height="h-[600px]" />
       </div>
 
-      <div className="grid grid-cols-[236px_1fr] gap-5">
-        <FlexContainer direction="flex-col" gap="gap-3">
+      <div className="flex items-start gap-5">
+        <FlexContainer
+          className="md:max-w-[14.75rem] sm:max-w-[11.75rem]"
+          direction="flex-col"
+          gap="gap-3"
+        >
           <MangaPoster slug={slug} name={name} status={status} />
 
-          <UserRating mangaId={id} />
+          <div className="max-xs:hidden">
+            <UserRating mangaId={id} />
+          </div>
         </FlexContainer>
 
-        <div className="grid grid-rows-2">
+        <div className="flex-1 flex flex-col">
           <MangaPageHeader manga={manga} />
 
           <div className="py-4 relative flex-1">
             <div className="absolute w-[500vw] top-0 positive-left h-screen bg-background -z-10 overflow-hidden"></div>
 
-            <MangaCategories categories={categories} />
+            <div className="max-xs:hidden mb-6">
+              <MangaCategories categories={categories} />
 
-            <MangaStats
-              mangaId={id}
-              rating={rating}
-              views={views || 0}
-              bookmarks={bookmarksCount}
-              likes={favoritesCount}
-            />
+              <MangaStats
+                mangaId={id}
+                rating={rating}
+                views={views || 0}
+                bookmarks={bookmarksCount}
+                likes={favoritesCount}
+              />
+            </div>
 
-            <MangaButtons
-              firstChapterLink={`/manga/${slug}/${firstChapter?.data?.[0]?.slug}/1`}
-              mangaId={id}
-            />
+            <div className="max-sm:hidden">
+              <MangaButtons
+                firstChapterLink={`/manga/${slug}/${firstChapter?.data?.[0]?.slug}/1`}
+                mangaId={id}
+              />
+            </div>
           </div>
 
-          {summary && (
-            <div className="mt-2">
-              <ExpandableText content={summary} />
-            </div>
-          )}
+          <div className="mt-2 max-md:hidden">
+            {summary && <ExpandableText content={summary} />}
+          </div>
         </div>
+      </div>
+
+      <div className="xs:hidden mt-4 space-y-4">
+        <UserRating mangaId={id} />
+
+        <MangaCategories categories={categories} />
+
+        <MangaStats
+          mangaId={id}
+          rating={rating}
+          views={views || 0}
+          bookmarks={bookmarksCount}
+          likes={favoritesCount}
+        />
+      </div>
+
+      <div className="sm:hidden my-4">
+        <MangaButtons
+          firstChapterLink={`/manga/${slug}/${firstChapter?.data?.[0]?.slug}/1`}
+          mangaId={id}
+        />
+      </div>
+
+      <div className="mt-3 md:hidden">
+        {summary && <ExpandableText content={summary} />}
       </div>
 
       <MangaContentSection>{children}</MangaContentSection>
