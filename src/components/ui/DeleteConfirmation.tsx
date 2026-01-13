@@ -36,9 +36,9 @@ const DeleteConfirmation = ({
 
           <FlexContainer>
             <SolidButton
-              paddings=" py-2 md:px-8 sm:px-6 px-4"
+              paddings="py-2 md:px-8 sm:px-6 px-4"
               onClick={onDelete}
-              className="text-lg "
+              className="sm:text-lg text-base"
             >
               {isDeleting ? <Spinner size={25} color="text-white" /> : 'حذف'}
             </SolidButton>
