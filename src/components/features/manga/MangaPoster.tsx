@@ -29,7 +29,7 @@ const MangaPoster = ({
   }
 
   return (
-    <div className="relative w-[236px] h-[320px] rounded-md overflow-hidden">
+    <div className="relative md:w-[236px] md:h-[320px] sm:w-[206.5px] sm:h-[280px] xs:w-[162.25px] xs:h-[220px] w-[125.375px] h-[170px] rounded-md overflow-hidden">
       <Image
         src={getPictureUrlFormat(slug, 'manga')}
         alt={`${name} cover`}
