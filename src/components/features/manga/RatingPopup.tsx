@@ -6,6 +6,7 @@ import { useAppSelector } from '@/hooks/globalState.hook';
 import { useAddMangaRating } from '@/hooks/manga/useAddMangaRating.hook';
 import { useMangaRating } from '@/hooks/manga/useMangaRating.hook';
 import { useUpdateMangaRating } from '@/hooks/manga/useUpateMangaRating.hook';
+import { useResizeStars } from '@/hooks/useResizeStars';
 import { isLoggedIn } from '@/store/slices/user.slice';
 import { useState } from 'react';
 
@@ -41,10 +42,12 @@ const RatingPopup = ({
     else addMangaRating(ratingMutationObj, mutationOptions);
   }
 
+  const starSize = useResizeStars([45, 40, 36]);
+
   return (
     <Popup>
       <div className="text-center">
-        <h2 className="text-xl font-semibold text-white mb-6 capitalize">
+        <h2 className="md:text-xl sm:text-lg text-base font-semibold text-white mb-6 capitalize">
           قم {isRated ? 'بتحديث' : 'بإضافة'} تقييم المانجا الآن
         </h2>
 
@@ -54,7 +57,7 @@ const RatingPopup = ({
               value={rating}
               precision={0.5}
               onChange={setRating}
-              size={45}
+              size={starSize}
             />
           </div>
 

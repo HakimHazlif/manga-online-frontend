@@ -8,36 +8,21 @@ import { useEffect, useState } from 'react';
 import RatingPopup from '../manga/RatingPopup';
 import { trimRatingDecimals } from '@/lib/helper';
 import FlexContainer from '@/components/ui/containers/FlexContainer';
+import { useResizeStars } from '@/hooks/useResizeStars';
 
 const UserRating = ({ mangaId }: { mangaId: number }) => {
   const [isPopupOpen, setIsPopupOpen] = useState<boolean>(false);
   const [isRated, setIsRated] = useState<boolean>(false);
-  const [starSize, setStarSize] = useState<number>(20);
 
   const { mangaRating } = useMangaRating(mangaId);
   const [rating, setRating] = useState<number>(mangaRating?.score || 0);
+
+  const starSize = useResizeStars([20, 18, 18]);
 
   useEffect(() => {
     setIsRated(!!mangaRating?.id && rating > 0);
     setRating(mangaRating?.score || 0);
   }, [mangaRating, rating, setRating]);
-
-  useEffect(() => {
-    function resizeStars() {
-      const width = window.innerWidth;
-
-      if (!width) return;
-
-      if (width > 768) setStarSize(20);
-      else setStarSize(18);
-    }
-
-    resizeStars();
-
-    window.addEventListener('resize', resizeStars);
-
-    return () => window.removeEventListener('resize', resizeStars);
-  }, []);
 
   return (
     <FlexContainer
