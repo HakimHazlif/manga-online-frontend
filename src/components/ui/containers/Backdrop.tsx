@@ -15,7 +15,7 @@ const Backdrop = ({
 
   return (
     <div
-      className="fixed inset-0 flex items-center justify-center p-4 sm:p-6 z-[1001]"
+      className="fixed inset-0 flex items-center justify-center p-2 xs:p-4 sm:p-6 z-[1001]"
       style={{
         backgroundColor: 'rgba(0, 0, 0, 0.5)',
         backdropFilter: 'blur(4px)',
