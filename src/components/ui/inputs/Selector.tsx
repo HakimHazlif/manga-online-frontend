@@ -31,7 +31,7 @@ const Selector = <T extends string | number | BookmarkStatus>({
   useClickOutside([popupRef, buttonRef], handleCloseSelector);
 
   return (
-    <div>
+    <div className="mb-4">
       <label
         className={`${hideLabel ? 'hidden' : 'block'} text-base font-medium mb-2`}
       >

@@ -9,12 +9,8 @@ import Selector from '@/components/ui/inputs/Selector';
 import Spinner from '@/components/ui/loading/Spinner';
 import { bookmarkStatusOptions } from '@/constants/selectorOptions';
 import { useAppSelector } from '@/hooks/globalState.hook';
-import { useAddMangaToBookmarks } from '@/hooks/manga/useAddMangaToBookmarks.hook';
-import { useBookmarkedManga } from '@/hooks/manga/useBookmarkedManga.hook';
-import { useRemoveMangaFromBookmarks } from '@/hooks/manga/useRemoveMangaFromBookmarks.hook';
-// import { useUpdateBookmarkedManga } from '@/hooks/manga/useUpdateBookmarkedManga.hook';
+import { useBookmark } from '@/hooks/useBookmark';
 import { isLoggedIn } from '@/store/slices/user.slice';
-import { BookmarkStatus } from '@/types/bookmark.type';
 import { useState } from 'react';
 import toast from 'react-hot-toast';
 import { BsBookmarkCheckFill } from 'react-icons/bs';
@@ -23,29 +19,20 @@ import { CiBookmarkPlus } from 'react-icons/ci';
 const MangaBookmarkButton = ({ mangaId }: { mangaId: number }) => {
   const isLoggedUser = useAppSelector(isLoggedIn);
 
-  const { bookmarkedManga, isLoading } = useBookmarkedManga(mangaId);
-  const isBookmarked: boolean = !!bookmarkedManga?.id;
-  const { addMangaToBookmarks, isLoading: isAdding } = useAddMangaToBookmarks();
-  const { removeMangaFromBookmarks, isLoading: isRemoving } =
-    useRemoveMangaFromBookmarks();
-  // const { bookmarkedMangaUpdate, isLoading: isUpdating } =
-  // useUpdateBookmarkedManga();
-
-  const isBookmarkActionLoading = isAdding || isRemoving;
+  const {
+    isBookmarked,
+    onRemoveFromBookmark,
+    onAddToBookmark,
+    isLoading,
+    isActionPending,
+    bookmarkStatus,
+    setBookmarkStatus,
+  } = useBookmark(mangaId, handleClosePopup);
 
   const [isPopupOpen, setIsPopupOpen] = useState<boolean>(false);
-  const [bookmarkStatus, setBookmarkStatus] = useState<BookmarkStatus>(
-    BookmarkStatus.Planned,
-  );
 
   function handleClosePopup() {
     setIsPopupOpen(false);
-  }
-
-  function handleRemoveBookmarkedManga() {
-    if (!isLoggedUser) toast.error('أنت غير مسجل الدخول بعد');
-
-    removeMangaFromBookmarks({ mangaId });
   }
 
   function handleOpenPopup() {
@@ -61,7 +48,7 @@ const MangaBookmarkButton = ({ mangaId }: { mangaId: number }) => {
           paddings="px-5"
           className="w-full flex justify-center text-base md:text-lg h-11"
           background="bg-amber-500"
-          onClick={handleRemoveBookmarkedManga}
+          onClick={onRemoveFromBookmark}
         >
           <>
             {isLoading ? (
@@ -104,18 +91,11 @@ const MangaBookmarkButton = ({ mangaId }: { mangaId: number }) => {
               />
 
               <PopupButtons
-                onClick={() =>
-                  addMangaToBookmarks(
-                    { mangaId, status: bookmarkStatus },
-                    {
-                      onSuccess: () => handleClosePopup(),
-                    },
-                  )
-                }
+                onClick={onAddToBookmark}
                 onClose={handleClosePopup}
-                disabled={isBookmarkActionLoading}
+                disabled={isActionPending}
               >
-                {isBookmarkActionLoading ? (
+                {isActionPending ? (
                   <Spinner size={24} color="text-white" />
                 ) : (
                   'إضافة إلى مكتبتي'

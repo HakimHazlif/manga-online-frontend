@@ -1,0 +1,60 @@
+import { isLoggedIn } from '@/store/slices/user.slice';
+import { useAppSelector } from './globalState.hook';
+import { useBookmarkedManga } from './manga/useBookmarkedManga.hook';
+import { useAddMangaToBookmarks } from './manga/useAddMangaToBookmarks.hook';
+import { useRemoveMangaFromBookmarks } from './manga/useRemoveMangaFromBookmarks.hook';
+import toast from 'react-hot-toast';
+import { Dispatch, SetStateAction, useState } from 'react';
+import { BookmarkStatus } from '@/types/bookmark.type';
+
+export function useBookmark(
+  mangaId: number,
+  onClose: () => void,
+): {
+  isLoading: boolean;
+  isActionPending: boolean;
+  bookmarkStatus: BookmarkStatus;
+  setBookmarkStatus: Dispatch<SetStateAction<BookmarkStatus>>;
+  isBookmarked: boolean;
+  onRemoveFromBookmark: () => void;
+  onAddToBookmark: () => void;
+} {
+  const isLoggedUser = useAppSelector(isLoggedIn);
+
+  const { bookmarkedManga, isLoading } = useBookmarkedManga(mangaId);
+
+  const [bookmarkStatus, setBookmarkStatus] = useState<BookmarkStatus>(
+    BookmarkStatus.Planned,
+  );
+
+  const isBookmarked: boolean = !!bookmarkedManga?.id;
+
+  const { addMangaToBookmarks, isLoading: isAdding } = useAddMangaToBookmarks();
+  const { removeMangaFromBookmarks, isLoading: isRemoving } =
+    useRemoveMangaFromBookmarks();
+
+  function onRemoveFromBookmark() {
+    if (!isLoggedUser) toast.error('أنت غير مسجل الدخول بعد');
+
+    removeMangaFromBookmarks({ mangaId });
+  }
+
+  function onAddToBookmark() {
+    addMangaToBookmarks(
+      { mangaId, status: bookmarkStatus },
+      {
+        onSuccess: () => onClose(),
+      },
+    );
+  }
+
+  return {
+    isActionPending: isAdding || isRemoving,
+    isLoading,
+    bookmarkStatus,
+    setBookmarkStatus,
+    isBookmarked,
+    onRemoveFromBookmark,
+    onAddToBookmark,
+  };
+}
