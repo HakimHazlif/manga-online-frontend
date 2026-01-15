@@ -1,31 +1,24 @@
 'use client';
 
-import { useRef, useState } from 'react';
 import FlexContainer from '../containers/FlexContainer';
 import ReaderSettingsMenu from '@/components/features/chapter/ReaderSettingsMenu';
 import { IoSettingsOutline } from 'react-icons/io5';
+import { useDropdown } from '@/hooks/useDropdown';
 
 const ReaderSettingsButton = () => {
-  const [settingsPopup, setSettingsPopup] = useState<boolean>(false);
-
-  const settingsButtonRef = useRef<HTMLButtonElement>(null);
+  const { isOpen, onToggle, buttonRef, dropdownRef } = useDropdown();
 
   return (
     <FlexContainer className="relative">
       <button
         className="cursor-pointer text-gray-300 hover:text-white duration-200 transition-colors"
-        onClick={() => setSettingsPopup((prev) => !prev)}
-        ref={settingsButtonRef}
+        onClick={onToggle}
+        ref={buttonRef}
       >
         <IoSettingsOutline size={28} />
       </button>
 
-      {settingsPopup && (
-        <ReaderSettingsMenu
-          settingsButtonRef={settingsButtonRef}
-          onClose={() => setSettingsPopup(false)}
-        />
-      )}
+      {isOpen && <ReaderSettingsMenu dropdownRef={dropdownRef} />}
     </FlexContainer>
   );
 };

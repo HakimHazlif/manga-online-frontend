@@ -7,8 +7,7 @@ import { user } from '@/store/slices/user.slice';
 import { LuLibraryBig } from 'react-icons/lu';
 import { MdOutlineLocalLibrary } from 'react-icons/md';
 import { IoSettingsOutline } from 'react-icons/io5';
-import { RefObject, useRef } from 'react';
-import { useClickOutside } from '@/hooks/useClickOutside';
+import { RefObject } from 'react';
 import LogoutButton from '../buttons/LogoutButton';
 import { navigations } from '@/constants/elements';
 import { NavigationDropdownOption } from '@/types/general';
@@ -16,14 +15,13 @@ import NavListOfDropdown from '@/components/layout/header/NavListOfDropdown';
 import ProfileBadgeDropdwon from '@/components/features/profile/ProfileBadgeDropdwon';
 
 const ProfileDropdown = ({
-  buttonRef,
+  dropdownRef,
   onClose,
 }: {
-  buttonRef: RefObject<HTMLButtonElement | null>;
+  dropdownRef: RefObject<HTMLDivElement | null>;
   onClose: () => void;
 }) => {
-  const { username, email } = useAppSelector(user);
-  const dorpdownRef = useRef<HTMLDivElement | null>(null);
+  const { username } = useAppSelector(user);
 
   const dropdownOptions: NavigationDropdownOption[] = [
     {
@@ -49,10 +47,8 @@ const ProfileDropdown = ({
     },
   ];
 
-  useClickOutside([dorpdownRef, buttonRef], onClose);
-
   return (
-    <div className="absolute top-full left-0 z-[1000]" ref={dorpdownRef}>
+    <div className="absolute top-full left-0 z-[1000]" ref={dropdownRef}>
       <Surface width="" background="bg-surface-2" padding="px-4 py-5">
         <ProfileBadgeDropdwon />
 

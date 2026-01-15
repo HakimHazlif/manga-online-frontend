@@ -1,37 +1,24 @@
 'use client';
 
 import UnloggedDropdown from '@/components/layout/header/UnloggedDropdown';
-import { useClickOutside } from '@/hooks/useClickOutside';
-import { useRef, useState } from 'react';
+import { useDropdown } from '@/hooks/useDropdown';
 import { LuMenu } from 'react-icons/lu';
 
 const NavMenuButton = () => {
-  const [openDropdown, setOpenDropdown] = useState<boolean>(false);
-
-  const buttonRef = useRef<HTMLButtonElement>(null);
-  const dropdownRef = useRef<HTMLDivElement>(null);
-
-  function handleCloseDropdown() {
-    setOpenDropdown(false);
-  }
-
-  useClickOutside([buttonRef, dropdownRef], handleCloseDropdown);
+  const { isOpen, buttonRef, dropdownRef, onClose, onToggle } = useDropdown();
 
   return (
     <div className="relative">
       <button
         className="base:hidden p-1.5 cursor-pointer"
-        onClick={() => setOpenDropdown((prev) => !prev)}
+        onClick={onToggle}
         ref={buttonRef}
       >
         <LuMenu size={24} />
       </button>
 
-      {openDropdown && (
-        <UnloggedDropdown
-          dropdownRef={dropdownRef}
-          onClose={handleCloseDropdown}
-        />
+      {isOpen && (
+        <UnloggedDropdown dropdownRef={dropdownRef} onClose={onClose} />
       )}
     </div>
   );

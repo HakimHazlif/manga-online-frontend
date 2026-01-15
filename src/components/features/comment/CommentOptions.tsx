@@ -3,13 +3,9 @@
 import CommentableButton from '@/components/ui/buttons/CommentableButton';
 import { useAppSelector } from '@/hooks/globalState.hook';
 import { MemeberUser } from '@/types/user';
-import { useRef, useState } from 'react';
+import { useState } from 'react';
 import { SlOptions } from 'react-icons/sl';
-import {
-  user as currentUser,
-  isLoggedIn,
-} from '../../../store/slices/user.slice';
-import { useClickOutside } from '@/hooks/useClickOutside';
+import { user as currentUser } from '../../../store/slices/user.slice';
 import { useDeleteComment } from '@/hooks/comment/useDeleteComment';
 import { useCommentContext } from '@/context/CommentsProvider.context';
 import { useUpdateComment } from '@/hooks/comment/useUpdateComment';
@@ -17,10 +13,10 @@ import { CommentStatus } from '@/types/enums';
 import toast from 'react-hot-toast';
 import DeleteConfirmation from '@/components/ui/DeleteConfirmation';
 import { IoFlagOutline } from 'react-icons/io5';
-import { BsPencil } from 'react-icons/bs';
 import { AiOutlineEye, AiOutlineEyeInvisible } from 'react-icons/ai';
 import { FiTrash2 } from 'react-icons/fi';
 import { LuPencilLine } from 'react-icons/lu';
+import { useDropdown } from '@/hooks/useDropdown';
 
 const CommentOptions = ({
   user,
@@ -38,14 +34,17 @@ const CommentOptions = ({
     useCommentContext();
   const [openDeleteConfirmation, setOpenDeleteConfirmation] =
     useState<boolean>(false);
-  const [openOptions, setOpenOptions] = useState<boolean>(false);
-  const optionsRef = useRef<HTMLDivElement | null>(null);
-  const buttonRef = useRef<HTMLButtonElement | null>(null);
   const { deleteComment, isLoading: isDeleting } = useDeleteComment();
   const { updateComment, isLodding: isUpdating } = useUpdateComment();
   const isLoading = isDeleting || isUpdating;
 
-  const handleCloseOptions = () => setOpenOptions(false);
+  const {
+    isOpen,
+    onClose,
+    onToggle,
+    dropdownRef: optionsRef,
+    buttonRef,
+  } = useDropdown();
 
   const commentOptions = [
     {
@@ -53,7 +52,7 @@ const CommentOptions = ({
       option: 'الإبلاغ عن التعليق',
       Icon: IoFlagOutline,
       onClick: () => {
-        handleCloseOptions();
+        onClose();
       },
     },
   ];
@@ -82,7 +81,7 @@ const CommentOptions = ({
               ? 'تم إعادة إظهار التعليق بنجاح'
               : 'تم إخفاء التعليق بنجاح',
           );
-          handleCloseOptions();
+          onClose();
         },
       },
     );
@@ -106,7 +105,7 @@ const CommentOptions = ({
         onSuccess: () => {
           toast.success('تم حذف التعليق بنجاح');
           setOpenDeleteConfirmation(false);
-          handleCloseOptions();
+          onClose();
         },
       },
     );
@@ -119,7 +118,7 @@ const CommentOptions = ({
       Icon: LuPencilLine,
       onClick: () => {
         setOpenCommentUpdate(commentId);
-        handleCloseOptions();
+        onClose();
       },
     },
     {
@@ -136,15 +135,13 @@ const CommentOptions = ({
     },
   ];
 
-  useClickOutside([buttonRef, optionsRef], handleCloseOptions);
-
   return (
     <div className="">
       <CommentableButton
         padding="p-2 relative z-[80]"
         onClick={() => {
           setCurrentParentCommentId(parentCommentId);
-          setOpenOptions((prev) => !prev);
+          onToggle();
         }}
         buttonRef={buttonRef}
         disabled={isLoading}
@@ -153,7 +150,7 @@ const CommentOptions = ({
       </CommentableButton>
 
       <div className="relative z-[90]">
-        {openOptions && (
+        {isOpen && (
           <div
             className="absolute top-full bg-surface-3 text-nowrap rounded flex flex-col overflow-hidden py-2 w-[10rem] text-color-1"
             ref={optionsRef}
@@ -190,7 +187,7 @@ const CommentOptions = ({
         <DeleteConfirmation
           onClose={() => {
             setOpenDeleteConfirmation(false);
-            handleCloseOptions();
+            onClose();
           }}
           onDelete={handleDeleteComment}
           isDeleting={isDeleting}

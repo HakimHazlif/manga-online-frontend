@@ -2,29 +2,22 @@
 
 import ProfileDropdown from '@/components/ui/drops/ProfileDropdown';
 import Avatar from '@/components/ui/images/Avatar';
-import { useRef, useState } from 'react';
+import { useDropdown } from '@/hooks/useDropdown';
 
 const ProfileBadge = () => {
-  const [isDropdown, setIsDropdown] = useState<boolean>(false);
-  const buttonRef = useRef<HTMLButtonElement | null>(null);
-
-  function handleClose() {
-    setIsDropdown(false);
-  }
+  const { isOpen, buttonRef, dropdownRef, onClose, onToggle } = useDropdown();
 
   return (
     <div className="relative ">
       <button
         className="flex flex-row-reverse items-center gap-2 group cursor-pointer mx-3 mt-0.5"
         ref={buttonRef}
-        onClick={() => {
-          setIsDropdown((prev) => !prev);
-        }}
+        onClick={onToggle}
       >
         <Avatar.UserAvatar />
       </button>
-      {isDropdown && (
-        <ProfileDropdown buttonRef={buttonRef} onClose={handleClose} />
+      {isOpen && (
+        <ProfileDropdown dropdownRef={dropdownRef} onClose={onClose} />
       )}
     </div>
   );

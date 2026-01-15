@@ -1,5 +1,4 @@
-import { useClickOutside } from '@/hooks/useClickOutside';
-import { Fragment, RefObject, useRef } from 'react';
+import { Fragment, RefObject } from 'react';
 import ReadingShowDirection from './ReadingShowDirection';
 import ReadingNavigatorDirection from './ReadingNavigatorDirection';
 import PageReadingSize from './PageReadingSize';
@@ -25,19 +24,14 @@ const settingsMenu = [
 ];
 
 const ReaderSettingsMenu = ({
-  settingsButtonRef,
-  onClose,
+  dropdownRef,
 }: {
-  settingsButtonRef: RefObject<HTMLButtonElement | null>;
-  onClose: () => void;
+  dropdownRef: RefObject<HTMLDivElement | null>;
 }) => {
-  const settingsDropdownRef = useRef<HTMLDivElement>(null);
-
-  useClickOutside([settingsDropdownRef, settingsButtonRef], onClose);
   return (
     <div
       className="absolute top-13 left-0 bg-black/90 w-52 rounded-lg shadow-lg p-4 text-sm text-gray-300"
-      ref={settingsDropdownRef}
+      ref={dropdownRef}
     >
       {settingsMenu.map((el, index) => {
         const { id, Component } = el;
