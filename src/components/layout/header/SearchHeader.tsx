@@ -21,7 +21,11 @@ const SearchHeader = () => {
         />
       </button>
       {isSearchExpanded && (
-        <SearchBar closeSearchBar={() => setIsSearchExpanded(false)} />
+        <SearchBar
+          onSearchReduced={() => {
+            setIsSearchExpanded(false);
+          }}
+        />
       )}
     </div>
   );

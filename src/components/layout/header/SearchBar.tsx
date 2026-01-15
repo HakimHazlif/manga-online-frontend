@@ -1,61 +1,30 @@
 'use client';
 
-import { useClickOutside } from '@/hooks/useClickOutside';
-import { Manga } from '@/types/manga';
-import { ChangeEvent, useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import { IoMdSearch } from 'react-icons/io';
 import { IoClose } from 'react-icons/io5';
 import SearchItem from './SearchItem';
 import Spinner from '@/components/ui/loading/Spinner';
+import { useMangaSearch } from '@/hooks/useMangaSearch';
 
-const SearchBar = ({ closeSearchBar }: { closeSearchBar: () => void }) => {
-  const [searchQuery, setSearchQuery] = useState<string>('');
-  const [results, setResults] = useState<Manga[]>([]);
-  const [isLoading, setIsLoading] = useState<boolean>(false);
-  const [isDropResultsDown, setIsDropResultsDown] = useState<boolean>(false);
+const SearchBar = ({ onSearchReduced }: { onSearchReduced: () => void }) => {
+  const {
+    searchbarRef,
+    searchQuery,
+    onSearchQueryChange,
+    onCloseDropdown,
+    isDropdownOpen,
+    isLoading,
+    results,
+  } = useMangaSearch(onSearchReduced);
 
-  const searchbarRef = useRef<HTMLInputElement | null>(null);
-
-  function handleChange(e: ChangeEvent<HTMLInputElement>) {
-    setSearchQuery(e.target.value);
-  }
-
-  function closeDropDown() {
-    closeSearchBar();
-    setIsDropResultsDown(false);
-  }
-
-  useClickOutside([searchbarRef], closeDropDown);
+  const inputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
-    const fetchResults = async () => {
-      try {
-        setIsLoading(true);
-        const res = await fetch(
-          `${process.env.API_URL_BASE}/manga?search=${searchQuery}`,
-          {
-            method: 'GET',
-            headers: {
-              accept: 'application/json',
-            },
-          },
-        );
-
-        const data = await res.json();
-
-        setResults(data.data);
-      } catch (error) {
-        console.error('خطأ في جلب نتائج البحث', error);
-      } finally {
-        setIsLoading(false);
-      }
-    };
-
-    if (searchQuery.length > 1) {
-      fetchResults();
-      setIsDropResultsDown(true);
+    if (inputRef.current) {
+      inputRef.current.focus();
     }
-  }, [searchQuery]);
+  }, []);
 
   return (
     <div
@@ -75,17 +44,18 @@ const SearchBar = ({ closeSearchBar }: { closeSearchBar: () => void }) => {
         placeholder="ابحث عن المانجا المفضلة لديك..."
         className="border-none p-1 flex-1 outline-none dark:placeholder-color-4 placeholder-color-6 text-color-1 text-sm"
         value={searchQuery}
-        onChange={handleChange}
+        onChange={onSearchQueryChange}
+        ref={inputRef}
       />
 
-      <button className="group" onClick={closeSearchBar}>
+      <button className="group" onClick={onSearchReduced}>
         <IoClose
           className=" group-hover:text-primary-500 mx-2 xs:max-w-6 duration-300 transition-colors cursor-pointer"
           size={22}
         />
       </button>
 
-      {isDropResultsDown && (
+      {isDropdownOpen && (
         <ul className="absolute w-full h-[300px] mt-1 top-full left-0 bg-surface-2 rounded-lg flex flex-col z-20 overflow-y-scroll overflow-x-hidden scrollbar-hide direction-ltr">
           {!isLoading ? (
             results?.map((result) => (
@@ -93,7 +63,7 @@ const SearchBar = ({ closeSearchBar }: { closeSearchBar: () => void }) => {
                 key={result?.id}
                 title={result?.name}
                 slug={result?.slug}
-                closeDropDown={closeDropDown}
+                closeDropDown={onCloseDropdown}
               />
             ))
           ) : (
