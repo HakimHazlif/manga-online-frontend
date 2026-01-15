@@ -1,13 +1,5 @@
 import { Manga } from '@/types/manga';
-import {
-  ChangeEvent,
-  Dispatch,
-  RefObject,
-  SetStateAction,
-  useEffect,
-  useRef,
-  useState,
-} from 'react';
+import { ChangeEvent, RefObject, useRef, useState } from 'react';
 import { useClickOutside } from './useClickOutside';
 import { fetchMultipleItemsData } from '@/lib/fetchData';
 import { useSearchQuery } from './useSearchQuery';
