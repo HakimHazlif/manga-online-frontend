@@ -40,6 +40,8 @@ export function useBookmark(
   }
 
   function onAddToBookmark() {
+    if (!isLoggedUser) toast.error('أنت غير مسجل الدخول بعد');
+
     addMangaToBookmarks(
       { mangaId, status: bookmarkStatus },
       {
