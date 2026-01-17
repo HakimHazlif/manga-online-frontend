@@ -1,25 +1,24 @@
 'use client';
 
 import { useState } from 'react';
-import { BiSearchAlt2 } from 'react-icons/bi';
 import SearchBar from './SearchBar';
+import HeaderIconButton from '@/components/ui/buttons/HeaderIconButton';
+import { IoMdSearch } from 'react-icons/io';
 
 const SearchHeader = () => {
   const [isSearchExpanded, setIsSearchExpanded] = useState<boolean>(false);
 
   return (
     <div
-      className={`${isSearchExpanded ? 'w-full flex justify-end md:px-0 px-4 md:py-0 py-2.5 absolute left-0 base:top-2 md:-top-5 top-0 md:bg-transparent bg-background' : ''}`}
+      className={`${isSearchExpanded ? 'w-full flex justify-end md:px-0 px-4 md:py-0 pt-4 pb-3 absolute left-0 base:top-2 md:-top-5 top-0 md:bg-transparent bg-background' : ''}`}
     >
-      <button
-        onClick={() => setIsSearchExpanded(true)}
-        className={`group ${isSearchExpanded ? 'hidden' : ''}`}
-      >
-        <BiSearchAlt2
-          className="text-color-3 md:mx-2 mx-0 group-hover:text-primary-500 duration-300 transition-colors cursor-pointer"
-          size={25}
-        />
-      </button>
+      <div className="mb-2">
+        {!isSearchExpanded && (
+          <HeaderIconButton onClick={() => setIsSearchExpanded(true)}>
+            <IoMdSearch size={26} />
+          </HeaderIconButton>
+        )}
+      </div>
       {isSearchExpanded && (
         <SearchBar
           onSearchReduced={() => {
