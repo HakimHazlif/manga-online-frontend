@@ -12,7 +12,7 @@ const UnloggedDropdown = ({
   onClose: () => void;
 }) => {
   return (
-    <div className="absolute top-full left-0 z-[1000]" ref={dropdownRef}>
+    <div className="absolute top-full right-0 z-[1000]" ref={dropdownRef}>
       <Surface width="" background="bg-surface-2" padding="px-4 py-5">
         <NavListOfDropdown navigationList={navigations} onClose={onClose} />
 
