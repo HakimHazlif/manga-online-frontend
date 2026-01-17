@@ -15,7 +15,7 @@ import { ReactNode } from 'react';
 
 const ThemeToggle = ({
   children,
-  className = 'h-9 w-9 flex justify-center items-center hover:bg-surface-1/50 rounded-md duration-300 transition-colors cursor-pointer',
+  className = 'h-9 w-9 flex justify-center items-center dark:hover:bg-surface-1/50 hover:bg-surface-1 rounded-md duration-300 transition-colors cursor-pointer',
 }: {
   children: ReactNode;
   className?: string;
@@ -95,10 +95,29 @@ const Labeled = () => {
   );
 };
 
+const Button = () => {
+  const theme = useSession();
+
+  return (
+    <ThemeToggle
+      className={`py-2 w-full border border-color-3/20 hover:bg-surface-hover duration-300 transition-colors rounded-md relative cursor-pointer flex items-center justify-center gap-2 font-medium`}
+    >
+      <span>الوضع {theme === ThemeStatus.Dark ? 'النهاري' : 'الليلي'}</span>
+      {theme === ThemeStatus.Dark ? (
+        <MdOutlineLightMode size={24} data-testid="light-mode-icon" />
+      ) : (
+        <MdOutlineDarkMode size={24} data-testid="dark-mode-icon" />
+      )}
+    </ThemeToggle>
+  );
+};
+
 Compact.dispalyName = 'Compact';
 Labeled.dispalyName = 'Labeled';
+Button.dispalyName = 'Button';
 
 ThemeToggle.Compact = Compact;
 ThemeToggle.Labeled = Labeled;
+ThemeToggle.Button = Button;
 
 export default ThemeToggle;

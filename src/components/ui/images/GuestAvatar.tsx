@@ -1,11 +1,10 @@
-import { FaRegUser } from 'react-icons/fa';
-import HeaderIconButton from '../buttons/HeaderIconButton';
+import { FiUser } from 'react-icons/fi';
 
-const GuestAvatar = () => {
+const GuestAvatar = ({ size = 21 }: { size?: number }) => {
   return (
-    <HeaderIconButton>
-      <FaRegUser size={21} />
-    </HeaderIconButton>
+    <div className="flex justify-center items-center rounded-full text-color-3">
+      <FiUser size={size} />
+    </div>
   );
 };
 

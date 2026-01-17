@@ -7,7 +7,7 @@ import NavMenuButton from '@/components/ui/buttons/NavMenuButton';
 const Header = () => {
   return (
     <header className="padding-x py-3 h-full w-full text-base font-bold  header-gradient flex justify-between items-center sm:gap-3 gap-1">
-      <div className="base:hidden inline-block ">
+      <div className="base:hidden inline-block">
         <NavMenuButton />
       </div>
       <div className="sm:min-w-[10rem] min-w-[8rem] h-full">
