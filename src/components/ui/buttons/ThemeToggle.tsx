@@ -95,29 +95,34 @@ const Labeled = () => {
   );
 };
 
-const Button = () => {
+const Labeled2 = () => {
   const theme = useSession();
+  const status = useAppSelector(authStatus);
 
   return (
     <ThemeToggle
-      className={`py-2 w-full border border-color-3/20 hover:bg-surface-hover duration-300 transition-colors rounded-md relative cursor-pointer flex items-center justify-center gap-2 font-medium`}
+      className={`${theme === ThemeStatus.Dark ? 'bg-primary-500' : 'bg-gray-400'} h-7 w-12 rounded-full relative cursor-pointer`}
     >
-      <span>الوضع {theme === ThemeStatus.Dark ? 'النهاري' : 'الليلي'}</span>
-      {theme === ThemeStatus.Dark ? (
-        <MdOutlineLightMode size={24} data-testid="light-mode-icon" />
-      ) : (
-        <MdOutlineDarkMode size={24} data-testid="dark-mode-icon" />
-      )}
+      <div
+        className={`h-6 w-6 relative z-10 rounded-full  transform transition-all duration-200 ease-in ${theme === ThemeStatus.Dark ? '-translate-x-0.5 ' : '-translate-x-5.5'} bg-zinc-200 flex justify-center items-center `}
+      >
+        {status === 'loading' && <Spinner size={20} />}
+      </div>
+      {/* <p
+        className={`inline absolute z-0 top-1/2 -translate-y-1/2 opacity-0 -translate-20 transition-all duration-700 ease-out text-zinc-200 ${theme === ThemeStatus.Dark ? 'opacity-100 translate-0' : 'opacity-100 translate-7'}`}
+      >
+        {theme === ThemeStatus.Dark ? 'ليلي' : 'نهاري'}
+      </p> */}
     </ThemeToggle>
   );
 };
 
 Compact.dispalyName = 'Compact';
 Labeled.dispalyName = 'Labeled';
-Button.dispalyName = 'Button';
+Labeled2.dispalyName = 'Labeled2';
 
 ThemeToggle.Compact = Compact;
 ThemeToggle.Labeled = Labeled;
-ThemeToggle.Button = Button;
+ThemeToggle.Labeled2 = Labeled2;
 
 export default ThemeToggle;
