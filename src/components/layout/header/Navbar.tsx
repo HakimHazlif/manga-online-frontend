@@ -1,6 +1,8 @@
 import { navigations } from '@/constants/elements';
 import Link from 'next/link';
 
+// when the nav option is active will be bg-primary-500
+
 const Navbar = () => {
   return (
     <nav className="text-color-3 w-ful base:flex hidden">
