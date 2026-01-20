@@ -1,11 +1,19 @@
-import { getMangeRatingAvrage } from '@/services/manga.action';
+import { mangaApi } from '@/constants/url';
+import { getRequest } from '@/lib/fetchData';
 import { MangaRating } from '@/types/manga';
 import { useQuery } from '@tanstack/react-query';
 
 export function useMangaRatingAvrage(mangaId: number) {
   const { data, error, isLoading } = useQuery({
     queryKey: ['mangaRatingAvrage', mangaId],
-    queryFn: () => getMangeRatingAvrage(mangaId),
+    queryFn: async () => {
+      return await getRequest.fetchSingleItemData<MangaRating>(
+        `${mangaApi}/${mangaId}/ratings/avrage`,
+        {
+          errorType: 'silent',
+        },
+      );
+    },
     enabled: !!mangaId,
   });
 

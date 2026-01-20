@@ -1,5 +1,6 @@
+import { URL_API } from '@/constants/url';
 import { useCommentContext } from '@/context/CommentsProvider.context';
-import { getComment } from '@/services/comment.action';
+import { getRequest } from '@/lib/fetchData';
 import { Comment } from '@/types/comment';
 import { CommentableTypes } from '@/types/enums';
 import { useQuery } from '@tanstack/react-query';
@@ -18,7 +19,13 @@ export const useComment = (commentId: number) => {
 
   const { error, isLoading, data } = useQuery({
     queryKey: ['comment', category, itemId, commentId],
-    queryFn: () => getComment(itemId, category, commentId),
+    queryFn: () => {
+      getRequest.includeCredentials();
+
+      return getRequest.fetchSingleItemData<Comment>(
+        `${URL_API}/${category}/${itemId}/comments/${commentId}`,
+      );
+    },
     enabled: !!currentItemData && !!itemId && !!category && !!commentId,
   });
 

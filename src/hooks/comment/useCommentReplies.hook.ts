@@ -1,6 +1,8 @@
+import { URL_API } from '@/constants/url';
 import { useCommentContext } from '@/context/CommentsProvider.context';
 import { useSocket } from '@/context/SocketProvider.context';
-import { getReplies } from '@/services/comment.action';
+import { getRequest } from '@/lib/fetchData';
+import { Comment } from '@/types/comment';
 import { CommentableTypes } from '@/types/enums';
 import { useInfiniteQuery } from '@tanstack/react-query';
 import { useEffect, useState } from 'react';
@@ -28,8 +30,13 @@ export const useCommentReplies = (commentId: number) => {
     isFetchingNextPage,
   } = useInfiniteQuery({
     queryKey: ['comments', CommentableTypes.replies, commentId],
-    queryFn: ({ pageParam }) =>
-      getReplies(itemId, category, commentId, pageParam),
+    queryFn: ({ pageParam }) => {
+      getRequest.includeCredentials();
+
+      return getRequest.fetchMultipleItemsData<Comment[]>(
+        `${URL_API}/${category}/${itemId}/comments/${commentId}/replies?page=${pageParam}&limit=5`,
+      );
+    },
     initialPageParam: 1,
     getNextPageParam: (lastPage) => {
       const { pagination } = lastPage;

@@ -1,6 +1,8 @@
 'use client';
 
-import { getChapterOfManga } from '@/services/chapter.action';
+import { chapterApi } from '@/constants/url';
+import { getRequest } from '@/lib/fetchData';
+import { Chapter } from '@/types/chapter';
 import { useQuery } from '@tanstack/react-query';
 import { useParams, useSearchParams } from 'next/navigation';
 
@@ -13,7 +15,11 @@ export const useMangaChapters = () => {
 
   const { data, isLoading } = useQuery({
     queryKey: ['chapters', slug, currentPage, sortOrder],
-    queryFn: () => getChapterOfManga(slug as string, currentPage, sortOrder),
+    queryFn: () => {
+      return getRequest.fetchMultipleItemsData<Chapter[]>(
+        `${chapterApi}/mangaSlug/${slug}?&sortBy=number&sortOrder=${sortOrder}&page=${currentPage}`,
+      );
+    },
     enabled: !!slug && !isNaN(currentPage),
   });
 

@@ -1,1 +1,4 @@
-export const URL_API = 'http://localhost:8500/api/v4';
+export const URL_API = process.env.API_URL_BASE;
+
+export const mangaApi = `${URL_API}/manga`;
+export const chapterApi = `${URL_API}/chapters`;

@@ -1,5 +1,18 @@
-import { MetadataType } from '@/types/Metadata';
 import { notFound } from 'next/navigation';
+import {
+  DeleteRequest,
+  GetRequest,
+  PatchRequest,
+  PostRequest,
+} from './fetcher';
+import { MetadataType } from '@/types/Metadata';
+
+const getRequest = new GetRequest();
+const postRequest = new PostRequest();
+const patchRequest = new PatchRequest();
+const deleteRequest = new DeleteRequest();
+
+export { getRequest, patchRequest, postRequest, deleteRequest };
 
 export async function deleteItemQuery({
   url,
