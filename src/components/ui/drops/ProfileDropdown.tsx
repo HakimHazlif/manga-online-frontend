@@ -13,6 +13,7 @@ import { NavigationDropdownOption } from '@/types/general';
 import NavListOfDropdown from '@/components/layout/header/NavListOfDropdown';
 import ProfileBadgeDropdwon from '@/components/features/profile/ProfileBadgeDropdwon';
 import ThemeToggle from '../buttons/ThemeToggle';
+import Dropdown from './Dropdown';
 
 const ProfileDropdown = ({
   dropdownRef,
@@ -48,23 +49,21 @@ const ProfileDropdown = ({
   ];
 
   return (
-    <div className="absolute top-full left-0 z-[1000]" ref={dropdownRef}>
-      <Surface width="" background="bg-surface-2" padding="px-4 py-5">
-        <ProfileBadgeDropdwon />
+    <Dropdown ref={dropdownRef}>
+      <ProfileBadgeDropdwon />
 
-        <hr className="border-color-6 my-3" />
+      <hr className="border-color-6 my-3" />
 
-        <NavListOfDropdown navigationList={dropdownOptions} onClose={onClose} />
+      <NavListOfDropdown navigationList={dropdownOptions} onClose={onClose} />
 
-        <hr className="border-color-6 my-3" />
+      <hr className="border-color-6 my-3" />
 
-        <ThemeToggle.Labeled2 />
+      <ThemeToggle.Labeled2 />
 
-        <hr className="border-color-6 my-3" />
+      <hr className="border-color-6 my-3" />
 
-        <LogoutButton />
-      </Surface>
-    </div>
+      <LogoutButton />
+    </Dropdown>
   );
 };
 
