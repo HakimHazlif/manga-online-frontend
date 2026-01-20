@@ -100,20 +100,19 @@ const Labeled2 = () => {
   const status = useAppSelector(authStatus);
 
   return (
-    <ThemeToggle
-      className={`${theme === ThemeStatus.Dark ? 'bg-primary-500' : 'bg-gray-400'} h-7 w-12 rounded-full relative cursor-pointer`}
-    >
-      <div
-        className={`h-6 w-6 relative z-10 rounded-full  transform transition-all duration-200 ease-in ${theme === ThemeStatus.Dark ? '-translate-x-0.5 ' : '-translate-x-5.5'} bg-zinc-200 flex justify-center items-center `}
+    <div className="flex items-center justify-between">
+      <span>الوضع الليلي</span>
+
+      <ThemeToggle
+        className={`${theme === ThemeStatus.Dark ? 'bg-primary-500' : 'bg-gray-400'} h-6 w-11 rounded-full relative cursor-pointer`}
       >
-        {status === 'loading' && <Spinner size={20} />}
-      </div>
-      {/* <p
-        className={`inline absolute z-0 top-1/2 -translate-y-1/2 opacity-0 -translate-20 transition-all duration-700 ease-out text-zinc-200 ${theme === ThemeStatus.Dark ? 'opacity-100 translate-0' : 'opacity-100 translate-7'}`}
-      >
-        {theme === ThemeStatus.Dark ? 'ليلي' : 'نهاري'}
-      </p> */}
-    </ThemeToggle>
+        <div
+          className={`h-5 w-5 relative z-10 rounded-full  transform transition-all duration-200 ease-in ${theme === ThemeStatus.Dark ? '-translate-x-0.5 ' : '-translate-x-5.5'} bg-zinc-200 flex justify-center items-center `}
+        >
+          {status === 'loading' && <Spinner size={20} />}
+        </div>
+      </ThemeToggle>
+    </div>
   );
 };
 

@@ -6,8 +6,6 @@ import Surface from './Surface';
 import ProfileBadgeDropdwon from '@/components/features/profile/ProfileBadgeDropdwon';
 import { useRouter } from 'next/navigation';
 import ThemeToggle from '../buttons/ThemeToggle';
-import { useSession } from '@/context/SessionProvider.context';
-import { ThemeStatus } from '@/types/user.enum';
 
 const GuestDropdwon = ({
   dropdownRef,
@@ -17,7 +15,6 @@ const GuestDropdwon = ({
   onClose: () => void;
 }) => {
   const router = useRouter();
-  const theme = useSession();
 
   return (
     <div className="absolute top-full left-0 z-[1000]" ref={dropdownRef}>
@@ -34,11 +31,7 @@ const GuestDropdwon = ({
 
         <hr className="border-color-6 my-3" />
 
-        <div className="flex items-center justify-between">
-          <span>الوضع الليلي</span>
-
-          <ThemeToggle.Labeled2 />
-        </div>
+        <ThemeToggle.Labeled2 />
 
         <hr className="border-color-6 my-3" />
 
