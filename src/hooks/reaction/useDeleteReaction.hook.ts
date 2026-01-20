@@ -1,4 +1,4 @@
-import { fetchSingleItemData } from '@/lib/fetchData';
+import { deleteRequest } from '@/lib/fetchData';
 import { ReactionResponse } from '@/types/comment';
 import { useMutation } from '@tanstack/react-query';
 
@@ -17,14 +17,7 @@ async function deleteReactionToComment({
 }: {
   commentId: number;
 }): Promise<ReactionResponse> {
-  return await fetchSingleItemData<ReactionResponse>({
-    url: `${URL_API}/reactions/${commentId}`,
-    options: {
-      method: 'DELETE',
-      headers: {
-        'Content-Type': 'application/json',
-      },
-      credentials: 'include',
-    },
-  });
+  return await deleteRequest
+    .includeCredentials()
+    .fetchSingleItemData<ReactionResponse>(`${URL_API}/reactions/${commentId}`);
 }

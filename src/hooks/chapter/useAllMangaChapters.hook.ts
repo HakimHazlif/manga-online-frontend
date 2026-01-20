@@ -1,4 +1,4 @@
-import { fetchSingleItemData } from '@/lib/fetchData';
+import { getRequest } from '@/lib/fetchData';
 import { Chapter } from '@/types/chapter';
 import { useQuery } from '@tanstack/react-query';
 import { useParams } from 'next/navigation';
@@ -11,9 +11,9 @@ export const useAllMangaChapters = () => {
   const { data, isLoading } = useQuery({
     queryKey: ['all-chapters', slug],
     queryFn: async () =>
-      await fetchSingleItemData<Chapter[]>({
-        url: `${URL_API}/chapters/mangaSlug/${slug}/all`,
-      }),
+      await getRequest.fetchSingleItemData<Chapter[]>(
+        `${URL_API}/chapters/mangaSlug/${slug}/all`,
+      ),
     enabled: !!slug,
     staleTime: 1000 * 60 * 60 * 24,
   });

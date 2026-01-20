@@ -1,5 +1,5 @@
 import { useCommentContext } from '@/context/CommentsProvider.context';
-import { fetchSingleItemData } from '@/lib/fetchData';
+import { deleteRequest } from '@/lib/fetchData';
 import { Comment, CommentImage } from '@/types/comment';
 import { CommentableTypes } from '@/types/enums';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
@@ -54,13 +54,10 @@ async function deleteImangesFromComment({
   category: CommentableTypes;
   commentId: number;
 }) {
-  return await fetchSingleItemData<Comment>({
-    url: `${URL_API}/${category}/${itemId}/comments/${commentId}/images`,
-    options: {
-      method: 'DELETE',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ images }),
-      credentials: 'include',
-    },
-  });
+  return await deleteRequest
+    .includeCredentials()
+    .setBody(JSON.stringify({ images }))
+    .fetchSingleItemData<Comment>(
+      `${URL_API}/${category}/${itemId}/comments/${commentId}/images`,
+    );
 }

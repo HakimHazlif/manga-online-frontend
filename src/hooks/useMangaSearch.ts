@@ -1,10 +1,10 @@
 import { Manga } from '@/types/manga';
 import { ChangeEvent, RefObject, useRef, useState } from 'react';
 import { useClickOutside } from './useClickOutside';
-import { fetchMultipleItemsData } from '@/lib/fetchData';
 import { useSearchQuery } from './useSearchQuery';
 import { MetadataType } from '@/types/Metadata';
 import toast from 'react-hot-toast';
+import { getRequest } from '@/lib/fetchData';
 
 export function useMangaSearch(setIsSearchExpanded: () => void): {
   results: Manga[];
@@ -36,15 +36,9 @@ export function useMangaSearch(setIsSearchExpanded: () => void): {
     pagination: MetadataType;
   }>({
     queryFn: async () =>
-      await fetchMultipleItemsData<Manga[]>({
-        url: `${process.env.API_URL_BASE}/manga?search=${searchQuery}`,
-        options: {
-          method: 'GET',
-          headers: {
-            accept: 'application/json',
-          },
-        },
-      }),
+      await getRequest.fetchMultipleItemsData<Manga[]>(
+        `${process.env.API_URL_BASE}/manga?search=${searchQuery}`,
+      ),
     enable: searchQuery.length > 1,
     onError: () => {
       toast.error('حدث خطأ في جلب نتائج البحث');

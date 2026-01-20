@@ -1,5 +1,5 @@
 import { useCommentContext } from '@/context/CommentsProvider.context';
-import { fetchSingleItemData } from '@/lib/fetchData';
+import { postRequest } from '@/lib/fetchData';
 import { Comment } from '@/types/comment';
 import { CommentableTypes } from '@/types/enums';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
@@ -62,12 +62,9 @@ async function addImangesToComment({
     }
   });
 
-  return await fetchSingleItemData<Comment>({
-    url: `${URL_API}/${category}/${itemId}/comments/${commentId}/images`,
-    options: {
-      method: 'POST',
-      body: formData,
-      credentials: 'include',
-    },
-  });
+  return await postRequest
+    .includeCredentials()
+    .fetchSingleItemData<Comment>(
+      `${URL_API}/${category}/${itemId}/comments/${commentId}/images`,
+    );
 }

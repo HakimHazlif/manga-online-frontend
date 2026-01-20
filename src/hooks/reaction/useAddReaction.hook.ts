@@ -1,4 +1,4 @@
-import { fetchSingleItemData } from '@/lib/fetchData';
+import { postRequest } from '@/lib/fetchData';
 import { ReactionResponse, Reactions } from '@/types/comment';
 import { useMutation } from '@tanstack/react-query';
 
@@ -19,15 +19,8 @@ async function addReactionToComment({
   commentId: number;
   reactionType: Reactions;
 }): Promise<ReactionResponse> {
-  return await fetchSingleItemData<ReactionResponse>({
-    url: `${URL_API}/reactions/${commentId}`,
-    options: {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({ reactionType }),
-      credentials: 'include',
-    },
-  });
+  return await postRequest
+    .includeCredentials()
+    .setBody(JSON.stringify({ reactionType }))
+    .fetchSingleItemData<ReactionResponse>(`${URL_API}/reactions/${commentId}`);
 }

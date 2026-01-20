@@ -1,4 +1,4 @@
-import { fetchSingleItemData } from '@/lib/fetchData';
+import { patchRequest } from '@/lib/fetchData';
 import { ReactionResponse, Reactions } from '@/types/comment';
 import { useMutation } from '@tanstack/react-query';
 
@@ -19,15 +19,8 @@ async function updateReactionToComment({
   commentId: number;
   reactionType: Reactions;
 }): Promise<ReactionResponse> {
-  return await fetchSingleItemData<ReactionResponse>({
-    url: `${URL_API}/reactions/${commentId}`,
-    options: {
-      method: 'PATCH',
-      headers: {
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({ reactionType }),
-      credentials: 'include',
-    },
-  });
+  return await patchRequest
+    .includeCredentials()
+    .setBody(JSON.stringify({ reactionType }))
+    .fetchSingleItemData<ReactionResponse>(`${URL_API}/reactions/${commentId}`);
 }
