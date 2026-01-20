@@ -9,10 +9,10 @@ import { MdOutlineLocalLibrary } from 'react-icons/md';
 import { IoSettingsOutline } from 'react-icons/io5';
 import { RefObject } from 'react';
 import LogoutButton from '../buttons/LogoutButton';
-import { navigations } from '@/constants/elements';
 import { NavigationDropdownOption } from '@/types/general';
 import NavListOfDropdown from '@/components/layout/header/NavListOfDropdown';
 import ProfileBadgeDropdwon from '@/components/features/profile/ProfileBadgeDropdwon';
+import ThemeToggle from '../buttons/ThemeToggle';
 
 const ProfileDropdown = ({
   dropdownRef,
@@ -56,13 +56,9 @@ const ProfileDropdown = ({
 
         <NavListOfDropdown navigationList={dropdownOptions} onClose={onClose} />
 
-        <hr className="border-color-6 my-3 base:hidden" />
+        <hr className="border-color-6 my-3" />
 
-        <NavListOfDropdown
-          navClassName="base:hidden"
-          navigationList={navigations}
-          onClose={onClose}
-        />
+        <ThemeToggle.Labeled2 />
 
         <hr className="border-color-6 my-3" />
 
