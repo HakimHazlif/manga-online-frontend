@@ -10,7 +10,7 @@ const ProfileBadge = () => {
   return (
     <div className="relative ">
       <button
-        className="flex flex-row-reverse items-center gap-2 group cursor-pointer mx-3 mt-0.5"
+        className="flex flex-row-reverse items-center gap-2 group cursor-pointer mt-0.5"
         ref={buttonRef}
         onClick={onToggle}
       >

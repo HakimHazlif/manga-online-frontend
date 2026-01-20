@@ -10,9 +10,9 @@ const SearchHeader = () => {
 
   return (
     <div
-      className={`${isSearchExpanded ? 'w-full flex justify-end md:px-0 px-4 md:py-0 pt-4 pb-3 absolute left-0 base:top-2 md:-top-5 top-0 md:bg-transparent bg-background' : ''}`}
+      className={`${isSearchExpanded ? 'w-full flex justify-end md:px-0 px-4 md:pt-0 pt-4 pb-3 absolute left-0 md:-top-5 base:top-2 top-0 md:bg-transparent bg-background' : ''}`}
     >
-      <div className="mb-2">
+      <div className="mb-1.5">
         {!isSearchExpanded && (
           <HeaderIconButton onClick={() => setIsSearchExpanded(true)}>
             <IoMdSearch size={26} />
