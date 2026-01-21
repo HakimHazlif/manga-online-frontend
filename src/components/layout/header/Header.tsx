@@ -10,11 +10,11 @@ const Header = () => {
       <div className="base:hidden inline-block">
         <NavMenuButton />
       </div>
-      <div className="sm:min-w-[10rem] min-w-[8rem] h-full">
+      <div className="sm:min-w-[10rem] min-w-[6.5rem] h-full">
         <Logo />
       </div>
 
-      <div className="w-full mt-1.5 flex justify-end base:justify-between items-center gap-20 md:relative z-[100] mr-8">
+      <div className="w-full flex justify-end base:justify-between items-center md:relative z-[100] mt-1.5 xs:mr-8 mr-2">
         <Navbar />
         <SearchHeader />
       </div>
