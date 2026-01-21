@@ -20,7 +20,7 @@ const MangaFavoriteButton = ({ mangaId }: { mangaId: number }) => {
     <>
       {isFavorited ? (
         <SolidButton
-          paddings="px-5"
+          paddings="xs:px-5 px-2"
           className="w-full flex justify-center text-base md:text-lg h-11"
           background="bg-red-500"
           onClick={onRemoveFromFavorite}
@@ -36,7 +36,7 @@ const MangaFavoriteButton = ({ mangaId }: { mangaId: number }) => {
         </SolidButton>
       ) : (
         <OutlineButton
-          paddings="px-5"
+          paddings="xs:px-5 px-2"
           className="w-full text-base md:text-lg h-11"
           onClick={onAddToFavorite}
         >

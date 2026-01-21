@@ -34,7 +34,7 @@ const MangaBookmarkButton = ({ mangaId }: { mangaId: number }) => {
     <>
       {isBookmarked ? (
         <SolidButton
-          paddings="px-5"
+          paddings="xs:px-5 px-2"
           className="w-full flex justify-center text-base md:text-lg h-11"
           background="bg-amber-500"
           onClick={onRemoveFromBookmark}
@@ -50,7 +50,7 @@ const MangaBookmarkButton = ({ mangaId }: { mangaId: number }) => {
         </SolidButton>
       ) : (
         <OutlineButton
-          paddings="px-5"
+          paddings="xs:px-5 px-2"
           className="w-full text-base md:text-lg h-11"
           onClick={onToggle}
         >

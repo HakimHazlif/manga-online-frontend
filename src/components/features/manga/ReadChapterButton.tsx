@@ -13,7 +13,7 @@ const ReadChapterButton = ({
 
   return (
     <SolidButton
-      paddings="px-5"
+      paddings="xs:px-5 px-2"
       className="w-full flex justify-center text-base md:text-lg h-11"
       onClick={() => router.push(firstChapterLink)}
     >
