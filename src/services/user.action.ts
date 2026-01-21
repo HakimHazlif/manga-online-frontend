@@ -4,6 +4,8 @@ import { ThemeStatus } from '@/types/user.enum';
 import { UserResponse } from '@/lib/userResponse.class';
 import { createAsyncThunk } from '@reduxjs/toolkit';
 import { BioFormData } from '@/schemas/bioSchema';
+import { getRequest, patchRequest } from '@/lib/fetchData';
+import { UserData } from '@/types/user';
 
 const URL_API = `${process.env.API_URL_BASE}/users`;
 
@@ -17,23 +19,16 @@ interface UpdateUserData {
 export const getMe = createAsyncThunk(
   'user/get-user',
   async (_, { rejectWithValue }) => {
+    const defaultErrorMsg = 'فشل الحصول على بيانات المستخدم';
+
     try {
-      const res = await fetch(`${URL_API}/me`, {
-        method: 'GET',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        credentials: 'include',
-      });
+      const result = await getRequest
+        .includeCredentials()
+        .fetchSingleItemData<UserData>(`${URL_API}/me`, { defaultErrorMsg });
 
-      const result = await res.json();
-
-      if (result.status === 'fail' || result.status === 'error')
-        return rejectWithValue(result.message);
-
-      return new UserResponse(result.data).toPlainObject();
+      return new UserResponse(result).toPlainObject();
     } catch (err) {
-      return rejectWithValue((err as Error)?.message || 'فشل إنشاء حساب');
+      return rejectWithValue((err as Error)?.message || defaultErrorMsg);
     }
   },
 );
@@ -41,28 +36,24 @@ export const getMe = createAsyncThunk(
 export const updateAvatar = createAsyncThunk(
   'user/update-avatar',
   async (avatar: File, { rejectWithValue }) => {
+    const defaultErrorMsg = 'فشل تحديث صورة المستخدم';
+
     try {
       if (!avatar) return rejectWithValue('لم تقم برفع أي صورة بعد');
 
       const formData = new FormData();
       formData.append('avatar', avatar);
 
-      const res = await fetch(`${URL_API}/me/update`, {
-        method: 'PATCH',
-        body: formData,
-        credentials: 'include',
-      });
+      const result = await patchRequest
+        .includeCredentials()
+        .setBody(formData)
+        .fetchSingleItemData<UserData>(`${URL_API}/me/update`, {
+          defaultErrorMsg,
+        });
 
-      const data = await res.json();
-
-      if (data.status === 'fail' || data.status === 'error')
-        return rejectWithValue(data.message);
-
-      return new UserResponse(data.data).toPlainObject();
+      return new UserResponse(result).toPlainObject();
     } catch (err) {
-      return rejectWithValue(
-        (err as Error)?.message || 'فشل تحديث بيانات الحساب',
-      );
+      return rejectWithValue((err as Error)?.message || defaultErrorMsg);
     }
   },
 );
@@ -70,29 +61,22 @@ export const updateAvatar = createAsyncThunk(
 export const updateUserData = createAsyncThunk(
   'user/update-user',
   async (updatedUser: UpdateUserData & BioFormData, { rejectWithValue }) => {
+    const defaultErrorMsg = 'فشل تحديث بيانات الحساب';
+
     try {
       if (Object.values(updatedUser).length < 0)
         return rejectWithValue('لم تمرر أي بيانات لتحديثها بعد');
 
-      const res = await fetch(`${URL_API}/me/update`, {
-        method: 'PATCH',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(updatedUser),
-        credentials: 'include',
-      });
+      const result = await patchRequest
+        .includeCredentials()
+        .setBody(JSON.stringify(updatedUser))
+        .fetchSingleItemData<UserData>(`${URL_API}/me/update`, {
+          defaultErrorMsg,
+        });
 
-      const data = await res.json();
-
-      if (data.status === 'fail' || data.status === 'error')
-        return rejectWithValue(data.message);
-
-      return new UserResponse(data.data).toPlainObject();
+      return new UserResponse(result).toPlainObject();
     } catch (err) {
-      return rejectWithValue(
-        (err as Error)?.message || 'فشل تحديث بيانات الحساب',
-      );
+      return rejectWithValue((err as Error)?.message || defaultErrorMsg);
     }
   },
 );
