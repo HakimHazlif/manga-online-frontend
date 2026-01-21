@@ -64,8 +64,11 @@ export class Fetcher {
       isSingleData: false,
     });
 
-    if (!data.metadata)
-      this.handleError('default', 'Seems that you use wrong endpoint');
+    if (!data?.metadata)
+      this.handleError(
+        'default',
+        'يبدو أنك تستخدم الطلب الخطأ. لا وجود لمعلومات "ترقيم الصفحات" في هذه الاستجابة',
+      );
 
     return {
       data: data.data,
@@ -73,7 +76,7 @@ export class Fetcher {
     };
   }
 
-  private async fetchData<T>({
+  protected async fetchData<T>({
     url,
     defaultErrorMsg = 'ثمة خطأ وقع',
     errorType = 'default',
@@ -88,21 +91,21 @@ export class Fetcher {
         return this.sendEmptyResponse(isSingleData, 'success');
       }
 
-      const data: ApiResponse<T> = await res.json();
+      const result: ApiResponse<T> = await res.json();
 
-      if (!res.ok || data.status === 'fail' || data.status === 'error') {
+      if (!res.ok || result.status === 'fail' || result.status === 'error') {
         if (errorType === 'silent')
-          return this.sendEmptyResponse(isSingleData, data.status || 'fail');
-
-        this.handleError(
-          errorType ?? 'default',
-          data.message || defaultErrorMsg,
-        );
+          return this.sendEmptyResponse(isSingleData, result.status || 'fail');
+        else
+          this.handleError(
+            errorType ?? 'default',
+            result.message || defaultErrorMsg,
+          );
       }
       // Clears the credentials property or any kind of options setting after each request to prevent it from leaking into subsequent calls on the same instance.
       this.setRequestOptions(this.defaultOptions);
 
-      return data;
+      return result;
     } catch (err) {
       if (errorType === 'silent')
         return this.sendEmptyResponse(isSingleData, 'error');
@@ -111,13 +114,13 @@ export class Fetcher {
     }
   }
 
-  private sendEmptyResponse<T>(
+  protected sendEmptyResponse<T>(
     isSingleData: boolean,
     status: 'success' | 'fail' | 'error',
   ): { status: 'success' | 'fail' | 'error'; data: T } {
     return {
       status,
-      data: (isSingleData ? {} : []) as unknown as T,
+      data: (isSingleData ? {} : []) as T,
     };
   }
 

@@ -8,30 +8,27 @@ import { UpdateUsernameFormData } from '@/schemas/updateUsername.schema';
 import { EmailFormData } from '@/schemas/emailSchema';
 import { PasswordFormData } from '@/schemas/passwordsSchema';
 import { PasswordForgetData } from '@/schemas/emailOrUsernameSchema.';
+import { getRequest, patchRequest, postRequest } from '@/lib/fetchData';
+import { UserData } from '@/types/user';
 
 const URL_API = `${process.env.API_URL_BASE}/auth`;
 
 export const signup = createAsyncThunk(
   'user/signup',
   async (user: SignupFormData, { rejectWithValue }) => {
+    const defaultErrorMsg = 'فشل إنشاء حساب';
+
     try {
-      const res = await fetch(`${URL_API}/signup`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(user),
-        credentials: 'include',
-      });
+      const result = await postRequest
+        .includeCredentials()
+        .setBody(JSON.stringify(user))
+        .fetchSingleItemData<UserData>(`${URL_API}/signup`, {
+          defaultErrorMsg,
+        });
 
-      const result = await res.json();
-
-      if (result.status === 'fail' || result.status === 'error')
-        return rejectWithValue(result.message);
-
-      return result.data.email;
+      return result.email;
     } catch (err) {
-      return rejectWithValue((err as Error)?.message || 'فشل إنشاء حساب');
+      return rejectWithValue((err as Error)?.message || defaultErrorMsg);
     }
   },
 );
@@ -46,24 +43,19 @@ export const resendToken = createAsyncThunk(
     },
     { rejectWithValue },
   ) => {
+    const defaultErrorMsg = 'فشل إرسال المعرّف';
+
     try {
-      const res = await fetch(`${URL_API}/resend-token`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(body),
-        credentials: 'include',
-      });
+      const result = await postRequest
+        .includeCredentials()
+        .setBody(JSON.stringify(body))
+        .fetchSingleItemData<UserData>(`${URL_API}/resend-token`, {
+          defaultErrorMsg,
+        });
 
-      const result = await res.json();
-
-      if (result.status === 'fail' || result.status === 'error')
-        return rejectWithValue(result.message);
-
-      return result.data.email;
+      return result.email;
     } catch (err) {
-      return rejectWithValue((err as Error)?.message || 'فشل إرسال المعرّف');
+      return rejectWithValue((err as Error)?.message || defaultErrorMsg);
     }
   },
 );
@@ -74,18 +66,16 @@ export const confirmEmail = createAsyncThunk(
     { token, process }: { token: string; process: string },
     { rejectWithValue },
   ) => {
+    const defaultErrorMsg = 'فشل إنشاء حساب';
+
     try {
-      const res = await fetch(`${URL_API}/${process}/${token}`, {
-        method: 'PATCH',
-        credentials: 'include',
-      });
+      const result = await patchRequest
+        .includeCredentials()
+        .fetchSingleItemData<UserData>(`${URL_API}/${process}/${token}`, {
+          defaultErrorMsg,
+        });
 
-      const result = await res.json();
-
-      if (result.status === 'fail' || result.status === 'error')
-        return rejectWithValue(result.message);
-
-      return new UserResponse(result.data).toPlainObject();
+      return new UserResponse(result).toPlainObject();
     } catch (err) {
       return rejectWithValue((err as Error)?.message || 'فشل إنشاء حساب');
     }
@@ -95,22 +85,17 @@ export const confirmEmail = createAsyncThunk(
 export const login = createAsyncThunk(
   'user/login',
   async (user: LoginFormData, { rejectWithValue }) => {
+    const defaultErrorMsg = 'فشل تسجيل الدخول';
+
     try {
-      const res = await fetch(`${URL_API}/login`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(user),
-        credentials: 'include',
-      });
+      const result = await postRequest
+        .includeCredentials()
+        .setBody(JSON.stringify(user))
+        .fetchSingleItemData<UserData>(`${URL_API}/login`, {
+          defaultErrorMsg,
+        });
 
-      const result = await res.json();
-
-      if (result.status === 'fail' || result.status === 'error')
-        return rejectWithValue(result.message);
-
-      return new UserResponse(result.data).toPlainObject();
+      return new UserResponse(result).toPlainObject();
     } catch (err) {
       return rejectWithValue((err as Error)?.message || 'فشل تسجيل الدخول');
     }
@@ -120,118 +105,98 @@ export const login = createAsyncThunk(
 export const logout = createAsyncThunk(
   'user/logout',
   async (_, { rejectWithValue }) => {
+    const defaultErrorMsg = 'فشل تسجيل الخروج';
+
     try {
-      const res = await fetch(`${URL_API}/logout`, {
-        method: 'GET',
-        credentials: 'include',
-      });
-
-      const result = await res.json();
-
-      if (result.status === 'fail' || result.status === 'error')
-        return rejectWithValue(result?.message || 'فشل الخروج');
+      await getRequest
+        .includeCredentials()
+        .fetchSingleItemData<UserData>(`${URL_API}/logout`, {
+          defaultErrorMsg,
+        });
 
       return;
     } catch (err) {
-      return rejectWithValue((err as Error)?.message || 'فشل الخروج');
+      return rejectWithValue((err as Error)?.message || defaultErrorMsg);
     }
   },
 );
 
 export const updateUsername = createAsyncThunk(
   'user/update-username',
-  async (data: UpdateUsernameFormData, { rejectWithValue }) => {
+  async (user: UpdateUsernameFormData, { rejectWithValue }) => {
+    const defaultErrorMsg = 'فشل تغيير اسم المستخدم';
+
     try {
-      const res = await fetch(`${URL_API}/update-username`, {
-        method: 'PATCH',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(data),
-        credentials: 'include',
-      });
+      const result = await patchRequest
+        .includeCredentials()
+        .setBody(JSON.stringify(user))
+        .fetchSingleItemData<UserData>(`${URL_API}/update-username`, {
+          defaultErrorMsg,
+        });
 
-      const result = await res.json();
-
-      if (result.status === 'fail' || result.status === 'error')
-        return rejectWithValue(result.message || 'فشل تغيير اسم المستخدم');
-
-      return new UserResponse(result.data).toPlainObject();
+      return new UserResponse(result).toPlainObject();
     } catch (err) {
-      return rejectWithValue(
-        (err as Error)?.message || 'فشل تغيير اسم المستخدم',
-      );
+      return rejectWithValue((err as Error)?.message || defaultErrorMsg);
     }
   },
 );
 
 export const updateEmail = createAsyncThunk(
   'user/update-email',
-  async (data: EmailFormData, { rejectWithValue }) => {
+  async (user: EmailFormData, { rejectWithValue }) => {
+    const defaultErrorMsg = 'فشل تغيير البريد الالكتروني';
+
     try {
-      const res = await fetch(`${URL_API}/update-email`, {
-        method: 'PATCH',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(data),
-        credentials: 'include',
-      });
+      const result = await patchRequest
+        .includeCredentials()
+        .setBody(JSON.stringify(user))
+        .fetchSingleItemData<UserData>(`${URL_API}/update-email`, {
+          defaultErrorMsg,
+        });
 
-      const result = await res.json();
-
-      if (result.status === 'fail' || result.status === 'error')
-        return rejectWithValue(result.message || 'فشل تغيير البريد الالكتروني');
-
-      return result.data.email;
+      return result.email;
     } catch (err) {
-      return rejectWithValue(
-        (err as Error)?.message || 'فشل تغيير البريد الالكتروني',
-      );
+      return rejectWithValue((err as Error)?.message || defaultErrorMsg);
     }
   },
 );
 
 export const updatePassword = createAsyncThunk(
   'user/update-password',
-  async (data: PasswordFormData, { rejectWithValue }) => {
+  async (user: PasswordFormData, { rejectWithValue }) => {
+    const defaultErrorMsg = 'فشل تغيير كلمة المرور';
+
     try {
-      const res = await fetch(`${URL_API}/update-password`, {
-        method: 'PATCH',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(data),
-        credentials: 'include',
-      });
+      const result = await patchRequest
+        .includeCredentials()
+        .setBody(JSON.stringify(user))
+        .fetchSingleItemData<UserData>(`${URL_API}/update-password`, {
+          defaultErrorMsg,
+        });
 
-      const result = await res.json();
-
-      if (result.status === 'fail' || result.status === 'error')
-        return rejectWithValue(result.message || 'فشل تغيير كلمة المرور');
-
-      return new UserResponse(result.data).toPlainObject();
+      return new UserResponse(result).toPlainObject();
     } catch (err) {
-      return rejectWithValue(
-        (err as Error)?.message || 'فشل تغيير كلمة المرور',
-      );
+      return rejectWithValue((err as Error)?.message || defaultErrorMsg);
     }
   },
 );
 
 export const passwordForget = createAsyncThunk(
   'user/password-forget',
-  async (data: PasswordForgetData, { rejectWithValue }) => {
+  async (user: PasswordForgetData, { rejectWithValue }) => {
+    const defaultErrorMsg = 'فشل التوصل بالبريد الالكتروني. أعد المحاولة رجاء';
+
     try {
-      const res = await fetch(`${URL_API}/password-forget`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(data),
-        credentials: 'include',
-      });
+      const result = await postRequest
+        .includeCredentials()
+        .setBody(JSON.stringify(user))
+        .fetchSingleItemData<UserData>(`${URL_API}/password-forget`, {
+          defaultErrorMsg,
+        });
 
-      const result = await res.json();
-
-      if (result.status === 'fail' || result.status === 'error')
-        return rejectWithValue(result.message);
-
-      return result.data.email;
+      return result.email;
     } catch (err) {
-      return rejectWithValue((err as Error)?.message);
+      return rejectWithValue((err as Error)?.message || defaultErrorMsg);
     }
   },
 );
@@ -239,25 +204,22 @@ export const passwordForget = createAsyncThunk(
 export const passwordReset = createAsyncThunk(
   'user/password-reset',
   async (
-    { data, token }: { data: { password: string }; token: string },
+    { user, token }: { user: { password: string }; token: string },
     { rejectWithValue },
   ) => {
+    const defaultErrorMsg = 'فشل إعادة تعيين كلمة المرور';
+
     try {
-      const res = await fetch(`${URL_API}/password-reset/${token}`, {
-        method: 'PATCH',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(data),
-        credentials: 'include',
-      });
+      const result = await patchRequest
+        .includeCredentials()
+        .setBody(JSON.stringify(user))
+        .fetchSingleItemData<UserData>(`${URL_API}/password-reset/${token}`, {
+          defaultErrorMsg,
+        });
 
-      const result = await res.json();
-
-      if (result.status === 'fail' || result.status === 'error')
-        return rejectWithValue(result.message);
-
-      return result.data.email;
+      return result.email;
     } catch (err) {
-      return rejectWithValue((err as Error)?.message);
+      return rejectWithValue((err as Error)?.message || defaultErrorMsg);
     }
   },
 );
