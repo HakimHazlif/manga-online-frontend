@@ -11,7 +11,7 @@ const MenuDropdown = ({
   onClose: () => void;
 }) => {
   return (
-    <Dropdown ref={dropdownRef}>
+    <Dropdown position="top-full right-0" ref={dropdownRef}>
       <NavListOfDropdown navigationList={navigations} onClose={onClose} />
     </Dropdown>
   );
