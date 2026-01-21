@@ -25,7 +25,10 @@ const HeroCarouselSlide = ({ currentItem }: { currentItem: Manga }) => {
           />
         </Link>
         <div className="flex-1">
-          <Heading.SecondLevel className="mb-2">
+          <Heading.SecondLevel
+            fontSize="text-2xl md:text-3xl lg:text-4xl"
+            className="mb-2"
+          >
             <Link href={mangaLink} data-testid="heading-title">
               {name}
             </Link>
