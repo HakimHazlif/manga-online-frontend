@@ -25,11 +25,11 @@ const PaginateButton = ({
     <button
       onClick={handlePageChange}
       disabled={isCurrentPage}
-      className={`px-4 py-2 duration-200 transition-colors ${
+      className={`sm:px-4 px-3 py-2 sm:text-base xs:text-sm text-xs duration-200 transition-colors bg-surface-2 rounded ${
         isCurrentPage
           ? `cursor-not-allowed ${isNumricButton ? 'disabled:bg-primary-400' : 'disabled:bg-surface-2/40'}`
           : 'hover:bg-primary-300 cursor-pointer'
-      } bg-surface-2 rounded`}
+      }`}
     >
       {children}
     </button>

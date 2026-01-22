@@ -37,7 +37,7 @@ const Pagination = ({
 
   useEffect(() => {
     function updateRange() {
-      if (window.innerWidth <= 440) {
+      if (window.innerWidth <= 310) {
         setRangeState(0);
       } else if (window.innerWidth <= 560) {
         setRangeState(1);
@@ -65,7 +65,11 @@ const Pagination = ({
 
       {getPaginationNumbers().map((page, index) =>
         page === '...' ? (
-          <span key={index} className="px-3 py-1" data-testid="rest-pagination">
+          <span
+            key={index}
+            className="xs:px-3 px-1 py-1"
+            data-testid="rest-pagination"
+          >
             ...
           </span>
         ) : (
