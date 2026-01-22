@@ -13,7 +13,7 @@ const MangaContentSection = ({ children }: { children: ReactNode }) => {
   // }
 
   return (
-    <section className="max-w-7xl mx-auto px-4 pb-8 pt-14">
+    <section className="max-w-7xl mx-auto xs:px-4 px-0 pb-8 pt-14">
       <Tabs />
 
       {children}
