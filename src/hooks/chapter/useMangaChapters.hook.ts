@@ -15,8 +15,8 @@ export const useMangaChapters = () => {
 
   const { data, isLoading } = useQuery({
     queryKey: ['chapters', slug, currentPage, sortOrder],
-    queryFn: () => {
-      return getRequest.fetchMultipleItemsData<Chapter[]>(
+    queryFn: async () => {
+      return await getRequest.fetchMultipleItemsData<Chapter[]>(
         `${chapterApi}/mangaSlug/${slug}?&sortBy=number&sortOrder=${sortOrder}&page=${currentPage}`,
       );
     },
