@@ -20,7 +20,7 @@ const ChaptersPage = () => {
     );
 
   return (
-    <article className="bg-sureface-2 rounded-xl p-6 border border-color-6/50">
+    <article className="bg-sureface-2 rounded-xl py-6 sm:px-6 xs:px-4 px-2 border border-color-6/50">
       <div className="space-y-3">
         <ChaptersControlBar />
 

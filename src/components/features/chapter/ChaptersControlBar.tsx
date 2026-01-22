@@ -8,7 +8,7 @@ const ChaptersControlBar = () => {
       jusifyContent="justify-between"
       className="mb-6 text-color-1"
     >
-      <Heading.ThirdLevel className=" mb-4">الفصول</Heading.ThirdLevel>
+      <Heading.ThirdLevel>الفصول</Heading.ThirdLevel>
 
       <SortButton />
     </FlexContainer>
