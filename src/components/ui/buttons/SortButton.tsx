@@ -19,12 +19,18 @@ const SortButton = () => {
   return (
     <>
       {itemsOrder === 'ASC' ? (
-        <CircularButton onClick={() => handleOrderChange('DESC')}>
-          <FaSortAmountDown size={23} />
+        <CircularButton
+          onClick={() => handleOrderChange('DESC')}
+          title="ترتيب تنازلي"
+        >
+          <FaSortAmountDown className="md:text-xl text-lg" />
         </CircularButton>
       ) : (
-        <CircularButton onClick={() => handleOrderChange('ASC')}>
-          <FaSortAmountUp size={23} />
+        <CircularButton
+          onClick={() => handleOrderChange('ASC')}
+          title="ترتيب تصاعدي"
+        >
+          <FaSortAmountUp className="md:text-xl text-lg" />
         </CircularButton>
       )}
     </>
