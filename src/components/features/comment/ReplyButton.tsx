@@ -1,5 +1,4 @@
 import CommentableButton from '@/components/ui/buttons/CommentableButton';
-import { Dispatch, SetStateAction } from 'react';
 import { FaRegCommentDots } from 'react-icons/fa';
 
 const ReplyButton = ({
@@ -9,7 +8,7 @@ const ReplyButton = ({
 }) => {
   return (
     <CommentableButton onClick={handleOpenCommentInput}>
-      <FaRegCommentDots size={24} />
+      <FaRegCommentDots />
       <span className="text-sm">رد</span>
     </CommentableButton>
   );

@@ -13,7 +13,7 @@ const CommentableButton = ({
   return (
     <button
       {...props}
-      className={`flex items-center gap-2 text-color-2 cursor-pointer ${padding} rounded-full hover:bg-surface-hover transition-colors duration-200`}
+      className={`flex items-center gap-2 text-color-2 cursor-pointer ${padding} rounded-full hover:bg-surface-hover transition-colors duration-200 sm:text-2xl text-xl`}
       ref={buttonRef}
     >
       {children}

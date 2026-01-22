@@ -146,24 +146,24 @@ const CommentOptions = ({
         buttonRef={buttonRef}
         disabled={isLoading}
       >
-        <SlOptions />
+        <SlOptions className="sm:text-lg text-base" />
       </CommentableButton>
 
       <div className="relative z-[90]">
         {isOpen && (
           <div
-            className="absolute top-full bg-surface-3 text-nowrap rounded flex flex-col overflow-hidden py-2 w-[10rem] text-color-1"
+            className="absolute top-full sm:right-0 left-0 bg-surface-3 text-nowrap rounded flex flex-col overflow-hidden py-2 sm:w-[10rem] w-[8rem] text-color-1"
             ref={optionsRef}
           >
             {user?.id !== id &&
               commentOptions.map((op) => (
                 <button
                   key={op.option}
-                  className="px-4 py-2 hover:bg-surface-hover duration-200 transition-colors text-start cursor-pointer flex gap-2 items-center"
+                  className="px-4 py-2 hover:bg-surface-hover duration-200 transition-colors text-start cursor-pointer flex gap-2 items-center sm:text-base text-sm"
                   onClick={op.onClick}
                   disabled={isLoading}
                 >
-                  <op.Icon size={18} />
+                  <op.Icon className="sm:text-xl text-lg" />
                   <span>{op.option}</span>
                 </button>
               ))}
@@ -172,10 +172,10 @@ const CommentOptions = ({
               ownCommentOptions.map((op) => (
                 <button
                   key={op.option}
-                  className="px-4 py-2 hover:bg-surface-hover duration-200 transition-colors text-start cursor-pointer flex gap-2 items-center"
+                  className="px-4 py-2 hover:bg-surface-hover duration-200 transition-colors text-start cursor-pointer flex gap-2 items-center sm:text-base text-sm"
                   onClick={op.onClick}
                 >
-                  <op.Icon size={18} />
+                  <op.Icon className="sm:text-xl text-lg" />
                   <span>{op.option}</span>
                 </button>
               ))}

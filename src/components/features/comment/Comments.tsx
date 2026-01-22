@@ -28,7 +28,7 @@ const Comments = ({
       className={
         isPopup
           ? 'flex flex-col h-full justify-between'
-          : `rounded-xl p-6 border border-color-6/50`
+          : `rounded-xl py-6 sm:px-6 xs:px-4 px-2 border border-color-6/50`
       }
     >
       <div>

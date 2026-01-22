@@ -49,7 +49,7 @@ const ReactionButton = ({
           </span>
         </>
       ) : (
-        <AiOutlineLike size={24} />
+        <AiOutlineLike />
       )}
     </CommentableButton>
   );

@@ -10,9 +10,13 @@ const CommentHeader = ({
   createdAt: Date;
 }) => {
   return (
-    <FlexContainer alignItems="items-end" jusifyContent="" className="mt-0.5">
+    <FlexContainer
+      alignItems="items-end"
+      jusifyContent=""
+      className="sm:mt-0.5 xs:mt-1 mt-1.5"
+    >
       <Heading.ThirdLevel
-        fontSize="text-xl"
+        fontSize="sm:text-xl xs:text-lg text-base"
         fontWidth="font-semibold"
         color="text-color-1"
       >
@@ -20,7 +24,7 @@ const CommentHeader = ({
       </Heading.ThirdLevel>
 
       <Heading.FourthLevel
-        fontSize="text-base"
+        fontSize="sm:text-base xs:text-sm text-xs"
         color="text-color-4"
         fontWidth="font-normal"
       >

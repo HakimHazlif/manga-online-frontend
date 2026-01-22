@@ -12,10 +12,8 @@ const CommentsHeader = () => {
       gap="gap-4"
     >
       <Heading.ThirdLevel>تعليقات</Heading.ThirdLevel>
-      <div>
-        <span className="py-0.5 px-4 rounded-full bg-primary-400 text-white text-base">
-          {commentsCount}
-        </span>
+      <div className="py-0.5 md:px-4 sm:px-3 px-2.5 rounded-full bg-primary-400 text-white md:text-base sm:text-sm text-xs">
+        <p>{commentsCount}</p>
       </div>
     </FlexContainer>
   );

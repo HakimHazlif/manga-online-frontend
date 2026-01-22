@@ -68,7 +68,7 @@ const UserComment = ({
                 <div className="mt-4">
                   <Text
                     color="text-color-1"
-                    fontSize="text-base"
+                    fontSize="sm:text-base text-sm"
                     className="whitespace-pre-wrap"
                   >
                     {content}
