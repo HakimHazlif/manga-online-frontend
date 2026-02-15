@@ -20,11 +20,9 @@ export const getChapter = async (
     next: { revalidate: 1800 },
   });
 
-  const data = await getRequest.fetchMultipleItemsData<Chapter[]>(
-    `${mangaApi}/slug/${mangaSlug}/chapters?slug=${chapterSlug}`,
+  return await getRequest.fetchSingleItemData<Chapter>(
+    `${mangaApi}/slug/${mangaSlug}/chapters/${chapterSlug}`,
   );
-
-  return data.data[0];
 };
 
 export const getCachedChapter = (
