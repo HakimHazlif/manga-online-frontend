@@ -12,7 +12,7 @@ export const useAllMangaChapters = () => {
     queryKey: ['all-chapters', slug],
     queryFn: async () =>
       await getRequest.fetchSingleItemData<Chapter[]>(
-        `${URL_API}/chapters/mangaSlug/${slug}/all`,
+        `${URL_API}/manga/slug/${slug}/all-chapters`,
       ),
     enabled: !!slug,
     staleTime: 1000 * 60 * 60 * 24,

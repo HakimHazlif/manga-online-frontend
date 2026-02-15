@@ -1,4 +1,4 @@
-import { chapterApi } from '@/constants/url';
+import { chapterApi, mangaApi } from '@/constants/url';
 import { getRequest } from '@/lib/fetchData';
 import { Chapter } from '@/types/chapter';
 import { MetadataType } from '@/types/Metadata';
@@ -12,14 +12,19 @@ export const getTheFirstChapterOfManga = async (
   );
 };
 
-export const getChapter = async (chapterSlug: string, mangaSlug: string) => {
+export const getChapter = async (
+  chapterSlug: string,
+  mangaSlug: string,
+): Promise<Chapter> => {
   getRequest.setRequestOptions({
     next: { revalidate: 1800 },
   });
 
-  return await getRequest.fetchSingleItemData<Chapter>(
-    `${chapterApi}/slug/${chapterSlug}/${mangaSlug}`,
+  const data = await getRequest.fetchMultipleItemsData<Chapter[]>(
+    `${mangaApi}/slug/${mangaSlug}/chapters?slug=${chapterSlug}`,
   );
+
+  return data.data[0];
 };
 
 export const getCachedChapter = (
