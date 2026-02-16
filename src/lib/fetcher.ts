@@ -30,6 +30,8 @@ export class Fetcher {
       body,
     };
 
+    if (body instanceof FormData) this.options.headers = {};
+
     return this;
   }
 
