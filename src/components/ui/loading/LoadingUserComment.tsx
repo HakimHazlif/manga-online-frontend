@@ -4,7 +4,7 @@ import Skeleton from './Skeleton';
 const LoadingUserComment = () => {
   return (
     <div className="flex gap-3">
-      <div className="flex-shrink-0 relative">
+      <div className="shrink-0 relative">
         <Skeleton width="w-8" height="h-8" rounded="rounded-full" />
       </div>
       <div className="flex-1 min-w-0">
