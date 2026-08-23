@@ -1,7 +1,7 @@
 'use client';
 
 import ReaderContextProvider from '@/context/ReaderProvider.context';
-import { SessionProvider } from '@/context/SessionProvider.context';
+import { SessionProvider } from '@/context/sessionProvider.context';
 import SocketProvider from '@/context/SocketProvider.context';
 import { AppStore, makeStore } from '@/store/store';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';

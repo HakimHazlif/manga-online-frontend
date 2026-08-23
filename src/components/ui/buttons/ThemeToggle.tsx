@@ -1,6 +1,5 @@
 'use client';
 
-import { useSession } from '@/context/SessionProvider.context';
 import { useAppDispatch, useAppSelector } from '@/hooks/globalState.hook';
 import { updateUserData } from '@/services/user.action';
 import {
@@ -12,6 +11,7 @@ import { ThemeStatus } from '@/types/user.enum';
 import { MdOutlineDarkMode, MdOutlineLightMode } from 'react-icons/md';
 import Spinner from '../loading/Spinner';
 import { ReactNode } from 'react';
+import { useSession } from '@/context/sessionProvider.context';
 
 const ThemeToggle = ({
   children,
