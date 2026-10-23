@@ -4,12 +4,12 @@ import { useEffect } from 'react';
 import { useParams, useRouter, useSearchParams } from 'next/navigation';
 import Spinner from '@/components/ui/loading/Spinner';
 import Wrapper from '@/components/ui/containers/Wrapper';
-import { confirmEmail } from '@/services/auth.action';
 import Text from '@/components/ui/text/Text';
 import FlexContainer from '@/components/ui/containers/FlexContainer';
 import Page from '@/components/ui/containers/Page';
 import { useAppDispatch, useAppSelector } from '@/hooks/globalState.hook';
 import { authStatus } from '@/store/slices/user.slice';
+import { AuthApiService } from '@/services/manga/auth.api.service';
 
 const ConfirmEmailPage = () => {
   const router = useRouter();
@@ -24,7 +24,7 @@ const ConfirmEmailPage = () => {
 
   useEffect(() => {
     if (token && status === 'idle' && process) {
-      dispatch(confirmEmail({ token, process }));
+      dispatch(AuthApiService.confirmEmail({ token, process }));
     } else if (status === 'succeeded') {
       router.push(`/email-verification/${process}/success`);
     } else if (status === 'failed') {

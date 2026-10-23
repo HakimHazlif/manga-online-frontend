@@ -1,7 +1,8 @@
 'use client';
 
 import { useAppDispatch } from '@/hooks/globalState.hook';
-import { resendToken } from '@/services/auth.action';
+import {} from '@/services/auth.action';
+import { AuthApiService } from '@/services/manga/auth.api.service';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 
@@ -27,7 +28,7 @@ const AuthError = ({ error, email }: { error: string; email?: string }) => {
             className="font-semibold underline text-red-800 cursor-pointer hover:font-bold duration-300 transition"
             onClick={() => {
               dispatch(
-                resendToken({
+                AuthApiService.resendToken({
                   email,
                   process: 'confirm-signup',
                 }),

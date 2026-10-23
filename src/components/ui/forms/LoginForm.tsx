@@ -5,12 +5,12 @@ import { MdAlternateEmail, MdOutlineLockOpen } from 'react-icons/md';
 import SubmitionButton from '../buttons/SubmitionButton';
 import AuthError from '../errors/AuthError';
 import { useAppDispatch, useAppSelector } from '@/hooks/globalState.hook';
-import { login } from '@/services/auth.action';
 import { LoginFormData, loginSchema } from '@/app/login/_schema/login.schema';
 import { authError } from '@/store/slices/user.slice';
 import { Formik, Form, FormikProps } from 'formik';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
+import { AuthApiService } from '@/services/manga/auth.api.service';
 
 const LoginForm = () => {
   const router = useRouter();
@@ -25,7 +25,7 @@ const LoginForm = () => {
       }}
       validationSchema={loginSchema}
       onSubmit={(user: LoginFormData, { setSubmitting, resetForm }) => {
-        dispatch(login(user))
+        dispatch(AuthApiService.login(user))
           .unwrap()
           .then(() => {
             resetForm();

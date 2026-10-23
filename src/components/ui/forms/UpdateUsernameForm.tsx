@@ -11,8 +11,8 @@ import { useAppDispatch, useAppSelector } from '@/hooks/globalState.hook';
 import { authError, user } from '@/store/slices/user.slice';
 import AuthError from '../errors/AuthError';
 import { MAX_USERNAME_LENGTH } from '@/constants/lengths';
-import { updateUsername } from '@/services/auth.action';
 import { CancelButton } from '../buttons/CancelButton';
+import { AuthApiService } from '@/services/manga/auth.api.service';
 
 const UpdateUsernameForm = ({ onClose }: { onClose: () => void }) => {
   const dispatch = useAppDispatch();
@@ -30,7 +30,7 @@ const UpdateUsernameForm = ({ onClose }: { onClose: () => void }) => {
         user: UpdateUsernameFormData,
         { setSubmitting, resetForm },
       ) => {
-        dispatch(updateUsername(user))
+        dispatch(AuthApiService.updateUsername(user))
           .unwrap()
           .then(() => {
             resetForm();

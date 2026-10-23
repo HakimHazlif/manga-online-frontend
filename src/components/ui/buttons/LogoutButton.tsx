@@ -2,9 +2,9 @@
 
 import { useAppDispatch, useAppSelector } from '@/hooks/globalState.hook';
 import SolidButton from './SolidButton';
-import { logout } from '@/services/auth.action';
 import { authStatus } from '@/store/slices/user.slice';
 import Spinner from '../loading/Spinner';
+import { AuthApiService } from '@/services/manga/auth.api.service';
 
 const LogoutButton = () => {
   const dispatch = useAppDispatch();
@@ -12,7 +12,7 @@ const LogoutButton = () => {
 
   return (
     <SolidButton
-      onClick={() => dispatch(logout())}
+      onClick={() => dispatch(AuthApiService.logout())}
       className="w-full flex justify-center"
     >
       {status === 'loading' ? (

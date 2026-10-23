@@ -4,7 +4,6 @@ import {
   PasswordResetData,
   passwordResetSchema,
 } from '@/schemas/passwordResetSchema';
-import { passwordReset } from '@/services/auth.action';
 import { Form, Formik } from 'formik';
 import InputField from '../inputs/InputField';
 import { MdOutlineLockOpen } from 'react-icons/md';
@@ -13,6 +12,7 @@ import { authError } from '@/store/slices/user.slice';
 import AuthError from '../errors/AuthError';
 import SubmitionButton from '../buttons/SubmitionButton';
 import { useParams, useRouter } from 'next/navigation';
+import { AuthApiService } from '@/services/manga/auth.api.service';
 
 const PasswordResetForm = () => {
   const router = useRouter();
@@ -29,7 +29,12 @@ const PasswordResetForm = () => {
       }}
       validationSchema={passwordResetSchema}
       onSubmit={(data: PasswordResetData, { setSubmitting, resetForm }) => {
-        dispatch(passwordReset({ data: { password: data.password }, token }))
+        dispatch(
+          AuthApiService.passwordReset({
+            body: { password: data.password },
+            token,
+          }),
+        )
           .unwrap()
           .then(() => {
             resetForm();

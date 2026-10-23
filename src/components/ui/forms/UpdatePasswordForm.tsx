@@ -5,9 +5,9 @@ import InputField from '../inputs/InputField';
 import SubmitionButton from '../buttons/SubmitionButton';
 import AuthError from '../errors/AuthError';
 import { CancelButton } from '../buttons/CancelButton';
-import { updatePassword } from '@/services/auth.action';
 import { PasswordFormData, passwordsSchema } from '@/schemas/passwordsSchema';
 import { MdOutlineLockOpen } from 'react-icons/md';
+import { AuthApiService } from '@/services/manga/auth.api.service';
 
 const UpdatePasswordForm = ({ onClose }: { onClose: () => void }) => {
   const dispatch = useAppDispatch();
@@ -21,7 +21,7 @@ const UpdatePasswordForm = ({ onClose }: { onClose: () => void }) => {
       }}
       validationSchema={passwordsSchema}
       onSubmit={(user: PasswordFormData, { setSubmitting, resetForm }) => {
-        dispatch(updatePassword(user))
+        dispatch(AuthApiService.updatePassword(user))
           .unwrap()
           .then(() => {
             resetForm();

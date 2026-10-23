@@ -10,11 +10,11 @@ import {
   signupSchema,
   SignupFormData,
 } from '@/app/signup/_schema/signup.schema';
-import { signup } from '@/services/auth.action';
 import { authError } from '@/store/slices/user.slice';
 import { useRouter } from 'next/navigation';
 import { Form, Formik } from 'formik';
 import { MAX_USERNAME_LENGTH } from '@/constants/lengths';
+import { AuthApiService } from '@/services/manga/auth.api.service';
 
 const SignupForm = () => {
   const router = useRouter();
@@ -31,7 +31,7 @@ const SignupForm = () => {
       }}
       validationSchema={signupSchema}
       onSubmit={async (user: SignupFormData, { setSubmitting, resetForm }) => {
-        dispatch(signup(user))
+        dispatch(AuthApiService.singup(user))
           .unwrap()
           .then(() => {
             resetForm();

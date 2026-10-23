@@ -7,7 +7,7 @@ import Wrapper from '@/components/ui/containers/Wrapper';
 import Heading from '@/components/ui/headings/Heading';
 import Text from '@/components/ui/text/Text';
 import { useAppDispatch, useAppSelector } from '@/hooks/globalState.hook';
-import { resendToken } from '@/services/auth.action';
+import { AuthApiService } from '@/services/manga/auth.api.service';
 import { authError } from '@/store/slices/user.slice';
 import { useParams, useRouter, useSearchParams } from 'next/navigation';
 import { IoCloseCircle } from 'react-icons/io5';
@@ -63,7 +63,7 @@ const FailedPage = () => {
                     process === 'confirm-signup')
                 ) {
                   dispatch(
-                    resendToken({
+                    AuthApiService.resendToken({
                       email:
                         process === 'confirm-update-email' && currentEmail
                           ? currentEmail
