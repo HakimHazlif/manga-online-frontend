@@ -1,7 +1,7 @@
 'use client';
 
 import { useAppDispatch, useAppSelector } from '@/hooks/globalState.hook';
-import { initiateOAuth } from '@/services/oauth.action';
+import { OAuthApiService } from '@/services/auth/oauth.api.service';
 import { authStatus } from '@/store/slices/user.slice';
 import { OAuthProviders } from '@/types/auth.enum';
 
@@ -10,7 +10,7 @@ const GoogleButton = () => {
   const status = useAppSelector(authStatus);
 
   const handleGoogleLogin = () => {
-    dispatch(initiateOAuth(OAuthProviders.GOOGLE));
+    dispatch(OAuthApiService.initiateOAuth(OAuthProviders.GOOGLE));
   };
 
   return (

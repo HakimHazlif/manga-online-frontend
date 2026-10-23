@@ -1,7 +1,7 @@
 'use client';
 
 import { useAppDispatch, useAppSelector } from '@/hooks/globalState.hook';
-import { initiateOAuth } from '@/services/oauth.action';
+import { OAuthApiService } from '@/services/auth/oauth.api.service';
 import { authStatus } from '@/store/slices/user.slice';
 import { OAuthProviders } from '@/types/auth.enum';
 
@@ -10,7 +10,7 @@ const XButton = () => {
   const status = useAppSelector(authStatus);
 
   const handleXLogin = () => {
-    dispatch(initiateOAuth(OAuthProviders.X));
+    dispatch(OAuthApiService.initiateOAuth(OAuthProviders.X));
   };
 
   return (
