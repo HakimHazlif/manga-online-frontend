@@ -1,6 +1,6 @@
 import Comments from '@/components/features/comment/Comments';
 import CommentsContextProvider from '@/context/CommentsProvider.context';
-import { getManga } from '@/services/manga.action';
+import { MangaApiService } from '@/services/manga/manga.api.service';
 import { CommentableTypes } from '@/types/enums';
 import { Manga } from '@/types/manga';
 
@@ -12,7 +12,7 @@ const MangaCommentsPage = async ({
   }>;
 }) => {
   const { slug } = await params;
-  const manga: Manga = await getManga(slug);
+  const manga: Manga = await MangaApiService.getBySlug(slug);
 
   return (
     <article>

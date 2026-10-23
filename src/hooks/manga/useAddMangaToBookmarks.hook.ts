@@ -1,4 +1,4 @@
-import { addMangaToBookmarks as addMangaToBookmarksApi } from '@/services/manga.action';
+import { MangaApiService } from '@/services/manga/manga.api.service';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import toast from 'react-hot-toast';
 
@@ -6,7 +6,7 @@ export function useAddMangaToBookmarks() {
   const queryClient = useQueryClient();
 
   const { mutate, error, isPending } = useMutation({
-    mutationFn: addMangaToBookmarksApi,
+    mutationFn: MangaApiService.addToBookmarkList,
     onSuccess: (_, variables) => {
       queryClient.invalidateQueries({
         queryKey: ['userBookmarkedManga', variables.mangaId],

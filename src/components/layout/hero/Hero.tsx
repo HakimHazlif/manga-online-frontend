@@ -1,10 +1,10 @@
 import PopularManga from '@/components/features/manga/PopularManga';
 import Heading from '@/components/ui/headings/Heading';
-import { getPopularManga } from '@/services/manga.action';
+import { MangaApiService } from '@/services/manga/manga.api.service';
 import { Manga } from '@/types/manga';
 
 const Hero = async () => {
-  const manga: Manga[] = await getPopularManga();
+  const manga: Manga[] = await MangaApiService.getPopular();
 
   return (
     <section>

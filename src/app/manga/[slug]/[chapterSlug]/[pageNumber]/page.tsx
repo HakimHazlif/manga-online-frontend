@@ -4,7 +4,7 @@ import ReaderHeader from '@/components/features/chapter/ReaderHeader';
 import PagesListNavigation from '@/components/features/page/PagesListNavigation';
 import CommentsContextProvider from '@/context/CommentsProvider.context';
 import { getCachedChapter } from '@/services/chapter.action';
-import { getManga } from '@/services/manga.action';
+import { MangaApiService } from '@/services/manga/manga.api.service';
 import { Manga } from '@/types/manga';
 
 const ChapterPage = async ({
@@ -18,7 +18,7 @@ const ChapterPage = async ({
 }) => {
   const pageParams = await params;
 
-  const manga: Manga = await getManga(pageParams.slug);
+  const manga: Manga = await MangaApiService.getBySlug(pageParams.slug);
   const chapter = await getCachedChapter(
     pageParams.chapterSlug,
     pageParams.slug,

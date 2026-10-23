@@ -1,4 +1,4 @@
-import { removeMangaFromBookmarks as removeMangaFromBookmarksApi } from '@/services/manga.action';
+import { MangaApiService } from '@/services/manga/manga.api.service';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import toast from 'react-hot-toast';
 
@@ -6,7 +6,7 @@ export function useRemoveMangaFromBookmarks() {
   const queryClient = useQueryClient();
 
   const { mutate, error, isPending } = useMutation({
-    mutationFn: removeMangaFromBookmarksApi,
+    mutationFn: MangaApiService.removeFromBookmarkList,
     onSuccess: (_, variables) => {
       queryClient.removeQueries({
         queryKey: ['userBookmarkedManga', variables.mangaId],

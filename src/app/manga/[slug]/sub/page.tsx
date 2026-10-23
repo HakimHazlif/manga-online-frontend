@@ -1,9 +1,9 @@
-import { getPopularManga } from '@/services/manga.action';
+import { MangaApiService } from '@/services/manga/manga.api.service';
 
 export const dynamic = 'force-dynamic';
 
 export async function generateStaticParams() {
-  const manga = await getPopularManga();
+  const manga = await MangaApiService.getPopular();
 
   return manga.map((m) => ({ slug: m.slug }));
 }
