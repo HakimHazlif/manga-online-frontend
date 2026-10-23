@@ -12,7 +12,7 @@ import { authError } from '@/store/slices/user.slice';
 import AuthError from '../errors/AuthError';
 import SubmitionButton from '../buttons/SubmitionButton';
 import { useParams, useRouter } from 'next/navigation';
-import { AuthApiService } from '@/services/manga/auth.api.service';
+import { AuthApiService } from '@/services/auth/auth.api.service';
 
 const PasswordResetForm = () => {
   const router = useRouter();

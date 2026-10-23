@@ -3,7 +3,7 @@ import ChapterReader from '@/components/features/chapter/ChapterReader';
 import ReaderHeader from '@/components/features/chapter/ReaderHeader';
 import PagesListNavigation from '@/components/features/page/PagesListNavigation';
 import CommentsContextProvider from '@/context/CommentsProvider.context';
-import { ChapterApiService } from '@/services/manga/chapter.api.service';
+import { ChapterApiService } from '@/services/chapters/chapter.api.service';
 import { MangaApiService } from '@/services/manga/manga.api.service';
 import { Manga } from '@/types/manga';
 

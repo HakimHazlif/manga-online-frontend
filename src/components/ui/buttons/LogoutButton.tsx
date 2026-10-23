@@ -4,7 +4,7 @@ import { useAppDispatch, useAppSelector } from '@/hooks/globalState.hook';
 import SolidButton from './SolidButton';
 import { authStatus } from '@/store/slices/user.slice';
 import Spinner from '../loading/Spinner';
-import { AuthApiService } from '@/services/manga/auth.api.service';
+import { AuthApiService } from '@/services/auth/auth.api.service';
 
 const LogoutButton = () => {
   const dispatch = useAppDispatch();

@@ -7,7 +7,7 @@ import Wrapper from '@/components/ui/containers/Wrapper';
 import Heading from '@/components/ui/headings/Heading';
 import Text from '@/components/ui/text/Text';
 import { useAppDispatch, useAppSelector } from '@/hooks/globalState.hook';
-import { AuthApiService } from '@/services/manga/auth.api.service';
+import { AuthApiService } from '@/services/auth/auth.api.service';
 import { authError } from '@/store/slices/user.slice';
 import { useParams, useRouter, useSearchParams } from 'next/navigation';
 import { IoCloseCircle } from 'react-icons/io5';

@@ -12,7 +12,7 @@ import { authError, user } from '@/store/slices/user.slice';
 import AuthError from '../errors/AuthError';
 import { MAX_USERNAME_LENGTH } from '@/constants/lengths';
 import { CancelButton } from '../buttons/CancelButton';
-import { AuthApiService } from '@/services/manga/auth.api.service';
+import { AuthApiService } from '@/services/auth/auth.api.service';
 
 const UpdateUsernameForm = ({ onClose }: { onClose: () => void }) => {
   const dispatch = useAppDispatch();

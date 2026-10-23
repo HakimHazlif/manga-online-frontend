@@ -9,7 +9,7 @@ import HeaderCover from '@/components/layout/hero/HeaderCover';
 import FlexContainer from '@/components/ui/containers/FlexContainer';
 import Page from '@/components/ui/containers/Page';
 import ExpandableText from '@/components/ui/text/ExpandableText';
-import { ChapterApiService } from '@/services/manga/chapter.api.service';
+import { ChapterApiService } from '@/services/chapters/chapter.api.service';
 import { MangaApiService } from '@/services/manga/manga.api.service';
 import { Chapter } from '@/types/chapter';
 import { Manga } from '@/types/manga';

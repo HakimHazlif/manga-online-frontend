@@ -11,7 +11,7 @@ import AuthError from '../errors/AuthError';
 import { CancelButton } from '../buttons/CancelButton';
 import { useRouter } from 'next/navigation';
 import { MdOutlineLockOpen } from 'react-icons/md';
-import { AuthApiService } from '@/services/manga/auth.api.service';
+import { AuthApiService } from '@/services/auth/auth.api.service';
 
 const UpdateEmailForm = ({ onClose }: { onClose: () => void }) => {
   const router = useRouter();
