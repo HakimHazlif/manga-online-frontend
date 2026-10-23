@@ -1,12 +1,38 @@
 import { SERVER_API } from '@/config/api';
 import { Responser } from '@/lib/api/fetcher';
 import { Bookmark, BookmarkStatus } from '@/types/bookmark.type';
+import { Chapter } from '@/types/chapter';
 import { Manga } from '@/types/manga';
 import { Rating } from '@/types/rating';
 
 export class MangaApiService {
   static API_ROUTE = SERVER_API.MANGA;
   static DEFAULT_ERROR_MSG: string = 'فشل في جلب المانغا';
+
+  static async getAllChapters(managSlug: string) {
+    const fetcher = new Responser();
+
+    return await fetcher.fetchOne<Chapter[]>(
+      `${this.API_ROUTE}/slug/${managSlug}/all-chapters`,
+      { options: { method: 'GET' } },
+    );
+  }
+
+  static async getChapters({
+    mangaSlug,
+    sortOrder,
+    currentPage,
+  }: {
+    mangaSlug: string;
+    sortOrder: 'ASC' | 'DESC';
+    currentPage: number;
+  }) {
+    const fetcher = new Responser();
+
+    return await fetcher.fetchMany<Chapter>(
+      `${this.API_ROUTE}/slug/${mangaSlug}?&sortBy=number&sortOrder=${sortOrder}&page=${currentPage}`,
+    );
+  }
 
   static async getPopular(): Promise<Manga[]> {
     const options: RequestInit = {

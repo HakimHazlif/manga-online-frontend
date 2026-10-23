@@ -1,8 +1,6 @@
 'use client';
 
-import { chapterApi } from '@/constants/url';
-import { getRequest } from '@/lib/fetchData';
-import { Chapter } from '@/types/chapter';
+import { MangaApiService } from '@/services/manga/manga.api.service';
 import { useQuery } from '@tanstack/react-query';
 import { useParams, useSearchParams } from 'next/navigation';
 
@@ -12,15 +10,23 @@ export const useMangaChapters = () => {
 
   const currentPage: number = Number(searchParams.get('page')) || 1;
   const sortOrder: string = searchParams.get('sortOrder') || 'DESC';
+  const orderIsCorrect = sortOrder === 'ASC' || sortOrder === 'DESC';
 
   const { data, isLoading } = useQuery({
     queryKey: ['chapters', slug, currentPage, sortOrder],
     queryFn: async () => {
-      return await getRequest.fetchMultipleItemsData<Chapter[]>(
-        `${chapterApi}/mangaSlug/${slug}?&sortBy=number&sortOrder=${sortOrder}&page=${currentPage}`,
-      );
+      return await MangaApiService.getChapters({
+        mangaSlug: slug as string,
+        sortOrder: sortOrder as 'ASC' | 'DESC',
+        currentPage,
+      });
     },
-    enabled: !!slug && !isNaN(currentPage),
+    enabled:
+      !!slug &&
+      typeof slug === 'string' &&
+      !Array.isArray(slug) &&
+      !isNaN(currentPage) &&
+      orderIsCorrect,
   });
 
   return { chapters: data?.data, pagination: data?.pagination, isLoading };
