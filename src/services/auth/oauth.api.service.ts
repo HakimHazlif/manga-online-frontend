@@ -7,7 +7,7 @@ import { UserData } from '@/types/user';
 import { createAsyncThunk } from '@reduxjs/toolkit';
 
 // TODO: there a codition in Fetcher that if credentials is 'include' then use fetchWithAuth.
-// this is bad practice, because it is not necessary this condition to be correct always
+// this is bad practice, because it is not necessary this condition to be correct always like login
 
 export class OAuthApiService {
   static API_ROUTE = `${SERVER_API}/oauth`;

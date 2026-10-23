@@ -1,7 +1,6 @@
 'use client';
 
 import { useAppDispatch, useAppSelector } from '@/hooks/globalState.hook';
-import { updateUserData } from '@/services/user.action';
 import {
   authStatus,
   isLoggedIn,
@@ -12,6 +11,7 @@ import { MdOutlineDarkMode, MdOutlineLightMode } from 'react-icons/md';
 import Spinner from '../loading/Spinner';
 import { ReactNode } from 'react';
 import { useSession } from '@/context/sessionProvider.context';
+import { UserApiService } from '@/services/user/user.api.service';
 
 const ThemeToggle = ({
   children,
@@ -30,7 +30,7 @@ const ThemeToggle = ({
   const handleClick = () => {
     if (isLogged)
       dispatch(
-        updateUserData({
+        UserApiService.updateUserData({
           theme: otherTheme,
         }),
       );

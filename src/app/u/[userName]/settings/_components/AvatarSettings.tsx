@@ -4,7 +4,7 @@ import Avatar from '@/components/ui/images/Avatar';
 import Text from '@/components/ui/text/Text';
 import { MAX_AVATAR_SIZE } from '@/constants/fileSizes';
 import { useAppDispatch, useAppSelector } from '@/hooks/globalState.hook';
-import { updateAvatar } from '@/services/user.action';
+import { UserApiService } from '@/services/user/user.api.service';
 import { authError, authStatus, isOAuth } from '@/store/slices/user.slice';
 import { ChangeEvent, useState } from 'react';
 
@@ -36,7 +36,7 @@ const AvatarSettings = () => {
         return;
       }
 
-      dispatch(updateAvatar(file))
+      dispatch(UserApiService.updateAvatar(file))
         .unwrap()
         .then(() => {
           setAvatarError('');

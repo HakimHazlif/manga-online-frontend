@@ -7,7 +7,7 @@ import { BioFormData, bioSchema } from '@/schemas/bioSchema';
 import { useAppDispatch, useAppSelector } from '@/hooks/globalState.hook';
 import { user } from '@/store/slices/user.slice';
 import { Form, Formik } from 'formik';
-import { updateUserData } from '@/services/user.action';
+import { UserApiService } from '@/services/user/user.api.service';
 
 const BioSettings = () => {
   const dispatch = useAppDispatch();
@@ -21,7 +21,7 @@ const BioSettings = () => {
         }}
         validationSchema={bioSchema}
         onSubmit={(user: BioFormData, { setSubmitting }) => {
-          dispatch(updateUserData(user));
+          dispatch(UserApiService.updateUserData(user));
 
           setSubmitting(false);
         }}

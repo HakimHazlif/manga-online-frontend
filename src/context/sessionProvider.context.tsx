@@ -1,7 +1,7 @@
 'use client';
 
 import { useAppDispatch, useAppSelector } from '@/hooks/globalState.hook';
-import { getMe } from '@/services/user.action';
+import { UserApiService } from '@/services/user/user.api.service';
 import { authStatus, isLoggedIn, theme } from '@/store/slices/user.slice';
 import { ThemeContextType } from '@/types/contextsValues.type';
 import { ThemeStatus } from '@/types/user.enum';
@@ -19,7 +19,7 @@ const SessionProvider = ({ children }: { children: ReactNode }) => {
 
   useEffect(() => {
     if (!isLogged && status === 'idle') {
-      dispatch(getMe());
+      dispatch(UserApiService.getMe());
     }
   }, []); // don't add any dependency, because we dispatch setUser only once on app mount
 

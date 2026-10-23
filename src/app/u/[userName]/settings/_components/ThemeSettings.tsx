@@ -3,7 +3,7 @@
 import Surface from '@/components/ui/containers/Surface';
 import Heading from '@/components/ui/headings/Heading';
 import { useAppDispatch, useAppSelector } from '@/hooks/globalState.hook';
-import { updateUserData } from '@/services/user.action';
+import { UserApiService } from '@/services/user/user.api.service';
 import { isLoggedIn, theme } from '@/store/slices/user.slice';
 import { ThemeStatus } from '@/types/user.enum';
 
@@ -17,7 +17,7 @@ const ThemeSettings = () => {
     if (isLogged)
       if (userTheme === ThemeStatus.Light)
         dispatch(
-          updateUserData({
+          UserApiService.updateUserData({
             theme: ThemeStatus.Dark,
           }),
         );
@@ -27,7 +27,7 @@ const ThemeSettings = () => {
     if (isLogged)
       if (userTheme === ThemeStatus.Dark)
         dispatch(
-          updateUserData({
+          UserApiService.updateUserData({
             theme: ThemeStatus.Light,
           }),
         );
