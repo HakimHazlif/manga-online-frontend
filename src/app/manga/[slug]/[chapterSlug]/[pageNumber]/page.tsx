@@ -3,7 +3,7 @@ import ChapterReader from '@/components/features/chapter/ChapterReader';
 import ReaderHeader from '@/components/features/chapter/ReaderHeader';
 import PagesListNavigation from '@/components/features/page/PagesListNavigation';
 import CommentsContextProvider from '@/context/CommentsProvider.context';
-import { getCachedChapter } from '@/services/chapter.action';
+import { ChapterApiService } from '@/services/manga/chapter.api.service';
 import { MangaApiService } from '@/services/manga/manga.api.service';
 import { Manga } from '@/types/manga';
 
@@ -19,10 +19,10 @@ const ChapterPage = async ({
   const pageParams = await params;
 
   const manga: Manga = await MangaApiService.getBySlug(pageParams.slug);
-  const chapter = await getCachedChapter(
-    pageParams.chapterSlug,
-    pageParams.slug,
-  )();
+  const chapter = await ChapterApiService.getCachedChapter({
+    chapterSlug: pageParams.chapterSlug,
+    mangaSlug: pageParams.slug,
+  })();
 
   return (
     <CommentsContextProvider>

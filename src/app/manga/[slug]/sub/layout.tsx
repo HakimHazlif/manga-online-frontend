@@ -9,7 +9,7 @@ import HeaderCover from '@/components/layout/hero/HeaderCover';
 import FlexContainer from '@/components/ui/containers/FlexContainer';
 import Page from '@/components/ui/containers/Page';
 import ExpandableText from '@/components/ui/text/ExpandableText';
-import { getTheFirstChapterOfManga } from '@/services/chapter.action';
+import { ChapterApiService } from '@/services/manga/chapter.api.service';
 import { MangaApiService } from '@/services/manga/manga.api.service';
 import { Chapter } from '@/types/chapter';
 import { Manga } from '@/types/manga';
@@ -28,7 +28,7 @@ const MangaLayout = async ({
   const { slug } = await params;
   const manga: Manga = await MangaApiService.getBySlug(slug);
   const firstChapter: { data: Chapter[]; pagination: MetadataType } =
-    await getTheFirstChapterOfManga(manga.id);
+    await ChapterApiService.getFirst(manga.id);
 
   const {
     id,
