@@ -23,7 +23,7 @@ export class AuthApiService {
     LOGING: 'user/login',
   };
 
-  static singup = createAsyncThunk(
+  static signup = createAsyncThunk(
     this.ACTIONS.SIGNUP,
     async (body: SignupFormData, { rejectWithValue }) => {
       const defaultErrorMsg = 'فشل إنشاء حساب';

@@ -31,7 +31,7 @@ const SignupForm = () => {
       }}
       validationSchema={signupSchema}
       onSubmit={async (user: SignupFormData, { setSubmitting, resetForm }) => {
-        dispatch(AuthApiService.singup(user))
+        dispatch(AuthApiService.signup(user))
           .unwrap()
           .then(() => {
             resetForm();
