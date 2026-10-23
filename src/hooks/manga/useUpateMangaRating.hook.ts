@@ -1,12 +1,12 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import toast from 'react-hot-toast';
-import { MangaApiService } from '@/services/manga/manga.api.service';
+import { MangaRatingApiService } from '@/services/manga/mangaRating.api.service';
 
 export function useUpdateMangaRating() {
   const queryClient = useQueryClient();
 
   const { mutate, error, isPending } = useMutation({
-    mutationFn: MangaApiService.updateRating,
+    mutationFn: MangaRatingApiService.update,
     onSuccess: (_, variables) => {
       queryClient.invalidateQueries({
         queryKey: ['userMangaRating', variables.mangaId],

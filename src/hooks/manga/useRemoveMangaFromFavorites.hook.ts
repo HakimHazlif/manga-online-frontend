@@ -1,4 +1,4 @@
-import { MangaApiService } from '@/services/manga/manga.api.service';
+import { MangaFavoriteApiService } from '@/services/manga/mangaFavorite.api.service';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import toast from 'react-hot-toast';
 
@@ -6,7 +6,7 @@ export function useRemoveMangaFromFavorites() {
   const queryClient = useQueryClient();
 
   const { mutate, error, isPending } = useMutation({
-    mutationFn: MangaApiService.removeFromFavorits,
+    mutationFn: MangaFavoriteApiService.removeFromList,
     onSuccess: (_, variables) => {
       queryClient.removeQueries({
         queryKey: ['userFavoritedManga', variables.mangaId],
