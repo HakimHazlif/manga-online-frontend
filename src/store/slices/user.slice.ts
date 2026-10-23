@@ -2,31 +2,31 @@
 
 import { ThemeStatus } from '@/types/user.enum';
 import { createSlice, isAnyOf } from '@reduxjs/toolkit';
-import {
-  confirmEmail,
-  login,
-  logout,
-  passwordForget,
-  passwordReset,
-  resendToken,
-  signup,
-  updateEmail,
-  updatePassword,
-  updateUsername,
-} from '../../services/auth.action';
-import {
-  updateAvatar,
-  updateUserData,
-  getMe,
-} from '../../services/user.action';
 import { RootState } from '../store';
 import { User } from '@/types/user';
-import {
-  handleOAuthCallback,
-  initiateOAuth,
-  linkOAuthAccount,
-  unlinkOAuthAccount,
-} from '@/services/oauth.action';
+import { AuthApiService } from '@/services/auth/auth.api.service';
+import { UserApiService } from '@/services/user/user.api.service';
+import { OAuthApiService } from '@/services/auth/oauth.api.service';
+
+const confirmEmail = AuthApiService.confirmEmail;
+const login = AuthApiService.login;
+const logout = AuthApiService.logout;
+const passwordForget = AuthApiService.passwordForget;
+const passwordReset = AuthApiService.passwordReset;
+const resendToken = AuthApiService.resendToken;
+const signup = AuthApiService.signup;
+const updateEmail = AuthApiService.updateEmail;
+const updatePassword = AuthApiService.updatePassword;
+const updateUsername = AuthApiService.updateUsername;
+
+const updateAvatar = UserApiService.updateAvatar;
+const updateUserData = UserApiService.updateUserData;
+const getMe = UserApiService.getMe;
+
+const handleOAuthCallback = OAuthApiService.handleOAuthCallback;
+const initiateOAuth = OAuthApiService.initiateOAuth;
+const linkOAuthAccount = OAuthApiService.linkOAuthAccount;
+const unlinkOAuthAccount = OAuthApiService.unlinkOAuthAccount;
 
 export type InitialState = {
   user: User;
