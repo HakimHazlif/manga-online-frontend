@@ -3,7 +3,7 @@ import {
   GetRequest,
   PatchRequest,
   PostRequest,
-} from './fetcher';
+} from './api/fetcher';
 
 const getRequest = new GetRequest();
 const postRequest = new PostRequest();
@@ -11,3 +11,5 @@ const patchRequest = new PatchRequest();
 const deleteRequest = new DeleteRequest();
 
 export { getRequest, patchRequest, postRequest, deleteRequest };
+
+// TODO: remove this file

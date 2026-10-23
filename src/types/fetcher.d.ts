@@ -1,3 +1,5 @@
+import { MetadataType } from './Metadata';
+
 export interface ApiResponse<T> {
   status: 'success' | 'fail' | 'error';
   data: T;
@@ -8,6 +10,7 @@ export interface ApiResponse<T> {
 export type ErrorsTypes = 'default' | 'notFound/Next' | 'silent';
 
 export type FetchArguments = {
+  options?: RequestInit;
   defaultErrorMsg?: string;
   errorType?: ErrorsTypes;
 };
