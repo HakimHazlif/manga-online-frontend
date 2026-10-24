@@ -50,9 +50,9 @@ async function deleteImangesFromComment({
   commentId,
 }: {
   images: CommentImage[];
-  itemId: number;
+  itemId: string;
   category: CommentableTypes;
-  commentId: number;
+  commentId: string;
 }) {
   return await deleteRequest
     .includeCredentials()

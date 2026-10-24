@@ -12,7 +12,7 @@ export const useComments = () => {
   const { socket } = useSocket();
   const { currentItemData } = useCommentContext();
 
-  let itemId: number = 0,
+  let itemId: string = '',
     category: CommentableTypes = CommentableTypes.manga;
 
   if (currentItemData) {

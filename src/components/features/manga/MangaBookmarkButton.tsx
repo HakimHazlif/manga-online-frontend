@@ -15,7 +15,7 @@ import { isLoggedIn } from '@/store/slices/user.slice';
 import { BsBookmarkCheckFill } from 'react-icons/bs';
 import { CiBookmarkPlus } from 'react-icons/ci';
 
-const MangaBookmarkButton = ({ mangaId }: { mangaId: number }) => {
+const MangaBookmarkButton = ({ mangaId }: { mangaId: string }) => {
   const isLoggedUser = useAppSelector(isLoggedIn);
 
   const { isOpen, onClose, onToggle } = usePopup({ checkIsLoggedUser: true });

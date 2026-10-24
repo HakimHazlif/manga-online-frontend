@@ -9,7 +9,7 @@ const RatingPopup = ({
   mangaId,
   onClose,
 }: {
-  mangaId: number;
+  mangaId: string;
   onClose: () => void;
 }) => {
   const { isLoading, handleRating, rating, setRating, isRated } = useRating(

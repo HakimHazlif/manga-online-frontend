@@ -6,17 +6,17 @@ export type MangaRating = {
 };
 
 export interface MangaStatus {
-  id: number;
+  id: string;
   label: string;
   createdAt: Date;
   updatedAt: Date;
 }
 
 export interface Manga {
-  id: number;
+  id: string;
   name: string;
   slug: string;
-  statusId: number;
+  statusId: string;
   author: string | null;
   otherNames: string | null;
   releaseDate: string;
@@ -27,8 +27,8 @@ export interface Manga {
   views: number;
   bulkStatus: string | null;
   artist: string | null;
-  typeId: number;
-  userId: number;
+  typeId: string;
+  userId: string;
   createdAt: Date;
   updatedAt: Date;
   categories: Category[];

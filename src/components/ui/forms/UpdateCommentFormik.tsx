@@ -12,7 +12,7 @@ const UpdateCommentFormik = ({
 }: {
   rows?: number;
   addCancelButton?: boolean;
-  commentId: number;
+  commentId: string;
 }) => {
   const { comment, isLoading } = useComment(commentId);
   const { setOpenCommentUpdate, currentItemData } = useCommentContext();

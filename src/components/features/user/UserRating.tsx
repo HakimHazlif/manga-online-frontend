@@ -11,7 +11,7 @@ import FlexContainer from '@/components/ui/containers/FlexContainer';
 import { useResizeStars } from '@/hooks/useResizeStars';
 import { usePopup } from '@/hooks/usePopup';
 
-const UserRating = ({ mangaId }: { mangaId: number }) => {
+const UserRating = ({ mangaId }: { mangaId: string }) => {
   const { isOpen, onClose, onToggle } = usePopup();
 
   const { mangaRating } = useMangaRating(mangaId);

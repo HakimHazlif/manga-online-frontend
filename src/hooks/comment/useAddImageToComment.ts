@@ -50,9 +50,9 @@ async function addImangesToComment({
   commentId,
 }: {
   images: File[];
-  itemId: number;
+  itemId: string;
   category: CommentableTypes;
-  commentId: number;
+  commentId: string;
 }) {
   const formData = new FormData();
 

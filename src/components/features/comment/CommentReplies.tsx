@@ -14,7 +14,7 @@ const CommentReplies = ({
   setShowReplies,
 }: {
   repliesCount: number;
-  commentId: number;
+  commentId: string;
   showReplies: boolean;
   setShowReplies: Dispatch<SetStateAction<boolean>>;
 }) => {

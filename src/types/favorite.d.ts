@@ -3,24 +3,24 @@ export type FavoritesCount = {
 };
 
 export interface Favorite {
-  id: number;
-  userId: number;
-  mangaId: number;
-  chapterId: number;
+  id: string;
+  userId: string;
+  mangaId: string;
+  chapterId: string;
   createdAt: Date;
   updatedAt: Date;
 }
 export interface MangaFavorite {
-  id: number;
-  userId: number;
-  mangaId: number;
+  id: string;
+  userId: string;
+  mangaId: string;
   createdAt: Date;
   updatedAt: Date;
 }
 export interface ChapterFavorite {
-  id: number;
-  userId: number;
-  chapterId: number;
+  id: string;
+  userId: string;
+  chapterId: string;
   createdAt: Date;
   updatedAt: Date;
 }

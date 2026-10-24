@@ -9,7 +9,7 @@ export class ChapterApiService {
   static DEFAULT_ERROR_MSG: string = 'فشل في جلب الفصل';
 
   static async getFirst(
-    mangaId: number,
+    mangaId: string,
   ): Promise<{ data: Chapter[]; pagination: MetadataType }> {
     const fetcher = new Responser();
     return await fetcher.fetchMany<Chapter>(

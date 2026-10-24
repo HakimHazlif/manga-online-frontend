@@ -11,17 +11,17 @@ export type ReactionType = {
 };
 
 export interface ReactionResponse {
-  id: number;
+  id: string;
   reactionType: Reactions;
-  userId: number;
-  commentId: number;
+  userId: string;
+  commentId: string;
   createdAt?: Date;
   updatedAt?: Date;
 }
 
 export interface CommentImage {
-  id: number;
-  commentId: number;
+  id: string;
+  commentId: string;
   imageUrl: string;
   createdAt?: Date;
   updatedAt?: Date;
@@ -29,16 +29,16 @@ export interface CommentImage {
 
 export interface ContainerComment {
   commentableType: CommentableTypes;
-  commentableId: number;
+  commentableId: string;
 }
 
 export interface Comment {
-  id: number;
+  id: string;
   content: string;
   commentableType: CommentableTypes;
-  commentableId: number;
+  commentableId: string;
   status: CommentStatus;
-  userId: number;
+  userId: string;
   user: MemeberUser;
   repliesCount: number;
   images: CommentImage[];

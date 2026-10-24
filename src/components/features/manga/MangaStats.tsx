@@ -11,7 +11,7 @@ const MangaStats = ({
   bookmarks,
   likes,
 }: {
-  mangaId: number;
+  mangaId: string;
   rating: MangaRating;
   views: number;
   bookmarks: number;

@@ -33,10 +33,10 @@ export interface CommentsContextType {
   setOpenCommentField: Dispatch<SetStateAction<number | null>>;
   openCommentUpdate: number | null;
   setOpenCommentUpdate: Dispatch<SetStateAction<number | null>>;
-  currentItemData: { itemId: number; category: CommentableTypes } | undefined;
+  currentItemData: { itemId: string; category: CommentableTypes } | undefined;
   setCurrentItemData: Dispatch<
-    SetStateAction<{ itemId: number; category: CommentableTypes } | undefined>
+    SetStateAction<{ itemId: string; category: CommentableTypes } | undefined>
   >;
-  currentParentCommentId: number | undefined;
-  setCurrentParentCommentId: Dispatch<SetStateAction<number | undefined>>;
+  currentParentCommentId: string | undefined;
+  setCurrentParentCommentId: Dispatch<SetStateAction<string | undefined>>;
 }

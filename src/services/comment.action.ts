@@ -17,7 +17,7 @@ export const createComment = async ({
   commentId = undefined,
 }: {
   comment: CommentRequest;
-  itemId: number;
+  itemId: string;
   category: CommentableTypes;
   commentId?: number;
 }) => {
@@ -36,8 +36,8 @@ export const updateComment = async ({
   category,
 }: {
   updatedComment: UpdateCommentRequest;
-  commentId: number;
-  itemId: number;
+  commentId: string;
+  itemId: string;
   category: CommentableTypes;
 }) => {
   if (!updatedComment.content && !updatedComment.status) return;
@@ -55,8 +55,8 @@ export const deleteComment = async ({
   itemId,
   category,
 }: {
-  commentId: number;
-  itemId: number;
+  commentId: string;
+  itemId: string;
   category: CommentableTypes;
 }) => {
   return await deleteRequest
@@ -73,8 +73,8 @@ export const insertImagesToComment = async ({
   category,
 }: {
   updatedComment: CommentRequest;
-  commentId: number;
-  itemId: number;
+  commentId: string;
+  itemId: string;
   category: CommentableTypes;
 }) => {
   if (!updatedComment?.images) throw new Error('لم تقم بإضافة أي صورة');
@@ -94,8 +94,8 @@ export const deleteImagesFromComment = async ({
   category,
 }: {
   updatedComment: CommentImage[];
-  commentId: number;
-  itemId: number;
+  commentId: string;
+  itemId: string;
   category: CommentableTypes;
 }) => {
   // this request returns updated comment, doesn't only images

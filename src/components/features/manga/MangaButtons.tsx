@@ -8,7 +8,7 @@ const MangaButtons = ({
   mangaId,
 }: {
   firstChapterLink: string;
-  mangaId: number;
+  mangaId: string;
 }) => {
   return (
     <div className="grid xs:grid-cols-[1fr_2fr] grid-flow-row sm:max-w-80 max-w-full gap-2">

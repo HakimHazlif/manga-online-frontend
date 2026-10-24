@@ -12,12 +12,12 @@ const CommentsContextProvider = ({ children }: { children: ReactNode }) => {
     null,
   );
   const [currentParentCommentId, setCurrentParentCommentId] = useState<
-    number | undefined
+    string | undefined
   >(undefined);
 
   // because we use slugs as params, we actually have to use State here to prevent any kind of prop drilling
   const [currentItemData, setCurrentItemData] = useState<
-    { itemId: number; category: CommentableTypes } | undefined
+    { itemId: string; category: CommentableTypes } | undefined
   >(undefined);
 
   return (

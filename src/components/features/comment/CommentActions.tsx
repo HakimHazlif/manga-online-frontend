@@ -22,7 +22,7 @@ const CommentActions = ({
   isHidden = false,
 }: {
   user: MemeberUser;
-  commentId: number;
+  commentId: string;
   usersReaction: ReactionResponse[];
   parentCommentId?: number;
   isHidden?: boolean;

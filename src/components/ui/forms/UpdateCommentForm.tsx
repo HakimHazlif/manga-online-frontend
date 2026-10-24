@@ -87,7 +87,7 @@ const UpdateCommentForm = ({
     e.target.value = '';
   }
 
-  function handleRemoveImage(id: number) {
+  function handleRemoveImage(id: string) {
     const image = comment?.images.find((img) => img.id === id);
 
     if (image && currentItemData)

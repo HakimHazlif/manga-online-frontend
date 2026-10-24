@@ -7,7 +7,7 @@ import { useFavorite } from '@/hooks/useFavorite';
 import { CiHeart } from 'react-icons/ci';
 import { FaHeart } from 'react-icons/fa';
 
-const MangaFavoriteButton = ({ mangaId }: { mangaId: number }) => {
+const MangaFavoriteButton = ({ mangaId }: { mangaId: string }) => {
   const {
     onAddToFavorite,
     onRemoveFromFavorite,

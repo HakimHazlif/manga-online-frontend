@@ -12,7 +12,7 @@ const Comments = ({
   category,
   isPopup = false,
 }: {
-  itemId: number;
+  itemId: string;
   category: CommentableTypes;
   isPopup?: boolean;
 }) => {

@@ -5,7 +5,7 @@ import { Rating } from '@/types/rating';
 import { getRequest } from '@/lib/fetchData';
 import { mangaApi } from '@/constants/url';
 
-export function useMangaRating(mangaId: number) {
+export function useMangaRating(mangaId: string) {
   const isLoggedUser = useAppSelector(isLoggedIn);
 
   const { data, error, isLoading } = useQuery({

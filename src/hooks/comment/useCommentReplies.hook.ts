@@ -8,12 +8,12 @@ import { useInfiniteQuery } from '@tanstack/react-query';
 import { useEffect, useState } from 'react';
 
 // itemId is serve as mangaId, chapterId, or postId
-export const useCommentReplies = (commentId: number) => {
+export const useCommentReplies = (commentId: string) => {
   const [remainingCount, setRemainingCount] = useState<number>(-1);
   const { socket } = useSocket();
   const { currentItemData } = useCommentContext();
 
-  let itemId: number = 0,
+  let itemId: string = '',
     category: CommentableTypes = CommentableTypes.manga;
 
   if (currentItemData) {

@@ -6,7 +6,7 @@ export type Slugs = {
 export interface ClientImage {
   file: File;
   imageUrl: string | ArrayBuffer | null | undefined;
-  id: number;
+  id: string;
 }
 
 export type NavigationDropdownOption = {

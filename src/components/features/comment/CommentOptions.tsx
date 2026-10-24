@@ -25,7 +25,7 @@ const CommentOptions = ({
   isHidden = false,
 }: {
   user: MemeberUser;
-  commentId: number;
+  commentId: string;
   parentCommentId?: number;
   isHidden?: boolean;
 }) => {

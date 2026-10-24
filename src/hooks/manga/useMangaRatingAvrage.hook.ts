@@ -3,7 +3,7 @@ import { getRequest } from '@/lib/fetchData';
 import { MangaRating } from '@/types/manga';
 import { useQuery } from '@tanstack/react-query';
 
-export function useMangaRatingAvrage(mangaId: number) {
+export function useMangaRatingAvrage(mangaId: string) {
   const { data, error, isLoading } = useQuery({
     queryKey: ['mangaRatingAvrage', mangaId],
     queryFn: async () => {

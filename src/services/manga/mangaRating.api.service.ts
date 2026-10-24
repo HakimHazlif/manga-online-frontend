@@ -10,7 +10,7 @@ export class MangaRatingApiService {
     score,
     byGuest = false,
   }: {
-    mangaId: number;
+    mangaId: string;
     score: number;
     byGuest?: boolean;
   }): Promise<Rating> {
@@ -33,7 +33,7 @@ export class MangaRatingApiService {
     score,
     byGuest = false,
   }: {
-    mangaId: number;
+    mangaId: string;
     score: number;
     byGuest?: boolean;
   }) {
@@ -55,7 +55,7 @@ export class MangaRatingApiService {
     mangaId,
     byGuest = false,
   }: {
-    mangaId: number;
+    mangaId: string;
     byGuest?: boolean;
   }) {
     const { url, options } = this.refactorApi({
@@ -77,7 +77,7 @@ export class MangaRatingApiService {
     byGuest,
   }: {
     method: 'DELETE';
-    mangaId: number;
+    mangaId: string;
     byGuest?: boolean;
   }): { url: string; options: RequestInit };
   private static refactorApi({
@@ -87,7 +87,7 @@ export class MangaRatingApiService {
     byGuest,
   }: {
     method: 'POST' | 'PATCH';
-    mangaId: number;
+    mangaId: string;
     score?: number;
     byGuest?: boolean;
   }): { url: string; options: RequestInit };
@@ -98,7 +98,7 @@ export class MangaRatingApiService {
     byGuest = false,
   }: {
     method: 'POST' | 'PATCH' | 'DELETE';
-    mangaId: number;
+    mangaId: string;
     score?: number;
     byGuest?: boolean;
   }): { url: string; options: RequestInit } {

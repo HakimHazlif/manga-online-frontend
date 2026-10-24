@@ -6,7 +6,7 @@ import { useMangaRating } from './manga/useMangaRating.hook';
 import { Dispatch, SetStateAction, useState } from 'react';
 
 export function useRating(
-  mangaId: number,
+  mangaId: string,
   onClose: () => void,
 ): {
   isLoading: boolean;

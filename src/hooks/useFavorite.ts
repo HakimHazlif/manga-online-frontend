@@ -5,7 +5,7 @@ import { useAddMangaToFavorites } from './manga/useAddMangaToFavorites.hook';
 import { useRemoveMangaFromFavorites } from './manga/useRemoveMangaFromFavorites.hook';
 import toast from 'react-hot-toast';
 
-export function useFavorite(mangaId: number) {
+export function useFavorite(mangaId: string) {
   const isLoggedUser = useAppSelector(isLoggedIn);
 
   const { favoritedManga, isLoading } = useFavoritedManga(mangaId);

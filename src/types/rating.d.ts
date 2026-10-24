@@ -1,7 +1,7 @@
 export interface Rating {
-  id: number;
-  userId: number;
-  mangaId: number;
+  id: string;
+  userId: string;
+  mangaId: string;
   score: number;
   createdAt: Date;
   updatedAt: Date;

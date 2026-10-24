@@ -15,7 +15,7 @@ export const useDeleteReaction = () => {
 async function deleteReactionToComment({
   commentId,
 }: {
-  commentId: number;
+  commentId: string;
 }): Promise<ReactionResponse> {
   return await deleteRequest
     .includeCredentials()

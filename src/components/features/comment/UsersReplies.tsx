@@ -4,7 +4,7 @@ import { useCommentReplies } from '@/hooks/comment/useCommentReplies.hook';
 import UserComment from './UserComment';
 import LoadingUserComment from '@/components/ui/loading/LoadingUserComment';
 
-const UsersReplies = ({ commentId }: { commentId: number }) => {
+const UsersReplies = ({ commentId }: { commentId: string }) => {
   const { replies, repliesCount, isLoading } = useCommentReplies(commentId);
 
   return (

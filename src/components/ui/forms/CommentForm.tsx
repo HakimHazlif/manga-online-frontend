@@ -69,7 +69,7 @@ const CommentForm = ({
           {
             file,
             imageUrl: e.target?.result,
-            id: Date.now() + Math.random(),
+            id: String(Date.now() + Math.random()),
           },
         ]);
       };
@@ -80,7 +80,7 @@ const CommentForm = ({
     e.target.value = '';
   }
 
-  function handleRemoveImage(id: number) {
+  function handleRemoveImage(id: string) {
     setImages((prev) => prev.filter((img) => img.id !== id));
   }
 

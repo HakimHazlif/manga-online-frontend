@@ -33,7 +33,7 @@ const SocketProvider = ({ children }: { children: ReactNode }) => {
   const invalidateQueries = useCallback(
     (
       comment: Comment & {
-        commentableId: number;
+        commentableId: string;
         commentableType: CommentableTypes;
         containerComment: ContainerComment | null;
       },

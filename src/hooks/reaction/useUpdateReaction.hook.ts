@@ -16,7 +16,7 @@ async function updateReactionToComment({
   commentId,
   reactionType,
 }: {
-  commentId: number;
+  commentId: string;
   reactionType: Reactions;
 }): Promise<ReactionResponse> {
   return await patchRequest

@@ -3,7 +3,7 @@ import { getRequest } from '@/lib/fetchData';
 import { FavoritesCount } from '@/types/favorite';
 import { useQuery } from '@tanstack/react-query';
 
-export function useMangaFavoritesCount(mangaId: number) {
+export function useMangaFavoritesCount(mangaId: string) {
   const { data, error, isLoading } = useQuery({
     queryKey: ['mangaFavoritesCount', mangaId],
     queryFn: async () => {

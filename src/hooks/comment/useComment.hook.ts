@@ -5,11 +5,11 @@ import { Comment } from '@/types/comment';
 import { CommentableTypes } from '@/types/enums';
 import { useQuery } from '@tanstack/react-query';
 
-export const useComment = (commentId: number) => {
+export const useComment = (commentId: string) => {
   // const { socket } = useSocket();
   const { currentItemData } = useCommentContext();
 
-  let itemId: number = 0,
+  let itemId: string = '',
     category: CommentableTypes = CommentableTypes.manga;
 
   if (currentItemData) {

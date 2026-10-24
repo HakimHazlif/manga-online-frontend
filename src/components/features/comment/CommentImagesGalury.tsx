@@ -8,7 +8,7 @@ const CommentImagesGalury = ({
   handleRemoveImage,
 }: {
   images: (ClientImage | CommentImage)[];
-  handleRemoveImage: (id: number) => void;
+  handleRemoveImage: (id: string) => void;
 }) => {
   return (
     <div className="flex flex-wrap md:gap-4 gap-2 overflow-y-auto max-h-36 px-5 py-2 scrollbar-custom-1">

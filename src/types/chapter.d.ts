@@ -1,22 +1,22 @@
 export interface PageTypes {
-  id: number;
+  id: string;
   image: string;
   slug: number;
   external: number;
-  chapterId: number;
+  chapterId: string;
   createdAt: Date;
   updatedAt: Date;
 }
 
 export interface Chapter {
-  id: number;
+  id: string;
   slug: string;
   name: string;
   number: string;
   volume: number | null;
   views: number;
-  mangaId: number;
-  userId: number;
+  mangaId: string;
+  userId: string;
   createdAt: Date;
   updatedAt: Date;
   prevSlug?: string | null;

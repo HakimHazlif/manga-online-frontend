@@ -5,7 +5,7 @@ import { Favorite } from '@/types/favorite';
 import { getRequest } from '@/lib/fetchData';
 import { mangaApi } from '@/constants/url';
 
-export function useFavoritedManga(mangaId: number) {
+export function useFavoritedManga(mangaId: string) {
   const isLoggedUser = useAppSelector(isLoggedIn);
 
   const { data, error, isLoading } = useQuery({

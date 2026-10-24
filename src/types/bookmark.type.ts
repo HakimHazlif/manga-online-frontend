@@ -15,10 +15,10 @@ export type BookmarksCount = {
 };
 
 export interface Bookmark {
-  id: number;
-  userId: number;
-  mangaId: number;
-  chapterId: number;
+  id: string;
+  userId: string;
+  mangaId: string;
+  chapterId: string;
   status: BookmarkStatus;
   createdAt: Date;
   updatedAt: Date;
@@ -26,18 +26,18 @@ export interface Bookmark {
 
 // TODO: convert all ID fields to string
 export interface MangaBookmark {
-  id: number;
-  userId: number;
-  mangaId: number;
+  id: string;
+  userId: string;
+  mangaId: string;
   status: BookmarkStatus;
   createdAt: Date;
   updatedAt: Date;
 }
 
 export interface ChapterBookmark {
-  id: number;
-  userId: number;
-  chapterId: number;
+  id: string;
+  userId: string;
+  chapterId: string;
   status: BookmarkStatus;
   createdAt: Date;
   updatedAt: Date;

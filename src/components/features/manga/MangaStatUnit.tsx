@@ -1,7 +1,7 @@
 'use client';
 
 import FlexContainer from '@/components/ui/containers/FlexContainer';
-import { useMangaBookmarksCount } from '@/hooks/manga/useMangaBookmarksCount.hook';
+import { useMangaBookmarksCount } from '@/hooks/manga/bookmark/useMangaBookmarksCount.hook';
 import { useMangaFavoritesCount } from '@/hooks/manga/useMangaFavoritesCount.hook';
 import { useMangaRatingAvrage } from '@/hooks/manga/useMangaRatingAvrage.hook';
 import { formatNumber, trimRatingDecimals } from '@/lib/helper';
@@ -48,7 +48,7 @@ const BookmarksCount = ({
   bookmarks,
   iconSize = 18,
   fontSize = 'text-base',
-}: StatUnitProps & { bookmarks: number; mangaId: number }) => {
+}: StatUnitProps & { bookmarks: number; mangaId: string }) => {
   const { bookmarksCount } = useMangaBookmarksCount(mangaId);
 
   return (
@@ -64,7 +64,7 @@ const LikesCount = ({
   likes,
   iconSize = 20,
   fontSize = 'text-base',
-}: StatUnitProps & { likes: number; mangaId: number }) => {
+}: StatUnitProps & { likes: number; mangaId: string }) => {
   const { favoritesCount } = useMangaFavoritesCount(mangaId);
 
   return (
@@ -84,7 +84,7 @@ const Rating = ({
 }: StatUnitProps & {
   rating: MangaRating;
   onlyScore?: boolean;
-  mangaId: number;
+  mangaId: string;
 }) => {
   const { ratingsAvrage } = useMangaRatingAvrage(mangaId);
 

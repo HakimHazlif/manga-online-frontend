@@ -16,7 +16,7 @@ const CommentReaction = ({
   parentCommentId,
   userReact,
 }: {
-  commentId: number;
+  commentId: string;
   parentCommentId?: number;
   userReact: ReactionResponse | undefined;
 }) => {
