@@ -12,3 +12,13 @@ export const bookmarks_errors = {
     UPDATE_STATUS: 'فشل تحديث حالة الإشارة المرجعية للفصل',
   },
 };
+export const favorites_errors = {
+  MANGA: {
+    ADD: 'فشل إضافة المانجا لقائمة المفضلات',
+    DELETE: 'فشل حذف المانجا من قائمة المفضلات',
+  },
+  CHAPTER: {
+    ADD: 'فشل إضافة الفصل لقائمة المفضلات',
+    DELETE: 'فشل حذف الفصل من قائمة المفضلات',
+  },
+};
