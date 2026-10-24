@@ -21,9 +21,9 @@ const MangaBookmarkButton = ({ mangaId }: { mangaId: string }) => {
   const { isOpen, onClose, onToggle } = usePopup({ checkIsLoggedUser: true });
 
   const {
-    isBookmarked,
-    onRemoveFromBookmark,
-    onAddToBookmark,
+    isBooked,
+    onRemove,
+    onAdd,
     isLoading,
     isActionPending,
     bookmarkStatus,
@@ -32,12 +32,12 @@ const MangaBookmarkButton = ({ mangaId }: { mangaId: string }) => {
 
   return (
     <>
-      {isBookmarked ? (
+      {isBooked ? (
         <SolidButton
           paddings="xs:px-5 px-2"
           className="w-full flex justify-center text-base md:text-lg h-11"
           background="bg-amber-500"
-          onClick={onRemoveFromBookmark}
+          onClick={onRemove}
         >
           <>
             {isLoading ? (
@@ -80,7 +80,7 @@ const MangaBookmarkButton = ({ mangaId }: { mangaId: string }) => {
               />
 
               <PopupButtons
-                onClick={onAddToBookmark}
+                onClick={onAdd}
                 onClose={onClose}
                 disabled={isActionPending}
               >

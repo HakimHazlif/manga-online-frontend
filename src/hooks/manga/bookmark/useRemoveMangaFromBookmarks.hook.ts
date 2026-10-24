@@ -1,3 +1,4 @@
+import { bookmarks_errors } from '@/lib/error/errorMsg';
 import { MangaApiService } from '@/services/manga/manga.api.service';
 import { MangaBookmarkApiService } from '@/services/manga/mangaBookmark.api.service';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
@@ -21,15 +22,15 @@ export function useRemoveMangaFromBookmarks() {
       toast.success('تم إزالة المانجا بنجاح');
     },
     onError: (error: unknown) => {
-      let message = 'فشل إزالة الإشارة المرجعية للمانجا';
+      let message = bookmarks_errors.MANGA.DELETE;
 
       // If it's a native Error
       if (error instanceof Error) {
-        message = error.message;
+        message = error.message || bookmarks_errors.MANGA.DELETE;
       }
       toast.error(message);
     },
   });
 
-  return { removeMangaFromBookmarks: mutate, isLoading: isPending, error };
+  return { remove: mutate, isLoading: isPending, error };
 }

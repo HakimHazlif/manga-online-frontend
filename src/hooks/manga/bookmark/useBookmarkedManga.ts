@@ -9,11 +9,11 @@ export function useBookmarkedManga(mangaId: string) {
   const { data, error, isLoading } = useQuery({
     queryKey: ['bookmark', 'manga', mangaId],
     queryFn: async () => {
-      return await MangaBookmarkApiService.getList(mangaId);
+      return await MangaBookmarkApiService.get(mangaId);
     },
     enabled: !!mangaId && isLoggedUser,
     retry: 1,
   });
 
-  return { bookmarkedManga: data, isLoading, error };
+  return { bookmark: data, isBooked: !!data?.id, isLoading, error };
 }

@@ -1,3 +1,4 @@
+import { bookmarks_errors } from '@/lib/error/errorMsg';
 import { MangaBookmarkApiService } from '@/services/manga/mangaBookmark.api.service';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import toast from 'react-hot-toast';
@@ -18,15 +19,15 @@ export function useAddMangaToBookmarks() {
       toast.success('تم إضافة المانجا بنجاح');
     },
     onError: (error: unknown) => {
-      let message = 'فشل إضافة إشارة مرجعية للمانجا';
+      let message = bookmarks_errors.MANGA.ADD;
 
       // If it's a native Error
       if (error instanceof Error) {
-        message = error.message;
+        message = error.message || bookmarks_errors.MANGA.ADD;
       }
       toast.error(message);
     },
   });
 
-  return { addMangaToBookmarks: mutate, isLoading: isPending, error };
+  return { add: mutate, isLoading: isPending, error };
 }

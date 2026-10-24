@@ -1,11 +1,12 @@
 import { isLoggedIn } from '@/store/slices/user.slice';
 import { useAppSelector } from './globalState.hook';
-import { useBookmarkedManga } from './manga/bookmark/useBookmarkedManga.hook';
+import { useBookmarkedManga } from './manga/bookmark/useBookmarkedManga';
 import { useAddMangaToBookmarks } from './manga/bookmark/useAddMangaToBookmarks.hook';
 import { useRemoveMangaFromBookmarks } from './manga/bookmark/useRemoveMangaFromBookmarks.hook';
 import toast from 'react-hot-toast';
 import { Dispatch, SetStateAction, useState } from 'react';
 import { BookmarkStatus } from '@/types/bookmark.type';
+import { FORRBIDEN_MSG } from '@/lib/error/errorMsg';
 
 export function useMangaBookmark(
   mangaId: string,
@@ -15,34 +16,30 @@ export function useMangaBookmark(
   isActionPending: boolean;
   bookmarkStatus: BookmarkStatus;
   setBookmarkStatus: Dispatch<SetStateAction<BookmarkStatus>>;
-  isBookmarked: boolean;
-  onRemoveFromBookmark: () => void;
-  onAddToBookmark: () => void;
+  isBooked: boolean;
+  onRemove: () => void;
+  onAdd: () => void;
 } {
   const isLoggedUser = useAppSelector(isLoggedIn);
-
-  const { bookmarkedManga, isLoading } = useBookmarkedManga(mangaId);
-
   const [bookmarkStatus, setBookmarkStatus] = useState<BookmarkStatus>(
     BookmarkStatus.Planned,
   );
 
-  const isBookmarked: boolean = !!bookmarkedManga?.id;
+  const { isBooked, isLoading } = useBookmarkedManga(mangaId);
 
-  const { addMangaToBookmarks, isLoading: isAdding } = useAddMangaToBookmarks();
-  const { removeMangaFromBookmarks, isLoading: isRemoving } =
-    useRemoveMangaFromBookmarks();
+  const { add, isLoading: isAdding } = useAddMangaToBookmarks();
+  const { remove, isLoading: isRemoving } = useRemoveMangaFromBookmarks();
 
-  function onRemoveFromBookmark() {
-    if (!isLoggedUser) toast.error('أنت غير مسجل الدخول بعد');
+  function onRemove() {
+    if (!isLoggedUser) toast.error(FORRBIDEN_MSG);
 
-    removeMangaFromBookmarks({ mangaId });
+    remove({ mangaId });
   }
 
-  function onAddToBookmark() {
-    if (!isLoggedUser) toast.error('أنت غير مسجل الدخول بعد');
+  function onAdd() {
+    if (!isLoggedUser) toast.error(FORRBIDEN_MSG);
 
-    addMangaToBookmarks(
+    add(
       { mangaId, status: bookmarkStatus },
       {
         onSuccess: () => onClose(),
@@ -55,8 +52,8 @@ export function useMangaBookmark(
     isLoading,
     bookmarkStatus,
     setBookmarkStatus,
-    isBookmarked,
-    onRemoveFromBookmark,
-    onAddToBookmark,
+    isBooked,
+    onRemove,
+    onAdd,
   };
 }
