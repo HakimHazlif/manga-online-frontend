@@ -34,29 +34,21 @@ export class MangaFavoriteApiService {
     );
   }
 
-  static async addToList({
-    mangaId,
-  }: {
-    mangaId: string;
-  }): Promise<MangaFavorite> {
+  static async addToList({ id }: { id: string }): Promise<MangaFavorite> {
     const options: RequestInit = {
       method: 'POST',
       credentials: 'include',
     };
     const fetcher = new Responser();
-    return await fetcher.fetchOne(this.formatApi(mangaId), {
+    return await fetcher.fetchOne(this.formatApi(id), {
       options,
       defaultErrorMsg: 'فشل إضافة المانجا لقائمة المفضلات',
     });
   }
 
-  static async removeFromList({
-    mangaId,
-  }: {
-    mangaId: string;
-  }): Promise<object> {
+  static async removeFromList({ id }: { id: string }): Promise<object> {
     const fetcher = new Responser();
-    return await fetcher.fetchOne(this.formatApi(mangaId), {
+    return await fetcher.fetchOne(this.formatApi(id), {
       options: { method: 'DELETE', credentials: 'include' },
       defaultErrorMsg: 'فشل إزالة المانجا من قائمة المفضلات',
     });

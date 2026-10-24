@@ -38,10 +38,10 @@ export class MangaBookmarkApiService {
   }
 
   static async addToList({
-    mangaId,
+    id,
     status = BookmarkStatus.OnHold,
   }: {
-    mangaId: string;
+    id: string;
     status?: BookmarkStatus;
   }): Promise<MangaBookmark> {
     const options: RequestInit = {
@@ -52,29 +52,25 @@ export class MangaBookmarkApiService {
       }),
     };
     const fetcher = new Responser();
-    return await fetcher.fetchOne(this.formatApi(mangaId), {
+    return await fetcher.fetchOne(this.formatApi(id), {
       options,
       defaultErrorMsg: 'فشل إضافة الإشارة المرجعية للمانجا',
     });
   }
 
-  static async removeFromList({
-    mangaId,
-  }: {
-    mangaId: string;
-  }): Promise<object> {
+  static async removeFromList({ id }: { id: string }): Promise<object> {
     const fetcher = new Responser();
-    return await fetcher.fetchOne(this.formatApi(mangaId), {
+    return await fetcher.fetchOne(this.formatApi(id), {
       options: { method: 'DELETE', credentials: 'include' },
       defaultErrorMsg: 'فشل إزالة الإشارة المرجعية للمانجا',
     });
   }
 
   static async updateStatus({
-    mangaId,
+    id,
     status,
   }: {
-    mangaId: string;
+    id: string;
     status: BookmarkStatus;
   }): Promise<MangaBookmark> {
     const options: RequestInit = {
@@ -85,7 +81,7 @@ export class MangaBookmarkApiService {
       }),
     };
     const fetcher = new Responser();
-    return await fetcher.fetchOne(this.formatApi(mangaId), {
+    return await fetcher.fetchOne(this.formatApi(id), {
       options,
       defaultErrorMsg: 'فشل تحديث حالة الإشارة المرجعية للمانجا',
     });
