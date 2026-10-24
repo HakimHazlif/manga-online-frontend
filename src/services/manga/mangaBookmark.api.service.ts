@@ -1,11 +1,42 @@
 import { SERVER_API } from '@/config/api';
 import { Responser } from '@/lib/api/fetcher';
-import { BookmarkStatus, MangaBookmark } from '@/types/bookmark.type';
+import {
+  BookmarksCount,
+  BookmarkStatus,
+  MangaBookmark,
+} from '@/types/bookmark.type';
 
 export class MangaBookmarkApiService {
   private static API_ROUTE = SERVER_API.MANGA;
   private static formatApi = (mangaId: string) =>
     `${this.API_ROUTE}/${mangaId}/bookmarks`;
+
+  static async getList(mangaId: string) {
+    const options: RequestInit = {
+      method: 'GET',
+      credentials: 'include',
+    };
+    const fetcher = new Responser();
+    return await fetcher.fetchOne<MangaBookmark>(this.formatApi(mangaId), {
+      options,
+      defaultErrorMsg: 'فشل إيجاد قائمة الإشارات المرجعية للمانجا',
+      errorType: 'silent',
+    });
+  }
+
+  static async getCount(mangaId: string) {
+    const options: RequestInit = {
+      method: 'GET',
+    };
+    const fetcher = new Responser();
+    return await fetcher.fetchOne<BookmarksCount>(
+      `${this.formatApi(mangaId)}/count`,
+      {
+        options,
+        errorType: 'silent',
+      },
+    );
+  }
 
   static async addToList({
     mangaId,
