@@ -15,13 +15,13 @@ export function useFavoriteActions(mangaId: string) {
   function onRemove() {
     if (!isLoggedUser) toast.error(FORRBIDEN_MSG);
 
-    remove({ mangaId });
+    remove({ id: mangaId });
   }
 
   function onAdd() {
     if (!isLoggedUser) toast.error(FORRBIDEN_MSG);
 
-    add({ mangaId });
+    add({ id: mangaId });
   }
 
   return {
