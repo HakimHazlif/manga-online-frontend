@@ -11,7 +11,7 @@ export class MangaBookmarkApiService {
   private static formatApi = (mangaId: string) =>
     `${this.API_ROUTE}/${mangaId}/bookmarks`;
 
-  static async getList(mangaId: string) {
+  static async get(mangaId: string) {
     const options: RequestInit = {
       method: 'GET',
       credentials: 'include',
