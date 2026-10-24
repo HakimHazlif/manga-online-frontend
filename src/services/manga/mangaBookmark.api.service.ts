@@ -19,7 +19,6 @@ export class MangaBookmarkApiService {
     const fetcher = new Responser();
     return await fetcher.fetchOne<MangaBookmark>(this.formatApi(mangaId), {
       options,
-      defaultErrorMsg: 'فشل إيجاد قائمة الإشارات المرجعية للمانجا',
       errorType: 'silent',
     });
   }
