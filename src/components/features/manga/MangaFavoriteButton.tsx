@@ -3,18 +3,15 @@
 import OutlineButton from '@/components/ui/buttons/OutlineButton';
 import SolidButton from '@/components/ui/buttons/SolidButton';
 import Spinner from '@/components/ui/loading/Spinner';
-import { useFavorite } from '@/hooks/useFavorite';
+import { useFavoriteActions } from '@/hooks/manga/favorite/useFavoriteActions';
 import { CiHeart } from 'react-icons/ci';
 import { FaHeart } from 'react-icons/fa';
 
 const MangaFavoriteButton = ({ mangaId }: { mangaId: string }) => {
-  const {
-    onAddToFavorite,
-    onRemoveFromFavorite,
-    isActionPending,
-    isLoading,
-    isFavorited,
-  } = useFavorite(mangaId);
+  const { onAdd, onRemove, isAdding, isRemoving, isFetching, isFavorited } =
+    useFavoriteActions(mangaId);
+
+  const isActionPending = isAdding || isRemoving;
 
   return (
     <>
@@ -23,10 +20,10 @@ const MangaFavoriteButton = ({ mangaId }: { mangaId: string }) => {
           paddings="xs:px-5 px-2"
           className="w-full flex justify-center text-base md:text-lg h-11"
           background="bg-red-500"
-          onClick={onRemoveFromFavorite}
+          onClick={onRemove}
         >
           <>
-            {isActionPending || isLoading ? (
+            {isActionPending || isFetching ? (
               <Spinner size={24} color="text-white" />
             ) : (
               <FaHeart size={24} className="text-red-300" />
@@ -38,10 +35,10 @@ const MangaFavoriteButton = ({ mangaId }: { mangaId: string }) => {
         <OutlineButton
           paddings="xs:px-5 px-2"
           className="w-full text-base md:text-lg h-11"
-          onClick={onAddToFavorite}
+          onClick={onAdd}
         >
           <>
-            {isActionPending || isLoading ? (
+            {isActionPending || isFetching ? (
               <Spinner size={24} color="text-white" />
             ) : (
               <CiHeart size={30} />

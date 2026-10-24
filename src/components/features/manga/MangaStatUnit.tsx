@@ -2,7 +2,7 @@
 
 import FlexContainer from '@/components/ui/containers/FlexContainer';
 import { useMangaBookmarksCount } from '@/hooks/manga/bookmark/useMangaBookmarksCount.hook';
-import { useMangaFavoritesCount } from '@/hooks/manga/useMangaFavoritesCount.hook';
+import { useFavoriteCountForManga } from '@/hooks/manga/favorite/useFavoriteCountForManga';
 import { useMangaRatingAvrage } from '@/hooks/manga/useMangaRatingAvrage.hook';
 import { formatNumber, trimRatingDecimals } from '@/lib/helper';
 import { MangaRating } from '@/types/manga';
@@ -65,7 +65,7 @@ const LikesCount = ({
   iconSize = 20,
   fontSize = 'text-base',
 }: StatUnitProps & { likes: number; mangaId: string }) => {
-  const { favoritesCount } = useMangaFavoritesCount(mangaId);
+  const { favoritesCount } = useFavoriteCountForManga(mangaId);
 
   return (
     <MangaStatUnit fontSize={fontSize}>
