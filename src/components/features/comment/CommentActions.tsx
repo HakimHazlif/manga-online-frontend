@@ -24,7 +24,7 @@ const CommentActions = ({
   user: MemeberUser;
   commentId: string;
   usersReaction: ReactionResponse[];
-  parentCommentId?: number;
+  parentCommentId?: string;
   isHidden?: boolean;
 }) => {
   const { id: userId } = useAppSelector(currentUser);

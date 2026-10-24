@@ -26,7 +26,7 @@ const CommentOptions = ({
 }: {
   user: MemeberUser;
   commentId: string;
-  parentCommentId?: number;
+  parentCommentId?: string;
   isHidden?: boolean;
 }) => {
   const { id } = useAppSelector(currentUser);

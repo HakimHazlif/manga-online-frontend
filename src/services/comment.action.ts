@@ -19,7 +19,7 @@ export const createComment = async ({
   comment: CommentRequest;
   itemId: string;
   category: CommentableTypes;
-  commentId?: number;
+  commentId?: string;
 }) => {
   return await postRequest
     .includeCredentials()

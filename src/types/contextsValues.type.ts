@@ -29,10 +29,10 @@ export interface ReaderContextValue {
 }
 
 export interface CommentsContextType {
-  openCommentField: number | null;
-  setOpenCommentField: Dispatch<SetStateAction<number | null>>;
-  openCommentUpdate: number | null;
-  setOpenCommentUpdate: Dispatch<SetStateAction<number | null>>;
+  openCommentField: string | null;
+  setOpenCommentField: Dispatch<SetStateAction<string | null>>;
+  openCommentUpdate: string | null;
+  setOpenCommentUpdate: Dispatch<SetStateAction<string | null>>;
   currentItemData: { itemId: string; category: CommentableTypes } | undefined;
   setCurrentItemData: Dispatch<
     SetStateAction<{ itemId: string; category: CommentableTypes } | undefined>

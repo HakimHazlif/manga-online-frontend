@@ -7,8 +7,8 @@ import { createContext, ReactNode, useContext, useState } from 'react';
 const CommentsContext = createContext<CommentsContextType | null>(null);
 
 const CommentsContextProvider = ({ children }: { children: ReactNode }) => {
-  const [openCommentField, setOpenCommentField] = useState<number | null>(null);
-  const [openCommentUpdate, setOpenCommentUpdate] = useState<number | null>(
+  const [openCommentField, setOpenCommentField] = useState<string | null>(null);
+  const [openCommentUpdate, setOpenCommentUpdate] = useState<string | null>(
     null,
   );
   const [currentParentCommentId, setCurrentParentCommentId] = useState<

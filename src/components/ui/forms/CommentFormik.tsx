@@ -17,7 +17,7 @@ const CommentFormik = ({
 }: {
   rows?: number;
   addCancelButton?: boolean;
-  commentId?: number;
+  commentId?: string;
   isReply?: boolean;
 }) => {
   const { setOpenCommentField, currentItemData } = useCommentContext();

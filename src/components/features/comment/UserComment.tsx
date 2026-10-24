@@ -20,7 +20,7 @@ const UserComment = ({
   comment: Comment;
   depth?: number;
   isLast?: boolean;
-  parentCommentId?: number;
+  parentCommentId?: string;
 }) => {
   const [showReplies, setShowReplies] = useState<boolean>(false);
   const { openCommentUpdate } = useCommentContext();

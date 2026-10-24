@@ -17,7 +17,7 @@ const CommentReaction = ({
   userReact,
 }: {
   commentId: string;
-  parentCommentId?: number;
+  parentCommentId?: string;
   userReact: ReactionResponse | undefined;
 }) => {
   const [currentReact, setCurrentReact] = useState<Reactions | undefined>(
