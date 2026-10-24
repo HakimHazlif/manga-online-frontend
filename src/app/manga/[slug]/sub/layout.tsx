@@ -27,8 +27,7 @@ const MangaLayout = async ({
 }) => {
   const { slug } = await params;
   const manga: Manga = await MangaApiService.getBySlug(slug);
-  const firstChapter: { data: Chapter[]; pagination: MetadataType } =
-    await ChapterApiService.getFirst(manga.id);
+  const firstChapter: Chapter = await ChapterApiService.getFirst(manga.id);
 
   const {
     id,
@@ -44,13 +43,13 @@ const MangaLayout = async ({
 
   return (
     <Page id="chapter-info">
-      <div className="blur-md absolute inset-0 max-h-[600px] -z-[1000]">
+      <div className="blur-md absolute inset-0 max-h-150 z-[-1000]">
         <HeaderCover backdrop={slug} alt={`${name} cover`} height="h-[600px]" />
       </div>
 
       <div className="flex items-start gap-5">
         <FlexContainer
-          className="md:max-w-[14.75rem] sm:max-w-[11.75rem]"
+          className="md:max-w-59 sm:max-w-47"
           direction="flex-col"
           gap="gap-3"
         >
@@ -81,7 +80,7 @@ const MangaLayout = async ({
 
             <div className="max-sm:hidden">
               <MangaButtons
-                firstChapterLink={`/manga/${slug}/${firstChapter?.data?.[0]?.slug}/1`}
+                firstChapterLink={`/manga/${slug}/${firstChapter?.slug}/1`}
                 mangaId={id}
               />
             </div>
@@ -109,7 +108,7 @@ const MangaLayout = async ({
 
       <div className="sm:hidden my-4">
         <MangaButtons
-          firstChapterLink={`/manga/${slug}/${firstChapter?.data?.[0]?.slug}/1`}
+          firstChapterLink={`/manga/${slug}/${firstChapter?.slug}/1`}
           mangaId={id}
         />
       </div>

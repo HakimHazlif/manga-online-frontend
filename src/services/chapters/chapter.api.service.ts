@@ -8,17 +8,14 @@ export class ChapterApiService {
   static API_ROUTE = SERVER_API.CHAPTERS;
   static DEFAULT_ERROR_MSG: string = 'فشل في جلب الفصل';
 
-  static async getFirst(
-    mangaId: string,
-  ): Promise<{ data: Chapter[]; pagination: MetadataType }> {
+  static async getFirst(mangaId: string): Promise<Chapter> {
     const fetcher = new Responser();
-    return await fetcher.fetchMany<Chapter>(
-      `${SERVER_API.CHAPTERS}?mangaId=${mangaId}&number=1&number=0`,
-      // TODO: I was using number[in]=01,1
-      // Now because I change the number type in database to float
-      // If this enpoint failed then add deticted API
+    const res = await fetcher.fetchMany<Chapter>(
+      `${SERVER_API.CHAPTERS}?mangaId=${mangaId}&sortBy=number&sortOrder=ASC&limit=1`,
       { options: { method: 'GET' } },
     );
+
+    return res.data[0];
   }
 
   private static async getByMangaAndChapterSlugs({
