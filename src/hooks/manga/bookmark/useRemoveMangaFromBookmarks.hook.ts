@@ -10,10 +10,10 @@ export function useRemoveMangaFromBookmarks() {
     mutationFn: MangaBookmarkApiService.removeFromList,
     onSuccess: (_, variables) => {
       queryClient.removeQueries({
-        queryKey: ['userBookmarkedManga', variables.mangaId],
+        queryKey: ['bookmark', 'manga', variables.mangaId],
       });
       queryClient.invalidateQueries({
-        queryKey: ['mangaBookmarksCount', variables.mangaId],
+        queryKey: ['bookmark', 'manga', 'count', variables.mangaId],
       });
       // queryClient.invalidateQueries({
       // });

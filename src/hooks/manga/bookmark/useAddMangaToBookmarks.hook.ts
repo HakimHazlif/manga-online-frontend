@@ -9,10 +9,10 @@ export function useAddMangaToBookmarks() {
     mutationFn: MangaBookmarkApiService.addToList,
     onSuccess: (_, variables) => {
       queryClient.invalidateQueries({
-        queryKey: ['userBookmarkedManga', variables.mangaId],
+        queryKey: ['bookmark', 'manga', variables.mangaId],
       });
       queryClient.invalidateQueries({
-        queryKey: ['mangaBookmarksCount', variables.mangaId],
+        queryKey: ['bookmark', 'manga', 'count', variables.mangaId],
       });
 
       toast.success('تم إضافة المانجا بنجاح');

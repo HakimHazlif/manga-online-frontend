@@ -8,7 +8,7 @@ export function useUpdateBookmarkedManga() {
     mutationFn: MangaBookmarkApiService.updateStatus,
     onSuccess: (_, variables) => {
       queryClient.invalidateQueries({
-        queryKey: ['userBookmarkedManga', variables.mangaId],
+        queryKey: ['bookmark', 'manga', variables.mangaId],
       });
     },
   });

@@ -7,7 +7,7 @@ export function useBookmarkedManga(mangaId: string) {
   const isLoggedUser = useAppSelector(isLoggedIn);
 
   const { data, error, isLoading } = useQuery({
-    queryKey: ['userBookmarkedManga', mangaId],
+    queryKey: ['bookmark', 'manga', mangaId],
     queryFn: async () => {
       return await MangaBookmarkApiService.getList(mangaId);
     },

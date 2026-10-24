@@ -2,7 +2,7 @@ import { isLoggedIn } from '@/store/slices/user.slice';
 import { useAppSelector } from './globalState.hook';
 import { useBookmarkedManga } from './manga/bookmark/useBookmarkedManga.hook';
 import { useAddMangaToBookmarks } from './manga/bookmark/useAddMangaToBookmarks.hook';
-import { useRemoveMangaFromBookmarks } from './manga/useRemoveMangaFromBookmarks.hook';
+import { useRemoveMangaFromBookmarks } from './manga/bookmark/useRemoveMangaFromBookmarks.hook';
 import toast from 'react-hot-toast';
 import { Dispatch, SetStateAction, useState } from 'react';
 import { BookmarkStatus } from '@/types/bookmark.type';

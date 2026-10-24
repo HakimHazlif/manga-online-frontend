@@ -3,7 +3,7 @@ import { useQuery } from '@tanstack/react-query';
 
 export function useMangaBookmarksCount(mangaId: string) {
   const { data, error, isLoading } = useQuery({
-    queryKey: ['mangaBookmarksCount', mangaId],
+    queryKey: ['bookmark', 'manga', 'count', mangaId],
     queryFn: async () => {
       return await MangaBookmarkApiService.getCount(mangaId);
     },
