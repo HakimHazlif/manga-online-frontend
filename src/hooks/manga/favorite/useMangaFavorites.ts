@@ -9,8 +9,8 @@ import toast from 'react-hot-toast';
 export function useMangaFavorite(mangaId: string) {
   const isLoggedUser = useAppSelector(isLoggedIn);
   const queryClient = useQueryClient();
-  const favoriteQuery = (id: string) => ['favorite', 'manag', id];
-  const favoriteCountQuery = (id: string) => ['favorite', 'manag', 'count', id];
+  const oneKey = (id: string) => ['favorite', 'manag', id];
+  const countKey = (id: string) => ['favorite', 'manag', 'count', id];
 
   const onSuccess = (
     variables: {
@@ -19,10 +19,10 @@ export function useMangaFavorite(mangaId: string) {
     message: string,
   ) => {
     queryClient.invalidateQueries({
-      queryKey: favoriteQuery(variables.mangaId),
+      queryKey: oneKey(variables.mangaId),
     });
     queryClient.invalidateQueries({
-      queryKey: favoriteCountQuery(variables.mangaId),
+      queryKey: countKey(variables.mangaId),
     });
 
     toast.success(message);
@@ -36,9 +36,9 @@ export function useMangaFavorite(mangaId: string) {
     toast.error(message);
   };
 
-  const useFavorited = () =>
+  const useOne = () =>
     useQuery({
-      queryKey: favoriteQuery(mangaId),
+      queryKey: oneKey(mangaId),
       queryFn: async () => {
         return await MangaFavoriteApiService.get(mangaId);
       },
@@ -48,7 +48,7 @@ export function useMangaFavorite(mangaId: string) {
 
   const useCount = () =>
     useQuery({
-      queryKey: favoriteCountQuery(mangaId),
+      queryKey: countKey(mangaId),
       queryFn: async () => {
         return await MangaFavoriteApiService.getCount(mangaId);
       },
@@ -78,7 +78,7 @@ export function useMangaFavorite(mangaId: string) {
     });
 
   return {
-    useFavorited,
+    useOne,
     useAdd,
     useRemove,
     useCount,

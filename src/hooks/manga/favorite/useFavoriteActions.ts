@@ -7,7 +7,7 @@ import toast from 'react-hot-toast';
 export function useFavoriteActions(mangaId: string) {
   const isLoggedUser = useAppSelector(isLoggedIn);
 
-  const { useFavorited, useAdd, useRemove } = useMangaFavorite(mangaId);
+  const { useOne: useFavorited, useAdd, useRemove } = useMangaFavorite(mangaId);
   const { data: favorited, isLoading: isFetching } = useFavorited();
   const { mutate: add, isPending: isAdding } = useAdd();
   const { mutate: remove, isPending: isRemoving } = useRemove();
