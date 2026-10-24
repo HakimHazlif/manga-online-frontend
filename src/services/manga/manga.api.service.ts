@@ -30,7 +30,7 @@ export class MangaApiService {
     const fetcher = new Responser();
 
     return await fetcher.fetchMany<Chapter>(
-      `${this.API_ROUTE}/slug/${mangaSlug}?&sortBy=number&sortOrder=${sortOrder}&page=${currentPage}`,
+      `${this.API_ROUTE}/slug/${mangaSlug}?sortBy=number&sortOrder=${sortOrder}&page=${currentPage}`,
     );
   }
 

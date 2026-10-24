@@ -7,7 +7,7 @@ import toast from 'react-hot-toast';
 import { Dispatch, SetStateAction, useState } from 'react';
 import { BookmarkStatus } from '@/types/bookmark.type';
 
-export function useBookmark(
+export function useMangaBookmark(
   mangaId: string,
   onClose: () => void,
 ): {
