@@ -3,15 +3,15 @@ import {
   updateUsernameSchema,
 } from '@/features/auth/schemas/updateUsername.schema';
 import { Form, Formik } from 'formik';
-import InputField from '../inputs/InputField';
+import InputField from '../../../components/ui/inputs/InputField';
 import { FaRegUser } from 'react-icons/fa';
 import { MdOutlineLockOpen } from 'react-icons/md';
-import SubmitionButton from '../buttons/SubmitionButton';
+import SubmitionButton from '../../../components/ui/buttons/SubmitionButton';
 import { useAppDispatch, useAppSelector } from '@/hooks/globalState.hook';
 import { authError, user } from '@/store/slices/user.slice';
-import AuthError from '../errors/AuthError';
+import AuthError from '../../../components/ui/errors/AuthError';
 import { MAX_USERNAME_LENGTH } from '@/constants/lengths';
-import { CancelButton } from '../buttons/CancelButton';
+import { CancelButton } from '../../../components/ui/buttons/CancelButton';
 import { AuthApiService } from '@/features/auth/services/auth.api.service';
 
 const UpdateUsernameForm = ({ onClose }: { onClose: () => void }) => {

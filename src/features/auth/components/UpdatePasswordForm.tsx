@@ -1,10 +1,10 @@
 import { useAppDispatch, useAppSelector } from '@/hooks/globalState.hook';
 import { authError } from '@/store/slices/user.slice';
 import { Form, Formik } from 'formik';
-import InputField from '../inputs/InputField';
-import SubmitionButton from '../buttons/SubmitionButton';
-import AuthError from '../errors/AuthError';
-import { CancelButton } from '../buttons/CancelButton';
+import InputField from '../../../components/ui/inputs/InputField';
+import SubmitionButton from '../../../components/ui/buttons/SubmitionButton';
+import AuthError from '../../../components/ui/errors/AuthError';
+import { CancelButton } from '../../../components/ui/buttons/CancelButton';
 import {
   PasswordFormData,
   passwordsSchema,

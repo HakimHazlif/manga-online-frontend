@@ -7,11 +7,11 @@ import {
 } from '@/features/auth/schemas/emailSchema';
 import { authError, user } from '@/store/slices/user.slice';
 import { Form, Formik } from 'formik';
-import InputField from '../inputs/InputField';
+import InputField from '../../../components/ui/inputs/InputField';
 import { FaRegUser } from 'react-icons/fa';
-import SubmitionButton from '../buttons/SubmitionButton';
-import AuthError from '../errors/AuthError';
-import { CancelButton } from '../buttons/CancelButton';
+import SubmitionButton from '../../../components/ui/buttons/SubmitionButton';
+import AuthError from '../../../components/ui/errors/AuthError';
+import { CancelButton } from '../../../components/ui/buttons/CancelButton';
 import { useRouter } from 'next/navigation';
 import { MdOutlineLockOpen } from 'react-icons/md';
 import { AuthApiService } from '@/features/auth/services/auth.api.service';

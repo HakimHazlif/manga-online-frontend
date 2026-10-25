@@ -1,5 +1,5 @@
 import AuthWrapper from '@/components/ui/containers/AuthWrapper';
-import PasswordForgetForm from '@/components/ui/forms/PaswordForgetForm';
+import PasswordForgetForm from '@/features/auth/components/PaswordForgetForm';
 import Heading from '@/components/ui/headings/Heading';
 import Text from '@/components/ui/text/Text';
 

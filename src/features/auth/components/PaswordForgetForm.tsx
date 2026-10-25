@@ -1,15 +1,15 @@
 'use client';
 
 import { MdAlternateEmail } from 'react-icons/md';
-import InputField from '../inputs/InputField';
+import InputField from '../../../components/ui/inputs/InputField';
 import { Form, Formik, FormikProps } from 'formik';
-import SubmitionButton from '../buttons/SubmitionButton';
+import SubmitionButton from '../../../components/ui/buttons/SubmitionButton';
 import {
   emailOrUsernameSchema,
   PasswordForgetData,
 } from '@/features/auth/schemas/emailOrUsernameSchema.';
 import { useAppDispatch, useAppSelector } from '@/hooks/globalState.hook';
-import AuthError from '../errors/AuthError';
+import AuthError from '../../../components/ui/errors/AuthError';
 import { authError } from '@/store/slices/user.slice';
 import { useRouter } from 'next/navigation';
 import { AuthApiService } from '@/features/auth/services/auth.api.service';

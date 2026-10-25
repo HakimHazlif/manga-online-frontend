@@ -1,5 +1,5 @@
 import AuthWrapper from '@/components/ui/containers/AuthWrapper';
-import PasswordResetForm from '@/components/ui/forms/PasswordResetForm';
+import PasswordResetForm from '@/features/auth/components/PasswordResetForm';
 import Heading from '@/components/ui/headings/Heading';
 import Text from '@/components/ui/text/Text';
 

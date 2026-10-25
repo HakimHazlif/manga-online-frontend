@@ -1,7 +1,7 @@
 import AuthInfo from '@/features/auth/components/AuthInfo';
 import OAuth from '@/features/auth/_oauth/components/OAuth';
 import AuthWrapper from '@/components/ui/containers/AuthWrapper';
-import LoginForm from '@/components/ui/forms/LoginForm';
+import LoginForm from '@/features/auth/components/LoginForm';
 import Link from 'next/link';
 import { SIGNUP_ROUTE } from '@/config/route';
 

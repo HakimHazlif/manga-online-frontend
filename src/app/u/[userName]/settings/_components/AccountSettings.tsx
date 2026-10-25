@@ -3,8 +3,8 @@
 import SingleUserInfo from '@/features/user/components/SingleUserInfo';
 import Backdrop from '@/components/ui/containers/Backdrop';
 import Popup from '@/components/ui/containers/Popup';
-import UpdateEmailForm from '@/components/ui/forms/UpdateEmailForm';
-import UpdatePasswordForm from '@/components/ui/forms/UpdatePasswordForm';
+import UpdateEmailForm from '@/features/auth/components/UpdateEmailForm';
+import UpdatePasswordForm from '@/features/auth/components/UpdatePasswordForm';
 import Heading from '@/components/ui/headings/Heading';
 import { useAppSelector } from '@/hooks/globalState.hook';
 import { user } from '@/store/slices/user.slice';

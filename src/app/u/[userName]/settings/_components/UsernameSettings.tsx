@@ -2,7 +2,7 @@
 
 import Backdrop from '@/components/ui/containers/Backdrop';
 import Popup from '@/components/ui/containers/Popup';
-import UpdateUsernameForm from '@/components/ui/forms/UpdateUsernameForm';
+import UpdateUsernameForm from '@/features/auth/components/UpdateUsernameForm';
 import Text from '@/components/ui/text/Text';
 import { useAppSelector } from '@/hooks/globalState.hook';
 import { isOAuth, user } from '@/store/slices/user.slice';

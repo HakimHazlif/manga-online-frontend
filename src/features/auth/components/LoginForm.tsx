@@ -1,9 +1,9 @@
 'use client';
 
-import InputField from '../inputs/InputField';
+import InputField from '../../../components/ui/inputs/InputField';
 import { MdAlternateEmail, MdOutlineLockOpen } from 'react-icons/md';
-import SubmitionButton from '../buttons/SubmitionButton';
-import AuthError from '../errors/AuthError';
+import SubmitionButton from '../../../components/ui/buttons/SubmitionButton';
+import AuthError from '../../../components/ui/errors/AuthError';
 import { useAppDispatch, useAppSelector } from '@/hooks/globalState.hook';
 import {
   LoginFormData,

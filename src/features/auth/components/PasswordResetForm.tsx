@@ -5,12 +5,12 @@ import {
   passwordResetSchema,
 } from '@/features/auth/schemas/passwordResetSchema';
 import { Form, Formik } from 'formik';
-import InputField from '../inputs/InputField';
+import InputField from '../../../components/ui/inputs/InputField';
 import { MdOutlineLockOpen } from 'react-icons/md';
 import { useAppDispatch, useAppSelector } from '@/hooks/globalState.hook';
 import { authError } from '@/store/slices/user.slice';
-import AuthError from '../errors/AuthError';
-import SubmitionButton from '../buttons/SubmitionButton';
+import AuthError from '../../../components/ui/errors/AuthError';
+import SubmitionButton from '../../../components/ui/buttons/SubmitionButton';
 import { useParams, useRouter } from 'next/navigation';
 import { AuthApiService } from '@/features/auth/services/auth.api.service';
 import { SUCCEEDED_PASSWORD_RESET } from '@/config/route';
