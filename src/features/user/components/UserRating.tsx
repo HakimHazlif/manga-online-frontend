@@ -5,7 +5,7 @@ import Heading from '@/components/ui/headings/Heading';
 import Rating from '@/components/ui/rating/Rating';
 import { useMangaRating } from '@/features/rating/hooks/useMangaRating.hook';
 import { useEffect, useState } from 'react';
-import RatingPopup from '../../manga/components/RatingPopup';
+import RatingPopup from '../../rating/components/RatingPopup';
 import FlexContainer from '@/components/ui/containers/FlexContainer';
 import { useResizeStars } from '@/hooks/useResizeStars';
 import { usePopup } from '@/hooks/usePopup';
