@@ -1,4 +1,4 @@
-import { Chapter } from '@/types/chapter';
+import { Chapter } from '@/features/chapter/types/chapter';
 
 export const chapters: Chapter[] = [
   {

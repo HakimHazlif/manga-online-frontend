@@ -7,7 +7,7 @@ import SubmitionButton from '../buttons/SubmitionButton';
 import {
   emailOrUsernameSchema,
   PasswordForgetData,
-} from '@/schemas/emailOrUsernameSchema.';
+} from '@/features/auth/schemas/emailOrUsernameSchema.';
 import { useAppDispatch, useAppSelector } from '@/hooks/globalState.hook';
 import AuthError from '../errors/AuthError';
 import { passwordForget } from '@/services/auth.action';

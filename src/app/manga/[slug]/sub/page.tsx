@@ -1,4 +1,4 @@
-import { MangaApiService } from '@/services/manga/manga.api.service';
+import { MangaApiService } from '@/features/manga/services/manga.api.service';
 
 export const dynamic = 'force-dynamic';
 

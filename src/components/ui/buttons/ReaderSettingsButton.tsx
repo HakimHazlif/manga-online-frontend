@@ -1,7 +1,7 @@
 'use client';
 
 import FlexContainer from '../containers/FlexContainer';
-import ReaderSettingsMenu from '@/components/features/chapter/ReaderSettingsMenu';
+import ReaderSettingsMenu from '@/features/chapter/components/ReaderSettingsMenu';
 import { IoSettingsOutline } from 'react-icons/io5';
 import { useDropdown } from '@/hooks/useDropdown';
 

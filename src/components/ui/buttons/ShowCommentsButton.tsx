@@ -1,7 +1,7 @@
 'use client';
 
 import { useReader } from '@/context/ReaderProvider.context';
-import { useComments } from '@/hooks/comment/useComments.hook';
+import { useComments } from '@/features/comment/hooks/useComments.hook';
 import { FaRegCommentDots } from 'react-icons/fa';
 
 const ShowCommentsButton = () => {

@@ -10,7 +10,7 @@ import { authError } from '@/store/slices/user.slice';
 import { Formik, Form, FormikProps } from 'formik';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { AuthApiService } from '@/services/auth/auth.api.service';
+import { AuthApiService } from '@/features/auth/services/auth.api.service';
 
 const LoginForm = () => {
   const router = useRouter();

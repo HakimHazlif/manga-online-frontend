@@ -1,4 +1,4 @@
-import { Manga } from '@/types/manga';
+import { Manga } from '@/features/manga/types/manga';
 import DotButton from '../../ui/buttons/DotButton';
 import { IoIosArrowBack, IoIosArrowForward } from 'react-icons/io';
 import ArrowButton from '../../ui/buttons/ArrowButton';

@@ -1,10 +1,13 @@
 import { useCommentContext } from '@/context/CommentsProvider.context';
-import { useUpdateComment } from '@/hooks/comment/useUpdateComment';
-import { CommentFormData, commentSchema } from '@/schemas/commentSchema';
+import { useUpdateComment } from '@/features/comment/hooks/useUpdateComment';
+import {
+  CommentFormData,
+  commentSchema,
+} from '@/features/comment/schemas/commentSchema';
 import { Formik } from 'formik';
 import toast from 'react-hot-toast';
 import UpdateCommentForm from './UpdateCommentForm';
-import { useComment } from '@/hooks/comment/useComment.hook';
+import { useComment } from '@/features/comment/hooks/useComment.hook';
 
 const UpdateCommentFormik = ({
   commentId,

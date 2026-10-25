@@ -1,6 +1,6 @@
 'use client';
 
-import SingleUserInfo from '@/components/features/profile/SingleUserInfo';
+import SingleUserInfo from '@/features/user/components/SingleUserInfo';
 import Backdrop from '@/components/ui/containers/Backdrop';
 import Popup from '@/components/ui/containers/Popup';
 import UpdateEmailForm from '@/components/ui/forms/UpdateEmailForm';

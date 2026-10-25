@@ -9,7 +9,7 @@ import FlexContainer from '@/components/ui/containers/FlexContainer';
 import Page from '@/components/ui/containers/Page';
 import { useAppDispatch, useAppSelector } from '@/hooks/globalState.hook';
 import { authStatus } from '@/store/slices/user.slice';
-import { AuthApiService } from '@/services/auth/auth.api.service';
+import { AuthApiService } from '@/features/auth/services/auth.api.service';
 
 const ConfirmEmailPage = () => {
   const router = useRouter();

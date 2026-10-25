@@ -2,7 +2,7 @@
 
 import { InputHTMLAttributes, useState } from 'react';
 import { ErrorMessage, Field, useFormikContext } from 'formik';
-import { BioFormData } from '@/schemas/bioSchema';
+import { BioFormData } from '@/features/user/schemas/bioSchema';
 
 type FormId = keyof BioFormData;
 

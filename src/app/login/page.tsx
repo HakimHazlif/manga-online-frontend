@@ -1,5 +1,5 @@
-import AuthInfo from '@/components/features/auth/AuthInfo';
-import OAuth from '@/components/features/auth/OAuth';
+import AuthInfo from '@/features/auth/components/AuthInfo';
+import OAuth from '@/features/auth/_oauth/components/OAuth';
 import AuthWrapper from '@/components/ui/containers/AuthWrapper';
 import LoginForm from '@/components/ui/forms/LoginForm';
 import Link from 'next/link';

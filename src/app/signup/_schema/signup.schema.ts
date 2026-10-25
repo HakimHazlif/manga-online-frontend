@@ -2,7 +2,7 @@ import {
   MAX_USERNAME_LENGTH,
   MIN_PASSWORD_LENGTH,
   MIN_USERNAME_LENGTH,
-} from '@/constants/lengths';
+} from '@/features/user/utils/fieldLengths.constant';
 import * as yup from 'yup';
 
 export const signupSchema = yup.object({

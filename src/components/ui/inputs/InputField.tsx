@@ -7,8 +7,8 @@ import { IconType } from 'react-icons';
 import { ErrorMessage, Field, useFormikContext } from 'formik';
 import { LoginFormData } from '@/app/login/_schema/login.schema';
 import { SignupFormData } from '@/app/signup/_schema/signup.schema';
-import { UpdateUsernameFormData } from '@/schemas/updateUsername.schema';
-import { PasswordFormData } from '@/schemas/passwordsSchema';
+import { UpdateUsernameFormData } from '@/features/auth/schemas/updateUsername.schema';
+import { PasswordFormData } from '@/features/auth/schemas/passwordsSchema';
 
 type FormId = keyof (LoginFormData &
   SignupFormData &

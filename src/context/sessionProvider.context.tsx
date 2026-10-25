@@ -1,11 +1,11 @@
 'use client';
 
 import { useAppDispatch, useAppSelector } from '@/hooks/globalState.hook';
-import { UserApiService } from '@/services/user/user.api.service';
+import { UserApiService } from '@/features/user/services/user.api.service';
 import { authStatus, isLoggedIn, theme } from '@/store/slices/user.slice';
-import { ThemeContextType } from '@/types/contextsValues.type';
-import { ThemeStatus } from '@/types/user.enum';
+import { ThemeStatus } from '@/features/user/enums/user.enum';
 import { createContext, ReactNode, useContext, useEffect } from 'react';
+import { ThemeContextType } from '@/features/user/types/themeContext';
 
 export const SessionContext = createContext<ThemeContextType>({
   theme: ThemeStatus.Dark,

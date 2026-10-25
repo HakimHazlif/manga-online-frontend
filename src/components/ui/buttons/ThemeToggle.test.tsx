@@ -1,6 +1,6 @@
 import ThemeToggle from './ThemeToggle';
 import { fireEvent, screen, waitFor } from '@testing-library/dom';
-import { ThemeStatus } from '@/types/user.enum';
+import { ThemeStatus } from '@/features/user/enums/user.enum';
 import { renderWithProviders } from '@/__test__/utils/renderWithProviders';
 
 import '@testing-library/jest-dom';

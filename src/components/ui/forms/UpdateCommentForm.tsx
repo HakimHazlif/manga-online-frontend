@@ -1,17 +1,13 @@
-import { useAddImageToComment } from '@/hooks/comment/useAddImageToComment';
-import { useDeleteImageFromComment } from '@/hooks/comment/useDeleteImageFromComment';
-import { CommentFormData } from '@/schemas/commentSchema';
-import { Comment } from '@/types/comment';
+import { useAddImageToComment } from '@/features/comment/hooks/useAddImageToComment';
+import { useDeleteImageFromComment } from '@/features/comment/hooks/useDeleteImageFromComment';
+import { CommentFormData } from '@/features/comment/schemas/commentSchema';
+import { Comment } from '@/features/comment/types/comment';
 import { ErrorMessage, Form, useFormikContext } from 'formik';
 import { ChangeEvent, useState } from 'react';
 import CommentInput from '../inputs/CommentInput';
-import { MAX_COMMENT_LENGTH } from '@/constants/lengths';
-import CommentImagesGalury from '@/components/features/comment/CommentImagesGalury';
 import { useCommentContext } from '@/context/CommentsProvider.context';
-import { MAX_AVATAR_SIZE } from '@/constants/fileSizes';
-import FlexContainer from '../containers/FlexContainer';
-import CommentAttachments from '@/components/features/comment/CommentAttachments';
-import Spinner from '../loading/Spinner';
+import { MAX_AVATAR_SIZE } from '@/features/user/utils/avatarSize.constant';
+import CommentImagesGalury from '@/features/comment/components/CommentImagesGalury';
 
 const UpdateCommentForm = ({
   comment,

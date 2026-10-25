@@ -1,4 +1,4 @@
-import { CommentImage } from '@/types/comment';
+import { CommentImage } from '@/features/comment/types/comment';
 import Image from 'next/image';
 import { useState } from 'react';
 import { IoIosArrowBack, IoIosArrowForward, IoMdClose } from 'react-icons/io';

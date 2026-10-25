@@ -1,4 +1,4 @@
-import { Manga } from '@/types/manga';
+import { Manga } from '@/features/manga/types/manga';
 
 export const mangaTest: Manga = {
   id: 1,

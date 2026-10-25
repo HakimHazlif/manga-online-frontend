@@ -1,8 +1,8 @@
 import Comments from '@/components/features/comment/Comments';
 import CommentsContextProvider from '@/context/CommentsProvider.context';
-import { MangaApiService } from '@/services/manga/manga.api.service';
-import { CommentableTypes } from '@/types/enums';
-import { Manga } from '@/types/manga';
+import { MangaApiService } from '@/features/manga/services/manga.api.service';
+import { CommentableTypes } from '@/features/comment/enums/enums';
+import { Manga } from '@/features/manga/types/manga';
 
 const MangaCommentsPage = async ({
   params,

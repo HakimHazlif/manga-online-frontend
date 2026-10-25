@@ -1,8 +1,8 @@
 'use client';
 
-import MangaCard from '@/components/features/manga/MangaCard';
+import MangaCard from '@/features/manga/components/MangaCard';
 import CardsSlider from '@/components/ui/containers/CardsSlider';
-import { useSimilarManga } from '@/hooks/manga/useSimilarManga.hook';
+import { useSimilarManga } from '@/features/manga/hooks/useSimilarManga.hook';
 import { Spinner } from '@radix-ui/themes';
 
 const MangaSimilarPage = () => {

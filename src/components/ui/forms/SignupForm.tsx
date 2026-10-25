@@ -14,7 +14,7 @@ import { authError } from '@/store/slices/user.slice';
 import { useRouter } from 'next/navigation';
 import { Form, Formik } from 'formik';
 import { MAX_USERNAME_LENGTH } from '@/constants/lengths';
-import { AuthApiService } from '@/services/auth/auth.api.service';
+import { AuthApiService } from '@/features/auth/services/auth.api.service';
 
 const SignupForm = () => {
   const router = useRouter();

@@ -1,4 +1,4 @@
-import { ReactionType } from '@/types/comment';
+import { ReactionType } from '@/features/comment/types/comment';
 
 const ReactionIcon = ({
   currentIcon,

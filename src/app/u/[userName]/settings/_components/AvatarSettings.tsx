@@ -2,11 +2,11 @@
 
 import Avatar from '@/components/ui/images/Avatar';
 import Text from '@/components/ui/text/Text';
-import { MAX_AVATAR_SIZE } from '@/constants/fileSizes';
 import { useAppDispatch, useAppSelector } from '@/hooks/globalState.hook';
-import { UserApiService } from '@/services/user/user.api.service';
+import { UserApiService } from '@/features/user/services/user.api.service';
 import { authError, authStatus, isOAuth } from '@/store/slices/user.slice';
 import { ChangeEvent, useState } from 'react';
+import { MAX_AVATAR_SIZE } from '@/features/user/utils/avatarSize.constant';
 
 const AvatarSettings = () => {
   const isOAuthState = useAppSelector(isOAuth);

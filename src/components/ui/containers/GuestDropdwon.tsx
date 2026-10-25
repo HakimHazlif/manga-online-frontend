@@ -3,7 +3,7 @@
 import { RefObject } from 'react';
 import AuthButtons from '../buttons/AuthButtons';
 import Surface from './Surface';
-import ProfileBadgeDropdwon from '@/components/features/profile/ProfileBadgeDropdwon';
+import ProfileBadgeDropdwon from '@/features/user/components/ProfileBadgeDropdwon';
 import { useRouter } from 'next/navigation';
 import ThemeToggle from '../buttons/ThemeToggle';
 import Dropdown from '../drops/Dropdown';

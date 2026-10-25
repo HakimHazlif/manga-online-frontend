@@ -1,7 +1,7 @@
 import {
   UpdateUsernameFormData,
   updateUsernameSchema,
-} from '@/schemas/updateUsername.schema';
+} from '@/features/auth/schemas/updateUsername.schema';
 import { Form, Formik } from 'formik';
 import InputField from '../inputs/InputField';
 import { FaRegUser } from 'react-icons/fa';
@@ -12,7 +12,7 @@ import { authError, user } from '@/store/slices/user.slice';
 import AuthError from '../errors/AuthError';
 import { MAX_USERNAME_LENGTH } from '@/constants/lengths';
 import { CancelButton } from '../buttons/CancelButton';
-import { AuthApiService } from '@/services/auth/auth.api.service';
+import { AuthApiService } from '@/features/auth/services/auth.api.service';
 
 const UpdateUsernameForm = ({ onClose }: { onClose: () => void }) => {
   const dispatch = useAppDispatch();

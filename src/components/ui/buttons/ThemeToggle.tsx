@@ -6,12 +6,12 @@ import {
   isLoggedIn,
   themeToggleByGuest,
 } from '@/store/slices/user.slice';
-import { ThemeStatus } from '@/types/user.enum';
+import { ThemeStatus } from '@/features/user/enums/user.enum';
 import { MdOutlineDarkMode, MdOutlineLightMode } from 'react-icons/md';
 import Spinner from '../loading/Spinner';
 import { ReactNode } from 'react';
 import { useSession } from '@/context/sessionProvider.context';
-import { UserApiService } from '@/services/user/user.api.service';
+import { UserApiService } from '@/features/user/services/user.api.service';
 
 const ThemeToggle = ({
   children,

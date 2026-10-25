@@ -1,12 +1,12 @@
 'use client';
 
-import { ThemeStatus } from '@/types/user.enum';
+import { ThemeStatus } from '@/features/user/enums/user.enum';
 import { createSlice, isAnyOf } from '@reduxjs/toolkit';
 import { RootState } from '../store';
-import { User } from '@/types/user';
-import { AuthApiService } from '@/services/auth/auth.api.service';
-import { UserApiService } from '@/services/user/user.api.service';
-import { OAuthApiService } from '@/services/auth/oauth.api.service';
+import { User } from '@/features/user/types/user';
+import { AuthApiService } from '@/features/auth/services/auth.api.service';
+import { UserApiService } from '@/features/user/services/user.api.service';
+import { OAuthApiService } from '@/features/auth/_oauth/services/oauth.api.service';
 
 const confirmEmail = AuthApiService.confirmEmail;
 const login = AuthApiService.login;

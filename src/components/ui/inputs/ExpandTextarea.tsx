@@ -1,6 +1,6 @@
 'use client';
 
-import { CommentFormData } from '@/schemas/commentSchema';
+import { CommentFormData } from '@/features/comment/schemas/commentSchema';
 import { useFormikContext } from 'formik';
 import {
   ChangeEvent,

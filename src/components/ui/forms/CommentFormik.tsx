@@ -1,13 +1,16 @@
 'use client';
 
-import { CommentFormData, commentSchema } from '@/schemas/commentSchema';
+import {
+  CommentFormData,
+  commentSchema,
+} from '@/features/comment/schemas/commentSchema';
 import { Formik } from 'formik';
-import { useAddComment } from '@/hooks/comment/useAddComment';
+import { useAddComment } from '@/features/comment/hooks/useAddComment';
 import { useCommentContext } from '@/context/CommentsProvider.context';
 import CommentForm from './CommentForm';
 import toast from 'react-hot-toast';
 import { useState } from 'react';
-import { ClientImage } from '@/types/general';
+import { ClientImage } from '@/features/user/types/clientImage';
 
 const CommentFormik = ({
   rows = 4,

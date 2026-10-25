@@ -5,9 +5,12 @@ import InputField from '../inputs/InputField';
 import SubmitionButton from '../buttons/SubmitionButton';
 import AuthError from '../errors/AuthError';
 import { CancelButton } from '../buttons/CancelButton';
-import { PasswordFormData, passwordsSchema } from '@/schemas/passwordsSchema';
+import {
+  PasswordFormData,
+  passwordsSchema,
+} from '@/features/auth/schemas/passwordsSchema';
 import { MdOutlineLockOpen } from 'react-icons/md';
-import { AuthApiService } from '@/services/auth/auth.api.service';
+import { AuthApiService } from '@/features/auth/services/auth.api.service';
 
 const UpdatePasswordForm = ({ onClose }: { onClose: () => void }) => {
   const dispatch = useAppDispatch();

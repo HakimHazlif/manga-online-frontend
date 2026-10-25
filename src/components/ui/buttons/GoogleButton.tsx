@@ -1,9 +1,9 @@
 'use client';
 
 import { useAppDispatch, useAppSelector } from '@/hooks/globalState.hook';
-import { OAuthApiService } from '@/services/auth/oauth.api.service';
+import { OAuthApiService } from '@/features/auth/_oauth/services/oauth.api.service';
 import { authStatus } from '@/store/slices/user.slice';
-import { OAuthProviders } from '@/types/auth.enum';
+import { OAuthProviders } from '@/features/auth/_oauth/enums/oauthProviders.enum';
 
 const GoogleButton = () => {
   const dispatch = useAppDispatch();

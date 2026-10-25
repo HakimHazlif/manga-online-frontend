@@ -3,9 +3,9 @@
 import Surface from '@/components/ui/containers/Surface';
 import Heading from '@/components/ui/headings/Heading';
 import { useAppDispatch, useAppSelector } from '@/hooks/globalState.hook';
-import { UserApiService } from '@/services/user/user.api.service';
+import { UserApiService } from '@/features/user/services/user.api.service';
 import { isLoggedIn, theme } from '@/store/slices/user.slice';
-import { ThemeStatus } from '@/types/user.enum';
+import { ThemeStatus } from '@/features/user/enums/user.enum';
 
 const ThemeSettings = () => {
   const dispatch = useAppDispatch();

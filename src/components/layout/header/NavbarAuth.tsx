@@ -2,7 +2,7 @@
 
 import { useAppSelector } from '@/hooks/globalState.hook';
 import { isLoggedIn } from '@/store/slices/user.slice';
-import ProfileBadge from '@/components/features/profile/ProfileBadge';
+import ProfileBadge from '@/features/user/components/ProfileBadge';
 import NotificationButton from '@/components/ui/buttons/NotificationButton';
 import GuestBadge from '@/components/ui/buttons/GuestBadge';
 

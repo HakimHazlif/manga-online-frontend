@@ -2,7 +2,7 @@
 
 import { useAppSelector } from '@/hooks/globalState.hook';
 import { user } from '@/store/slices/user.slice';
-import { MemeberUser } from '@/types/user';
+import { MemeberUser } from '@/features/user/types/user';
 import Image from 'next/image';
 import { useEffect, useState } from 'react';
 

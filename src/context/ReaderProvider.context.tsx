@@ -1,8 +1,8 @@
 'use client';
 
-import { PageTypes } from '@/types/chapter';
-import { ReaderContextValue } from '@/types/contextsValues.type';
-import { Slugs } from '@/types/general';
+import { PageTypes } from '@/features/chapter/types/chapter';
+import { ReaderContextValue } from '@/features/page/types/readerContext';
+import { Slugs } from '@/features/page/types/slugs';
 import { useRouter } from 'next/navigation';
 import {
   createContext,

@@ -1,7 +1,7 @@
 'use client';
 
-import { CommentsContextType } from '@/types/contextsValues.type';
-import { CommentableTypes } from '@/types/enums';
+import { CommentsContextType } from '@/features/comment/types/commentsContext';
+import { CommentableTypes } from '@/features/comment/enums/enums';
 import { createContext, ReactNode, useContext, useState } from 'react';
 
 const CommentsContext = createContext<CommentsContextType | null>(null);

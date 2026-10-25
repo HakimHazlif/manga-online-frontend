@@ -2,7 +2,7 @@
 
 import { useAppDispatch } from '@/hooks/globalState.hook';
 import {} from '@/services/auth.action';
-import { AuthApiService } from '@/services/auth/auth.api.service';
+import { AuthApiService } from '@/features/auth/services/auth.api.service';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 

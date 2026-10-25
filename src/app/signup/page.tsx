@@ -1,4 +1,4 @@
-import AuthInfo from '@/components/features/auth/AuthInfo';
+import AuthInfo from '@/features/auth/components/AuthInfo';
 import AuthWrapper from '@/components/ui/containers/AuthWrapper';
 import SignupForm from '@/components/ui/forms/SignupForm';
 import Link from 'next/link';

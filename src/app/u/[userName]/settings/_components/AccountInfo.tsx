@@ -3,7 +3,7 @@
 import Heading from '@/components/ui/headings/Heading';
 import { useAppSelector } from '@/hooks/globalState.hook';
 import { user } from '@/store/slices/user.slice';
-import SingleUserInfo from '../../../../../components/features/profile/SingleUserInfo';
+import SingleUserInfo from '../../../../../features/user/components/SingleUserInfo';
 
 const AccountInfo = () => {
   const userData = useAppSelector(user);

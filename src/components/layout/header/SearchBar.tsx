@@ -5,7 +5,7 @@ import { IoMdSearch } from 'react-icons/io';
 import { IoClose } from 'react-icons/io5';
 import SearchItem from './SearchItem';
 import Spinner from '@/components/ui/loading/Spinner';
-import { useMangaSearch } from '@/hooks/useMangaSearch';
+import { useMangaSearch } from '@/features/manga/hooks/useMangaSearch';
 
 const SearchBar = ({ onSearchReduced }: { onSearchReduced: () => void }) => {
   const {

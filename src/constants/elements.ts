@@ -1,4 +1,4 @@
-import { ReactionType } from '@/types/comment';
+import { ReactionType } from '@/features/comment/types/comment';
 import { NavigationDropdownOption } from '@/types/general';
 import { BiSolidLike } from 'react-icons/bi';
 import {
@@ -13,6 +13,7 @@ import { ImFilePicture } from 'react-icons/im';
 import { IoNewspaperOutline } from 'react-icons/io5';
 import { RiFileListLine } from 'react-icons/ri';
 
+// DOTO: rename this file to appropriate name
 export const navigations: NavigationDropdownOption[] = [
   {
     id: 'm1',
@@ -44,6 +45,7 @@ export const navigations: NavigationDropdownOption[] = [
   },
 ];
 
+// TODO: move this to reaction feature directory
 export const reactions: ReactionType[] = [
   {
     name: 'like',

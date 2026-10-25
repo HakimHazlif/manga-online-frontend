@@ -1,11 +1,10 @@
-import { MAX_AVATAR_SIZE } from '@/constants/fileSizes';
-import { CommentFormData } from '@/schemas/commentSchema';
+import { CommentFormData } from '@/features/comment/schemas/commentSchema';
 import { ErrorMessage, Form, useFormikContext } from 'formik';
 import { ChangeEvent, Dispatch, SetStateAction, useEffect } from 'react';
 import CommentInput from '../inputs/CommentInput';
-import { MAX_COMMENT_LENGTH } from '@/constants/lengths';
-import CommentImagesGalury from '@/components/features/comment/CommentImagesGalury';
-import { ClientImage } from '@/types/general';
+import { ClientImage } from '@/features/user/types/clientImage';
+import CommentImagesGalury from '@/features/comment/components/CommentImagesGalury';
+import { MAX_AVATAR_SIZE } from '@/features/user/utils/avatarSize.constant';
 
 const CommentForm = ({
   addCancelButton = false,

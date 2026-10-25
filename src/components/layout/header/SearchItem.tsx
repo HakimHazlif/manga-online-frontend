@@ -1,7 +1,7 @@
-import { getPictureUrlFormat } from '@/lib/helper';
 import Link from 'next/link';
 import EmptyCover from '../../ui/empty/EmptyCover';
 import Image from 'next/image';
+import { getCoverUrlFormat } from '@/features/manga/utils/getCoverUrlFormat';
 
 const SearchItem = ({
   title,
@@ -22,7 +22,7 @@ const SearchItem = ({
         <div className="flex gap-5 items-center w-[85%]">
           {slug ? (
             <Image
-              src={getPictureUrlFormat(slug, 'manga')}
+              src={getCoverUrlFormat(slug, 'manga')}
               alt={`${slug} cover`}
               width={60}
               height={26}

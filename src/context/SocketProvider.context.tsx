@@ -1,8 +1,8 @@
 'use client';
 
-import { getSocket } from '@/lib/socket';
-import { Comment, ContainerComment } from '@/types/comment';
-import { CommentableTypes } from '@/types/enums';
+import { getSocket } from '@/config/socket';
+import { Comment, ContainerComment } from '@/features/comment/types/comment';
+import { CommentableTypes } from '@/features/comment/enums/enums';
 import { MetadataType } from '@/types/Metadata';
 import { useQueryClient } from '@tanstack/react-query';
 import {

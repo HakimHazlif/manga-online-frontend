@@ -3,7 +3,7 @@
 import {
   PasswordResetData,
   passwordResetSchema,
-} from '@/schemas/passwordResetSchema';
+} from '@/features/auth/schemas/passwordResetSchema';
 import { Form, Formik } from 'formik';
 import InputField from '../inputs/InputField';
 import { MdOutlineLockOpen } from 'react-icons/md';
@@ -12,7 +12,7 @@ import { authError } from '@/store/slices/user.slice';
 import AuthError from '../errors/AuthError';
 import SubmitionButton from '../buttons/SubmitionButton';
 import { useParams, useRouter } from 'next/navigation';
-import { AuthApiService } from '@/services/auth/auth.api.service';
+import { AuthApiService } from '@/features/auth/services/auth.api.service';
 
 const PasswordResetForm = () => {
   const router = useRouter();

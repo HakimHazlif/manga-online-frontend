@@ -1,7 +1,7 @@
 'use client';
 
-import { useAddComment } from '@/hooks/comment/useAddComment';
-import { CommentFormData } from '@/schemas/commentSchema';
+import { useAddComment } from '@/features/comment/hooks/useAddComment';
+import { CommentFormData } from '@/features/comment/schemas/commentSchema';
 import { Field, useFormikContext } from 'formik';
 import { InputHTMLAttributes, useState } from 'react';
 import FlexContainer from '../containers/FlexContainer';

@@ -1,11 +1,11 @@
 'use client';
 
-import ChapterItem from '@/components/features/chapter/ChapterItem';
-import ChaptersControlBar from '@/components/features/chapter/ChaptersControlBar';
+import ChapterItem from '@/features/chapter/components/ChapterItem';
+import ChaptersControlBar from '@/features/chapter/components/ChaptersControlBar';
 import Spinner from '@/components/ui/loading/Spinner';
 import Pagination from '@/components/ui/Pagination';
-import { useMangaChapters } from '@/hooks/chapter/useMangaChapters.hook';
-import { Chapter } from '@/types/chapter';
+import { useMangaChapters } from '@/features/chapter/hooks/useMangaChapters.hook';
+import { Chapter } from '@/features/chapter/types/chapter';
 
 const ChaptersPage = () => {
   const { chapters, pagination, isLoading } = useMangaChapters();

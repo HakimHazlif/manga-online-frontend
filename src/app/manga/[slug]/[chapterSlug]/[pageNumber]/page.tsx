@@ -1,11 +1,11 @@
-import ChapterDropdowns from '@/components/features/chapter/ChapterDropdowns';
-import ChapterReader from '@/components/features/chapter/ChapterReader';
-import ReaderHeader from '@/components/features/chapter/ReaderHeader';
-import PagesListNavigation from '@/components/features/page/PagesListNavigation';
+import ChapterDropdowns from '@/features/chapter/components/ChapterDropdowns';
+import ChapterReader from '@/features/chapter/components/ChapterReader';
+import ReaderHeader from '@/features/chapter/components/ReaderHeader';
+import PagesListNavigation from '@/features/page/components/PagesListNavigation';
 import CommentsContextProvider from '@/context/CommentsProvider.context';
-import { ChapterApiService } from '@/services/chapters/chapter.api.service';
-import { MangaApiService } from '@/services/manga/manga.api.service';
-import { Manga } from '@/types/manga';
+import { ChapterApiService } from '@/features/chapter/services/chapter.api.service';
+import { MangaApiService } from '@/features/manga/services/manga.api.service';
+import { Manga } from '@/features/manga/types/manga';
 
 const ChapterPage = async ({
   params,

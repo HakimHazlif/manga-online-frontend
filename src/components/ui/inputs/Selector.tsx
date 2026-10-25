@@ -1,5 +1,5 @@
 import { useDropdown } from '@/hooks/useDropdown';
-import { BookmarkStatus } from '@/types/bookmark.type';
+import { BookmarkStatus } from '@/features/bookmark/types/bookmark.type';
 import { Dispatch, SetStateAction } from 'react';
 import { IoMdArrowDropdown } from 'react-icons/io';
 
@@ -44,7 +44,7 @@ const Selector = <T extends string | number | BookmarkStatus>({
 
         {isOpen && (
           <div ref={dropdownRef}>
-            <ul className="absolute w-full z-20 top-full right-0 mt-2 bg-surface-3 shadow-lg rounded-lg min-w-28 overflow-auto scrollbar-custom max-h-[300px]">
+            <ul className="absolute w-full z-20 top-full right-0 mt-2 bg-surface-3 shadow-lg rounded-lg min-w-28 overflow-auto scrollbar-custom max-h-75">
               {options.map((op) => (
                 <li
                   key={op.label}

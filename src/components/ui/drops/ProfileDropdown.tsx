@@ -11,7 +11,7 @@ import { RefObject } from 'react';
 import LogoutButton from '../buttons/LogoutButton';
 import { NavigationDropdownOption } from '@/types/general';
 import NavListOfDropdown from '@/components/layout/header/NavListOfDropdown';
-import ProfileBadgeDropdwon from '@/components/features/profile/ProfileBadgeDropdwon';
+import ProfileBadgeDropdwon from '@/features/user/components/ProfileBadgeDropdwon';
 import ThemeToggle from '../buttons/ThemeToggle';
 import Dropdown from './Dropdown';
 
