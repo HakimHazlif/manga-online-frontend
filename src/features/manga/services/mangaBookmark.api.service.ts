@@ -1,6 +1,6 @@
 import { SERVER_API } from '@/config/api';
 import { Responser } from '@/lib/api/fetcher';
-import { BookmarksCount } from '@/features/bookmark/types/bookmark';
+import { BookmarksCount } from '@/features/bookmark/types/BookmarksCount';
 import { MangaBookmark } from '@/features/bookmark/_manga/types/mangaBookmark';
 import { BookmarkStatus } from '@/features/bookmark/enums/bookmarkStatus';
 
