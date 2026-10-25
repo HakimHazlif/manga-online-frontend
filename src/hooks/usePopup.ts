@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useAppSelector } from './globalState.hook';
 import { isLoggedIn } from '@/store/slices/user.slice';
 import toast from 'react-hot-toast';
+import { FORRBIDEN_MSG } from '@/lib/error/errorMsg';
 
 export function usePopup({
   checkIsLoggedUser = false,
@@ -22,7 +23,7 @@ export function usePopup({
 
   function onToggle() {
     if (checkIsLoggedUser && !isLoggedUser) {
-      toast.error('أنت غير مسجل الدخول بعد');
+      toast.error(FORRBIDEN_MSG);
     }
 
     setIsOpen((prev) => !prev);
