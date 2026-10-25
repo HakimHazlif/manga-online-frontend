@@ -16,7 +16,7 @@ type UserListCallbacks<T, C, M> = {
   getOne?: () => Promise<T>;
   getList?: () => Promise<{ data: T[]; pagination: MetadataType }>;
   getCount?: () => Promise<C>;
-  addToList?: (variables: { id: string }) => Promise<T>;
+  addToList?: (variables: { id: string } & M) => Promise<T>;
   updateItem?: (variables: { id: string } & M) => Promise<T>;
   removeFromList?: (variables: { id: string }) => Promise<object>;
 };
@@ -114,7 +114,7 @@ export function useUserList<T, C, M>({
     });
 
   const useAdd = () =>
-    useMutation<T, Error, { id: string }>({
+    useMutation<T, Error, { id: string } & M>({
       mutationFn: async (variables) => {
         if (!addToList) {
           throw new Error('addToList is undefined');
