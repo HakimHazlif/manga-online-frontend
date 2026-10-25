@@ -1,7 +1,6 @@
 'use client';
 
 import FlexContainer from '@/components/ui/containers/FlexContainer';
-import { useMangaBookmarksCount } from '@/features/bookmark/_manga/hooks/useMangaBookmarksCount.hook';
 import { useFavoriteCountForManga } from '@/features/favorite/_manga/hooks/useFavoriteCountForManga';
 import { useMangaRatingAvrage } from '@/features/rating/hooks/useMangaRatingAvrage.hook';
 import { MangaRating } from '@/features/manga/types/manga';
@@ -11,6 +10,8 @@ import { FaHeart, FaRegEye } from 'react-icons/fa';
 import { FaStar } from 'react-icons/fa6';
 import { trimRatingDecimals } from '@/features/rating/types/utils/trimRatingDecimals';
 import { formatMangaStat } from '../utils/formatMangaStat';
+import { useMangaBookmark } from '@/features/bookmark/_manga/hooks/useMangaBookmark';
+import { useBookmarkCountForManga } from '@/features/bookmark/_manga/hooks/useBookmarkCountForManga';
 
 type StatUnitProps = {
   iconSize?: number;
@@ -50,7 +51,7 @@ const BookmarksCount = ({
   iconSize = 18,
   fontSize = 'text-base',
 }: StatUnitProps & { bookmarks: number; mangaId: string }) => {
-  const { bookmarksCount } = useMangaBookmarksCount(mangaId);
+  const { bookmarksCount } = useBookmarkCountForManga(mangaId);
 
   return (
     <MangaStatUnit fontSize={fontSize}>

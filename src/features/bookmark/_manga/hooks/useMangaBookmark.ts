@@ -2,7 +2,6 @@ import { useUserList } from '@/hooks/useUserList';
 import { bookmarks_errors } from '@/lib/error/errorMsg';
 import { bookmark_fulfilled } from '@/lib/fulfilled/successMsg';
 import { MangaBookmarkApiService } from '@/features/manga/services/mangaBookmark.api.service';
-import { BookmarkStatus } from '@/features/bookmark/types/bookmark.type';
 
 export function useMangaBookmark(mangaId: string) {
   const { useOne, useAdd, useRemove, useUpdate, useCount } = useUserList({
