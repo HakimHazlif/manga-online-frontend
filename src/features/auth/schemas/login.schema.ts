@@ -1,4 +1,4 @@
-import { MIN_PASSWORD_LENGTH } from '@/constants/lengths';
+import { MIN_PASSWORD_LENGTH } from '@/features/user/utils/fieldLengths.constant';
 import * as yup from 'yup';
 
 export const loginSchema = yup.object({

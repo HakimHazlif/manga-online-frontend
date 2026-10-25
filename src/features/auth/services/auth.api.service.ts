@@ -1,4 +1,4 @@
-import { LoginFormData } from '@/app/login/_schema/login.schema';
+import { LoginFormData } from '@/features/auth/schemas/login.schema';
 import { SignupFormData } from '@/app/signup/_schema/signup.schema';
 import { SERVER_API } from '@/config/api';
 import { Responser } from '@/lib/api/fetcher';

@@ -5,7 +5,7 @@ import { InputHTMLAttributes, useState } from 'react';
 import { FiEye, FiEyeOff } from 'react-icons/fi';
 import { IconType } from 'react-icons';
 import { ErrorMessage, Field, useFormikContext } from 'formik';
-import { LoginFormData } from '@/app/login/_schema/login.schema';
+import { LoginFormData } from '@/features/auth/schemas/login.schema';
 import { SignupFormData } from '@/app/signup/_schema/signup.schema';
 import { UpdateUsernameFormData } from '@/features/auth/schemas/updateUsername.schema';
 import { PasswordFormData } from '@/features/auth/schemas/passwordsSchema';

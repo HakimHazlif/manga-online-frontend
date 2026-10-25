@@ -5,7 +5,10 @@ import { MdAlternateEmail, MdOutlineLockOpen } from 'react-icons/md';
 import SubmitionButton from '../buttons/SubmitionButton';
 import AuthError from '../errors/AuthError';
 import { useAppDispatch, useAppSelector } from '@/hooks/globalState.hook';
-import { LoginFormData, loginSchema } from '@/app/login/_schema/login.schema';
+import {
+  LoginFormData,
+  loginSchema,
+} from '@/features/auth/schemas/login.schema';
 import { authError } from '@/store/slices/user.slice';
 import { Formik, Form, FormikProps } from 'formik';
 import Link from 'next/link';
