@@ -9,6 +9,7 @@ import { PasswordFormData } from '@/features/auth/schemas/passwordsSchema';
 import { UpdateUsernameFormData } from '@/features/auth/schemas/updateUsername.schema';
 import { User, UserData } from '@/features/user/types/user';
 import { createAsyncThunk } from '@reduxjs/toolkit';
+import { EmailConfirmationAPIs } from '../enums/emailConfirmationAPIs';
 
 type ResendTokenBody = {
   email: string;
@@ -63,7 +64,7 @@ export class AuthApiService {
   static confirmEmail = createAsyncThunk(
     'user/confirmEmail',
     async (
-      { token, process }: { token: string; process: string },
+      { token, process }: { token: string; process: EmailConfirmationAPIs },
       { rejectWithValue },
     ) => {
       const defaultErrorMsg = 'فشل إنشاء حساب';

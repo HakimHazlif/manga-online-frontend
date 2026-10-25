@@ -1,4 +1,5 @@
 import { CheckEmailProcesses } from '@/features/auth/enums/checkEmailProcesses';
+import { EmailConfirmationAPIs } from '@/features/auth/enums/emailConfirmationAPIs';
 
 export const LOGIN_ROUTE = '/login';
 export const SIGNUP_ROUTE = '/signup';
@@ -6,6 +7,16 @@ export const EMAIL_VERIFICATION_ROUTE = '/email-verification';
 export const PASSWORD_FORGOT = '/password-forget';
 export const PASSWORD_RESET = '/password-reset';
 export const SUCCEEDED_PASSWORD_RESET = '/password-reset/succeeded';
+
+export const goToEmailVerificationRoute = (
+  process: EmailConfirmationAPIs,
+  token: string,
+): string => `/email-verification/${process}/${token}`;
+
+export const goToConfirmationStateRoute = (
+  process: EmailConfirmationAPIs,
+  state: 'failed' | 'success',
+): string => `/email-verification/${process}/${state}`;
 
 export const goToOAuthRuote = (provider: string) =>
   `/oauth2/${provider}/callback`;

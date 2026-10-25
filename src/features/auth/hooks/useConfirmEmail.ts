@@ -7,6 +7,8 @@ import { useRouter } from 'next/router';
 import { useEffect } from 'react';
 import { AuthApiService } from '../services/auth.api.service';
 import { shouldBeOneFor } from '@/lib/error/paramsMsg';
+import { EmailConfirmationAPIs } from '../enums/emailConfirmationAPIs';
+import { goToConfirmationStateRoute } from '@/config/route';
 
 export function useConfirmEmail() {
   const router = useRouter();
@@ -20,14 +22,23 @@ export function useConfirmEmail() {
 
   if (Array.isArray(token)) throw Error(shouldBeOneFor('token'));
   if (Array.isArray(process)) throw Error(shouldBeOneFor('process'));
+
+  if (
+    process !== EmailConfirmationAPIs.SIGNUP &&
+    process !== EmailConfirmationAPIs.UPDATE_EMAIL
+  )
+    throw Error(
+      `يجب أن تكون المعلمة process واحد من هذه القيم ${Object.values(EmailConfirmationAPIs).join(', ')}`,
+    );
+
   useEffect(() => {
     if (token && status === 'idle' && process) {
       dispatch(AuthApiService.confirmEmail({ token, process }));
     } else if (status === 'succeeded') {
-      router.replace(`/email-verification/${process}/success`);
+      router.replace(goToConfirmationStateRoute(process, 'success'));
     } else if (status === 'failed') {
       router.replace(
-        `/email-verification/${process}/failed?email=${email}${currentEmail && process === 'confirm-update-email' ? `&currentEmail=${currentEmail}` : ''}`,
+        `${goToConfirmationStateRoute(process, 'failed')}?email=${email}${currentEmail && process === EmailConfirmationAPIs.UPDATE_EMAIL ? `&currentEmail=${currentEmail}` : ''}`,
       );
     }
   }, [token, dispatch, status, router, process, currentEmail, email]);
