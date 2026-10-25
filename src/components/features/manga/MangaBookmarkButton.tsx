@@ -9,7 +9,7 @@ import Selector from '@/components/ui/inputs/Selector';
 import Spinner from '@/components/ui/loading/Spinner';
 import { bookmarkStatusOptions } from '@/constants/selectorOptions';
 import { useAppSelector } from '@/hooks/globalState.hook';
-import { useMangaBookmark } from '@/hooks/useMangaBookmark';
+import { useMangaBookmarkActions } from '@/hooks/useMangaBookmarkActions';
 import { usePopup } from '@/hooks/usePopup';
 import { isLoggedIn } from '@/store/slices/user.slice';
 import { BsBookmarkCheckFill } from 'react-icons/bs';
@@ -28,7 +28,7 @@ const MangaBookmarkButton = ({ mangaId }: { mangaId: string }) => {
     isActionPending,
     bookmarkStatus,
     setBookmarkStatus,
-  } = useMangaBookmark(mangaId, onClose);
+  } = useMangaBookmarkActions(mangaId, onClose);
 
   return (
     <>
@@ -60,7 +60,7 @@ const MangaBookmarkButton = ({ mangaId }: { mangaId: string }) => {
             ) : (
               <CiBookmarkPlus size={28} />
             )}
-            <span>احفظ في لمكتبتي</span>
+            <span>احفظ في مكتبتي</span>
           </>
         </OutlineButton>
       )}

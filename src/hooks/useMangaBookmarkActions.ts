@@ -1,14 +1,12 @@
 import { isLoggedIn } from '@/store/slices/user.slice';
 import { useAppSelector } from './globalState.hook';
-import { useBookmarkedManga } from './manga/bookmark/useBookmarkedManga';
-import { useAddMangaToBookmarks } from './manga/bookmark/useAddMangaToBookmarks.hook';
-import { useRemoveMangaFromBookmarks } from './manga/bookmark/useRemoveMangaFromBookmarks.hook';
 import toast from 'react-hot-toast';
 import { Dispatch, SetStateAction, useState } from 'react';
 import { BookmarkStatus } from '@/types/bookmark.type';
 import { FORRBIDEN_MSG } from '@/lib/error/errorMsg';
+import { useMangaBookmark } from './manga/bookmark/useMangaBookmark';
 
-export function useMangaBookmark(
+export function useMangaBookmarkActions(
   mangaId: string,
   onClose: () => void,
 ): {
@@ -21,26 +19,29 @@ export function useMangaBookmark(
   onAdd: () => void;
 } {
   const isLoggedUser = useAppSelector(isLoggedIn);
-  const [bookmarkStatus, setBookmarkStatus] = useState<BookmarkStatus>(
-    BookmarkStatus.Planned,
+
+  const { useOne, useAdd, useRemove } = useMangaBookmark(mangaId);
+  const { data: booked, isLoading } = useOne();
+  const isBooked = !!booked?.id;
+
+  const [bookmarkStatus, setBookmarkStatus] = useState<BookmarkStatus>(() =>
+    booked ? booked.status : BookmarkStatus.Planned,
   );
 
-  const { isBooked, isLoading } = useBookmarkedManga(mangaId);
-
-  const { add, isLoading: isAdding } = useAddMangaToBookmarks();
-  const { remove, isLoading: isRemoving } = useRemoveMangaFromBookmarks();
+  const { mutate: add, isPending: isAdding } = useAdd();
+  const { mutate: remove, isPending: isRemoving } = useRemove();
 
   function onRemove() {
     if (!isLoggedUser) toast.error(FORRBIDEN_MSG);
 
-    remove({ mangaId });
+    remove({ id: mangaId });
   }
 
   function onAdd() {
     if (!isLoggedUser) toast.error(FORRBIDEN_MSG);
 
     add(
-      { mangaId, status: bookmarkStatus },
+      { id: mangaId, status: bookmarkStatus },
       {
         onSuccess: () => onClose(),
       },
