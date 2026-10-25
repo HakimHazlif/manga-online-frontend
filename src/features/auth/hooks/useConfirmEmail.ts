@@ -35,7 +35,7 @@ export function useConfirmEmail() {
     if (token && status === 'idle' && process) {
       dispatch(AuthApiService.confirmEmail({ token, process }));
     } else if (status === 'succeeded') {
-      router.replace(goToConfirmationStateRoute(process, 'success'));
+      router.replace(goToConfirmationStateRoute(process, 'succeeded'));
     } else if (status === 'failed') {
       router.replace(
         `${goToConfirmationStateRoute(process, 'failed')}?email=${email}${currentEmail && process === EmailConfirmationAPIs.UPDATE_EMAIL ? `&currentEmail=${currentEmail}` : ''}`,

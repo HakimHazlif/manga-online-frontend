@@ -15,7 +15,7 @@ export const goToEmailVerificationRoute = (
 
 export const goToConfirmationStateRoute = (
   process: EmailConfirmationAPIs,
-  state: 'failed' | 'success',
+  state: 'failed' | 'succeeded',
 ): string => `/email-verification/${process}/${state}`;
 
 export const goToOAuthRuote = (provider: string) =>

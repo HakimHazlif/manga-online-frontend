@@ -1,4 +1,9 @@
-import { ApiResponse, ErrorsTypes, FetchArguments } from '@/types/fetcher';
+import {
+  ApiResponse,
+  ApiResponseStatus,
+  ErrorsTypes,
+  FetchArguments,
+} from '@/types/fetcher';
 import { MetadataType } from '@/types/Metadata';
 import { notFound } from 'next/navigation';
 import { SessionRefresher } from '../session/sessionRefresher';
@@ -66,14 +71,21 @@ export class Responser {
           : await this.fetchWithAuth(url);
 
       if (res.status === 204) {
-        return this.refactorEmptyData(isSingle, 'success');
+        return this.refactorEmptyData(isSingle, ApiResponseStatus.SUCCESS);
       }
 
       const result: ApiResponse<T> = await res.json();
 
-      if (!res.ok || result.status === 'fail' || result.status === 'error') {
+      if (
+        !res.ok ||
+        result.status === ApiResponseStatus.FAIL ||
+        result.status === ApiResponseStatus.ERROR
+      ) {
         if (errorType === 'silent')
-          return this.refactorEmptyData(isSingle, result.status || 'fail');
+          return this.refactorEmptyData(
+            isSingle,
+            result.status || ApiResponseStatus.FAIL,
+          );
         else
           this.handleError(
             errorType ?? 'default',
@@ -84,7 +96,7 @@ export class Responser {
       return result;
     } catch (err) {
       if (errorType === 'silent')
-        return this.refactorEmptyData(isSingle, 'error');
+        return this.refactorEmptyData(isSingle, ApiResponseStatus.ERROR);
 
       this.handleError(errorType ?? 'default', defaultErrorMsg, err);
     }
@@ -118,8 +130,8 @@ export class Responser {
 
   protected refactorEmptyData<T>(
     isSingleData: boolean,
-    status: 'success' | 'fail' | 'error',
-  ): { status: 'success' | 'fail' | 'error'; data: T } {
+    status: ApiResponseStatus,
+  ): { status: ApiResponseStatus; data: T } {
     return {
       status,
       data: (isSingleData ? {} : []) as T,
