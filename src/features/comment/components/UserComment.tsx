@@ -8,7 +8,7 @@ import CommentReplies from './CommentReplies';
 import { useState } from 'react';
 import CommentThread from '@/components/ui/lines/CommentThread';
 import { useCommentContext } from '@/context/CommentsProvider.context';
-import UpdateCommentFormik from '@/components/ui/forms/UpdateCommentFormik';
+import UpdateCommentFormik from '@/features/comment/components/UpdateCommentFormik';
 import Thread from '@/components/ui/lines/Thread';
 
 const UserComment = ({
@@ -41,11 +41,11 @@ const UserComment = ({
 
       <div className="flex-1 relative">
         {status === 'hidden' && (
-          <div className="absolute inset-0 w-full h-full bg-background/30 z-[70]"></div>
+          <div className="absolute inset-0 w-full h-full bg-background/30 z-70"></div>
         )}
 
         <div className="flex gap-3">
-          <div className="flex-shrink-0 relative">
+          <div className="shrink-0 relative">
             <Avatar.MemberAvatar
               user={user}
               size={2}

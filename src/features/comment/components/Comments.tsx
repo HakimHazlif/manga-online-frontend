@@ -3,7 +3,7 @@
 import UsersComments from './UsersComments';
 import { useEffect } from 'react';
 import { useCommentContext } from '@/context/CommentsProvider.context';
-import CommentFormik from '@/components/ui/forms/CommentFormik';
+import CommentFormik from '@/features/comment/components/CommentFormik';
 import { CommentableTypes } from '@/features/comment/enums/enums';
 import CommentsHeader from './CommentsHeader';
 

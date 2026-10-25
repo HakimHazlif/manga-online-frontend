@@ -4,7 +4,7 @@ import { CommentFormData } from '@/features/comment/schemas/commentSchema';
 import { Comment } from '@/features/comment/types/comment';
 import { ErrorMessage, Form, useFormikContext } from 'formik';
 import { ChangeEvent, useState } from 'react';
-import CommentInput from '../inputs/CommentInput';
+import CommentInput from '../../../components/ui/inputs/CommentInput';
 import { useCommentContext } from '@/context/CommentsProvider.context';
 import { MAX_AVATAR_SIZE } from '@/features/user/utils/avatarSize.constant';
 import CommentImagesGalury from '@/features/comment/components/CommentImagesGalury';

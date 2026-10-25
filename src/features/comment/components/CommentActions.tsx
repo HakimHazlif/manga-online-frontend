@@ -5,7 +5,7 @@ import CommentReaction from './CommentReaction';
 import ReplyButton from './ReplyButton';
 import { MemeberUser } from '@/features/user/types/user';
 import CommentOptions from './CommentOptions';
-import CommentFormik from '@/components/ui/forms/CommentFormik';
+import CommentFormik from '@/features/comment/components/CommentFormik';
 import { useCommentContext } from '@/context/CommentsProvider.context';
 import {
   ReactionResponse,
