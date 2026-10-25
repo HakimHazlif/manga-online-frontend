@@ -1,5 +1,6 @@
 'use client';
 
+import { goToSettingsRoute } from '@/config/route';
 import { useAppSelector } from '@/hooks/globalState.hook';
 import { user } from '@/store/slices/user.slice';
 import Link from 'next/link';
@@ -21,20 +22,20 @@ const SettingsSidbar = ({
   const navItems = [
     {
       id: 'profile',
-      link: `/u/${username.slugify()}/settings/profile`,
+      link: goToSettingsRoute(username.slugify(), 'profile'),
       label: 'الملف الشخصي',
     },
     {
       id: `account`,
-      link: `/u/${username.slugify()}/settings/account`,
+      link: goToSettingsRoute(username.slugify(), 'account'),
       label: 'الحساب',
     },
   ];
 
   return (
     <aside
-      className={`w-[280px] pt-8 top-0 h-screen overflow-y-auto border-l border-l-surface-2/80 transition-all duration-300 md:right-0 fixed md:relative z-[1000] bg-surface-1 ${
-        isMobileMenuOpen ? 'right-0' : '-right-[280px] lg:right-0'
+      className={`w-70 pt-8 top-0 h-screen overflow-y-auto border-l border-l-surface-2/80 transition-all duration-300 md:right-0 fixed md:relative z-1000 bg-surface-1 ${
+        isMobileMenuOpen ? 'right-0' : '-right-70 lg:right-0'
       }`}
     >
       <div className="px-6 pb-6 border-b border-surface-2">

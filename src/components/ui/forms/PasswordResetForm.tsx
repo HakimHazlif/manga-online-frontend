@@ -13,6 +13,7 @@ import AuthError from '../errors/AuthError';
 import SubmitionButton from '../buttons/SubmitionButton';
 import { useParams, useRouter } from 'next/navigation';
 import { AuthApiService } from '@/features/auth/services/auth.api.service';
+import { SUCCEEDED_PASSWORD_RESET } from '@/config/route';
 
 const PasswordResetForm = () => {
   const router = useRouter();
@@ -38,7 +39,7 @@ const PasswordResetForm = () => {
           .unwrap()
           .then(() => {
             resetForm();
-            router.push('/password-reset/succeeded');
+            router.push(SUCCEEDED_PASSWORD_RESET);
           });
         setSubmitting(false);
       }}

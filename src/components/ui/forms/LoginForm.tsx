@@ -14,6 +14,7 @@ import { Formik, Form, FormikProps } from 'formik';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { AuthApiService } from '@/features/auth/services/auth.api.service';
+import { PASSWORD_FORGOT } from '@/config/route';
 
 const LoginForm = () => {
   const router = useRouter();
@@ -62,7 +63,7 @@ const LoginForm = () => {
 
             <div className="flex justify-center">
               <Link
-                href="/password-forget"
+                href={PASSWORD_FORGOT}
                 className="text-primary-500 font-medium hover:text-primary-600 text-center -mb-4"
               >
                 نسيت كلمة السر؟

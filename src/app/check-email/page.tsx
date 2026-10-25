@@ -7,6 +7,7 @@ import Text from '@/components/ui/text/Text';
 import FlexContainer from '@/components/ui/containers/FlexContainer';
 import Page from '@/components/ui/containers/Page';
 import { useSearchParams } from 'next/navigation';
+import { CheckEmailProcesses } from '@/features/auth/enums/checkEmailProcesses';
 
 const CheckEmailPage = () => {
   const { currentEmail } = useAppSelector((state) => state.user);
@@ -15,13 +16,13 @@ const CheckEmailPage = () => {
   let processInArabic: string;
 
   switch (process) {
-    case 'password-reset':
+    case CheckEmailProcesses.PASSWORD_RESET:
       processInArabic = 'إعادة تعيين كلمة المرور';
       break;
-    case 'confirm-signup':
+    case CheckEmailProcesses.CONFIRM_SIGNUP:
       processInArabic = 'تأكيد الحساب';
       break;
-    case 'confirm-update-email':
+    case CheckEmailProcesses.CONFIRM_UPDATE_EMAIL:
       processInArabic = 'تأكيد البريد الالكتروني الجديد';
       break;
     default:

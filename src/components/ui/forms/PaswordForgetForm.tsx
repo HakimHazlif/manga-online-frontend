@@ -10,9 +10,11 @@ import {
 } from '@/features/auth/schemas/emailOrUsernameSchema.';
 import { useAppDispatch, useAppSelector } from '@/hooks/globalState.hook';
 import AuthError from '../errors/AuthError';
-import { passwordForget } from '@/services/auth.action';
 import { authError } from '@/store/slices/user.slice';
 import { useRouter } from 'next/navigation';
+import { AuthApiService } from '@/features/auth/services/auth.api.service';
+import { CheckEmailProcesses } from '@/features/auth/enums/checkEmailProcesses';
+import { goToCheckEmailRoute } from '@/config/route';
 
 const PasswordForgetForm = () => {
   const router = useRouter();
@@ -26,11 +28,13 @@ const PasswordForgetForm = () => {
       }}
       validationSchema={emailOrUsernameSchema}
       onSubmit={(user: PasswordForgetData, { setSubmitting, resetForm }) => {
-        dispatch(passwordForget(user))
+        dispatch(AuthApiService.passwordForget(user))
           .unwrap()
           .then(() => {
             resetForm();
-            router.push('/check-email?process=password-reset');
+            router.push(
+              goToCheckEmailRoute(CheckEmailProcesses.PASSWORD_RESET),
+            );
           });
         setSubmitting(false);
       }}

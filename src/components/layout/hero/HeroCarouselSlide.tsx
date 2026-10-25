@@ -5,10 +5,11 @@ import Heading from '@/components/ui/headings/Heading';
 import MangaCategories from '@/features/manga/components/MangaCategories';
 import Text from '@/components/ui/text/Text';
 import { getCoverUrlFormat } from '@/features/manga/utils/getCoverUrlFormat';
+import { goToDedicatedRouteViaMangaSlug } from '@/config/route';
 
 const HeroCarouselSlide = ({ currentItem }: { currentItem: Manga }) => {
   const { slug, name, otherNames, categories, summary } = currentItem;
-  const mangaLink = `manga/${slug}/sub/chapters`;
+  const mangaLink = goToDedicatedRouteViaMangaSlug(slug, 'chapters');
 
   return (
     <div>
