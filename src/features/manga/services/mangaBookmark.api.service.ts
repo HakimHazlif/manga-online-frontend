@@ -3,8 +3,8 @@ import { Responser } from '@/lib/api/fetcher';
 import {
   BookmarksCount,
   BookmarkStatus,
-  MangaBookmark,
 } from '@/features/bookmark/types/bookmark.type';
+import { MangaBookmark } from '@/features/bookmark/_manga/types/mangaBookmark';
 
 export class MangaBookmarkApiService {
   private static API_ROUTE = SERVER_API.MANGA;

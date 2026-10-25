@@ -1,12 +1,7 @@
 import { SERVER_API } from '@/config/api';
 import { Responser } from '@/lib/api/fetcher';
-import {
-  Bookmark,
-  BookmarkStatus,
-} from '@/features/bookmark/types/bookmark.type';
 import { Chapter } from '@/features/chapter/types/chapter';
 import { Manga } from '@/features/manga/types/manga';
-import { Rating } from '@/features/rating/types/rating';
 
 export class MangaApiService {
   static API_ROUTE = SERVER_API.MANGA;
