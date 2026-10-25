@@ -2,6 +2,7 @@ import AuthInfo from '@/features/auth/components/AuthInfo';
 import AuthWrapper from '@/components/ui/containers/AuthWrapper';
 import SignupForm from '@/components/ui/forms/SignupForm';
 import Link from 'next/link';
+import { LOGIN_ROUTE } from '@/config/route';
 
 const SignPage = () => {
   return (
@@ -14,7 +15,7 @@ const SignPage = () => {
         <p>
           <span>هل لديك حساب بالفعل؟</span>{' '}
           <Link
-            href="/login"
+            href={LOGIN_ROUTE}
             className="text-primary-500 font-medium cursor-pointer hover:text-primary-600"
           >
             سجل الدخول

@@ -3,6 +3,7 @@ import OAuth from '@/features/auth/_oauth/components/OAuth';
 import AuthWrapper from '@/components/ui/containers/AuthWrapper';
 import LoginForm from '@/components/ui/forms/LoginForm';
 import Link from 'next/link';
+import { SIGNUP_ROUTE } from '@/config/route';
 
 const LoginPage = () => {
   return (
@@ -15,7 +16,7 @@ const LoginPage = () => {
         <p>
           <span>أليس لديك حساب بعد؟</span>{' '}
           <Link
-            href="/signup"
+            href={SIGNUP_ROUTE}
             className="text-primary-500 font-medium cursor-pointer hover:text-primary-600"
           >
             أنشيء حسابا

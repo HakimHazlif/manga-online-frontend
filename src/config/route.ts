@@ -7,6 +7,9 @@ export const EMAIL_VERIFICATION_ROUTE = '/email-verification';
 export const PASSWORD_FORGOT = '/password-forget';
 export const PASSWORD_RESET = '/password-reset';
 export const SUCCEEDED_PASSWORD_RESET = '/password-reset/succeeded';
+export const MANGA_LIST = '/manga-list';
+export const NEW_CHAPTERS = '/latest-release';
+export const LATEST_NEWS = '/latest-news';
 
 export const goToEmailVerificationRoute = (
   process: EmailConfirmationAPIs,

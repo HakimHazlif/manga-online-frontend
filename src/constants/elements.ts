@@ -1,3 +1,4 @@
+import { LATEST_NEWS, MANGA_LIST, NEW_CHAPTERS } from '@/config/route';
 import { ReactionType } from '@/features/comment/types/comment';
 import { NavigationDropdownOption } from '@/types/general';
 import { BiSolidLike } from 'react-icons/bi';
@@ -25,21 +26,21 @@ export const navigations: NavigationDropdownOption[] = [
   {
     id: 'm2',
     label: 'قائمة المانجا',
-    link: '/manga-list',
+    link: MANGA_LIST,
     Icon: RiFileListLine,
     iconSize: 18,
   },
   {
     id: 'm3',
     label: 'أحدث الفصول',
-    link: '/latest-release',
+    link: NEW_CHAPTERS,
     Icon: ImFilePicture,
     iconSize: 15,
   },
   {
     id: 'm4',
     label: 'أخبار',
-    link: '/latest-news',
+    link: LATEST_NEWS,
     Icon: IoNewspaperOutline,
     iconSize: 16,
   },
