@@ -1,5 +1,5 @@
+import { BookmarkStatus } from '@/features/bookmark/enums/bookmarkStatus';
 import { useDropdown } from '@/hooks/useDropdown';
-import { BookmarkStatus } from '@/features/bookmark/types/bookmark.type';
 import { Dispatch, SetStateAction } from 'react';
 import { IoMdArrowDropdown } from 'react-icons/io';
 

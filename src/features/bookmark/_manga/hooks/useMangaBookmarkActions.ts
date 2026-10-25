@@ -2,9 +2,9 @@ import { isLoggedIn } from '@/store/slices/user.slice';
 import { useAppSelector } from '../../../../hooks/globalState.hook';
 import toast from 'react-hot-toast';
 import { Dispatch, SetStateAction, useState } from 'react';
-import { BookmarkStatus } from '@/features/bookmark/types/bookmark.type';
 import { FORRBIDEN_MSG } from '@/lib/error/errorMsg';
 import { useMangaBookmark } from './useMangaBookmark';
+import { BookmarkStatus } from '../../enums/bookmarkStatus';
 
 export function useMangaBookmarkActions(
   mangaId: string,

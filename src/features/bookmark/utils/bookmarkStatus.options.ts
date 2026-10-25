@@ -1,7 +1,5 @@
-import {
-  BookmarkStatus,
-  BookmarkStatusOption,
-} from '@/features/bookmark/types/bookmark.type';
+import { BookmarkStatus } from '../enums/bookmarkStatus';
+import { BookmarkStatusOption } from '../types/bookmarkStatusOption';
 
 export const bookmarkStatusOptions: BookmarkStatusOption[] = [
   {

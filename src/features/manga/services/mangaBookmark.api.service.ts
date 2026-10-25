@@ -1,10 +1,8 @@
 import { SERVER_API } from '@/config/api';
 import { Responser } from '@/lib/api/fetcher';
-import {
-  BookmarksCount,
-  BookmarkStatus,
-} from '@/features/bookmark/types/bookmark.type';
+import { BookmarksCount } from '@/features/bookmark/types/bookmark';
 import { MangaBookmark } from '@/features/bookmark/_manga/types/mangaBookmark';
+import { BookmarkStatus } from '@/features/bookmark/enums/bookmarkStatus';
 
 export class MangaBookmarkApiService {
   private static API_ROUTE = SERVER_API.MANGA;

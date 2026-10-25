@@ -1,3 +1,5 @@
+import { BookmarkStatus } from '../../enums/bookmarkStatus';
+
 export interface ChapterBookmark {
   id: string;
   userId: string;
