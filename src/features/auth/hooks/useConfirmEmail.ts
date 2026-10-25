@@ -6,6 +6,7 @@ import { useParams, useSearchParams } from 'next/navigation';
 import { useRouter } from 'next/router';
 import { useEffect } from 'react';
 import { AuthApiService } from '../services/auth.api.service';
+import { shouldBeOneFor } from '@/lib/error/paramsMsg';
 
 export function useConfirmEmail() {
   const router = useRouter();
@@ -17,8 +18,8 @@ export function useConfirmEmail() {
   const email = searchParams.get('email');
   const currentEmail = searchParams.get('currentEmail');
 
-  if (Array.isArray(token)) throw Error('يجب أن معلمة واحدة للـToken');
-  if (Array.isArray(process)) throw Error('يجب أن معلمة واحدة للـProcess');
+  if (Array.isArray(token)) throw Error(shouldBeOneFor('token'));
+  if (Array.isArray(process)) throw Error(shouldBeOneFor('process'));
   useEffect(() => {
     if (token && status === 'idle' && process) {
       dispatch(AuthApiService.confirmEmail({ token, process }));
