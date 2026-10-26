@@ -1,35 +1,28 @@
-import { SERVER_API } from '@/config/api';
 import { Responser } from '@/lib/api/fetcher';
 import { BookmarksCount } from '@/features/bookmark/types/BookmarksCount';
 import { MangaBookmark } from '@/features/bookmark/_manga/types/mangaBookmark';
 import { BookmarkStatus } from '@/features/bookmark/enums/bookmarkStatus';
+import { AddBookmarkArgs } from '@/features/bookmark/types/addBookmarkArgs';
+import { MANGA_BOOKMARK_APIS } from '@/features/bookmark/apis/mangaBookmark.api';
 
 export class MangaBookmarkApiService {
-  private static API_ROUTE = SERVER_API.MANGA;
-  private static formatApi = (mangaId: string) =>
-    `${this.API_ROUTE}/${mangaId}/bookmarks`;
-
   static async get(mangaId: string) {
-    const options: RequestInit = {
-      method: 'GET',
-      credentials: 'include',
-    };
     const fetcher = new Responser();
-    return await fetcher.fetchOne<MangaBookmark>(this.formatApi(mangaId), {
-      options,
-      errorType: 'silent',
-    });
+    return await fetcher.fetchOne<MangaBookmark>(
+      MANGA_BOOKMARK_APIS.getOne.url(mangaId),
+      {
+        options: MANGA_BOOKMARK_APIS.getOne.options,
+        errorType: 'silent',
+      },
+    );
   }
 
   static async getCount(mangaId: string) {
-    const options: RequestInit = {
-      method: 'GET',
-    };
     const fetcher = new Responser();
     return await fetcher.fetchOne<BookmarksCount>(
-      `${this.formatApi(mangaId)}/count`,
+      MANGA_BOOKMARK_APIS.getCount.url(mangaId),
       {
-        options,
+        options: MANGA_BOOKMARK_APIS.getCount.options,
         errorType: 'silent',
       },
     );
@@ -38,28 +31,18 @@ export class MangaBookmarkApiService {
   static async addToList({
     id,
     status = BookmarkStatus.OnHold,
-  }: {
-    id: string;
-    status?: BookmarkStatus;
-  }): Promise<MangaBookmark> {
-    const options: RequestInit = {
-      method: 'POST',
-      credentials: 'include',
-      body: JSON.stringify({
-        status: status,
-      }),
-    };
+  }: AddBookmarkArgs): Promise<MangaBookmark> {
     const fetcher = new Responser();
-    return await fetcher.fetchOne(this.formatApi(id), {
-      options,
+    return await fetcher.fetchOne(MANGA_BOOKMARK_APIS.addToList.url(id), {
+      options: MANGA_BOOKMARK_APIS.addToList.options({ id, status }),
       defaultErrorMsg: 'فشل إضافة الإشارة المرجعية للمانجا',
     });
   }
 
   static async removeFromList({ id }: { id: string }): Promise<object> {
     const fetcher = new Responser();
-    return await fetcher.fetchOne(this.formatApi(id), {
-      options: { method: 'DELETE', credentials: 'include' },
+    return await fetcher.fetchOne(MANGA_BOOKMARK_APIS.removeFromList.url(id), {
+      options: MANGA_BOOKMARK_APIS.removeFromList.options,
       defaultErrorMsg: 'فشل إزالة الإشارة المرجعية للمانجا',
     });
   }
@@ -71,16 +54,9 @@ export class MangaBookmarkApiService {
     id: string;
     status: BookmarkStatus;
   }): Promise<MangaBookmark> {
-    const options: RequestInit = {
-      method: 'PATCH',
-      credentials: 'include',
-      body: JSON.stringify({
-        status: status,
-      }),
-    };
     const fetcher = new Responser();
-    return await fetcher.fetchOne(this.formatApi(id), {
-      options,
+    return await fetcher.fetchOne(MANGA_BOOKMARK_APIS.updateStatus.url(id), {
+      options: MANGA_BOOKMARK_APIS.updateStatus.options({ id, status }),
       defaultErrorMsg: 'فشل تحديث حالة الإشارة المرجعية للمانجا',
     });
   }
