@@ -1,4 +1,4 @@
-import { AUTH_API } from '@/features/auth/services/auth.apis';
+import { AUTH_API } from '@/features/auth/apis/auth.apis';
 
 type RefreshResult = 'ok' | 'expired' | 'error';
 

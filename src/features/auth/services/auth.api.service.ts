@@ -11,7 +11,7 @@ import { createAsyncThunk } from '@reduxjs/toolkit';
 import { ResendTokenBody } from '../types/ResendTokenBody';
 import { ConfirmEmailArgs } from '../types/confirmEmail';
 import { PasswordResetArgs } from '../types/passwordResetArgs';
-import { AUTH_API } from './auth.apis';
+import { AUTH_API } from '../apis/auth.apis';
 
 export class AuthApiService {
   static signup = createAsyncThunk(
