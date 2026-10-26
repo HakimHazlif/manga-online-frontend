@@ -6,7 +6,7 @@ const EmptyCover = ({
 }) => {
   return (
     <div
-      className={`${style} aspect-[2/3] bg-gray-900 flex items-center justify-center`}
+      className={`${style} aspect-2/3 bg-gray-900 flex items-center justify-center`}
     >
       <FiFilm size={size} className="text-gray-600" />
     </div>

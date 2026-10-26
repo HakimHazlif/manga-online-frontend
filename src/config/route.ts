@@ -30,12 +30,13 @@ export const goToChapterPageRoute = (
   pageNumber: string,
 ): string => `/manga/${slug}/${chapterSlug}/${pageNumber}`;
 
-export const goToProfileRoute = (username: string) => `/u/${username}/profile`;
+export const goToProfileRoute = (username: string) =>
+  `/u/${username.slugify()}/profile`;
 
 export const goToSettingsRoute = (
   username: string,
   sub: 'account' | 'profile',
-) => `/u/${username}/settings/${sub}`;
+) => `/u/${username.slugify()}/settings/${sub}`;
 
 export const goToPasswordResetRoute = (resetToken: string): string =>
   `/password-reset/${resetToken}`;

@@ -14,6 +14,7 @@ import NavListOfDropdown from '@/components/layout/header/NavListOfDropdown';
 import ProfileBadgeDropdwon from '@/features/user/components/ProfileBadgeDropdwon';
 import ThemeToggle from '../buttons/ThemeToggle';
 import Dropdown from './Dropdown';
+import { goToSettingsRoute } from '@/config/route';
 
 const ProfileDropdown = ({
   dropdownRef,
@@ -42,7 +43,7 @@ const ProfileDropdown = ({
     {
       id: 'p3',
       label: 'الإعدادات',
-      link: `/u/${username.slugify()}/settings/profile`,
+      link: goToSettingsRoute(username, 'profile'),
       Icon: IoSettingsOutline,
       iconSize: 18,
     },

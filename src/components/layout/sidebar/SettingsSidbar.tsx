@@ -22,12 +22,12 @@ const SettingsSidbar = ({
   const navItems = [
     {
       id: 'profile',
-      link: goToSettingsRoute(username.slugify(), 'profile'),
+      link: goToSettingsRoute(username, 'profile'),
       label: 'الملف الشخصي',
     },
     {
       id: `account`,
-      link: goToSettingsRoute(username.slugify(), 'account'),
+      link: goToSettingsRoute(username, 'account'),
       label: 'الحساب',
     },
   ];
