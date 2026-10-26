@@ -1,15 +1,12 @@
 import { Responser } from '@/lib/api/fetcher';
-import {
-  Favorite,
-  FavoritesCount,
-  MangaFavorite,
-} from '@/features/favorite/types/favorite';
+import { FavoritesCount } from '@/features/favorite/types/favoriteCount';
 import { MANGA_FAVORITE_APIS } from '@/features/favorite/_manga/apis/mangaFavorite.api';
+import { MangaFavorite } from '../types/mangaFavorite';
 
 export class MangaFavoriteApiService {
   static async get(mangaId: string) {
     const fetcher = new Responser();
-    return await fetcher.fetchOne<Favorite>(
+    return await fetcher.fetchOne<MangaFavorite>(
       MANGA_FAVORITE_APIS.getOne.url(mangaId),
       {
         options: MANGA_FAVORITE_APIS.getOne.options,
