@@ -3,7 +3,7 @@ import { BookmarksCount } from '@/features/bookmark/types/BookmarksCount';
 import { MangaBookmark } from '@/features/bookmark/_manga/types/mangaBookmark';
 import { BookmarkStatus } from '@/features/bookmark/enums/bookmarkStatus';
 import { AddBookmarkArgs } from '@/features/bookmark/types/addBookmarkArgs';
-import { MANGA_BOOKMARK_APIS } from '@/features/bookmark/apis/mangaBookmark.api';
+import { MANGA_BOOKMARK_APIS } from '@/features/bookmark/_manga/apis/mangaBookmark.api';
 
 export class MangaBookmarkApiService {
   static async get(mangaId: string) {

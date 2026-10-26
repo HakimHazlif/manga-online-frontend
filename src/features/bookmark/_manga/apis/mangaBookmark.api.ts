@@ -1,8 +1,8 @@
 import { MANGA_ROUTE } from '@/features/manga/apis/manga.apis';
 import { EndpointRequest } from '@/types/endpointRequest';
-import { BookmarkStatus } from '../enums/bookmarkStatus';
-import { AddBookmarkArgs } from '../types/addBookmarkArgs';
-import { UpdateBookmarkStatusArgs } from '../types/updateBookmarkStatus';
+import { BookmarkStatus } from '../../enums/bookmarkStatus';
+import { AddBookmarkArgs } from '../../types/addBookmarkArgs';
+import { UpdateBookmarkStatusArgs } from '../../types/updateBookmarkStatus';
 
 export const MANGA_BOOKMARK_ROUTE = `${MANGA_ROUTE}/bookmarks`;
 const formatApi = (mangaId: string) => `${MANGA_ROUTE}/${mangaId}/bookmarks`;
