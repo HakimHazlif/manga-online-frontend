@@ -1,21 +1,17 @@
 import { LoginFormData } from '@/features/auth/schemas/login.schema';
 import { SignupFormData } from '@/app/signup/_schema/signup.schema';
-import { SERVER_API } from '@/config/api';
+import { AUTH_API, SERVER_API } from '@/config/api';
 import { Responser } from '@/lib/api/fetcher';
 import { UserResponse } from '@/features/user/utils/userResponse.class';
 import { PasswordForgetData } from '@/features/auth/schemas/emailOrUsernameSchema.';
 import { EmailFormData } from '@/features/auth/schemas/emailSchema';
 import { PasswordFormData } from '@/features/auth/schemas/passwordsSchema';
 import { UpdateUsernameFormData } from '@/features/auth/schemas/updateUsername.schema';
-import { User, UserData } from '@/features/user/types/user';
+import { UserData } from '@/features/user/types/user';
 import { createAsyncThunk } from '@reduxjs/toolkit';
-import { EmailConfirmationAPIs } from '../enums/emailConfirmationAPIs';
-
-type ResendTokenBody = {
-  email: string;
-  newEmail?: string;
-  process: 'confirm-signup' | 'confirm-update-email';
-};
+import { ResendTokenBody } from '../types/ResendTokenBody';
+import { ConfirmEmailArgs } from '../types/confirmEmail';
+import { PasswordResetArgs } from '../types/passwordResetArgs';
 
 export class AuthApiService {
   static API_ROUTE = `${SERVER_API}/auth`;
@@ -31,8 +27,8 @@ export class AuthApiService {
 
       try {
         const result = await this.authRequest({
-          url: `${this.API_ROUTE}/signup`,
-          body,
+          url: AUTH_API.signup.url,
+          options: AUTH_API.signup.options(body),
           defaultErrorMsg,
         });
 
@@ -49,8 +45,8 @@ export class AuthApiService {
       const defaultErrorMsg = 'فشل إرسال المعرّف';
       try {
         const result = await this.authRequest({
-          url: `${this.API_ROUTE}/reset-token`,
-          body,
+          url: AUTH_API.resendToken.url,
+          options: AUTH_API.resendToken.options(body),
           defaultErrorMsg,
         });
 
@@ -63,16 +59,13 @@ export class AuthApiService {
 
   static confirmEmail = createAsyncThunk(
     'user/confirmEmail',
-    async (
-      { token, process }: { token: string; process: EmailConfirmationAPIs },
-      { rejectWithValue },
-    ) => {
+    async (args: ConfirmEmailArgs, { rejectWithValue }) => {
       const defaultErrorMsg = 'فشل إنشاء حساب';
 
       try {
         const result = await this.authRequest({
-          url: `${this.API_ROUTE}/${process}/${token}`,
-          method: 'PATCH',
+          url: AUTH_API.confirmEmail.url(args),
+          options: AUTH_API.confirmEmail.options,
           defaultErrorMsg,
         });
 
@@ -90,8 +83,8 @@ export class AuthApiService {
 
       try {
         const result = await this.authRequest({
-          url: `${this.API_ROUTE}/login`,
-          body,
+          url: AUTH_API.login.url,
+          options: AUTH_API.login.options(body),
           defaultErrorMsg,
         });
 
@@ -109,7 +102,8 @@ export class AuthApiService {
 
       try {
         await this.authRequest({
-          url: `${this.API_ROUTE}/logout`,
+          url: AUTH_API.logout.url,
+          options: AUTH_API.logout.options,
           defaultErrorMsg,
         });
 
@@ -127,9 +121,8 @@ export class AuthApiService {
 
       try {
         const result = await this.authRequest({
-          url: `${this.API_ROUTE}/update-username`,
-          method: 'PATCH',
-          body,
+          url: AUTH_API.updateUsername.url,
+          options: AUTH_API.updateUsername.options(body),
           defaultErrorMsg,
         });
 
@@ -147,9 +140,8 @@ export class AuthApiService {
 
       try {
         const result = await this.authRequest({
-          url: `${this.API_ROUTE}/update-email`,
-          body,
-          method: 'PATCH',
+          url: AUTH_API.updateEmail.url,
+          options: AUTH_API.updateEmail.options(body),
           defaultErrorMsg,
         });
 
@@ -167,9 +159,8 @@ export class AuthApiService {
 
       try {
         const result = await this.authRequest({
-          url: `${this.API_ROUTE}/update-password`,
-          body,
-          method: 'PATCH',
+          url: AUTH_API.updatePassword.url,
+          options: AUTH_API.updatePassword.options(body),
           defaultErrorMsg,
         });
 
@@ -188,9 +179,8 @@ export class AuthApiService {
 
       try {
         const result = await this.authRequest({
-          url: `${this.API_ROUTE}/password-forget`,
-          body,
-          method: 'POST',
+          url: AUTH_API.passwordForget.url,
+          options: AUTH_API.passwordForget.options(body),
           defaultErrorMsg,
         });
 
@@ -203,17 +193,13 @@ export class AuthApiService {
 
   static passwordReset = createAsyncThunk(
     'user/password-reset',
-    async (
-      { body, token }: { body: { password: string }; token: string },
-      { rejectWithValue },
-    ) => {
+    async ({ body, token }: PasswordResetArgs, { rejectWithValue }) => {
       const defaultErrorMsg = 'فشل إعادة تعيين كلمة المرور';
 
       try {
         const result = await this.authRequest({
-          url: `${this.API_ROUTE}/password-reset/${token}`,
-          body,
-          method: 'PATCH',
+          url: AUTH_API.passwordReset.url({ token }),
+          options: AUTH_API.passwordReset.options(body),
           defaultErrorMsg,
         });
 
@@ -226,21 +212,14 @@ export class AuthApiService {
 
   private static async authRequest({
     url,
-    method = 'POST',
-    body,
+    options,
     defaultErrorMsg,
   }: {
     url: string;
-    method?: 'POST' | 'PATCH';
-    body?: unknown;
+    options: RequestInit;
     defaultErrorMsg: string;
   }): Promise<UserData> {
     const fetcher = new Responser();
-    const options: RequestInit = {
-      method,
-      credentials: 'include',
-      body: body ? JSON.stringify(body) : undefined,
-    };
 
     const result = await fetcher.fetchOne<UserData>(url, {
       options,

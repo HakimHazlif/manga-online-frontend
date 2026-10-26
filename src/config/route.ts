@@ -1,5 +1,5 @@
 import { CheckEmailProcesses } from '@/features/auth/enums/checkEmailProcesses';
-import { EmailConfirmationAPIs } from '@/features/auth/enums/emailConfirmationAPIs';
+import { EmailConfirmationTypes } from '@/features/auth/enums/emailConfirmationTypes';
 
 export const LOGIN_ROUTE = '/login';
 export const SIGNUP_ROUTE = '/signup';
@@ -12,12 +12,12 @@ export const NEW_CHAPTERS = '/latest-release';
 export const LATEST_NEWS = '/latest-news';
 
 export const goToEmailVerificationRoute = (
-  process: EmailConfirmationAPIs,
+  process: EmailConfirmationTypes,
   token: string,
 ): string => `/email-verification/${process}/${token}`;
 
 export const goToConfirmationStateRoute = (
-  process: EmailConfirmationAPIs,
+  process: EmailConfirmationTypes,
   state: 'failed' | 'succeeded',
 ): string => `/email-verification/${process}/${state}`;
 
