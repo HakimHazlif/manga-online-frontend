@@ -1,58 +1,46 @@
-import { SERVER_API } from '@/config/api';
 import { Responser } from '@/lib/api/fetcher';
 import { Chapter } from '@/features/chapter/types/chapter';
 import { Manga } from '@/features/manga/types/manga';
+import { MANGA_API } from '../apis/manga.apis';
 
 export class MangaApiService {
-  static API_ROUTE = SERVER_API.MANGA;
   static DEFAULT_ERROR_MSG: string = 'فشل في جلب المانغا';
 
   static async getAllChapters(managSlug: string) {
     const fetcher = new Responser();
 
     return await fetcher.fetchOne<Chapter[]>(
-      `${this.API_ROUTE}/slug/${managSlug}/all-chapters`,
-      { options: { method: 'GET' } },
+      MANGA_API.getAllChapters.url(managSlug),
+      { options: MANGA_API.getAllChapters.options },
     );
   }
 
-  static async getChapters({
-    mangaSlug,
-    sortOrder,
-    currentPage,
-  }: {
+  static async getChapters(args: {
     mangaSlug: string;
     sortOrder: 'ASC' | 'DESC';
     currentPage: number;
   }) {
     const fetcher = new Responser();
 
-    return await fetcher.fetchMany<Chapter>(
-      `${this.API_ROUTE}/slug/${mangaSlug}?sortBy=number&sortOrder=${sortOrder}&page=${currentPage}`,
-    );
+    return await fetcher.fetchMany<Chapter>(MANGA_API.getChapters.url(args), {
+      options: MANGA_API.getChapters.options,
+    });
   }
 
   static async getPopular(): Promise<Manga[]> {
-    const options: RequestInit = {
-      method: 'GET',
-      cache: 'force-cache',
-      next: {
-        revalidate: 60 * 60 * 24,
-      },
-    };
-
     const fetcher = new Responser();
-    const result = await fetcher.fetchMany<Manga>(
-      `${this.API_ROUTE}?sortBy=views&limit=10`,
-      { options, defaultErrorMsg: this.DEFAULT_ERROR_MSG },
-    );
+    const result = await fetcher.fetchMany<Manga>(MANGA_API.getPopular.url, {
+      options: MANGA_API.getPopular.options,
+      defaultErrorMsg: this.DEFAULT_ERROR_MSG,
+    });
 
     return result.data;
   }
 
   static async getBySlug(slug: string): Promise<Manga> {
     const fetcher = new Responser();
-    return await fetcher.fetchOne(`${this.API_ROUTE}/slug/${slug}`, {
+    return await fetcher.fetchOne(MANGA_API.getBySlug.url(slug), {
+      options: MANGA_API.getBySlug.options,
       defaultErrorMsg: this.DEFAULT_ERROR_MSG,
     });
   }

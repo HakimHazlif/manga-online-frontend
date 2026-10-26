@@ -1,0 +1,112 @@
+import { API_BASE } from '@/config/api';
+import { EndpointRequest } from '@/types/endpointRequest';
+
+export const MANGA_ROUTE = `${API_BASE}/magna`;
+
+export const MANGA_API = {
+  getAll: {
+    url: MANGA_ROUTE,
+    options: { method: 'GET' },
+  } satisfies EndpointRequest,
+
+  getPopular: {
+    url: `${MANGA_ROUTE}?sortBy=views&limit=10`,
+    options: {
+      method: 'GET',
+      cache: 'force-cache',
+      next: {
+        revalidate: 60 * 60 * 24,
+      },
+    },
+  } satisfies EndpointRequest,
+
+  //   create: {
+  //     url: MANGA_ROUTE,
+  //     options: (body: CreateMangaDto) => ({
+  //       method: 'POST',
+  //       credentials: 'include',
+  //       body: JSON.stringify(body),
+  //     }),
+  //   } satisfies EndpointRequest<void, CreateMangaDto>,
+
+  // TODO: move this to MANGA_RATING_APIS
+  //   getRatings: {
+  //     url: `${MANGA_ROUTE}/ratings`,
+  //     options: { method: 'GET', credentials: 'include' },
+  //   } satisfies EndpointRequest,
+
+  search: {
+    url: (query: string) =>
+      `${MANGA_ROUTE}/search?q=${encodeURIComponent(query)}`,
+    options: { method: 'GET' },
+  } satisfies EndpointRequest<string>,
+
+  getById: {
+    url: (id: number) => `${MANGA_ROUTE}/id/${id}`,
+    options: { method: 'GET' },
+  } satisfies EndpointRequest<number>,
+
+  getBySlug: {
+    url: (slug: string) => `${MANGA_ROUTE}/slug/${slug}`,
+    options: { method: 'GET' },
+  } satisfies EndpointRequest<string>,
+
+  getChapters: {
+    url: ({
+      mangaSlug,
+      sortOrder,
+      currentPage,
+    }: {
+      mangaSlug: string;
+      sortOrder: 'ASC' | 'DESC';
+      currentPage: number;
+    }) =>
+      `${MANGA_ROUTE}/slug/${mangaSlug}/chapters?sortBy=number&sortOrder=${sortOrder}&page=${currentPage}`,
+    options: { method: 'GET' },
+  } satisfies EndpointRequest<{
+    mangaSlug: string;
+    sortOrder: 'ASC' | 'DESC';
+    currentPage: number;
+  }>,
+
+  getChapterBySlug: {
+    url: ({
+      mangaSlug,
+      chapterSlug,
+    }: {
+      mangaSlug: string;
+      chapterSlug: string;
+    }) => `${MANGA_ROUTE}/slug/${mangaSlug}/chapters/${chapterSlug}`,
+    options: { method: 'GET' },
+  } satisfies EndpointRequest<{
+    mangaSlug: string;
+    chapterSlug: string;
+  }>,
+
+  getAllChapters: {
+    url: (mangaSlug: string) => `${MANGA_ROUTE}/slug/${mangaSlug}/all-chapters`,
+    options: { method: 'GET' },
+  } satisfies EndpointRequest<string>,
+
+  //   update: {
+  //     url: (id: number) => `${MANGA_ROUTE}/${id}`,
+  //     options: (body: UpdateMangaDto) => ({
+  //       method: 'PATCH',
+  //       credentials: 'include',
+  //       body: JSON.stringify(body),
+  //     }),
+  //   } satisfies EndpointRequest<number, UpdateMangaDto>,
+
+  delete: {
+    url: (id: number) => `${MANGA_ROUTE}/${id}`,
+    options: {
+      method: 'DELETE',
+      credentials: 'include',
+    },
+  } satisfies EndpointRequest<number>,
+
+  getSimilar: {
+    url: (slug: string) => `${MANGA_ROUTE}/slug/${slug}/similar`,
+    options: { method: 'GET' },
+  } satisfies EndpointRequest<string>,
+};
