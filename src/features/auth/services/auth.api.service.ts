@@ -1,6 +1,5 @@
 import { LoginFormData } from '@/features/auth/schemas/login.schema';
 import { SignupFormData } from '@/app/signup/_schema/signup.schema';
-import { AUTH_API, SERVER_API } from '@/config/api';
 import { Responser } from '@/lib/api/fetcher';
 import { UserResponse } from '@/features/user/utils/userResponse.class';
 import { PasswordForgetData } from '@/features/auth/schemas/emailOrUsernameSchema.';
@@ -12,16 +11,11 @@ import { createAsyncThunk } from '@reduxjs/toolkit';
 import { ResendTokenBody } from '../types/ResendTokenBody';
 import { ConfirmEmailArgs } from '../types/confirmEmail';
 import { PasswordResetArgs } from '../types/passwordResetArgs';
+import { AUTH_API } from './auth.apis';
 
 export class AuthApiService {
-  static API_ROUTE = `${SERVER_API}/auth`;
-  static ACTIONS = {
-    SIGNUP: 'user/signup',
-    LOGING: 'user/login',
-  };
-
   static signup = createAsyncThunk(
-    this.ACTIONS.SIGNUP,
+    'user/signup',
     async (body: SignupFormData, { rejectWithValue }) => {
       const defaultErrorMsg = 'فشل إنشاء حساب';
 
