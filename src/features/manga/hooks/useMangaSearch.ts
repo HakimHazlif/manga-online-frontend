@@ -37,7 +37,7 @@ export function useMangaSearch(setIsSearchExpanded: () => void): {
   }>({
     queryFn: async () =>
       await getRequest.fetchMultipleItemsData<Manga[]>(
-        `${process.env.API_URL_BASE}/manga?search=${searchQuery}`,
+        `${process.env.SERVER_API_BASE}/manga?search=${searchQuery}`,
       ),
     enable: searchQuery.length > 1,
     onError: () => {

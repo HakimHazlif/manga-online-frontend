@@ -2,7 +2,7 @@ import { patchRequest } from '@/lib/fetchData';
 import { ReactionResponse, Reactions } from '@/features/comment/types/comment';
 import { useMutation } from '@tanstack/react-query';
 
-const URL_API = `${process.env.API_URL_BASE}`;
+const URL_API = `${process.env.SERVER_API_BASE}`;
 
 export const useUpdateReaction = () => {
   const { isPending, error, mutate } = useMutation({

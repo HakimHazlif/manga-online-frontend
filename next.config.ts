@@ -4,10 +4,10 @@ const nextConfig: NextConfig = {
   /* config options here */
   reactStrictMode: true,
   env: {
-    URL_BASE: 'http://localhost:3000',
-    SITE_URL: 'https://www.onma.me',
-    SERVER_URL: 'http://localhost:8500',
-    API_URL_BASE: 'http://localhost:8500/api/v4',
+    CLIENT_URL: 'http://localhost:3000',
+    SITE_URL: 'https://www.onma.me', // This only for developement mode to read images
+    SERVER_URL: process.env.SERVER_URL,
+    SERVER_API_BASE: process.env.SERVER_API_BASE,
   },
   experimental: {
     optimizePackageImports: ['@chakra-ui/react'],
@@ -17,7 +17,7 @@ const nextConfig: NextConfig = {
     return [
       {
         source: '/img/:path*',
-        destination: 'http://localhost:8500/img/:path*',
+        destination: `${process.env.SERVER_URL}/img/:path*`,
       },
     ];
   },
@@ -45,12 +45,14 @@ const nextConfig: NextConfig = {
         pathname: '/**',
       },
       {
+        // google users
         protocol: 'https',
         hostname: 'lh3.googleusercontent.com',
         port: '',
         pathname: '/**',
       },
       {
+        // X users
         protocol: 'https',
         hostname: 'pbs.twimg.com',
         port: '',

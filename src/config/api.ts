@@ -10,8 +10,8 @@ import { PasswordResetArgs } from '@/features/auth/types/passwordResetArgs';
 import { ResendTokenBody } from '@/features/auth/types/ResendTokenBody';
 
 // TODO: remove URL_API
-export const URL_API = process.env.API_URL_BASE;
-export const API_BASE = process.env.API_URL_BASE;
+export const URL_API = process.env.SERVER_API_BASE;
+export const API_BASE = process.env.SERVER_API_BASE;
 
 type ServerApis = {
   AUTH: {

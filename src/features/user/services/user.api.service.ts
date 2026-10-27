@@ -6,7 +6,7 @@ import { UserData } from '@/features/user/types/user';
 import { ThemeStatus } from '@/features/user/enums/user.enum';
 import { createAsyncThunk } from '@reduxjs/toolkit';
 
-const URL_API = `${process.env.API_URL_BASE}/users`;
+const URL_API = `${process.env.SERVER_API_BASE}/users`;
 
 interface UpdateUserData {
   // username?: string;

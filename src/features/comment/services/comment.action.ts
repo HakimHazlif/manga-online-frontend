@@ -8,7 +8,7 @@ import {
 import { CommentableTypes } from '@/features/comment/enums/enums';
 import { setCommentFormData } from '../utils/setCommentFormData';
 
-const URL_API = `${process.env.API_URL_BASE}`;
+const URL_API = `${process.env.SERVER_API_BASE}`;
 
 export const createComment = async ({
   comment,

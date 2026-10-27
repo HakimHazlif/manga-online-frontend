@@ -28,8 +28,7 @@ export interface CommentImage {
 }
 
 export interface ContainerComment {
-  commentableType: CommentableTypes;
-  commentableId: string;
+  commentId: string;
 }
 
 export interface Comment {

@@ -5,7 +5,7 @@ import { CommentableTypes } from '@/features/comment/enums/enums';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import toast from 'react-hot-toast';
 
-const URL_API = `${process.env.API_URL_BASE}`;
+const URL_API = `${process.env.SERVER_API_BASE}`;
 
 export const useDeleteImageFromComment = () => {
   const queryClient = useQueryClient();
