@@ -1,13 +1,13 @@
 import { io, Socket } from 'socket.io-client';
 
-const serverUrl = process.env.SERVER_URL;
+const SERVER_URL = process.env.SERVER_URL;
 let socket: Socket | null = null;
 
 export const getSocket = () => {
   if (typeof window === 'undefined') return null;
 
   if (!socket || !socket.connected) {
-    socket = io(serverUrl, {
+    socket = io(SERVER_URL, {
       transports: ['polling', 'websocket'],
       withCredentials: true,
       autoConnect: true,
