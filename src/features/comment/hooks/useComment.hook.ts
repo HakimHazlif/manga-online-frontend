@@ -1,3 +1,4 @@
+import { Comment } from '../types/comment';
 import { useComments } from './useComment';
 
 export const useComment = (commentId: string) => {
@@ -8,6 +9,6 @@ export const useComment = (commentId: string) => {
   return {
     isLoading,
     error,
-    comment: data,
+    comment: data as Comment,
   };
 };
