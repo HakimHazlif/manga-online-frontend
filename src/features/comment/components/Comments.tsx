@@ -8,19 +8,20 @@ import { CommentableTypes } from '@/features/comment/enums/enums';
 import CommentsHeader from './CommentsHeader';
 
 const Comments = ({
-  itemId,
-  category,
+  referenceId,
+  type,
   isPopup = false,
 }: {
-  itemId: string;
-  category: CommentableTypes;
+  referenceId: string;
+  type: CommentableTypes;
   isPopup?: boolean;
 }) => {
-  const { setCurrentItemData } = useCommentContext();
+  const { setReferenceId, setCommentRoute } = useCommentContext();
 
   useEffect(() => {
-    setCurrentItemData({ itemId, category });
-  }, [itemId, category, setCurrentItemData]);
+    setReferenceId(referenceId);
+    setCommentRoute(type);
+  }, [referenceId, type]);
 
   return (
     <article

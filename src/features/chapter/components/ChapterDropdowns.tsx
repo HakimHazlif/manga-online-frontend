@@ -39,8 +39,8 @@ const ChapterDropdowns = ({ chapter }: { chapter: Chapter }) => {
               radius="rounded-tl-xl rounded-tr-xl"
             >
               <Comments
-                itemId={chapter.id}
-                category={CommentableTypes.chapters}
+                referenceId={chapter.id}
+                type={CommentableTypes.chapters}
                 isPopup
               />
 
