@@ -1,8 +1,9 @@
+import { CommentableTypes } from '../../enums/enums';
 import { CommentApiService } from '../../services/comment.api.service';
 
 export class MangaCommentApiService extends CommentApiService {
   constructor() {
-    super('manga');
+    super(CommentableTypes.manga);
   }
 }
 

@@ -1,6 +1,6 @@
 import { SetStateAction } from 'react';
-import { CommentRoutes } from '../services/comment.api.service';
 import { Comment } from './comment';
+import { CommentableTypes } from '../enums/enums';
 
 export interface CommentsContextType {
   openCommentField: string | null;
@@ -9,8 +9,8 @@ export interface CommentsContextType {
   setOpenCommentUpdate: Dispatch<SetStateAction<string | null>>;
   commentId: string | undefined;
   setCommentId: Dispatch<SetStateAction<string | undefined>>;
-  commentRoute: CommentRoutes;
-  setCommentRoute: Dispatch<SetStateAction<CommentRoutes>>;
+  commentRoute: CommentableTypes;
+  setCommentRoute: Dispatch<SetStateAction<CommentableTypes>>;
   referenceId: string | undefined;
   setReferenceId: Dispatch<SetStateAction<string | undefined>>;
   // currentParentCommentId: string | undefined;

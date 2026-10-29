@@ -12,6 +12,7 @@ import { WriteCommentArgs } from '../types/WriteCommentArgs';
 import { MetadataType } from '@/types/Metadata';
 import { CommentApiService } from '../services/comment.api.service';
 import { chapterCommentApiService } from '../_chapter/services/chapterComment.api.service';
+import { CommentableTypes } from '../enums/enums';
 
 type CommentActions =
   | 'add'
@@ -65,13 +66,13 @@ export function useComments() {
   let commentApiService: CommentApiService;
 
   switch (commentRoute) {
-    case 'manga':
+    case CommentableTypes.manga:
       commentApiService = mangaCommentApiService;
       break;
-    case 'chapters':
+    case CommentableTypes.chapters:
       commentApiService = chapterCommentApiService;
       break;
-    // case 'posts':
+    // case CommentableTypes.posts:
     // commentApiService = postCommentApiService
     // break
     default:

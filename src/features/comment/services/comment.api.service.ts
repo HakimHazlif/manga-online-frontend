@@ -9,21 +9,20 @@ import { WriteCommentArgs } from '../types/WriteCommentArgs';
 import { InsertCommentImage, WriteCommentImage } from '../types/commentImage';
 import { MetadataType } from '@/types/Metadata';
 import { CommentApis } from '../types/comment.api';
-
-export type CommentRoutes = 'manga' | 'chapters' | 'posts';
+import { CommentableTypes } from '../enums/enums';
 
 export abstract class CommentApiService {
   private COMMENT_API: CommentApis;
 
-  constructor(route: CommentRoutes) {
+  constructor(route: CommentableTypes) {
     switch (route) {
-      case 'manga':
+      case CommentableTypes.manga:
         this.COMMENT_API = setCommentRoute(MANGA_ROUTE);
         break;
-      case 'chapters':
+      case CommentableTypes.chapters:
         this.COMMENT_API = setCommentRoute(CHAPTER_ROUTE);
         break;
-      case 'posts':
+      case CommentableTypes.posts:
         this.COMMENT_API = setCommentRoute(POST_ROUTE);
         break;
       default:
