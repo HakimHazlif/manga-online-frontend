@@ -1,8 +1,8 @@
 'use client';
 
 import { CommentsContextType } from '@/features/comment/types/commentsContext';
-import { CommentableTypes } from '@/features/comment/enums/enums';
 import { createContext, ReactNode, useContext, useState } from 'react';
+import { CommentRoutes } from '@/features/comment/services/comment.api.service';
 
 const CommentsContext = createContext<CommentsContextType | null>(null);
 
@@ -11,14 +11,9 @@ const CommentsContextProvider = ({ children }: { children: ReactNode }) => {
   const [openCommentUpdate, setOpenCommentUpdate] = useState<string | null>(
     null,
   );
-  const [currentParentCommentId, setCurrentParentCommentId] = useState<
-    string | undefined
-  >(undefined);
-
-  // because we use slugs as params, we actually have to use State here to prevent any kind of prop drilling
-  const [currentItemData, setCurrentItemData] = useState<
-    { itemId: string; category: CommentableTypes } | undefined
-  >(undefined);
+  const [commentRoute, setCommentRoute] = useState<CommentRoutes>('manga');
+  const [commentId, setCommentId] = useState<string | undefined>(undefined);
+  const [referenceId, setReferenceId] = useState<string | undefined>(undefined);
 
   return (
     <CommentsContext.Provider
@@ -27,10 +22,14 @@ const CommentsContextProvider = ({ children }: { children: ReactNode }) => {
         setOpenCommentField,
         openCommentUpdate,
         setOpenCommentUpdate,
-        currentItemData,
-        setCurrentItemData,
-        currentParentCommentId,
-        setCurrentParentCommentId,
+        commentId,
+        setCommentId,
+        commentRoute,
+        setCommentRoute,
+        referenceId,
+        setReferenceId,
+        // currentParentCommentId,
+        // setCurrentParentCommentId,
       }}
     >
       {children}
