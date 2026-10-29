@@ -30,8 +30,12 @@ const CommentOptions = ({
   isHidden?: boolean;
 }) => {
   const { id } = useAppSelector(currentUser);
-  const { currentItemData, setOpenCommentUpdate, setCurrentParentCommentId } =
-    useCommentContext();
+  const {
+    setOpenCommentUpdate,
+    setCommentId,
+    commentId: parentId,
+    referenceId,
+  } = useCommentContext();
   const [openDeleteConfirmation, setOpenDeleteConfirmation] =
     useState<boolean>(false);
   const { deleteComment, isLoading: isDeleting } = useDeleteComment();
@@ -58,21 +62,18 @@ const CommentOptions = ({
   ];
 
   function handleUpdateCommetnStatus() {
-    if (!currentItemData) {
-      toast.error('حدث خطأ ما. رجاء المحاولة لاحقا');
+    if (!referenceId) {
+      toast.error('حدث خطأ ما. رجاء أعد المحاولة');
       return;
     }
 
-    const { itemId, category } = currentItemData;
-
     updateComment(
       {
-        updatedComment: {
-          status: isHidden ? CommentStatus.active : CommentStatus.hidden,
-        },
         commentId,
-        itemId,
-        category,
+        referenceId,
+        parentId,
+        content: '',
+        status: isHidden ? CommentStatus.active : CommentStatus.hidden,
       },
       {
         onSuccess: () => {
@@ -88,18 +89,16 @@ const CommentOptions = ({
   }
 
   function handleDeleteComment() {
-    if (!currentItemData) {
+    if (!referenceId) {
       toast.error('حدث خطأ ما. رجاء المحاولة لاحقا');
       return;
     }
 
-    const { itemId, category } = currentItemData;
-
     deleteComment(
       {
         commentId,
-        itemId,
-        category,
+        referenceId,
+        parentId,
       },
       {
         onSuccess: () => {
@@ -140,7 +139,7 @@ const CommentOptions = ({
       <CommentableButton
         padding="p-2 relative z-[80]"
         onClick={() => {
-          setCurrentParentCommentId(parentCommentId);
+          setCommentId(parentCommentId);
           onToggle();
         }}
         buttonRef={buttonRef}
