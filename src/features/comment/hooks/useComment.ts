@@ -7,7 +7,7 @@ import {
 import { mangaCommentApiService } from '../_manga/services/manga.api.service';
 import { useCommentContext } from '@/context/CommentsProvider.context';
 import toast from 'react-hot-toast';
-import { Comment } from '../types/comment';
+import { Comment, UpdateCommentBody } from '../types/comment';
 import { WriteCommentArgs } from '../types/WriteCommentArgs';
 import { MetadataType } from '@/types/Metadata';
 import { CommentApiService } from '../services/comment.api.service';
@@ -160,7 +160,7 @@ export function useComments() {
     });
 
   const useUpdate = () =>
-    useMutation({
+    useMutation<Comment, unknown, WriteCommentArgs & UpdateCommentBody, void>({
       mutationFn: commentApiService.update,
       onMutate: () => {
         errorMsg = formatErrorMsg('update');
@@ -170,7 +170,9 @@ export function useComments() {
         const containerId = data.parentId || data.referenceId;
         queryClient.invalidateQueries({ queryKey: listKey(containerId) });
         queryClient.invalidateQueries({ queryKey: oneKey(data.id) });
-        toast.success(fulfilledMsg);
+        // Explaining: why I comment notification toast out.
+        // Because updating comment has many cases. therefor we will use mutate onSuccess option within a component
+        // toast.success(fulfilledMsg);
       },
       onError,
     });
