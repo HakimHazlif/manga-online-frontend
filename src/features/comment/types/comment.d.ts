@@ -27,24 +27,20 @@ export interface CommentImage {
   updatedAt?: Date;
 }
 
-export interface ContainerComment {
-  commentId: string;
-}
-
 export interface Comment {
   id: string;
   content: string;
-  commentableType: CommentableTypes;
-  commentableId: string;
+  parentId: string;
+  referenceId: string;
   status: CommentStatus;
   userId: string;
   user: MemeberUser;
+  parent: Comment;
   repliesCount: number;
   images: CommentImage[];
   reactions: ReactionResponse[];
   createdAt: Date;
   updatedAt: Date;
-  containerComment?: ContainerComment | null;
 }
 
 export interface CreateCommentRequest {
@@ -53,7 +49,7 @@ export interface CreateCommentRequest {
   status?: CommentStatus;
 }
 
-export interface UpdateCommentRequest {
+export interface UpdateCommentBody {
   content?: string;
   status?: CommentStatus;
 }
