@@ -8,13 +8,17 @@ import { mangaCommentApiService } from '../_manga/services/manga.api.service';
 import { useCommentContext } from '@/context/CommentsProvider.context';
 import toast from 'react-hot-toast';
 import { Comment } from '../types/comment';
-import { CreateCommentArgs, CreateCommentBody } from '../types/createComment';
 import { WriteCommentArgs } from '../types/WriteCommentArgs';
 import { MetadataType } from '@/types/Metadata';
 import { CommentApiService } from '../services/comment.api.service';
 import { chapterCommentApiService } from '../_chapter/services/chapterComment.api.service';
 
-type CommentActions = 'add' | 'update' | 'delete';
+type CommentActions =
+  | 'add'
+  | 'update'
+  | 'delete'
+  | 'insertImages'
+  | 'deleteImages';
 
 const translateAction = (action: CommentActions = 'add') => {
   let procedure = 'إضافة';
@@ -29,6 +33,11 @@ const translateAction = (action: CommentActions = 'add') => {
     case 'delete':
       procedure = 'حذف';
       break;
+    case 'insertImages':
+      procedure = 'إضافة الصور إلى';
+      break;
+    case 'deleteImages':
+      procedure = 'حذف الصور من';
   }
 
   return procedure;
@@ -94,6 +103,18 @@ export function useComments() {
     refetchOnWindowFocus: false,
     refetchOnMount: true,
   };
+
+  const useOne = (commentId: string) =>
+    useQuery({
+      queryKey: oneKey(commentId),
+      queryFn: () => {
+        return commentApiService.getOne({
+          commentId,
+          referenceId: referenceId as string,
+        });
+      },
+      enabled: !!commentId && !!referenceId,
+    });
 
   const useList = () =>
     useInfiniteQuery({
@@ -173,5 +194,53 @@ export function useComments() {
       onError,
     });
 
-  return { useList, useReplies, useAdd, useUpdate, useRemove };
+  const useAddImages = () =>
+    useMutation({
+      mutationFn: commentApiService.insertImages,
+      onMutate: () => {
+        errorMsg = formatErrorMsg('insertImages');
+        fulfilledMsg = formatFulfilledMsg('insertImages');
+      },
+      onSuccess: (_, variables): void => {
+        const containerId = variables.parentId || variables.referenceId;
+        queryClient.invalidateQueries({ queryKey: listKey(containerId) });
+        queryClient.invalidateQueries({
+          queryKey: oneKey(variables.commentId),
+        });
+
+        toast.success(fulfilledMsg);
+      },
+      onError,
+    });
+
+  const useDeleteImages = () =>
+    useMutation({
+      mutationFn: commentApiService.deleteImages,
+      onMutate: () => {
+        errorMsg = formatErrorMsg('deleteImages');
+        fulfilledMsg = formatFulfilledMsg('deleteImages');
+      },
+      onSuccess: (_, variables): void => {
+        // May be we won't need to invalidate full list
+        const containerId = variables.parentId || variables.referenceId;
+        queryClient.invalidateQueries({ queryKey: listKey(containerId) });
+        queryClient.invalidateQueries({
+          queryKey: oneKey(variables.commentId),
+        });
+
+        toast.success(fulfilledMsg);
+      },
+      onError,
+    });
+
+  return {
+    useList,
+    useReplies,
+    useAdd,
+    useUpdate,
+    useRemove,
+    useOne,
+    useAddImages,
+    useDeleteImages,
+  };
 }
