@@ -1,6 +1,5 @@
 import { API_BASE } from '@/config/api';
 import { MANGA_ROUTE } from '@/features/manga/apis/manga.apis';
-import { EndpointRequest } from '@/types/endpointRequest';
 import { UpdateCommentBody } from '../types/comment';
 import { CreateCommentArgs, CreateCommentBody } from '../types/createComment';
 import { WriteCommentArgs } from '../types/WriteCommentArgs';
@@ -26,6 +25,15 @@ const formatCommentImageApi =
     `${formatApiWithRequiredIds(route)(commentIds)}/images`;
 
 export const setCommentRoute = (route: string): CommentApis => ({
+  getOne: {
+    url: ({ referenceId, commentId }: WriteCommentArgs) =>
+      `${route}/${referenceId}/comments${commentId}`,
+    options: {
+      method: 'GET',
+      credentials: 'include',
+    },
+  },
+
   getAll: {
     url: ({
       referenceId,
@@ -36,7 +44,7 @@ export const setCommentRoute = (route: string): CommentApis => ({
       commentId?: string | null;
       page: number;
     }) =>
-      `${`${route}/${referenceId}/comments${commentId ? `/${commentId}/replies` : ''}`}?page=${page}&limit=5`,
+      `${route}/${referenceId}/comments${commentId ? `/${commentId}/replies` : ''}?page=${page}&limit=5`,
     options: {
       method: 'GET',
     },
