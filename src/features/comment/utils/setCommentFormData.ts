@@ -1,7 +1,10 @@
-export function setCommentFormData(
-  content: string | undefined = undefined,
-  images: (File | null | undefined)[] = [],
-): FormData {
+export function setCommentFormData({
+  content = undefined,
+  images = [],
+}: {
+  content?: string | undefined;
+  images?: (File | null | undefined)[];
+}): FormData {
   const formData = new FormData();
   if (content) formData.append('content', content);
 
