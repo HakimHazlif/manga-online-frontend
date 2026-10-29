@@ -23,9 +23,15 @@ const CommentFormik = ({
   commentId?: string;
   isReply?: boolean;
 }) => {
-  const { setOpenCommentField, currentItemData } = useCommentContext();
+  const { setOpenCommentField, referenceId } = useCommentContext();
   const { createComment } = useAddComment();
   const [images, setImages] = useState<ClientImage[]>([]);
+
+  // TODO: add other condition when the mode is development
+  if (!referenceId)
+    throw new Error(
+      'referenceId is undefined. call setReferenceId first within CommentContextProvider',
+    );
 
   return (
     <Formik
@@ -44,7 +50,7 @@ const CommentFormik = ({
           return;
         }
 
-        if (!currentItemData?.itemId && !currentItemData?.category) {
+        if (!referenceId) {
           toast.error('حدث خطأ ما. رجاء أعد المحاولة');
           setSubmitting(false);
           return;
@@ -52,20 +58,16 @@ const CommentFormik = ({
 
         createComment(
           {
-            comment: newUserComment,
-            commentId: commentId && isReply ? commentId : undefined,
-            itemId: currentItemData?.itemId,
-            category: currentItemData?.category,
+            content: newUserComment.content,
+            images: newUserComment.images,
+            referenceId,
+            parentId: commentId, // commentId here serves as parentId
           },
           {
             onSuccess: () => {
               resetForm();
               setImages([]);
               setOpenCommentField(null);
-              toast.success('تم إضافة التعليق بنجاح');
-            },
-            onError: (error) => {
-              toast.error(error.message);
             },
           },
         );

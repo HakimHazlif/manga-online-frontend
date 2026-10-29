@@ -2,15 +2,14 @@
 
 import { useAddComment } from '@/features/comment/hooks/useAddComment';
 import { CommentFormData } from '@/features/comment/schemas/commentSchema';
-import { Field, useFormikContext } from 'formik';
+import { useFormikContext } from 'formik';
 import { InputHTMLAttributes, useState } from 'react';
 import FlexContainer from '../containers/FlexContainer';
-import CommentAttachments from '@/components/features/comment/CommentAttachments';
 import Spinner from '../loading/Spinner';
-import { IoClose, IoSend, IoSendSharp } from 'react-icons/io5';
+import { IoClose, IoSendSharp } from 'react-icons/io5';
 import { useCommentContext } from '@/context/CommentsProvider.context';
 import ExpandTextarea from './ExpandTextarea';
-import { IoMdSend } from 'react-icons/io';
+import CommentAttachments from '@/features/comment/components/CommentAttachments';
 
 type FormId = keyof CommentFormData;
 
