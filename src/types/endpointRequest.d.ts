@@ -1,4 +1,4 @@
 export type EndpointRequest<U = void, O = void> = {
-  url: string | ((args: U) => string);
-  options: RequestInit | ((args: O) => RequestInit);
+  url: [U] extends [void] ? string : ((args: U) => string);
+  options: [O] extends [void] ? RequestInit : ((args: O) => RequestInit);
 };
