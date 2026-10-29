@@ -17,7 +17,7 @@ export const AUTH_API = {
       credentials: 'include',
       body: JSON.stringify(body),
     }),
-  } satisfies EndpointRequest<void, SignupFormData>,
+  } satisfies EndpointRequest<never, SignupFormData>,
 
   login: {
     url: `${API_BASE}/auth/login`,
@@ -26,7 +26,7 @@ export const AUTH_API = {
       credentials: 'include',
       body: JSON.stringify(body),
     }),
-  } satisfies EndpointRequest<void, LoginFormData>,
+  } satisfies EndpointRequest<never, LoginFormData>,
 
   refresh: {
     url: `${API_BASE}/auth/refresh`,
@@ -51,7 +51,7 @@ export const AUTH_API = {
       credentials: 'include',
       body: JSON.stringify(body),
     }),
-  } satisfies EndpointRequest<void, ResendTokenBody>,
+  } satisfies EndpointRequest<never, ResendTokenBody>,
 
   confirmEmail: {
     url: ({ token, process }: ConfirmEmailArgs) =>
@@ -69,7 +69,7 @@ export const AUTH_API = {
       credentials: 'include',
       body: JSON.stringify(body),
     }),
-  } satisfies EndpointRequest<void, PasswordForgetData>,
+  } satisfies EndpointRequest<never, PasswordForgetData>,
 
   passwordReset: {
     url: ({ token }: { token: string }) =>
@@ -88,7 +88,7 @@ export const AUTH_API = {
       credentials: 'include',
       body: JSON.stringify(body),
     }),
-  } satisfies EndpointRequest<void, UpdateUsernameFormData>,
+  } satisfies EndpointRequest<never, UpdateUsernameFormData>,
 
   updateEmail: {
     url: `${API_BASE}/auth/update-email`,
@@ -97,7 +97,7 @@ export const AUTH_API = {
       credentials: 'include',
       body: JSON.stringify(body),
     }),
-  } satisfies EndpointRequest<void, EmailFormData>,
+  } satisfies EndpointRequest<never, EmailFormData>,
 
   updatePassword: {
     url: `${API_BASE}/auth/update-password`,
@@ -106,5 +106,5 @@ export const AUTH_API = {
       credentials: 'include',
       body: JSON.stringify(body),
     }),
-  } satisfies EndpointRequest<void, PasswordFormData>,
+  } satisfies EndpointRequest<never, PasswordFormData>,
 };
