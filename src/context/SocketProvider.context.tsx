@@ -1,7 +1,7 @@
 'use client';
 
 import { getSocket } from '@/config/socket';
-import { Comment, ContainerComment } from '@/features/comment/types/comment';
+import { Comment } from '@/features/comment/types/comment';
 import { CommentableTypes } from '@/features/comment/enums/enums';
 import { MetadataType } from '@/types/Metadata';
 import { useQueryClient } from '@tanstack/react-query';
@@ -31,25 +31,16 @@ const SocketProvider = ({ children }: { children: ReactNode }) => {
   const queryClient = useQueryClient();
 
   const invalidateQueries = useCallback(
-    (
-      comment: Comment & {
-        commentableId: string;
-        commentableType: CommentableTypes;
-        containerComment: ContainerComment | null;
-      },
-    ) => {
-      const { commentableId, commentableType, containerComment } = comment;
+    (comment: Comment) => {
+      const { id, parentId, referenceId } = comment;
+      const containerId = parentId || referenceId;
 
-      if (containerComment)
+      if (containerId)
         queryClient.invalidateQueries({
-          queryKey: [
-            'comments',
-            containerComment.commentableType,
-            containerComment.commentableId,
-          ],
+          queryKey: ['comments', containerId],
         });
       queryClient.invalidateQueries({
-        queryKey: ['comments', commentableType, commentableId],
+        queryKey: ['comments', id],
       });
     },
     [queryClient],
