@@ -1,9 +1,9 @@
 import FlexContainer from '@/components/ui/containers/FlexContainer';
 import Heading from '@/components/ui/headings/Heading';
-import { useComments } from '@/features/comment/hooks/useComments.hook';
+import { useCommentList } from '../hooks/useCommentList';
 
 const CommentsHeader = () => {
-  const { commentsCount } = useComments();
+  const { commentsCount } = useCommentList();
   return (
     <FlexContainer
       role="section"

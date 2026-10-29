@@ -3,9 +3,9 @@
 import { Dispatch, SetStateAction } from 'react';
 import UsersReplies from './UsersReplies';
 import ShowRepliesThread from '@/components/ui/lines/ShowRepliesThread';
-import { useCommentReplies } from '@/features/comment/hooks/useCommentReplies.hook';
 import { getMorphologyExpression } from '@/lib/date.helpers';
 import LoadingUserComment from '@/components/ui/loading/LoadingUserComment';
+import { useCommentList } from '../hooks/useCommentList';
 
 const CommentReplies = ({
   repliesCount,
@@ -19,7 +19,7 @@ const CommentReplies = ({
   setShowReplies: Dispatch<SetStateAction<boolean>>;
 }) => {
   const { hasNextPage, isFetchingNextPage, fetchNextPage, remainingCount } =
-    useCommentReplies(commentId);
+    useCommentList({ isReplies: true });
 
   return (
     <div className="relative">
