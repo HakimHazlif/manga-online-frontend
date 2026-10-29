@@ -20,14 +20,12 @@ const ReaderHeader = ({
   chapter: Chapter;
 }) => {
   const { readerToggles, dispatchToggles } = useReader();
-  const { setCurrentItemData } = useCommentContext();
+  const { setReferenceId, setCommentRoute } = useCommentContext();
 
   useEffect(() => {
-    setCurrentItemData({
-      itemId: chapter.id,
-      category: CommentableTypes.chapters,
-    });
-  }, [chapter.id, setCurrentItemData]);
+    setReferenceId(chapter.id);
+    setCommentRoute(CommentableTypes.chapters);
+  }, [chapter.id]);
 
   return (
     <FlexContainer
