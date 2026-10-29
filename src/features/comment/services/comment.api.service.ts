@@ -77,7 +77,12 @@ export abstract class CommentApiService {
     );
   }
 
-  async delete({ referenceId, commentId }: WriteCommentArgs): Promise<object> {
+  // Explaining: parentId is unused here, but it is included only for invalidate cache list that deleted target belong to via query.onSuccess
+  async delete({
+    referenceId,
+    commentId,
+    parentId,
+  }: WriteCommentArgs): Promise<object> {
     const fetcher = new Responser();
     return await fetcher.fetchOne(
       this.COMMENT_API.delete.url({ referenceId, commentId }),
