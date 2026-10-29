@@ -1,13 +1,9 @@
-import { useAddImageToComment } from '@/features/comment/hooks/useAddImageToComment';
-import { useDeleteImageFromComment } from '@/features/comment/hooks/useDeleteImageFromComment';
-import { CommentFormData } from '@/features/comment/schemas/commentSchema';
 import { Comment } from '@/features/comment/types/comment';
-import { ErrorMessage, Form, useFormikContext } from 'formik';
-import { ChangeEvent, useState } from 'react';
+import { ErrorMessage, Form } from 'formik';
+import { useState } from 'react';
 import CommentInput from '../../../components/ui/inputs/CommentInput';
-import { useCommentContext } from '@/context/CommentsProvider.context';
-import { MAX_AVATAR_SIZE } from '@/features/user/utils/avatarSize.constant';
 import CommentImagesGalury from '@/features/comment/components/CommentImagesGalury';
+import { useCommentImagesManagement } from '../hooks/useCommentImages';
 
 const UpdateCommentForm = ({
   comment,
@@ -19,82 +15,12 @@ const UpdateCommentForm = ({
   isCommentLoading: boolean;
 }) => {
   const [isFocused, setIsFocused] = useState<boolean>(false);
-  const { currentItemData, setOpenCommentUpdate } = useCommentContext();
 
-  const { errors, touched, setErrors } = useFormikContext<CommentFormData>();
+  const { handleRemoveImage, handleUploadImage, errors, touched, isPending } =
+    useCommentImagesManagement(comment);
+  const isLoading = isPending || isCommentLoading;
 
-  const { addCommentImage, isLoading: isAddingImages } = useAddImageToComment();
-  const { deleteCommentImage, isLoading: isDeletingImages } =
-    useDeleteImageFromComment();
-  const isLoading = isAddingImages || isDeletingImages || isCommentLoading;
-
-  function handleImageUpload(e: ChangeEvent<HTMLInputElement>) {
-    const files = Array.from(e.target?.files || []);
-    const maxSizeByMB = MAX_AVATAR_SIZE / (1024 * 1024);
-
-    if (comment?.images.length > 10) {
-      setErrors({
-        ...errors,
-        images: 'الحد الأقصى لعدد الصور المرفوعة هو 10 صور',
-      });
-      return;
-    }
-
-    if (files.length + comment?.images.length > 10) {
-      setErrors({
-        ...errors,
-        images: 'لا يمكنك رفع أكثر من 10 صور في المرة الواحدة',
-      });
-      return;
-    }
-
-    files.forEach((file) => {
-      if (file.size > MAX_AVATAR_SIZE) {
-        setErrors({
-          ...errors,
-          images: `يجب أن يكون حجم الملف أقل من ${maxSizeByMB}MB`,
-        });
-        return;
-      }
-
-      const allowedTypes = [
-        'image/jpeg',
-        'image/jpg',
-        'image/png',
-        'image/webp',
-      ];
-      if (!allowedTypes.includes(file.type)) {
-        setErrors({
-          ...errors,
-          images: 'نوع الملف غير مدعوم. استخدم JPG, PNG, أو WebP',
-        });
-        return;
-      }
-
-      if (currentItemData)
-        addCommentImage({
-          images: files,
-          itemId: currentItemData?.itemId,
-          category: currentItemData?.category,
-          commentId: comment.id,
-        });
-    });
-
-    e.target.value = '';
-  }
-
-  function handleRemoveImage(id: string) {
-    const image = comment?.images.find((img) => img.id === id);
-
-    if (image && currentItemData)
-      deleteCommentImage({
-        images: [image],
-        itemId: currentItemData?.itemId,
-        category: currentItemData?.category,
-        commentId: comment.id,
-      });
-  }
-
+  // TODO: enhance the UX of this component: add isLoading interface
   return (
     <Form
       className={`mt-1 rounded-md shadow-sm py-4 px-6 bg-surface-1 ${
@@ -118,7 +44,7 @@ const UpdateCommentForm = ({
             ? 'جاري تحميل تعليقك...'
             : 'شارك أفكارك حول هذا الفصل...'
         }
-        handleImageUpload={handleImageUpload}
+        handleImageUpload={handleUploadImage}
         addCancelButton
       />
 
