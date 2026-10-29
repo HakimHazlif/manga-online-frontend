@@ -1,70 +1,8 @@
-import { useCommentContext } from '@/context/CommentsProvider.context';
-import { postRequest } from '@/lib/fetchData';
-import { Comment } from '@/features/comment/types/comment';
-import { CommentableTypes } from '@/features/comment/enums/enums';
-import { useMutation, useQueryClient } from '@tanstack/react-query';
-import toast from 'react-hot-toast';
-
-const URL_API = `${process.env.SERVER_API_BASE}`;
+import { useComments } from './useComment';
 
 export const useAddImageToComment = () => {
-  const queryClient = useQueryClient();
-  const { currentParentCommentId } = useCommentContext();
-
-  const { isPending, error, mutate } = useMutation({
-    mutationFn: addImangesToComment,
-    onSuccess: (_, variables) => {
-      // currentParentCommentId serves as the parent container that updates all replies data. why don't we use data.commentableId instead? that because the it the id of comment that itself one of the replies of parent comment.
-      const queryKey = currentParentCommentId
-        ? ['comments', CommentableTypes.replies, currentParentCommentId]
-        : ['comments', variables.category, variables.itemId];
-
-      queryClient.cancelQueries({
-        queryKey,
-      });
-      queryClient.invalidateQueries({
-        queryKey,
-      });
-
-      queryClient.invalidateQueries({
-        queryKey: [
-          'comment',
-          variables.category,
-          variables.itemId,
-          variables.commentId,
-        ],
-      });
-    },
-    onError: (error) => {
-      toast.error(error.message);
-    },
-  });
+  const { useAddImages } = useComments();
+  const { error, mutate, isPending } = useAddImages();
 
   return { error, isLoading: isPending, addCommentImage: mutate };
 };
-
-async function addImangesToComment({
-  images,
-  category,
-  itemId,
-  commentId,
-}: {
-  images: File[];
-  itemId: string;
-  category: CommentableTypes;
-  commentId: string;
-}) {
-  const formData = new FormData();
-
-  images?.forEach((file) => {
-    if (file instanceof File) {
-      formData.append('images', file);
-    }
-  });
-
-  return await postRequest
-    .includeCredentials()
-    .fetchSingleItemData<Comment>(
-      `${URL_API}/${category}/${itemId}/comments/${commentId}/images`,
-    );
-}
