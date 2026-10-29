@@ -5,5 +5,5 @@ export interface CreateCommentArgs {
 
 export interface CreateCommentBody {
   content: string;
-  images: (File | null | undefined)[];
+  images: (File | null | undefined)[] | undefined;
 }

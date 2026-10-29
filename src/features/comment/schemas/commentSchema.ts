@@ -27,6 +27,7 @@ export const commentSchema = yup.object({
         )
         .nullable(),
     )
+    .optional()
     .max(10, 'لا يمكنك رفع أكثر من 10 صور'),
 });
 
