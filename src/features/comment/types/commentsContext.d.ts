@@ -7,8 +7,8 @@ export interface CommentsContextType {
   setOpenCommentField: Dispatch<SetStateAction<string | null>>;
   openCommentUpdate: string | null;
   setOpenCommentUpdate: Dispatch<SetStateAction<string | null>>;
-  commentId: string | undefined;
-  setCommentId: Dispatch<SetStateAction<string | undefined>>;
+  parentId: string | undefined;
+  setParentId: Dispatch<SetStateAction<string | undefined>>;
   commentRoute: CommentableTypes;
   setCommentRoute: Dispatch<SetStateAction<CommentableTypes>>;
   referenceId: string | undefined;

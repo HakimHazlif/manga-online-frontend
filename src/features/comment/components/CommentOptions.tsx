@@ -30,12 +30,8 @@ const CommentOptions = ({
   isHidden?: boolean;
 }) => {
   const { id } = useAppSelector(currentUser);
-  const {
-    setOpenCommentUpdate,
-    setCommentId,
-    commentId: parentId,
-    referenceId,
-  } = useCommentContext();
+  const { setOpenCommentUpdate, setParentId, parentId, referenceId } =
+    useCommentContext();
   const [openDeleteConfirmation, setOpenDeleteConfirmation] =
     useState<boolean>(false);
   const { deleteComment, isLoading: isDeleting } = useDeleteComment();
@@ -139,7 +135,7 @@ const CommentOptions = ({
       <CommentableButton
         padding="p-2 relative z-[80]"
         onClick={() => {
-          setCommentId(parentCommentId);
+          setParentId(parentCommentId);
           onToggle();
         }}
         buttonRef={buttonRef}

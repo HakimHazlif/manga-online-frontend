@@ -31,7 +31,7 @@ const CommentActions = ({
   isHidden?: boolean;
 }) => {
   const { id: userId } = useAppSelector(currentUser);
-  const { setOpenCommentField, openCommentField, setCurrentParentCommentId } =
+  const { setOpenCommentField, openCommentField, setParentId } =
     useCommentContext();
 
   const userReact: ReactionResponse | undefined = useMemo(
@@ -85,7 +85,7 @@ const CommentActions = ({
           <ReplyButton
             handleOpenCommentInput={() => {
               setOpenCommentField(commentId);
-              setCurrentParentCommentId(parentCommentId);
+              setParentId(parentCommentId);
             }}
           />
           <CommentOptions

@@ -57,7 +57,7 @@ const formatErrorMsg = (action: CommentActions = 'add'): string => {
 };
 
 export function useComments() {
-  const { commentRoute, referenceId, commentId } = useCommentContext();
+  const { commentRoute, referenceId, parentId } = useCommentContext();
   const queryClient = useQueryClient();
   const oneKey = (commentId: string) => ['comment', commentId];
   const listKey = (containerId: string) => ['comments', containerId]; // containerId = referenceId or parentId
@@ -132,16 +132,16 @@ export function useComments() {
 
   const useReplies = () =>
     useInfiniteQuery({
-      queryKey: listKey(commentId as string),
+      queryKey: listKey(parentId as string),
       queryFn: ({ pageParam }) => {
         return commentApiService.getAll({
           referenceId: referenceId as string,
-          commentId,
+          commentId: parentId,
           page: pageParam,
         });
       },
       ...commonInitniteQueryOptions,
-      enabled: !!referenceId && !!commentId,
+      enabled: !!referenceId && !!parentId,
     });
 
   const useAdd = () =>

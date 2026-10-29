@@ -2,7 +2,7 @@
 
 import { CommentsContextType } from '@/features/comment/types/commentsContext';
 import { createContext, ReactNode, useContext, useState } from 'react';
-import { CommentRoutes } from '@/features/comment/services/comment.api.service';
+import { CommentableTypes } from '@/features/comment/enums/enums';
 
 const CommentsContext = createContext<CommentsContextType | null>(null);
 
@@ -11,8 +11,10 @@ const CommentsContextProvider = ({ children }: { children: ReactNode }) => {
   const [openCommentUpdate, setOpenCommentUpdate] = useState<string | null>(
     null,
   );
-  const [commentRoute, setCommentRoute] = useState<CommentRoutes>('manga');
-  const [commentId, setCommentId] = useState<string | undefined>(undefined);
+  const [commentRoute, setCommentRoute] = useState<CommentableTypes>(
+    CommentableTypes.manga,
+  );
+  const [parentId, setParentId] = useState<string | undefined>(undefined);
   const [referenceId, setReferenceId] = useState<string | undefined>(undefined);
 
   return (
@@ -22,8 +24,8 @@ const CommentsContextProvider = ({ children }: { children: ReactNode }) => {
         setOpenCommentField,
         openCommentUpdate,
         setOpenCommentUpdate,
-        commentId,
-        setCommentId,
+        parentId,
+        setParentId,
         commentRoute,
         setCommentRoute,
         referenceId,

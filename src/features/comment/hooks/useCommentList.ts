@@ -7,7 +7,7 @@ export function useCommentList({
   isReplies = false,
 }: { isReplies?: boolean } = {}) {
   const [remainingCount, setRemainingCount] = useState<number>(-1);
-  const { referenceId, commentId, commentRoute } = useCommentContext();
+  const { referenceId, parentId, commentRoute } = useCommentContext();
   const { socket } = useSocket();
 
   const { useList, useReplies } = useComments();
@@ -29,9 +29,7 @@ export function useCommentList({
   useEffect(() => {
     if (!socket) return;
 
-    isReplies &&
-      commentId &&
-      socket.emit(`join_comment_replies_room`, commentId);
+    isReplies && parentId && socket.emit(`join_comment_replies_room`, parentId);
 
     !isReplies &&
       referenceId &&
@@ -45,8 +43,8 @@ export function useCommentList({
 
     return () => {
       isReplies &&
-        commentId &&
-        socket?.emit(`leave_comment_replies_room`, commentId);
+        parentId &&
+        socket?.emit(`leave_comment_replies_room`, parentId);
       !isReplies &&
         referenceId &&
         socket?.emit(
@@ -54,7 +52,7 @@ export function useCommentList({
           referenceId,
         );
     };
-  }, [socket, referenceId, commentId]);
+  }, [socket, referenceId, parentId]);
 
   useEffect(() => {
     const lastPage = data?.pages?.at(-1);
