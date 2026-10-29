@@ -33,6 +33,13 @@ export abstract class CommentApiService {
     }
   }
 
+  async getOne(args: WriteCommentArgs): Promise<Comment> {
+    const fetcher = new Responser();
+    return await fetcher.fetchOne<Comment>(this.COMMENT_API.getOne.url(args), {
+      options: this.COMMENT_API.getOne.options,
+    });
+  }
+
   async getAll(getArgs: {
     referenceId: string;
     commentId?: string | null;

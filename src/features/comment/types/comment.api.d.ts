@@ -1,4 +1,7 @@
+import { EndpointRequest } from '@/types/endpointRequest';
+
 export type CommentApis = {
+  getOne: EndpointRequest<WriteCommentArgs>;
   getAll: EndpointRequest<{
     referenceId: string;
     parentId?: string | null;
