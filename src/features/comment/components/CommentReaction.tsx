@@ -25,26 +25,19 @@ const CommentReaction = ({
   );
   const [openReactions, setOpenReaction] = useState<boolean>(false);
   const queryClient = useQueryClient();
-  const { currentItemData } = useCommentContext();
+  const { referenceId, commentRoute } = useCommentContext();
   const { addReaction } = useAddReaction();
   const { updateReaction } = useUpdateReaction();
   const { deleteReaction } = useDeleteReaction();
 
   function invalidateComments() {
-    // why didn't I use ['comment', commentId] instead? that because during the initial render, sends six requests at once isn't the same of sends one request.
-    // I know that more complacited than using clear ['comment', commentId].
-    // I use ['comment', commentId] only during comment updating. in sense I use it when the update form has opened
     if (parentCommentId) {
       queryClient.invalidateQueries({
-        queryKey: ['comments', CommentableTypes.replies, parentCommentId],
+        queryKey: ['comments', commentRoute, parentCommentId],
       });
-    } else
+    } else if (referenceId)
       queryClient.invalidateQueries({
-        queryKey: [
-          'comments',
-          currentItemData?.category,
-          currentItemData?.itemId,
-        ],
+        queryKey: ['comments', commentRoute, referenceId],
       });
   }
 

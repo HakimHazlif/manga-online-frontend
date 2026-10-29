@@ -18,7 +18,7 @@ const UpdateCommentFormik = ({
   commentId: string;
 }) => {
   const { comment, isLoading } = useComment(commentId);
-  const { setOpenCommentUpdate, currentItemData } = useCommentContext();
+  const { setOpenCommentUpdate, referenceId } = useCommentContext();
   const { updateComment } = useUpdateComment();
 
   if (!comment && !isLoading) {
@@ -36,7 +36,7 @@ const UpdateCommentFormik = ({
         updatedComment: CommentFormData,
         { setSubmitting, resetForm },
       ) => {
-        if (!currentItemData?.itemId && !currentItemData?.category) {
+        if (!referenceId) {
           toast.error('حدث خطأ ما. رجاء أعد المحاولة لاحقا');
           setSubmitting(false);
           return;
@@ -53,10 +53,9 @@ const UpdateCommentFormik = ({
 
         updateComment(
           {
-            updatedComment: { content: updatedComment.content },
+            content: updatedComment.content,
             commentId: commentId,
-            itemId: currentItemData?.itemId,
-            category: currentItemData?.category,
+            referenceId,
           },
           {
             onSuccess: () => {
