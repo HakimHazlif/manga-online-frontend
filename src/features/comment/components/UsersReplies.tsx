@@ -1,11 +1,13 @@
 'use client';
 
-import { useCommentReplies } from '@/features/comment/hooks/useCommentReplies.hook';
 import UserComment from './UserComment';
 import LoadingUserComment from '@/components/ui/loading/LoadingUserComment';
+import { useCommentList } from '../hooks/useCommentList';
 
 const UsersReplies = ({ commentId }: { commentId: string }) => {
-  const { replies, repliesCount, isLoading } = useCommentReplies(commentId);
+  const { comments, commentsCount, isLoading } = useCommentList({
+    isReplies: true,
+  });
 
   return (
     <div className="flex flex-col gap-6 mt-4">
@@ -13,13 +15,13 @@ const UsersReplies = ({ commentId }: { commentId: string }) => {
         ? Array.from({ length: 3 }, (_, i) => i).map((sk) => (
             <LoadingUserComment key={sk} />
           ))
-        : replies?.map((reply, index) => (
+        : comments?.map((reply, index) => (
             <UserComment
               key={reply.id}
               comment={reply}
               parentCommentId={commentId}
               depth={1}
-              isLast={repliesCount - 1 === index}
+              isLast={commentsCount - 1 === index}
             />
           ))}
     </div>

@@ -1,9 +1,9 @@
 'use client';
 
-import { useComments } from '@/features/comment/hooks/useComments.hook';
 import UserComment from './UserComment';
 import { getMorphologyExpression } from '@/lib/date.helpers';
 import LoadingUserComment from '@/components/ui/loading/LoadingUserComment';
+import { useCommentList } from '../hooks/useCommentList';
 
 const UsersComments = () => {
   const {
@@ -13,7 +13,7 @@ const UsersComments = () => {
     isFetchingNextPage,
     fetchNextPage,
     hasNextPage,
-  } = useComments();
+  } = useCommentList();
 
   function handleShowMoreComments() {
     fetchNextPage();
