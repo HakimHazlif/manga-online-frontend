@@ -1,6 +1,6 @@
 export const developmentConfig = {
-  baseUrl: 'http://localhost:3000',
+  baseUrl: process.env.CLIENT_URL,
   env: {
-    apiUrl: 'http://localhost:3000/api/v4',
+    apiUrl: process.env.SERVER_API_BASE,
   },
 };
