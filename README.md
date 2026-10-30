@@ -29,6 +29,8 @@ A modern frontend for reading and managing manga, built with Next.js and TypeScr
 
 ## ⚙️ Environment Configuration
 
+For more details on the internal architecture, see the [State Management Guide](docs/state-management.md).
+
 The following environment variables are required:
 
 | Variable | Description | Example |
