@@ -133,13 +133,13 @@ Global notification system.
 | :--- | :--- | :--- |
 | `AppToaster` | Container for toast notifications. | - |
 
-## 🛠️ Specialized Components
+## 🛠️ Specialized Components (`/ui`)
 Complex components that combine multiple atomic elements.
 
-| Component | Path | Description | Key Props |
-| :--- | :--- | :--- | :--- |
-| `DeleteConfirmation` | `/ui/DeleteConfirmation.tsx` | Modal for confirming destructive actions. | `onDelete`, `onClose`, `isDeleting` |
-| `Pagination` | `/ui/Pagination.tsx` | Dynamic page navigation with range logic. | `totalPages`, `range` |
+| Component | Description | Key Props |
+| :--- | :--- | :--- |
+| `DeleteConfirmation` | Modal for confirming destructive actions. | `onDelete`, `onClose`, `isDeleting` |
+| `Pagination` | Dynamic page navigation with range logic. | `totalPages`, `range` |
 
 ---
 
