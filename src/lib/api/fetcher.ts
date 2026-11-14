@@ -1,12 +1,8 @@
-import {
-  ApiResponse,
-  ApiResponseStatus,
-  ErrorsTypes,
-  FetchArguments,
-} from '@/types/fetcher';
 import { MetadataType } from '@/types/Metadata';
 import { notFound } from 'next/navigation';
 import { SessionRefresher } from '../session/sessionRefresher';
+import { ApiResponse, ErrorsTypes, FetchArguments } from '@/types/fetcher';
+import { ApiResponseStatus } from '../apiResponse.enum';
 
 export class Responser {
   public async fetchOne<T>(

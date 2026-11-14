@@ -1,11 +1,5 @@
 import { MetadataType } from './Metadata';
 
-export enum ApiResponseStatus {
-  SUCCESS = 'success',
-  FAIL = 'fail',
-  ERROR = 'error',
-}
-
 export interface ApiResponse<T> {
   status: ApiResponseStatus;
   data: T;
