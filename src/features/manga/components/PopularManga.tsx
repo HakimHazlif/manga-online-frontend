@@ -5,6 +5,7 @@ import { useState } from 'react';
 import HeaderCover from '../../../components/layout/hero/HeaderCover';
 import HeroPagination from '../../../components/layout/hero/HeroPagination';
 import HeroCarouselSlide from '../../../components/layout/hero/HeroCarouselSlide';
+import { notFound } from 'next/navigation';
 
 const PopularManga = ({ manga }: { manga: Manga[] }) => {
   const [currentInext, setCurrentIndex] = useState<number>(0);
@@ -22,6 +23,8 @@ const PopularManga = ({ manga }: { manga: Manga[] }) => {
   };
 
   const currentItem: Manga = manga[currentInext];
+
+  if (!currentItem) return notFound();
 
   return (
     <div>
