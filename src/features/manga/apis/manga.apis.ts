@@ -1,7 +1,7 @@
 import { API_BASE } from '@/config/api';
 import { EndpointRequest } from '@/types/endpointRequest';
 
-export const MANGA_ROUTE = `${API_BASE}/magna`;
+export const MANGA_ROUTE = `${API_BASE}/manga`;
 
 export const MANGA_API = {
   getAll: {
