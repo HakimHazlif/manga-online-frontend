@@ -1,3 +1,5 @@
+'use client';
+
 import { isLoggedIn } from '@/store/slices/user.slice';
 import { useAppSelector } from '../../../hooks/globalState.hook';
 import { useAddMangaRating } from './useAddMangaRating.hook';

@@ -1,3 +1,5 @@
+'use client';
+
 import { mangaApi } from '@/constants/url';
 import { MangaRating } from '@/features/manga/types/manga';
 import { Responser } from '@/lib/api/fetcher';

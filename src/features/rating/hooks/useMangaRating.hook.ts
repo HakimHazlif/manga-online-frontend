@@ -1,3 +1,5 @@
+'use client';
+
 import { useQuery } from '@tanstack/react-query';
 import { useAppSelector } from '../../../hooks/globalState.hook';
 import { isLoggedIn } from '@/store/slices/user.slice';
