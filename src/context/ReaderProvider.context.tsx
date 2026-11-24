@@ -117,14 +117,15 @@ function reducerReader(state: ReaderState, action: ReaderAction): ReaderState {
       return {
         ...state,
         pages,
-        currentPage: pages.find((p) => p.slug === pageNumber),
+        currentPage: pages?.find((p) => p.slug === pageNumber),
         pageSlugs: {
           prevSlug,
           nextSlug,
         },
-        isFirstPage: pages.findIndex((el) => el.slug === pageNumber) === 0,
+        isFirstPage: pages?.findIndex((el) => el.slug === pageNumber) === 0,
         isLastPage:
-          pages.findIndex((el) => el.slug === pageNumber) === pages.length - 1,
+          pages?.findIndex((el) => el.slug === pageNumber) ===
+          (pages || []).length - 1,
       };
 
     case 'decrease-fit-size':
