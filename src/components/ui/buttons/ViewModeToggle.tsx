@@ -12,7 +12,7 @@ const ViewModeToggle = () => {
         onClick={() => dispatchReader({ type: 'toggle-view-mode' })}
       >
         <div
-          className={`bg-primary-500 h-7 w-17 rounded-full transition-[left] duration-150 ease-in absolute -translate-y-1/2 top-1/2 flex justify-center items-center ${readerState.viewMode === 'horizontal' ? 'left-[1px]' : 'left-[57px]'}`}
+          className={`bg-primary-500 h-7 w-17 rounded-full transition-[left] duration-150 ease-in absolute -translate-y-1/2 top-1/2 flex justify-center items-center ${readerState.viewMode === 'horizontal' ? 'left-px' : 'left-14.25'}`}
         >
           <p className="text-xs text-nowrap">
             قراءة{' '}
