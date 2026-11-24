@@ -14,7 +14,7 @@ export class MangaRatingApiService {
     score: number;
     byGuest?: boolean;
   }): Promise<Rating> {
-    const { url, options } = this.refactorApi({
+    const { url, options } = MangaRatingApiService.refactorApi({
       method: 'POST',
       mangaId,
       score,
@@ -37,7 +37,7 @@ export class MangaRatingApiService {
     score: number;
     byGuest?: boolean;
   }) {
-    const { url, options } = this.refactorApi({
+    const { url, options } = MangaRatingApiService.refactorApi({
       method: 'PATCH',
       mangaId,
       score,
@@ -58,7 +58,7 @@ export class MangaRatingApiService {
     mangaId: string;
     byGuest?: boolean;
   }) {
-    const { url, options } = this.refactorApi({
+    const { url, options } = MangaRatingApiService.refactorApi({
       method: 'DELETE',
       mangaId,
       byGuest,
@@ -102,7 +102,7 @@ export class MangaRatingApiService {
     score?: number;
     byGuest?: boolean;
   }): { url: string; options: RequestInit } {
-    const baseUrl = `${this.API_ROUTE}/${mangaId}/ratings`;
+    const baseUrl = `${MangaRatingApiService.API_ROUTE}/${mangaId}/ratings`;
     let url: string = baseUrl;
     const options: RequestInit = {
       method,
