@@ -29,19 +29,7 @@ const MangaLayout = async ({
   const manga: Manga = await MangaApiService.getBySlug(slug);
   const firstChapter: Chapter = await ChapterApiService.getFirst(manga.id);
 
-  const {
-    id,
-    name,
-    status,
-    views,
-    summary,
-    categories,
-    rating,
-    bookmarksCount,
-    favoritesCount,
-  } = manga;
-
-  console.log('stats', { bookmarksCount, favoritesCount });
+  const { id, name, status, summary, categories } = manga;
 
   return (
     <Page id="chapter-info">
@@ -72,13 +60,7 @@ const MangaLayout = async ({
               <MangaCategories categories={categories} />
 
               {/* TODO: add a request to merge the guest rating as soon as the user logs in or signs up */}
-              <MangaStats
-                mangaId={id}
-                rating={rating}
-                views={views || 0}
-                bookmarks={bookmarksCount}
-                likes={favoritesCount}
-              />
+              <MangaStats mangaId={id} />
             </div>
 
             <div className="max-sm:hidden">
@@ -100,13 +82,7 @@ const MangaLayout = async ({
 
         <MangaCategories categories={categories} />
 
-        <MangaStats
-          mangaId={id}
-          rating={rating}
-          views={views || 0}
-          bookmarks={bookmarksCount}
-          likes={favoritesCount}
-        />
+        <MangaStats mangaId={id} />
       </div>
 
       <div className="sm:hidden my-4">

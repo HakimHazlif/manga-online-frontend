@@ -1,22 +1,16 @@
 'use client';
 
 import FlexContainer from '@/components/ui/containers/FlexContainer';
-import { MangaRating } from '@/features/manga/types/manga';
 import MangaStatUnit from './MangaStatUnit';
+import { useMangaStats } from '../hooks/useMangaStats';
 
-const MangaStats = ({
-  mangaId,
-  rating,
-  views,
-  bookmarks,
-  likes,
-}: {
-  mangaId: string;
-  rating: MangaRating;
-  views: number;
-  bookmarks: number;
-  likes: number;
-}) => {
+const MangaStats = ({ mangaId }: { mangaId: string }) => {
+  const { data, isLoading, isError } = useMangaStats(mangaId);
+
+  if (isError || !data) return null;
+
+  const { rating, bookmarksCount, favoritesCount, views } = data;
+
   return (
     <FlexContainer
       className="xs:text-base text-sm"
@@ -24,10 +18,10 @@ const MangaStats = ({
       jusifyContent="xs:justify-start justify-between"
       flexWrap="flex-wrap"
     >
-      <MangaStatUnit.Rating rating={rating} mangaId={mangaId} />
-      <MangaStatUnit.LikesCount likes={likes} mangaId={mangaId} />
-      <MangaStatUnit.BookmarksCount bookmarks={bookmarks} mangaId={mangaId} />
-      <MangaStatUnit.ViewsCount views={views} />
+      <MangaStatUnit.Rating rating={rating} />
+      <MangaStatUnit.LikesCount favoritesCount={favoritesCount} />
+      <MangaStatUnit.BookmarksCount bookmarksCount={bookmarksCount} />
+      <MangaStatUnit.ViewsCount views={views || 0} />
     </FlexContainer>
   );
 };
