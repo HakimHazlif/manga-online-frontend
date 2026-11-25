@@ -11,7 +11,7 @@ const SignPage = () => {
 
       <SignupForm />
 
-      <div className="text-center">
+      <div className="text-center mt-5">
         <p>
           <span>هل لديك حساب بالفعل؟</span>{' '}
           <Link

@@ -61,7 +61,7 @@ const LoginForm = () => {
               <AuthError error={loginError} email={values.email} />
             )}
 
-            <div className="flex justify-center">
+            <div className="flex justify-center mb-4">
               <Link
                 href={PASSWORD_FORGOT}
                 className="text-primary-500 font-medium hover:text-primary-600 text-center -mb-4"

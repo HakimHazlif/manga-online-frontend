@@ -12,7 +12,7 @@ const LoginPage = () => {
 
       <LoginForm />
 
-      <div className="text-center">
+      <div className="text-center mt-5">
         <p>
           <span>أليس لديك حساب بعد؟</span>{' '}
           <Link
