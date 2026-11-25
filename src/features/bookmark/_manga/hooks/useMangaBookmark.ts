@@ -1,3 +1,5 @@
+'use client';
+
 import { useUserList } from '@/hooks/useUserList';
 import { bookmarks_errors } from '@/lib/error/errorMsg';
 import { bookmark_fulfilled } from '@/lib/fulfilled/successMsg';

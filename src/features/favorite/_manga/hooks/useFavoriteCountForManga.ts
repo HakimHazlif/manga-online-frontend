@@ -1,3 +1,5 @@
+'use client';
+
 import { useMangaFavorite } from './useMangaFavorites';
 
 export function useFavoriteCountForManga(mangaId: string) {

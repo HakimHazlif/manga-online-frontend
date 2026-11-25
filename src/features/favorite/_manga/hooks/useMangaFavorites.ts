@@ -1,3 +1,5 @@
+'use client';
+
 import { useUserList } from '@/hooks/useUserList';
 import { favorites_errors } from '@/lib/error/errorMsg';
 import { favorite_fulfilled } from '@/lib/fulfilled/successMsg';

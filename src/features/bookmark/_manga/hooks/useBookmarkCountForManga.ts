@@ -1,3 +1,6 @@
+'use client'
+
+
 import { useMangaBookmark } from './useMangaBookmark';
 
 export function useBookmarkCountForManga(mangaId: string) {

@@ -1,3 +1,5 @@
+'use client';
+
 import { MangaApiService } from '@/features/manga/services/manga.api.service';
 import { useQuery } from '@tanstack/react-query';
 import { useParams } from 'next/navigation';
