@@ -4,38 +4,38 @@ import { isLoggedIn } from '@/store/slices/user.slice';
 import { useAppSelector } from '../../../hooks/globalState.hook';
 import { useAddMangaRating } from './useAddMangaRating.hook';
 import { useUpdateMangaRating } from './useUpateMangaRating.hook';
-import { useMangaRating } from './useMangaRating.hook';
-import { Dispatch, SetStateAction, useState } from 'react';
+import { useQueryClient } from '@tanstack/react-query';
 
 export function useRating(
   mangaId: string,
-  onClose: () => void,
+  onClose?: () => void,
 ): {
   isLoading: boolean;
-  rating: number;
-  setRating: Dispatch<SetStateAction<number>>;
-  handleRating: () => void;
-  isRated: boolean;
+  handleRating: (isRated: boolean, score: number) => void;
 } {
-  const { mangaRating } = useMangaRating(mangaId);
-
-  const [rating, setRating] = useState<number>(mangaRating?.score || 0);
-
+  const queryClient = useQueryClient();
   const isLoggedUser = useAppSelector(isLoggedIn);
 
   const { addMangaRating, isLoading: isAdding } = useAddMangaRating();
   const { updateMangaRating, isLoading: isUpdating } = useUpdateMangaRating();
 
-  const isRated = !!mangaRating?.id && rating > 0;
-
-  function handleRating() {
+  function handleRating(isRated: boolean, score: number) {
     const ratingMutationObj = {
       mangaId,
-      score: rating,
+      score,
       byGuest: isLoggedUser ? false : true,
     };
     const mutationOptions = {
-      onSuccess: () => onClose(),
+      onSuccess: () => {
+        queryClient.invalidateQueries({
+          queryKey: ['userMangaRating', mangaId],
+        });
+        queryClient.invalidateQueries({
+          queryKey: ['mangaRatingAvrage', mangaId],
+        });
+        onClose?.();
+        console.log('handleRating:', { ratingMutationObj, mutationOptions });
+      },
     };
 
     if (isRated) updateMangaRating(ratingMutationObj, mutationOptions);
@@ -45,8 +45,5 @@ export function useRating(
   return {
     isLoading: isAdding || isUpdating,
     handleRating,
-    rating,
-    setRating,
-    isRated,
   };
 }

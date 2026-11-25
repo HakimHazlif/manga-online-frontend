@@ -5,18 +5,9 @@ import toast from 'react-hot-toast';
 import { MangaRatingApiService } from '@/features/manga/services/mangaRating.api.service';
 
 export function useUpdateMangaRating() {
-  const queryClient = useQueryClient();
-
   const { mutate, error, isPending } = useMutation({
     mutationFn: MangaRatingApiService.update,
-    onSuccess: (_, variables) => {
-      queryClient.invalidateQueries({
-        queryKey: ['userMangaRating', variables.mangaId],
-      });
-      queryClient.invalidateQueries({
-        queryKey: ['mangaRatingAvrage', variables.mangaId],
-      });
-
+    onSuccess: () => {
       toast.success('تم تحديث تقييم المانجا بنجاح');
     },
     onError: (error: unknown) => {

@@ -5,18 +5,9 @@ import { useMutation, useQueryClient } from '@tanstack/react-query';
 import toast from 'react-hot-toast';
 
 export function useAddMangaRating() {
-  const queryClient = useQueryClient();
-
   const { mutate, error, isPending } = useMutation({
     mutationFn: MangaRatingApiService.add,
-    onSuccess: (_, variables) => {
-      queryClient.invalidateQueries({
-        queryKey: ['userMangaRating', variables.mangaId],
-      });
-      queryClient.invalidateQueries({
-        queryKey: ['mangaRatingAvrage', variables.mangaId],
-      });
-
+    onSuccess: () => {
       toast.success('تم إضافة تقييم للمانجا بنجاح');
     },
     onError: (error: unknown) => {
