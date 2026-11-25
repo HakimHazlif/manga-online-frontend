@@ -63,8 +63,8 @@ export class Responser {
       const opts = this.correctRequetOptions(options);
       const res =
         options?.credentials === 'include'
-          ? await fetch(url, opts)
-          : await this.fetchWithAuth(url);
+          ? await this.fetchWithAuth(url, opts)
+          : await fetch(url, opts);
 
       if (res.status === 204) {
         return this.refactorEmptyData(isSingle, ApiResponseStatus.SUCCESS);
