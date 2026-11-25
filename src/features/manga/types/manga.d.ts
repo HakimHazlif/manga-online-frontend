@@ -1,10 +1,5 @@
 import { Category } from '../../category/types/category';
 
-export type MangaRating = {
-  ratingsCount: number;
-  ratingAvrage: number;
-};
-
 export interface MangaStatus {
   id: string;
   label: string;
