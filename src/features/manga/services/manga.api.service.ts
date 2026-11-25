@@ -2,6 +2,8 @@ import { Responser } from '@/lib/api/fetcher';
 import { Chapter } from '@/features/chapter/types/chapter';
 import { Manga } from '@/features/manga/types/manga';
 import { MANGA_API } from '../apis/manga.apis';
+import { ClientResponser } from '@/lib/api/clientResponse';
+import { MangaStatics } from '../types/mangaStatics';
 
 export class MangaApiService {
   static DEFAULT_ERROR_MSG: string = 'فشل في جلب المانغا';
@@ -42,6 +44,13 @@ export class MangaApiService {
     return await fetcher.fetchOne(MANGA_API.getBySlug.url(slug), {
       options: MANGA_API.getBySlug.options,
       defaultErrorMsg: this.DEFAULT_ERROR_MSG,
+    });
+  }
+
+  static async getStats(id: string): Promise<MangaStatics> {
+    const fetcher = new ClientResponser();
+    return await fetcher.fetchOne(MANGA_API.getStats.url(id), {
+      options: MANGA_API.getStats.options,
     });
   }
 }

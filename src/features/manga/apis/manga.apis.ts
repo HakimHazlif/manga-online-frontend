@@ -41,10 +41,14 @@ export const MANGA_API = {
     options: { method: 'GET' },
   } satisfies EndpointRequest<string>,
 
-  getById: {
-    url: (id: number) => `${MANGA_ROUTE}/id/${id}`,
+  getStats: {
+    url: (id: string) => `${MANGA_ROUTE}/id/${id}/stats`,
     options: { method: 'GET' },
-  } satisfies EndpointRequest<number>,
+  } satisfies EndpointRequest<string>,
+  getById: {
+    url: (id: string) => `${MANGA_ROUTE}/id/${id}`,
+    options: { method: 'GET' },
+  } satisfies EndpointRequest<string>,
 
   getBySlug: {
     url: (slug: string) => `${MANGA_ROUTE}/slug/${slug}`,
