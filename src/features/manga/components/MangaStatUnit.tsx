@@ -1,17 +1,15 @@
 'use client';
 
 import FlexContainer from '@/components/ui/containers/FlexContainer';
-import { useFavoriteCountForManga } from '@/features/favorite/_manga/hooks/useFavoriteCountForManga';
-import { useMangaRatingAvrage } from '@/features/rating/hooks/useMangaRatingAvrage.hook';
-import { MangaRating } from '@/features/manga/types/manga';
 import { ReactNode } from 'react';
 import { BsBookmarkCheckFill } from 'react-icons/bs';
 import { FaHeart, FaRegEye } from 'react-icons/fa';
 import { FaStar } from 'react-icons/fa6';
 import { trimRatingDecimals } from '@/features/rating/types/utils/trimRatingDecimals';
 import { formatMangaStat } from '../utils/formatMangaStat';
-import { useMangaBookmark } from '@/features/bookmark/_manga/hooks/useMangaBookmark';
-import { useBookmarkCountForManga } from '@/features/bookmark/_manga/hooks/useBookmarkCountForManga';
+import { MangaRating } from '../types/mangaStatics';
+
+// TODO: remove useFavoriteCountForManga, useMangaBookmark, useBookmarkCountForManga if you don't need them anymore
 
 type StatUnitProps = {
   iconSize?: number;
@@ -33,7 +31,7 @@ const MangaStatUnit = ({
 };
 
 const ViewsCount = ({
-  views,
+  views = 0,
   iconSize = 20,
   fontSize = 'text-base',
 }: StatUnitProps & { views: number }) => {
@@ -46,65 +44,47 @@ const ViewsCount = ({
 };
 
 const BookmarksCount = ({
-  mangaId,
-  bookmarks,
+  bookmarksCount = 0,
   iconSize = 18,
   fontSize = 'text-base',
-}: StatUnitProps & { bookmarks: number; mangaId: string }) => {
-  const { bookmarksCount } = useBookmarkCountForManga(mangaId);
-
+}: StatUnitProps & { bookmarksCount: number }) => {
   return (
     <MangaStatUnit fontSize={fontSize}>
       <BsBookmarkCheckFill size={iconSize} className="text-amber-500" />
-      <span>{formatMangaStat(bookmarksCount || bookmarks)}</span>
+      <span>{formatMangaStat(bookmarksCount)}</span>
     </MangaStatUnit>
   );
 };
 
 const LikesCount = ({
-  mangaId,
-  likes,
+  favoritesCount = 0,
   iconSize = 20,
   fontSize = 'text-base',
-}: StatUnitProps & { likes: number; mangaId: string }) => {
-  const { favoritesCount } = useFavoriteCountForManga(mangaId);
-
+}: StatUnitProps & { favoritesCount: number }) => {
   return (
     <MangaStatUnit fontSize={fontSize}>
       <FaHeart size={iconSize} className=" text-red-600 fill-current" />
-      <span>{formatMangaStat(favoritesCount || likes)}</span>
+      <span>{formatMangaStat(favoritesCount)}</span>
     </MangaStatUnit>
   );
 };
 
 const Rating = ({
-  mangaId,
-  rating,
+  rating = { ratingScore: 0, ratingsCount: 0 },
   iconSize = 22,
   onlyScore = false,
   fontSize = 'text-base',
 }: StatUnitProps & {
   rating: MangaRating;
   onlyScore?: boolean;
-  mangaId: string;
 }) => {
-  const { ratingsAvrage } = useMangaRatingAvrage(mangaId);
-
   return (
     <MangaStatUnit fontSize={fontSize}>
       <FaStar size={iconSize} className="text-yellow-400 fill-current" />
-      <span>
-        {trimRatingDecimals(
-          ratingsAvrage?.ratingAvrage || rating.ratingAvrage || 0,
-        )}
-      </span>
+      <span>{trimRatingDecimals(rating.ratingScore || 0)}</span>
       {!onlyScore && (
         <span className="text-shadow-xl">
-          (
-          {formatMangaStat(
-            ratingsAvrage?.ratingsCount || rating.ratingsCount || 0,
-          )}
-          )
+          ({formatMangaStat(rating.ratingsCount || 0)})
         </span>
       )}
     </MangaStatUnit>
