@@ -31,7 +31,7 @@ export function useRating(
           queryKey: ['userMangaRating', mangaId],
         });
         queryClient.invalidateQueries({
-          queryKey: ['mangaRatingAvrage', mangaId],
+          queryKey: ['mangaRatingAverage', mangaId],
         });
         onClose?.();
         console.log('handleRating:', { ratingMutationObj, mutationOptions });
