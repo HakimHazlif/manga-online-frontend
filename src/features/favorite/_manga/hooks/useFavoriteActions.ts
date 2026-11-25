@@ -1,3 +1,5 @@
+'use client';
+
 import { useAppSelector } from '@/hooks/globalState.hook';
 import { isLoggedIn } from '@/store/slices/user.slice';
 import { FORRBIDEN_MSG } from '@/lib/error/errorMsg';
@@ -9,24 +11,30 @@ export function useFavoriteActions(mangaId: string) {
 
   const { useOne: useFavorited, useAdd, useRemove } = useMangaFavorite(mangaId);
   const { data: favorited, isLoading: isFetching } = useFavorited();
+
   const { mutate: add, isPending: isAdding } = useAdd();
   const { mutate: remove, isPending: isRemoving } = useRemove();
 
   function onRemove() {
-    if (!isLoggedUser) toast.error(FORRBIDEN_MSG);
+    if (!isLoggedUser) {
+      toast.error(FORRBIDEN_MSG);
+      return;
+    }
 
     remove({ id: mangaId });
   }
 
   function onAdd() {
-    if (!isLoggedUser) toast.error(FORRBIDEN_MSG);
+    if (!isLoggedUser) {
+      toast.error(FORRBIDEN_MSG);
+      return;
+    }
 
     add({ id: mangaId });
   }
 
   return {
     isAdding,
-    add,
     onAdd,
     isRemoving,
     remove,

@@ -1,3 +1,5 @@
+'use client';
+
 import { isLoggedIn } from '@/store/slices/user.slice';
 import { useAppSelector } from '../../../../hooks/globalState.hook';
 import toast from 'react-hot-toast';
@@ -32,13 +34,19 @@ export function useMangaBookmarkActions(
   const { mutate: remove, isPending: isRemoving } = useRemove();
 
   function onRemove() {
-    if (!isLoggedUser) toast.error(FORRBIDEN_MSG);
+    if (!isLoggedUser) {
+      toast.error(FORRBIDEN_MSG);
+      return;
+    }
 
     remove({ id: mangaId });
   }
 
   function onAdd() {
-    if (!isLoggedUser) toast.error(FORRBIDEN_MSG);
+    if (!isLoggedUser) {
+      toast.error(FORRBIDEN_MSG);
+      return;
+    }
 
     add(
       { id: mangaId, status: bookmarkStatus },
