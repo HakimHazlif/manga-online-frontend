@@ -7,15 +7,15 @@ export const bookmarkStatusOptions: BookmarkStatusOption[] = [
     value: BookmarkStatus.Planned,
   },
   {
-    label: 'أقرأ حاليا',
+    label: 'قيد القراءة',
     value: BookmarkStatus.Reading,
   },
   {
-    label: 'مكتمل',
+    label: 'أكملت قراءته',
     value: BookmarkStatus.Completed,
   },
   {
-    label: 'متوقف مؤقتا',
+    label: 'علقت',
     value: BookmarkStatus.OnHold,
   },
 ];
