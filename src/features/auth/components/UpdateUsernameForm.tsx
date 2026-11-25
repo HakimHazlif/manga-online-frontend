@@ -10,9 +10,9 @@ import SubmitionButton from '../../../components/ui/buttons/SubmitionButton';
 import { useAppDispatch, useAppSelector } from '@/hooks/globalState.hook';
 import { authError, user } from '@/store/slices/user.slice';
 import AuthError from '../../../components/ui/errors/AuthError';
-import { MAX_USERNAME_LENGTH } from '@/constants/lengths';
 import { CancelButton } from '../../../components/ui/buttons/CancelButton';
 import { AuthApiService } from '@/features/auth/services/auth.api.service';
+import { MAX_USERNAME_LENGTH } from '@/features/user/utils/fieldLengths.constant';
 
 const UpdateUsernameForm = ({ onClose }: { onClose: () => void }) => {
   const dispatch = useAppDispatch();
