@@ -41,6 +41,8 @@ const MangaLayout = async ({
     favoritesCount,
   } = manga;
 
+  console.log('stats', { bookmarksCount, favoritesCount });
+
   return (
     <Page id="chapter-info">
       <div className="blur-md absolute inset-0 max-h-150 z-[-1000]">
@@ -69,6 +71,7 @@ const MangaLayout = async ({
             <div className="max-xs:hidden mb-6">
               <MangaCategories categories={categories} />
 
+              {/* TODO: add a request to merge the guest rating as soon as the user logs in or signs up */}
               <MangaStats
                 mangaId={id}
                 rating={rating}
