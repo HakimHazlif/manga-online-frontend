@@ -35,7 +35,7 @@ const MangaBookmarkButton = ({ mangaId }: { mangaId: string }) => {
       {isBooked ? (
         <SolidButton
           paddings="xs:px-5 px-2"
-          className="w-full flex justify-center text-base md:text-lg h-11"
+          className="max-w-44 min-w-36 flex justify-center text-base md:text-lg h-11"
           background="bg-amber-500"
           onClick={onRemove}
         >
@@ -51,7 +51,7 @@ const MangaBookmarkButton = ({ mangaId }: { mangaId: string }) => {
       ) : (
         <OutlineButton
           paddings="xs:px-5 px-2"
-          className="w-full text-base md:text-lg h-11"
+          className="max-w-44 min-w-36 flex justify-center text-base md:text-lg h-11"
           onClick={onToggle}
         >
           <>
@@ -60,7 +60,7 @@ const MangaBookmarkButton = ({ mangaId }: { mangaId: string }) => {
             ) : (
               <CiBookmarkPlus size={28} />
             )}
-            <span>احفظ في مكتبتي</span>
+            <span>احفظ</span>
           </>
         </OutlineButton>
       )}
