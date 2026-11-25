@@ -1,11 +1,8 @@
-import { SERVER_API } from '@/config/api';
-import { Responser } from '@/lib/api/fetcher';
 import { Rating } from '@/features/rating/types/rating';
 import { MANGA_RATING_API } from '../apis/mangaRating.apis';
+import { ClientResponser } from '@/lib/api/clientResponse';
 
 export class MangaRatingApiService {
-  private static API_ROUTE = SERVER_API.MANGA;
-
   static async add({
     mangaId,
     score,
@@ -17,7 +14,7 @@ export class MangaRatingApiService {
   }): Promise<Rating> {
     const { url, options } = MANGA_RATING_API[byGuest ? 'guestAdd' : 'userAdd'];
 
-    const fetcher = new Responser();
+    const fetcher = new ClientResponser();
     return await fetcher.fetchOne(url(mangaId), {
       options: options(score),
       defaultErrorMsg: 'فشل إضافة تقييم للمانجا',
@@ -36,7 +33,7 @@ export class MangaRatingApiService {
     const { url, options } =
       MANGA_RATING_API[byGuest ? 'guestUpdate' : 'userUpdate'];
 
-    const fetcher = new Responser();
+    const fetcher = new ClientResponser();
     return await fetcher.fetchOne(url(mangaId), {
       options: options(score),
       defaultErrorMsg: 'فشل تحديث تقييم المانجا',
@@ -44,7 +41,7 @@ export class MangaRatingApiService {
   }
 
   static async remove({ mangaId }: { mangaId: string }) {
-    const fetcher = new Responser();
+    const fetcher = new ClientResponser();
     return await fetcher.fetchOne(MANGA_RATING_API.delete.url(mangaId), {
       options: MANGA_RATING_API.delete.options,
       defaultErrorMsg: 'فشل تحديث تقييم المانجا',
