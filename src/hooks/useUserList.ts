@@ -56,10 +56,11 @@ export function useUserList<T, C, M>({
       queryKey: oneKey(variables.id),
     });
 
-    if (action !== 'update')
+    if (action !== 'update') {
       queryClient.invalidateQueries({
-        queryKey: countKey(variables.id),
+        queryKey: ['mangaStats', variables.id],
       });
+    }
 
     toast.success(message);
   };
