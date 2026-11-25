@@ -3,27 +3,19 @@
 import Backdrop from '@/components/ui/containers/Backdrop';
 import Heading from '@/components/ui/headings/Heading';
 import Rating from '@/components/ui/rating/Rating';
-import { useMangaRating } from '@/features/rating/hooks/useMangaRating.hook';
-import { useEffect, useState } from 'react';
 import RatingPopup from '../../rating/components/RatingPopup';
 import FlexContainer from '@/components/ui/containers/FlexContainer';
 import { useResizeStars } from '@/hooks/useResizeStars';
 import { usePopup } from '@/hooks/usePopup';
 import { trimRatingDecimals } from '@/features/rating/types/utils/trimRatingDecimals';
+import { useMangaRating } from '@/features/rating/hooks/useMangaRating.hook';
 
 const UserRating = ({ mangaId }: { mangaId: string }) => {
   const { isOpen, onClose, onToggle } = usePopup();
 
-  const { mangaRating } = useMangaRating(mangaId);
-  const [isRated, setIsRated] = useState<boolean>(false);
-  const [rating, setRating] = useState<number>(mangaRating?.score || 0);
+  const { isLoading, isRated, score, setScore } = useMangaRating(mangaId);
 
   const starSize = useResizeStars([20, 18, 18]);
-
-  useEffect(() => {
-    setIsRated(!!mangaRating?.id && rating > 0);
-    setRating(mangaRating?.score || 0);
-  }, [mangaRating, rating, setRating]);
 
   return (
     <FlexContainer
@@ -35,14 +27,22 @@ const UserRating = ({ mangaId }: { mangaId: string }) => {
         fontSize="md:text-base text-sm"
         className="text-center"
       >
-        {isRated ? `تقييمي (${trimRatingDecimals(rating)})` : 'أضف تقييمك'}
+        {isLoading
+          ? 'جارٍ التحميل...'
+          : isRated
+            ? `تقييمي (${trimRatingDecimals(score)})`
+            : 'أضف تقييمك'}
       </Heading.FourthLevel>
 
-      <button className="direction-ltr cursor-pointer" onClick={onToggle}>
+      <button
+        className="direction-ltr cursor-pointer"
+        onClick={onToggle}
+        disabled={isLoading}
+      >
         <Rating
-          value={rating}
+          value={score}
           precision={0.5}
-          onChange={setRating}
+          onChange={setScore}
           size={starSize}
           readOnly
         />

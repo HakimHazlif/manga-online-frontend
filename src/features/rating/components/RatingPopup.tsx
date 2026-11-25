@@ -4,6 +4,7 @@ import Spinner from '@/components/ui/loading/Spinner';
 import Rating from '@/components/ui/rating/Rating';
 import { useRating } from '@/features/rating/hooks/useRating';
 import { useResizeStars } from '@/hooks/useResizeStars';
+import { useMangaRating } from '../hooks/useMangaRating.hook';
 
 const RatingPopup = ({
   mangaId,
@@ -12,10 +13,8 @@ const RatingPopup = ({
   mangaId: string;
   onClose: () => void;
 }) => {
-  const { isLoading, handleRating, rating, setRating, isRated } = useRating(
-    mangaId,
-    onClose,
-  );
+  const { handleRating } = useRating(mangaId, onClose);
+  const { isLoading, isRated, score, setScore } = useMangaRating(mangaId);
 
   const starSize = useResizeStars([45, 40, 36]);
 
@@ -29,17 +28,17 @@ const RatingPopup = ({
         <div className="flex flex-col items-center gap-4">
           <div className="direction-ltr">
             <Rating
-              value={rating}
+              value={score}
               precision={0.5}
-              onChange={setRating}
+              onChange={setScore}
               size={starSize}
             />
           </div>
 
-          <div className="text-lg font-medium text-white">{rating}/5</div>
+          <div className="text-lg font-medium text-white">{score}/5</div>
 
           <PopupButtons
-            onClick={handleRating}
+            onClick={() => handleRating(isRated, score)}
             onClose={onClose}
             disabled={isLoading}
           >
