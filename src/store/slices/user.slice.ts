@@ -59,7 +59,7 @@ const getInitialTheme = (): ThemeStatus => {
 
 export const initialState: InitialState = {
   user: {
-    id: 0,
+    id: '',
     providerId: undefined,
     authProvider: undefined,
     username: '',
