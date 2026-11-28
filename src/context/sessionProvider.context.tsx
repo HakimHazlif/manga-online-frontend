@@ -6,12 +6,14 @@ import { authStatus, isLoggedIn, theme } from '@/store/slices/user.slice';
 import { ThemeStatus } from '@/features/user/enums/user.enum';
 import { createContext, ReactNode, useContext, useEffect } from 'react';
 import { ThemeContextType } from '@/features/user/types/themeContext';
+import { useQueryClient } from '@tanstack/react-query';
 
 export const SessionContext = createContext<ThemeContextType>({
   theme: ThemeStatus.Dark,
 });
 
 const SessionProvider = ({ children }: { children: ReactNode }) => {
+  const client = useQueryClient();
   const dispatch = useAppDispatch();
   const isLogged = useAppSelector(isLoggedIn);
   const themeUser = useAppSelector(theme) as ThemeStatus;
@@ -22,6 +24,12 @@ const SessionProvider = ({ children }: { children: ReactNode }) => {
       dispatch(UserApiService.getMe());
     }
   }, []); // don't add any dependency, because we dispatch setUser only once on app mount
+
+  useEffect(() => {
+    if (isLogged) {
+      client.invalidateQueries({ queryKey: ['userMangaRating'], exact: false });
+    }
+  }, [isLogged]);
 
   useEffect(() => {
     document.documentElement.classList.toggle(
