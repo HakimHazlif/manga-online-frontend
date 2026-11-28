@@ -1,4 +1,4 @@
-import { SERVER_API } from '@/config/api';
+import { API_BASE } from '@/config/api';
 import { Responser } from '@/lib/api/fetcher';
 import { UserResponse } from '@/features/user/utils/userResponse.class';
 import { BioFormData } from '@/features/user/schemas/bioSchema';
@@ -6,7 +6,7 @@ import { UserData } from '@/features/user/types/user';
 import { ThemeStatus } from '@/features/user/enums/user.enum';
 import { createAsyncThunk } from '@reduxjs/toolkit';
 
-const URL_API = `${process.env.SERVER_API_BASE}/users`;
+const URL_API = `${API_BASE}/users`;
 
 interface UpdateUserData {
   // username?: string;
@@ -16,8 +16,6 @@ interface UpdateUserData {
 }
 
 export class UserApiService {
-  static API_ROUTE = `${SERVER_API}/users`;
-
   static getMe = createAsyncThunk(
     'user/get-user',
     async (_, { rejectWithValue }) => {

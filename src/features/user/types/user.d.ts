@@ -1,4 +1,5 @@
 import { OAuthProviders } from '../../auth/_oauth/enums/oauthProviders.enum';
+import { UserRole } from '../../auth/enums/userRole.enum';
 
 export type MemeberUser = {
   id: string;
@@ -9,6 +10,7 @@ export type MemeberUser = {
 
 export type User = {
   authProvider?: OAuthProviders;
+  role?: UserRole;
   email: string;
   bio: string | null;
   createdAt: string;
