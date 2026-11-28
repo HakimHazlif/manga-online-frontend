@@ -6,6 +6,7 @@ import { getDateAgoFormat, isNewItemExpired } from '@/lib/date.helpers';
 import { Chapter } from '@/features/chapter/types/chapter';
 import Link from 'next/link';
 import { FaDownload } from 'react-icons/fa';
+import { ChapterDownloadButton } from './ChapterDownloadButton';
 
 const ChapterItem = ({ chapter }: { chapter: Chapter }) => {
   const isNew = isNewItemExpired(chapter.createdAt);
@@ -60,9 +61,7 @@ const ChapterItem = ({ chapter }: { chapter: Chapter }) => {
           </span>
         )}
 
-        <CircularButton hoverStyle="hover:bg-surface-2" title="تنزيل الفصل">
-          <FaDownload className="text-lg" />
-        </CircularButton>
+        <ChapterDownloadButton chapter={chapter} />
       </div>
     </FlexContainer>
   );
