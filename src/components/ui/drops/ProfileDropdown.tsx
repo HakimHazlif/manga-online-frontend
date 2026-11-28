@@ -5,7 +5,7 @@ import { useAppSelector } from '@/hooks/globalState.hook';
 import Surface from '../containers/Surface';
 import { user } from '@/store/slices/user.slice';
 import { LuLibraryBig } from 'react-icons/lu';
-import { MdOutlineLocalLibrary } from 'react-icons/md';
+import { MdOutlineDashboard, MdOutlineLocalLibrary } from 'react-icons/md';
 import { IoSettingsOutline } from 'react-icons/io5';
 import { RefObject } from 'react';
 import LogoutButton from '../buttons/LogoutButton';
@@ -26,6 +26,13 @@ const ProfileDropdown = ({
   const { username } = useAppSelector(user);
 
   const dropdownOptions: NavigationDropdownOption[] = [
+    {
+      id: 'dashboard',
+      label: 'لوحة التحكم',
+      link: '/dashboard',
+      Icon: MdOutlineDashboard,
+      iconSize: 18,
+    },
     {
       id: 'p1',
       label: 'مكتبتي',
