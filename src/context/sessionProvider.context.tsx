@@ -27,6 +27,7 @@ const SessionProvider = ({ children }: { children: ReactNode }) => {
 
   useEffect(() => {
     if (isLogged) {
+      // Invalidate the userMangaRating query to ensure that the data is refetched when the guest user logs in. This is important because the guest user may have rated manga, and we want to ensure that the logged-in user's ratings are up-to-date.
       client.invalidateQueries({ queryKey: ['userMangaRating'], exact: false });
     }
   }, [isLogged]);
