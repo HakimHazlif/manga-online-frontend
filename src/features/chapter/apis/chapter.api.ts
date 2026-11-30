@@ -24,4 +24,9 @@ export const CHAPTER_APIS = {
       next: { revalidate: 60 * 30 },
     },
   } satisfies EndpointRequest<{ mangaSlug: string; chapterSlug: string }>,
+
+  getRecent: {
+    url: `${CHAPTER_ROUTE}?sortBy=createdAt&sortOrder=DESC&limit=5`,
+    options: { method: 'GET' },
+  } satisfies EndpointRequest,
 };
