@@ -1,0 +1,51 @@
+'use client';
+
+import { LuChartPie } from 'react-icons/lu';
+import { useMangaStatuses } from '../hooks/useMangaStatuses';
+import DashboardPanel from './dashboardPanel';
+import { formatFullNumber } from '@/lib/number.helpers';
+
+const MangaStatusBreakdown = () => {
+  const { data = [], isLoading, isError, refetch } = useMangaStatuses();
+  const total = data.reduce((sum, { count }) => sum + count, 0);
+
+  return (
+    <DashboardPanel
+      title="حالة المانجا"
+      description="توزيع العناوين حسب الحالة"
+      Icon={LuChartPie}
+      isLoading={isLoading}
+      isError={isError}
+      isEmpty={total === 0}
+      onRetry={() => refetch()}
+    >
+      <ul className="space-y-4">
+        {data.map(({ id, label, count }) => {
+          const share = total ? Math.round((count / total) * 100) : 0;
+
+          return (
+            <li key={id}>
+              <div className="mb-1.5 flex justify-between gap-3 text-sm">
+                <span className="min-w-0 truncate font-semibold">{label}</span>
+                <span className="shrink-0 text-color-4">
+                  {formatFullNumber(count)} · <bdi>{share}%</bdi>
+                </span>
+              </div>
+              <div
+                className="h-2 overflow-hidden rounded-full bg-color-6/20"
+                aria-hidden="true"
+              >
+                <div
+                  className="h-full rounded-full bg-primary-500 dark:bg-primary-400"
+                  style={{ width: `${share}%` }}
+                />
+              </div>
+            </li>
+          );
+        })}
+      </ul>
+    </DashboardPanel>
+  );
+};
+
+export default MangaStatusBreakdown;
