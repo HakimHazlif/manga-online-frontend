@@ -26,9 +26,9 @@ export interface Manga {
   userId: string;
   createdAt: Date;
   updatedAt: Date;
-  categories: Category[];
-  status: MangaStatus;
-  rating: MangaRating;
-  bookmarksCount: number;
-  favoritesCount: number;
+  categories?: Category[];
+  status?: MangaStatus;
+  rating?: MangaRating;
+  bookmarksCount?: number;
+  favoritesCount?: number;
 }

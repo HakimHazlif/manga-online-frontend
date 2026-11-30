@@ -1,12 +1,22 @@
 import { Responser } from '@/lib/api/fetcher';
 import { Chapter } from '@/features/chapter/types/chapter';
-import { Manga } from '@/features/manga/types/manga';
+import { Manga, MangaStatus } from '@/features/manga/types/manga';
 import { MANGA_API } from '../apis/manga.apis';
 import { ClientResponser } from '@/lib/api/clientResponse';
 import { MangaStatics } from '../types/mangaStatics';
 
 export class MangaApiService {
   static DEFAULT_ERROR_MSG: string = 'فشل في جلب المانغا';
+
+  static getStatuses() {
+    // fields: { id, label, count: how many related manga }
+    const { url, options } = MANGA_API.getStatuses;
+
+    return new Responser().fetchOne<(MangaStatus & { count: number })[]>(url, {
+      options,
+      defaultErrorMsg: 'فشل الحصول على حالات المانجا',
+    });
+  }
 
   static async getAllChapters(managSlug: string) {
     const fetcher = new Responser();
