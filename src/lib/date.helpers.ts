@@ -1,3 +1,5 @@
+import { LOCALE } from './number.helpers';
+
 export function getDateDiffInSeconds(date: Date | string): number {
   const now = new Date();
   const past = new Date(date);
@@ -84,3 +86,12 @@ export function getMorphologDate(
 ): string {
   return `منذ ${getMorphologyExpression(dateCount, singleExpression, doubleExpression, severalExpression)}`;
 }
+
+export const formatToday = () =>
+  new Intl.DateTimeFormat(LOCALE, { dateStyle: 'full' }).format(new Date());
+
+/** Expects a month in the YYYY-MM format. */
+export const formatMonth = (month: string) =>
+  new Intl.DateTimeFormat(LOCALE, { month: 'short', timeZone: 'UTC' }).format(
+    new Date(`${month}-01T00:00:00Z`),
+  );
