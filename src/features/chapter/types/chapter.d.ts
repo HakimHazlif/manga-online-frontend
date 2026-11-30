@@ -1,3 +1,5 @@
+import { Manga } from '@/features/manga/types/manga';
+
 export interface PageTypes {
   id: string;
   image: string;
@@ -22,4 +24,5 @@ export interface Chapter {
   prevSlug?: string | null;
   nextSlug?: string | null;
   pages?: PageTypes[];
+  manga?: Manga;
 }

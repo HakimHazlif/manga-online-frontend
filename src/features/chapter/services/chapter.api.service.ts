@@ -6,6 +6,15 @@ import { CHAPTER_APIS } from '../apis/chapter.api';
 export class ChapterApiService {
   static DEFAULT_ERROR_MSG: string = 'فشل في جلب الفصل';
 
+  static async getRecent(): Promise<Chapter[]> {
+    const { url, options } = CHAPTER_APIS.getRecent;
+
+    return await new Responser().fetchOne<Chapter[]>(url, {
+      options,
+      defaultErrorMsg: 'فشل الحصول على أحدث الفصول',
+    });
+  }
+
   static async getFirst(mangaId: string): Promise<Chapter> {
     const fetcher = new Responser();
     const res = await fetcher.fetchMany<Chapter>(
