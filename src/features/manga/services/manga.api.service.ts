@@ -52,6 +52,14 @@ export class MangaApiService {
     return result.data;
   }
 
+  static async getHot(): Promise<Manga[]> {
+    const fetcher = new ClientResponser();
+    return await fetcher.fetchOne<Manga[]>(MANGA_API.getHot.url, {
+      options: MANGA_API.getHot.options,
+      defaultErrorMsg: this.DEFAULT_ERROR_MSG,
+    });
+  }
+
   static async getBySlug(slug: string): Promise<Manga> {
     const fetcher = new Responser();
     return await fetcher.fetchOne(MANGA_API.getBySlug.url(slug), {

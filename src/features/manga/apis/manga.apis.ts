@@ -20,6 +20,11 @@ export const MANGA_API = {
     },
   } satisfies EndpointRequest,
 
+  getHot: {
+    url: `${MANGA_ROUTE}?hot=true`,
+    options: { method: 'GET' },
+  } satisfies EndpointRequest,
+
   //   create: {
   //     url: MANGA_ROUTE,
   //     options: (body: CreateMangaDto) => ({
