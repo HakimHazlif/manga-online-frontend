@@ -12,10 +12,13 @@ export class MangaApiService {
     // fields: { id, label, count: how many related manga }
     const { url, options } = MANGA_API.getStatuses;
 
-    return new Responser().fetchOne<(MangaStatus & { count: number })[]>(url, {
-      options,
-      defaultErrorMsg: 'فشل الحصول على حالات المانجا',
-    });
+    return new Responser().fetchOne<(MangaStatus & { mangaCount: number })[]>(
+      url,
+      {
+        options,
+        defaultErrorMsg: 'فشل الحصول على حالات المانجا',
+      },
+    );
   }
 
   static async getAllChapters(managSlug: string) {
