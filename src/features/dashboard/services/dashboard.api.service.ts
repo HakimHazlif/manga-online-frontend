@@ -23,6 +23,12 @@ export class DashboardApiService {
     );
   }
 
+  static getRecentComments() {
+    const { url, options } = DASHBOARD_API.getRecentComments;
+
+    return this.request(url, options, 'فشل الحصول على أحدث التعليقات');
+  }
+
   private static request<T>(
     url: string,
     options: RequestInit,

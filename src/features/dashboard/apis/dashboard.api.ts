@@ -14,8 +14,8 @@ export const DASHBOARD_API = {
     options: { method: 'GET', credentials: 'include' },
   } satisfies EndpointRequest<number>,
 
-  getRecentChapters: {
-    url: (limit: number) => `${DASHBOARD_ROUTE}/recent-chapters?limit=${limit}`,
+  getRecentComments: {
+    url: `${DASHBOARD_ROUTE}/recent-comments`,
     options: { method: 'GET', credentials: 'include' },
-  } satisfies EndpointRequest<number>,
+  } satisfies EndpointRequest,
 };
