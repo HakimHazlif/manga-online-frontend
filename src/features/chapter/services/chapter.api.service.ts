@@ -2,14 +2,15 @@ import { Responser } from '@/lib/api/fetcher';
 import { Chapter } from '@/features/chapter/types/chapter';
 import { unstable_cache } from 'next/cache';
 import { CHAPTER_APIS } from '../apis/chapter.api';
+import { Manga } from '@/features/manga/types/manga';
 
 export class ChapterApiService {
   static DEFAULT_ERROR_MSG: string = 'فشل في جلب الفصل';
 
-  static async getRecent(): Promise<Chapter[]> {
+  static async getRecent(): Promise<(Chapter & { manga: Manga })[]> {
     const { url, options } = CHAPTER_APIS.getRecent;
 
-    return await new Responser().fetchOne<Chapter[]>(url, {
+    return await new Responser().fetchOne<(Chapter & { manga: Manga })[]>(url, {
       options,
       defaultErrorMsg: 'فشل الحصول على أحدث الفصول',
     });

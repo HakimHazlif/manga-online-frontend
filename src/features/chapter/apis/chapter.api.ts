@@ -26,7 +26,7 @@ export const CHAPTER_APIS = {
   } satisfies EndpointRequest<{ mangaSlug: string; chapterSlug: string }>,
 
   getRecent: {
-    url: `${CHAPTER_ROUTE}?sortBy=createdAt&sortOrder=DESC&limit=5`,
-    options: { method: 'GET' },
+    url: `${CHAPTER_ROUTE}/recent`,
+    options: { method: 'GET', credentials: 'include' },
   } satisfies EndpointRequest,
 };
