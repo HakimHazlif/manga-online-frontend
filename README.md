@@ -33,24 +33,24 @@ For more details on the internal architecture, see the [State Management Guide](
 
 The following environment variables are required:
 
-| Variable | Description | Example |
-| :--- | :--- | :--- |
-| `SERVER_URL` | Base URL of the backend server (used for image rewrites) | `http://localhost:8500` |
-| `SERVER_API_BASE` | Base URL for API requests | `http://localhost:8500/api` |
+| Variable          | Description                                                     | Example                        |
+| :---------------- | :-------------------------------------------------------------- | :----------------------------- |
+| `SERVER_URL`      | Base URL of the backend server (used for image rewrites)        | `http://localhost:8500`        |
+| `SERVER_API_BASE` | Base URL for API requests (includes the `/api/v4` version path) | `http://localhost:8500/api/v4` |
 
 ## 📜 Available Scripts
 
-| Script | Description |
-| :--- | :--- |
-| `npm run dev` | Starts the Next.js development server |
-| `npm run build` | Builds the application for production |
-| `npm run start` | Starts the production server |
-| `npm run lint` | Runs ESLint to check for code quality issues |
-| `npm run format` | Formats code using Prettier |
-| `npm test` | Runs unit tests with Jest |
-| `npm run cy:open` | Opens Cypress Test Runner |
-| `npm run cy:run` | Runs all Cypress e2e tests |
-| `npm run test:e2e` | Starts server and runs e2e tests headlessly |
+| Script             | Description                                  |
+| :----------------- | :------------------------------------------- |
+| `npm run dev`      | Starts the Next.js development server        |
+| `npm run build`    | Builds the application for production        |
+| `npm run start`    | Starts the production server                 |
+| `npm run lint`     | Runs ESLint to check for code quality issues |
+| `npm run format`   | Formats code using Prettier                  |
+| `npm test`         | Runs unit tests with Jest                    |
+| `npm run cy:open`  | Opens Cypress Test Runner                    |
+| `npm run cy:run`   | Runs all Cypress e2e tests                   |
+| `npm run test:e2e` | Starts server and runs e2e tests headlessly  |
 
 ## 📂 Project Structure
 
@@ -77,13 +77,17 @@ The following environment variables are required:
 ## 🧪 Testing
 
 ### Unit Testing
+
 Run tests using Jest:
+
 ```bash
 npm test
 ```
 
 ### E2E Testing
+
 Run end-to-end tests using Cypress:
+
 ```bash
 npm run cy:run
 ```
