@@ -9,3 +9,9 @@ export enum CommentableTypes {
   chapters = 'chapters',
   posts = 'posts',
 }
+
+export enum CommentSource {
+  MANGA = 'manga',
+  CHAPTER = 'chapter',
+  POST = 'post',
+}
