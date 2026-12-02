@@ -54,12 +54,12 @@ const MangaCard = ({ manga }: { manga: Manga }) => {
           fontSize="text-base"
         />
         <MangaStatUnit.BookmarksCount
-          bookmarks={bookmarksCount}
+          bookmarksCount={bookmarksCount || 0}
           iconSize={15}
           fontSize="text-base"
         />
         <MangaStatUnit.LikesCount
-          likes={favoritesCount}
+          favoritesCount={favoritesCount || 0}
           iconSize={15}
           fontSize="text-base"
         />
