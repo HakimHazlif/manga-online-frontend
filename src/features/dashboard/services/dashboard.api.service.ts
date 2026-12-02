@@ -1,6 +1,7 @@
 import { Responser } from '@/lib/api/fetcher';
 import { DASHBOARD_API } from '../apis/dashboard.api';
 import { DashboardStats, MonthlyGrowth } from '../types/dashboard';
+import { RecentComment } from '@/features/comment/types/recentComments';
 
 export class DashboardApiService {
   static getStats() {
@@ -26,7 +27,11 @@ export class DashboardApiService {
   static getRecentComments() {
     const { url, options } = DASHBOARD_API.getRecentComments;
 
-    return this.request(url, options, 'فشل الحصول على أحدث التعليقات');
+    return this.request<RecentComment[]>(
+      url,
+      options,
+      'فشل الحصول على أحدث التعليقات',
+    );
   }
 
   private static request<T>(
