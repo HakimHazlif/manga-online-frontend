@@ -28,12 +28,3 @@ export interface MonthlyGrowth {
   chapters: number;
   users: number;
 }
-
-// TODO: move this to comment or remove it
-export interface RecentComment {
-  id: string;
-  content: string;
-  createdAt: string;
-  source: 'manga' | 'chapter' | 'post';
-  user: MemeberUser;
-}
