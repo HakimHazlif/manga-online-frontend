@@ -10,7 +10,15 @@ import DashboardPanel from '@/features/dashboard/components/dashboardPanel';
 import { formatFullNumber } from '@/lib/number.helpers';
 
 const RecentPosts = ({ className }: { className?: string }) => {
-  const { data = [], isLoading, isError, refetch } = useRecentPosts();
+  const {
+    data = [],
+    isLoading,
+    isError,
+    refetch,
+    isAllowed,
+  } = useRecentPosts();
+
+  if (!isAllowed) return null;
 
   return (
     <DashboardPanel
