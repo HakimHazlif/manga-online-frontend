@@ -14,7 +14,15 @@ const SERIES = [
 ] as const;
 
 const ContentGrowth = ({ className }: { className?: string }) => {
-  const { data = [], isLoading, isError, refetch } = useContentGrowth();
+  const {
+    data = [],
+    isLoading,
+    isError,
+    refetch,
+    isAllowed,
+  } = useContentGrowth();
+
+  if (!isAllowed) return null;
 
   return (
     <DashboardPanel
