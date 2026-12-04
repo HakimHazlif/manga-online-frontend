@@ -6,7 +6,7 @@ import RecentChapters from '@/features/dashboard/components/RecentChapters';
 import StatsOverview from '@/features/dashboard/components/StatsOverview';
 import TopManga from '@/features/dashboard/components/TopManga';
 import HotManga from '@/features/manga/components/HotManga';
-import RecentPosts from '@/features/post/components/recentPosts';
+import RecentPosts from '@/features/post/components/RecentPosts';
 
 const DashboardPage = () => (
   <div className="space-y-4 sm:space-y-5">
