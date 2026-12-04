@@ -19,7 +19,9 @@ import { useDashboardStats } from '../hooks/useDashboardStats';
 import { formatFullNumber } from '@/lib/number.helpers';
 
 const StatsOverview = () => {
-  const { data, isLoading, isError, refetch } = useDashboardStats();
+  const { data, isLoading, isError, refetch, isAllowed } = useDashboardStats();
+
+  if (!isAllowed) return null;
 
   if (isLoading)
     return (
