@@ -9,6 +9,7 @@ import { useDashboard } from '@/context/dashboardProvider.context';
 import { dashboardNavs } from '@/constants/dashboardNavs';
 import { usePermissions } from '@/features/permission/hooks/usePermissions';
 
+// TODO: When the user is not logged in, the loading state stays without direcation. Fix it
 const DashboardGuard = ({ children }: { children: ReactNode }) => {
   const { allowedPages, setAllowedPages } = useDashboard();
   const { permissions, isLoading, isError } = usePermissions();
@@ -71,6 +72,7 @@ const DashboardGuard = ({ children }: { children: ReactNode }) => {
     router,
     sessionResolved,
     status,
+    isLoading,
   ]);
 
   if (
