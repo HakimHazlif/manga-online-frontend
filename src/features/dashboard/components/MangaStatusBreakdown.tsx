@@ -6,8 +6,16 @@ import DashboardPanel from './dashboardPanel';
 import { formatFullNumber } from '@/lib/number.helpers';
 
 const MangaStatusBreakdown = () => {
-  const { data = [], isLoading, isError, refetch } = useMangaStatuses();
+  const {
+    data = [],
+    isLoading,
+    isError,
+    refetch,
+    isAllowed,
+  } = useMangaStatuses();
   const total = data.reduce((sum, { mangaCount }) => sum + mangaCount, 0);
+
+  if (!isAllowed) return null;
 
   return (
     <DashboardPanel
