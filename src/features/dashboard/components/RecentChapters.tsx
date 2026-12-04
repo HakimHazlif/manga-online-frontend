@@ -8,7 +8,15 @@ import { useRecentChapters } from '../../chapter/hooks/useRecentChapters';
 import DashboardPanel from './dashboardPanel';
 
 const RecentChapters = () => {
-  const { data = [], isLoading, isError, refetch } = useRecentChapters();
+  const {
+    data = [],
+    isLoading,
+    isError,
+    refetch,
+    isAllowed,
+  } = useRecentChapters();
+
+  if (!isAllowed) return null;
 
   return (
     <DashboardPanel
