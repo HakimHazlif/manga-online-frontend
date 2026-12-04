@@ -22,8 +22,6 @@ const ContentGrowth = ({ className }: { className?: string }) => {
     isAllowed,
   } = useContentGrowth();
 
-  console.log('growth:', data);
-
   if (!isAllowed) return null;
 
   return (
