@@ -7,7 +7,7 @@ import { formatFullNumber } from '@/lib/number.helpers';
 
 const MangaStatusBreakdown = () => {
   const { data = [], isLoading, isError, refetch } = useMangaStatuses();
-  const total = data.reduce((sum, { count }) => sum + count, 0);
+  const total = data.reduce((sum, { mangaCount }) => sum + mangaCount, 0);
 
   return (
     <DashboardPanel
@@ -20,15 +20,15 @@ const MangaStatusBreakdown = () => {
       onRetry={() => refetch()}
     >
       <ul className="space-y-4">
-        {data.map(({ id, label, count }) => {
-          const share = total ? Math.round((count / total) * 100) : 0;
+        {data.map(({ id, label, mangaCount }) => {
+          const share = total ? Math.round((mangaCount / total) * 100) : 0;
 
           return (
             <li key={id}>
               <div className="mb-1.5 flex justify-between gap-3 text-sm">
                 <span className="min-w-0 truncate font-semibold">{label}</span>
                 <span className="shrink-0 text-color-4">
-                  {formatFullNumber(count)} · <bdi>{share}%</bdi>
+                  {formatFullNumber(mangaCount)} · <bdi>{share}%</bdi>
                 </span>
               </div>
               <div
