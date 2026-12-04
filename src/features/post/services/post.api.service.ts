@@ -6,7 +6,7 @@ export class PostApiService {
   static getRecent() {
     const { url, options } = POST_API.getRecent;
 
-    return new Responser().fetchOne<RecentPost[]>(url(5), {
+    return new Responser().fetchOne<RecentPost[]>(url, {
       options,
       defaultErrorMsg: 'فشل الحصول على أحدث المنشورات',
     });
