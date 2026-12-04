@@ -14,7 +14,15 @@ const SOURCE_LABELS: Record<RecentComment['source'], string> = {
 };
 
 const RecentComments = ({ className }: { className?: string }) => {
-  const { data = [], isLoading, isError, refetch } = useRecentComments();
+  const {
+    data = [],
+    isLoading,
+    isError,
+    refetch,
+    isAllowed,
+  } = useRecentComments();
+
+  if (!isAllowed) return null;
 
   return (
     <DashboardPanel
