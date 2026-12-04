@@ -40,7 +40,9 @@ const DashboardGuard = ({ children }: { children: ReactNode }) => {
     if (isError) {
       setAllowedPages([]);
     } else {
-      setAllowedPages(dashboardNavs.filter((nav) => permissions.has(nav.permission)));
+      setAllowedPages(
+        dashboardNavs.filter((nav) => permissions.has(nav.permission)),
+      );
     }
 
     setPermissionsResolved(true);
@@ -52,7 +54,7 @@ const DashboardGuard = ({ children }: { children: ReactNode }) => {
   });
 
   useEffect(() => {
-    if (!sessionResolved || status === 'loading') return;
+    if (!sessionResolved || status === 'loading' || isLoading) return;
 
     if (!isLoggedInState) {
       router.replace('/login');
@@ -62,11 +64,19 @@ const DashboardGuard = ({ children }: { children: ReactNode }) => {
     if (permissionsResolved && !isPathAllowed) {
       router.replace('/');
     }
-  }, [isLoggedInState, isPathAllowed, permissionsResolved, router, sessionResolved, status]);
+  }, [
+    isLoggedInState,
+    isPathAllowed,
+    permissionsResolved,
+    router,
+    sessionResolved,
+    status,
+  ]);
 
   if (
     !sessionResolved ||
     status === 'loading' ||
+    isLoading ||
     !isLoggedInState ||
     !permissionsResolved ||
     !isPathAllowed
