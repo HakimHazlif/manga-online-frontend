@@ -22,6 +22,8 @@ const ContentGrowth = ({ className }: { className?: string }) => {
     isAllowed,
   } = useContentGrowth();
 
+  console.log('growth:', data);
+
   if (!isAllowed) return null;
 
   return (
@@ -42,7 +44,8 @@ const ContentGrowth = ({ className }: { className?: string }) => {
             title={title}
             points={data.map((entry) => ({
               key: entry.month,
-              label: formatMonth(entry.month),
+              label: entry.month,
+              // label: formatMonth(entry.month),
               value: entry[key],
             }))}
           />
@@ -71,7 +74,8 @@ const ContentGrowth = ({ className }: { className?: string }) => {
               {data.map((entry) => (
                 <tr key={entry.month} className="border-b border-color-6/20">
                   <th scope="row" className="p-2 text-start font-normal">
-                    {formatMonth(entry.month)}
+                    {/* {formatMonth(entry.month)} */}
+                    {entry.month}
                   </th>
                   {SERIES.map(({ key }) => (
                     <td key={key} className="p-2">
