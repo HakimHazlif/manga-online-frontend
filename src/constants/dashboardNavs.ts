@@ -1,5 +1,10 @@
 import { IconType } from 'react-icons';
-import { LuBookOpen, LuLayoutDashboard, LuUsers } from 'react-icons/lu';
+import {
+  LuBookOpen,
+  LuFlame,
+  LuLayoutDashboard,
+  LuUsers,
+} from 'react-icons/lu';
 import { MdOutlineMenuBook } from 'react-icons/md';
 
 export type DashboardPage = {
@@ -22,8 +27,15 @@ export const dashboardNavs: DashboardPage[] = [
     label: 'المانجا',
     href: '/dashboard/manga',
     Icon: LuBookOpen,
-    available: false,
+    available: true,
     permission: 'manage_manga',
+  },
+  {
+    label: 'المانجا الساخنة',
+    href: '/dashboard/hot-manga',
+    Icon: LuFlame,
+    available: true,
+    permission: 'manage_hot_manga',
   },
   {
     label: 'الفصول',
