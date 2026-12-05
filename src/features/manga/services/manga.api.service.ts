@@ -1,6 +1,11 @@
 import { Responser } from '@/lib/api/fetcher';
 import { Chapter } from '@/features/chapter/types/chapter';
-import { Manga, MangaStatus } from '@/features/manga/types/manga';
+import {
+  CreateMangaBody,
+  Manga,
+  MangaStatus,
+  UpdateMangaBody,
+} from '@/features/manga/types/manga';
 import { MANGA_API } from '../apis/manga.apis';
 import { ClientResponser } from '@/lib/api/clientResponse';
 import { MangaStatics } from '../types/mangaStatics';
@@ -72,6 +77,51 @@ export class MangaApiService {
     const fetcher = new ClientResponser();
     return await fetcher.fetchOne(MANGA_API.getStats.url(id), {
       options: MANGA_API.getStats.options,
+    });
+  }
+
+  static getByUser(page: number) {
+    const { url, options } = MANGA_API.getByUser;
+
+    return new ClientResponser().fetchMany<Manga>(url(page), {
+      options,
+      defaultErrorMsg: 'فشل الحصول على المانجا الخاصة بك',
+    });
+  }
+
+  static search(query: string) {
+    const { url, options } = MANGA_API.search;
+
+    return new ClientResponser().fetchMany<Manga>(url(query), {
+      options,
+      defaultErrorMsg: 'فشل البحث عن المانجا',
+    });
+  }
+
+  static create(body: CreateMangaBody) {
+    const { url, options } = MANGA_API.create;
+
+    return new ClientResponser().fetchOne<Manga>(url, {
+      options: options(body),
+      defaultErrorMsg: 'فشل إضافة المانجا',
+    });
+  }
+
+  static update({ id, body }: { id: string; body: UpdateMangaBody }) {
+    const { url, options } = MANGA_API.update;
+
+    return new ClientResponser().fetchOne<Manga>(url(id), {
+      options: options(body),
+      defaultErrorMsg: 'فشل تعديل المانجا',
+    });
+  }
+
+  static delete(id: string) {
+    const { url, options } = MANGA_API.delete;
+
+    return new ClientResponser().fetchOne<object>(url(id), {
+      options,
+      defaultErrorMsg: 'فشل حذف المانجا',
     });
   }
 }

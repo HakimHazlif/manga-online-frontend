@@ -32,3 +32,22 @@ export interface Manga {
   bookmarksCount?: number;
   favoritesCount?: number;
 }
+
+export interface UpdateMangaBody {
+  name?: string;
+  slug?: string;
+  statusId?: string;
+  hot?: boolean;
+}
+
+export interface CreateMangaBody {
+  name: string;
+  slug: string;
+  statusId: string;
+  author?: string;
+  artist?: string;
+  otherNames?: string;
+  releaseDate?: string;
+  summary?: string;
+  caution?: boolean;
+}
