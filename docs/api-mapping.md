@@ -34,7 +34,26 @@ _Note: The internal route constant is `manga`._
 | `GET`    | `/manga/slug/{slug}/chapters`               | Get paginated chapters       | `slug`, `sortOrder`, `page` |
 | `GET`    | `/manga/slug/{slug}/all-chapters`           | Get all chapters for a manga | `slug`                      |
 | `GET`    | `/manga/slug/{slug}/chapters/{chapterSlug}` | Get specific chapter details | `slug`, `chapterSlug`       |
+| `GET`    | `/manga/mine?page={n}`                      | Manga the user can manage    | `page`                      |
+| `POST`   | `/manga`                                    | Create a manga               | `CreateMangaBody` (JSON)    |
+| `PATCH`  | `/manga/{id}`                               | Update a manga               | `id`, `UpdateMangaBody`     |
 | `DELETE` | `/manga/{id}`                               | Delete a manga               | `id`                        |
+
+### Dashboard manga management
+
+The `/dashboard/manga` page lists manga with `GET /manga/mine` and creates, edits and deletes them. The backend decides which manga the list contains: the user's own manga, or also other users' manga when the user's permissions allow managing them. Edit and delete buttons are shown according to the permissions below. Request types are in `src/features/manga/types/manga.d.ts`; form rules are in `src/features/manga/schemas/manga.schema.ts`.
+
+| Action | Permission (backend)                 | Body                                                                                                       |
+| :----- | :----------------------------------- | :--------------------------------------------------------------------------------------------------------- |
+| Create | `add_manga`                          | `name`, `slug`, `statusId`; optional `author`, `artist`, `otherNames`, `releaseDate`, `summary`, `caution` |
+| Edit   | `edit_manga` or `edit_any_manga`     | `name`, `slug`, `statusId` (the only fields `UpdateMangaDto` accepts)                                      |
+| Delete | `delete_manga` or `delete_any_manga` | -                                                                                                          |
+
+The status list comes from `GET /manga/statuses`, which requires `read_manga_statuses`.
+
+The `/dashboard/hot-manga` page is shown to users with the `manage_hot_manga` permission. It lists `GET /manga?hot=true`, searches with `GET /manga/search?q={query}`, and adds or removes a manga with `PATCH /manga/{id}` and body `{ hot: boolean }`.
+
+> **Backend requirement:** hot management works only after the backend accepts `hot` in `UpdateMangaDto`, seeds the `manage_hot_manga` permission, and lets that permission pass `restrictTo('edit_manga', 'edit_any_manga')` and `strictToOwner` on `PATCH /manga/{id}`. Until then the request returns `403`, or `200` with `hot` silently dropped.
 
 ## 📖 Chapters (`/chapters`)
 
