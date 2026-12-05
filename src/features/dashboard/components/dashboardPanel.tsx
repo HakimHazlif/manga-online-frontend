@@ -12,6 +12,7 @@ type DashboardPanelProps = {
   isEmpty: boolean;
   onRetry: () => void;
   className?: string;
+  action?: ReactNode;
   children: ReactNode;
 };
 
@@ -24,6 +25,7 @@ const DashboardPanel = ({
   isEmpty,
   onRetry,
   className = '',
+  action,
   children,
 }: DashboardPanelProps) => {
   const renderBody = () => {
@@ -53,7 +55,7 @@ const DashboardPanel = ({
     <section
       className={`min-w-0 rounded-2xl border border-color-6/20 bg-surface-1 p-4 shadow-md sm:p-5 ${className}`}
     >
-      <header className="mb-4 flex items-center gap-3">
+      <header className="mb-4 flex flex-wrap items-center gap-3">
         <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-primary-500/15 text-primary-600 dark:text-primary-200">
           <Icon size={20} aria-hidden="true" />
         </span>
@@ -61,6 +63,7 @@ const DashboardPanel = ({
           <h2 className="text-lg font-bold">{title}</h2>
           {description && <p className="text-sm text-color-4">{description}</p>}
         </div>
+        {action && <div className="ms-auto">{action}</div>}
       </header>
 
       {renderBody()}
