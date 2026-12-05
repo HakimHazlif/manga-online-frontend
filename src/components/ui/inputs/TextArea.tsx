@@ -3,8 +3,9 @@
 import { InputHTMLAttributes, useState } from 'react';
 import { ErrorMessage, Field, useFormikContext } from 'formik';
 import { BioFormData } from '@/features/user/schemas/bioSchema';
+import { CreateMangaFormData } from '@/features/manga/schema/manga.schema';
 
-type FormId = keyof BioFormData;
+type FormId = keyof (BioFormData & CreateMangaFormData);
 
 type TextAreaProps = {
   id: FormId;
@@ -22,7 +23,9 @@ const TextArea = ({
 }: TextAreaProps & InputHTMLAttributes<HTMLTextAreaElement>) => {
   const [isFocused, setIsFocused] = useState(false);
 
-  const { errors, touched } = useFormikContext<BioFormData>();
+  const { errors, touched } = useFormikContext<
+    BioFormData & CreateMangaFormData
+  >();
 
   const error = errors[id];
   const touchedField = touched[id];

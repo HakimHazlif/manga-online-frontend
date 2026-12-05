@@ -9,11 +9,13 @@ import { LoginFormData } from '@/features/auth/schemas/login.schema';
 import { SignupFormData } from '@/app/signup/_schema/signup.schema';
 import { UpdateUsernameFormData } from '@/features/auth/schemas/updateUsername.schema';
 import { PasswordFormData } from '@/features/auth/schemas/passwordsSchema';
+import { CreateMangaFormData } from '@/features/manga/schema/manga.schema';
 
 type FormId = keyof (LoginFormData &
   SignupFormData &
   UpdateUsernameFormData &
-  PasswordFormData);
+  PasswordFormData &
+  CreateMangaFormData);
 
 type InputProps = {
   id: FormId;
@@ -37,7 +39,11 @@ const InputField = ({
   const [showPassword, setShowPassword] = useState(false);
 
   const { errors, touched } = useFormikContext<
-    LoginFormData & SignupFormData & UpdateUsernameFormData & PasswordFormData
+    LoginFormData &
+      SignupFormData &
+      UpdateUsernameFormData &
+      PasswordFormData &
+      CreateMangaFormData
   >();
 
   const error = errors[id];
