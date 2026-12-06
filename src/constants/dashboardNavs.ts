@@ -41,7 +41,7 @@ export const dashboardNavs: DashboardPage[] = [
     label: 'الفصول',
     href: '/dashboard/chapters',
     Icon: MdOutlineMenuBook,
-    available: false,
+    available: true,
     permission: 'manage_chapters',
   },
   {
