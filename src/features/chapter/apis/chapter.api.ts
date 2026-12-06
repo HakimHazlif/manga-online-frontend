@@ -1,6 +1,7 @@
 import { API_BASE } from '@/config/api';
 import { MANGA_ROUTE } from '@/features/manga/apis/manga.apis';
 import { EndpointRequest } from '@/types/endpointRequest';
+import { UpdateChapterBody } from '../types/chapterManagement';
 
 export const CHAPTER_ROUTE = `${API_BASE}/chapters`;
 
@@ -29,4 +30,51 @@ export const CHAPTER_APIS = {
     url: `${CHAPTER_ROUTE}/recent`,
     options: { method: 'GET', credentials: 'include' },
   } satisfies EndpointRequest,
+
+  // Own chapters, or all chapters for users with an `*_any_chapter` permission.
+  getMine: {
+    url: (page: number) =>
+      `${CHAPTER_ROUTE}/mine?page=${page}&sortBy=createdAt&sortOrder=DESC`,
+    options: { method: 'GET', credentials: 'include' },
+  } satisfies EndpointRequest<number>,
+
+  // Pages ordered by slug, without counting a view.
+  getPages: {
+    url: (id: string) => `${CHAPTER_ROUTE}/${id}/pages`,
+    options: { method: 'GET', credentials: 'include' },
+  } satisfies EndpointRequest<string>,
+
+  // multipart/form-data: chapter fields + `images` files in reading order.
+  create: {
+    url: CHAPTER_ROUTE,
+    options: (body: FormData) => ({
+      method: 'POST',
+      credentials: 'include',
+      body,
+    }),
+  } satisfies EndpointRequest<never, FormData>,
+
+  update: {
+    url: (id: string) => `${CHAPTER_ROUTE}/${id}`,
+    options: (body: UpdateChapterBody) => ({
+      method: 'PATCH',
+      credentials: 'include',
+      body: JSON.stringify(body),
+    }),
+  } satisfies EndpointRequest<string, UpdateChapterBody>,
+
+  // multipart/form-data: `order` (JSON PageOrderEntry[]) + new `images` files.
+  syncPages: {
+    url: (id: string) => `${CHAPTER_ROUTE}/${id}/pages`,
+    options: (body: FormData) => ({
+      method: 'PUT',
+      credentials: 'include',
+      body,
+    }),
+  } satisfies EndpointRequest<string, FormData>,
+
+  delete: {
+    url: (id: string) => `${CHAPTER_ROUTE}/${id}`,
+    options: { method: 'DELETE', credentials: 'include' },
+  } satisfies EndpointRequest<string>,
 };

@@ -3,6 +3,14 @@ import { Chapter } from '@/features/chapter/types/chapter';
 import { unstable_cache } from 'next/cache';
 import { CHAPTER_APIS } from '../apis/chapter.api';
 import { Manga } from '@/features/manga/types/manga';
+import { ClientResponser } from '@/lib/api/clientResponse';
+import {
+  CreateChapterPayload,
+  ManagedChapter,
+  ManagedPage,
+  SyncPagesPayload,
+  UpdateChapterPayload,
+} from '../types/chapterManagement';
 
 export class ChapterApiService {
   static DEFAULT_ERROR_MSG: string = 'فشل في جلب الفصل';
@@ -51,5 +59,71 @@ export class ChapterApiService {
         revalidate: 1800,
       },
     );
+  }
+
+  // Dashboard management requests
+
+  static getMine(page: number) {
+    const { url, options } = CHAPTER_APIS.getMine;
+
+    return new ClientResponser().fetchMany<ManagedChapter>(url(page), {
+      options,
+      defaultErrorMsg: 'فشل الحصول على الفصول',
+    });
+  }
+
+  static getPages(id: string) {
+    const { url, options } = CHAPTER_APIS.getPages;
+
+    return new ClientResponser().fetchOne<ManagedPage[]>(url(id), {
+      options,
+      defaultErrorMsg: 'فشل الحصول على صفحات الفصل',
+    });
+  }
+
+  static create({ images, ...fields }: CreateChapterPayload) {
+    const { url, options } = CHAPTER_APIS.create;
+    const body = new FormData();
+
+    Object.entries(fields).forEach(([key, value]) => {
+      if (value !== undefined) body.append(key, String(value));
+    });
+    images.forEach((image) => body.append('images', image));
+
+    return new ClientResponser().fetchOne<Chapter>(url, {
+      options: options(body),
+      defaultErrorMsg: 'فشل إضافة الفصل',
+    });
+  }
+
+  static update({ id, body }: UpdateChapterPayload) {
+    const { url, options } = CHAPTER_APIS.update;
+
+    return new ClientResponser().fetchOne<Chapter>(url(id), {
+      options: options(body),
+      defaultErrorMsg: 'فشل تعديل الفصل',
+    });
+  }
+
+  static syncPages({ chapterId, order, images }: SyncPagesPayload) {
+    const { url, options } = CHAPTER_APIS.syncPages;
+    const body = new FormData();
+
+    body.append('order', JSON.stringify(order));
+    images.forEach((image) => body.append('images', image));
+
+    return new ClientResponser().fetchOne<ManagedPage[]>(url(chapterId), {
+      options: options(body),
+      defaultErrorMsg: 'فشل حفظ صفحات الفصل',
+    });
+  }
+
+  static delete(id: string) {
+    const { url, options } = CHAPTER_APIS.delete;
+
+    return new ClientResponser().fetchOne<object>(url(id), {
+      options,
+      defaultErrorMsg: 'فشل حذف الفصل',
+    });
   }
 }
