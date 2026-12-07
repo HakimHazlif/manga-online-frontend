@@ -22,7 +22,7 @@ const SearchItem = ({
         <div className="flex gap-5 items-center w-[85%]">
           {slug ? (
             <Image
-              src={getCoverUrlFormat(slug, 'manga')}
+              src={getCoverUrlFormat(slug)}
               alt={`${slug} cover`}
               width={60}
               height={26}

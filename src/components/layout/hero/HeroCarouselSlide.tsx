@@ -19,7 +19,7 @@ const HeroCarouselSlide = ({ currentItem }: { currentItem: Manga }) => {
           className="relative md:w-59 md:h-80 sm:w-[206.5px] sm:h-70 w-[162.25px] h-55 rounded-md overflow-hidden"
         >
           <Image
-            src={getCoverUrlFormat(slug, 'manga')}
+            src={getCoverUrlFormat(slug)}
             alt={`${name} cover`}
             fill
             className="object-cover rounded-md"
@@ -38,7 +38,7 @@ const HeroCarouselSlide = ({ currentItem }: { currentItem: Manga }) => {
             {otherNames}
           </Text>
 
-          <MangaCategories categories={categories} />
+          {categories && <MangaCategories categories={categories} />}
 
           <Text
             fontSize="text-sm md:text-base"
