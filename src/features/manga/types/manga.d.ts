@@ -33,14 +33,8 @@ export interface Manga {
   favoritesCount?: number;
 }
 
-export interface UpdateMangaBody {
-  name?: string;
-  slug?: string;
-  statusId?: string;
-  hot?: boolean;
-}
-
-export interface CreateMangaBody {
+/** The fields the manga form sends. Empty optional text clears the field on update. */
+export interface MangaFormPayload {
   name: string;
   slug: string;
   statusId: string;
@@ -50,4 +44,24 @@ export interface CreateMangaBody {
   releaseDate?: string;
   summary?: string;
   caution?: boolean;
+  /** Only sent by users with `manage_hot_manga`. */
+  hot?: boolean;
+  /** An existing comic type. Empty clears it on update. */
+  typeId?: string;
+  /** Existing categories only. On update the list replaces the old one. */
+  categoryIds?: string[];
+  /** One image; the backend converts it to WebP. */
+  cover?: File;
+  /** Update only: remove the current cover. */
+  removeCover?: boolean;
+}
+
+export type CreateMangaPayload = MangaFormPayload;
+
+/** Update sends only what changed. */
+export type UpdateMangaPayload = Partial<MangaFormPayload>;
+
+/** `PATCH /manga/:id` with only `hot`: the dedicated hot-manga page. */
+export interface UpdateMangaBody {
+  hot?: boolean;
 }
