@@ -1,14 +1,16 @@
 import { Responser } from '@/lib/api/fetcher';
 import { Chapter } from '@/features/chapter/types/chapter';
 import {
-  CreateMangaBody,
+  CreateMangaPayload,
   Manga,
   MangaStatus,
   UpdateMangaBody,
+  UpdateMangaPayload,
 } from '@/features/manga/types/manga';
 import { MANGA_API } from '../apis/manga.apis';
 import { ClientResponser } from '@/lib/api/clientResponse';
 import { MangaStatics } from '../types/mangaStatics';
+import { toMangaFormData } from '../utils/toMangaFormData';
 
 export class MangaApiService {
   static DEFAULT_ERROR_MSG: string = 'فشل في جلب المانغا';
@@ -98,11 +100,11 @@ export class MangaApiService {
     });
   }
 
-  static create(body: CreateMangaBody) {
+  static create(payload: CreateMangaPayload) {
     const { url, options } = MANGA_API.create;
 
     return new ClientResponser().fetchOne<Manga>(url, {
-      options: options(body),
+      options: options(toMangaFormData(payload)),
       defaultErrorMsg: 'فشل إضافة المانجا',
     });
   }
@@ -112,6 +114,22 @@ export class MangaApiService {
 
     return new ClientResponser().fetchOne<Manga>(url(id), {
       options: options(body),
+      defaultErrorMsg: 'فشل تعديل المانجا',
+    });
+  }
+
+  /** Update from the manga form: fields, categories and cover in one request. */
+  static updateForm({
+    id,
+    payload,
+  }: {
+    id: string;
+    payload: UpdateMangaPayload;
+  }) {
+    const { url, options } = MANGA_API.updateForm;
+
+    return new ClientResponser().fetchOne<Manga>(url(id), {
+      options: options(toMangaFormData(payload)),
       defaultErrorMsg: 'فشل تعديل المانجا',
     });
   }
