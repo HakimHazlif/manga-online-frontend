@@ -23,7 +23,7 @@ export const useMangaMutations = () => {
   });
 
   const update = useMutation({
-    mutationFn: MangaApiService.update,
+    mutationFn: MangaApiService.updateForm,
     onSuccess: () => onSuccess('تم تعديل المانجا بنجاح'),
     onError: toastError('فشل تعديل المانجا'),
   });
