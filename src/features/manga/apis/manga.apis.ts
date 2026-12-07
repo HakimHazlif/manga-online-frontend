@@ -1,6 +1,6 @@
 import { API_BASE } from '@/config/api';
 import { EndpointRequest } from '@/types/endpointRequest';
-import { CreateMangaBody, UpdateMangaBody } from '../types/manga';
+import { UpdateMangaBody } from '../types/manga';
 
 export const MANGA_ROUTE = `${API_BASE}/manga`;
 
@@ -32,14 +32,15 @@ export const MANGA_API = {
     options: { method: 'GET', credentials: 'include' },
   } satisfies EndpointRequest<number>,
 
+  // multipart/form-data: manga fields, `categoryIds` (JSON array) and `cover`.
   create: {
     url: MANGA_ROUTE,
-    options: (body: CreateMangaBody) => ({
+    options: (body: FormData) => ({
       method: 'POST',
       credentials: 'include',
-      body: JSON.stringify(body),
+      body,
     }),
-  } satisfies EndpointRequest<never, CreateMangaBody>,
+  } satisfies EndpointRequest<never, FormData>,
 
   // TODO: move this to MANGA_RATING_APIS
   //   getRatings: {
@@ -117,6 +118,16 @@ export const MANGA_API = {
       body: JSON.stringify(body),
     }),
   } satisfies EndpointRequest<string, UpdateMangaBody>,
+
+  // multipart/form-data: the changed manga fields, `categoryIds` and `cover`.
+  updateForm: {
+    url: (id: string) => `${MANGA_ROUTE}/${id}`,
+    options: (body: FormData) => ({
+      method: 'PATCH',
+      credentials: 'include',
+      body,
+    }),
+  } satisfies EndpointRequest<string, FormData>,
 
   delete: {
     url: (id: string) => `${MANGA_ROUTE}/${id}`,
