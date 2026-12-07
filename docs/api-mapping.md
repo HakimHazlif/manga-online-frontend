@@ -22,32 +22,42 @@ This document provides a comprehensive mapping of the backend APIs used by the M
 
 _Note: The internal route constant is `manga`._
 
-| Method   | Endpoint                                    | Description                  | Params/Body                 |
-| :------- | :------------------------------------------ | :--------------------------- | :-------------------------- |
-| `GET`    | `/manga`                                    | Get all manga                | -                           |
-| `GET`    | `/manga?sortBy=views&limit=10`              | Get popular manga            | -                           |
-| `GET`    | `/manga?hot=true`                           | Get hot manga                | -                           |
-| `GET`    | `/manga/search?q={query}`                   | Search manga by query        | `query`                     |
-| `GET`    | `/manga/id/{id}`                            | Get manga details by ID      | `id`                        |
-| `GET`    | `/manga/slug/{slug}`                        | Get manga details by slug    | `slug`                      |
-| `GET`    | `/manga/slug/{slug}/similar`                | Get similar manga            | `slug`                      |
-| `GET`    | `/manga/slug/{slug}/chapters`               | Get paginated chapters       | `slug`, `sortOrder`, `page` |
-| `GET`    | `/manga/slug/{slug}/all-chapters`           | Get all chapters for a manga | `slug`                      |
-| `GET`    | `/manga/slug/{slug}/chapters/{chapterSlug}` | Get specific chapter details | `slug`, `chapterSlug`       |
-| `GET`    | `/manga/mine?page={n}`                      | Manga the user can manage    | `page`                      |
-| `POST`   | `/manga`                                    | Create a manga               | `CreateMangaBody` (JSON)    |
-| `PATCH`  | `/manga/{id}`                               | Update a manga               | `id`, `UpdateMangaBody`     |
-| `DELETE` | `/manga/{id}`                               | Delete a manga               | `id`                        |
+| Method   | Endpoint                                    | Description                  | Params/Body                   |
+| :------- | :------------------------------------------ | :--------------------------- | :---------------------------- |
+| `GET`    | `/manga`                                    | Get all manga                | -                             |
+| `GET`    | `/manga?sortBy=views&limit=10`              | Get popular manga            | -                             |
+| `GET`    | `/manga?hot=true`                           | Get hot manga                | -                             |
+| `GET`    | `/manga/search?q={query}`                   | Search manga by query        | `query`                       |
+| `GET`    | `/manga/id/{id}`                            | Get manga details by ID      | `id`                          |
+| `GET`    | `/manga/slug/{slug}`                        | Get manga details by slug    | `slug`                        |
+| `GET`    | `/manga/slug/{slug}/similar`                | Get similar manga            | `slug`                        |
+| `GET`    | `/manga/slug/{slug}/chapters`               | Get paginated chapters       | `slug`, `sortOrder`, `page`   |
+| `GET`    | `/manga/slug/{slug}/all-chapters`           | Get all chapters for a manga | `slug`                        |
+| `GET`    | `/manga/slug/{slug}/chapters/{chapterSlug}` | Get specific chapter details | `slug`, `chapterSlug`         |
+| `GET`    | `/manga/mine?page={n}`                      | Manga the user can manage    | `page`                        |
+| `POST`   | `/manga`                                    | Create a manga               | `FormData` (see below)        |
+| `PATCH`  | `/manga/{id}`                               | Update a manga               | `id`, `FormData` or `{ hot }` |
+| `GET`    | `/comictypes?limit=100`                     | Comic types for the form     | -                             |
+| `GET`    | `/categories?limit=100`                     | Categories for the form      | -                             |
+| `POST`   | `/categories`                               | Create a category            | `{ name, slug }`              |
+| `DELETE` | `/manga/{id}`                               | Delete a manga               | `id`                          |
 
 ### Dashboard manga management
 
-The `/dashboard/manga` page lists manga with `GET /manga/mine` and creates, edits and deletes them. The backend decides which manga the list contains: the user's own manga, or also other users' manga when the user's permissions allow managing them. Edit and delete buttons are shown according to the permissions below. Request types are in `src/features/manga/types/manga.d.ts`; form rules are in `src/features/manga/schemas/manga.schema.ts`.
+The `/dashboard/manga` page lists manga with `GET /manga/mine` and creates, edits and deletes them. The backend decides which manga the list contains: the user's own manga, or also other users' manga when the user's permissions allow managing them. Edit and delete buttons are shown according to the permissions below. Request types are in `src/features/manga/types/manga.d.ts`; form rules are in `src/features/manga/schema/manga.schema.ts`.
 
-| Action | Permission (backend)                 | Body                                                                                                       |
-| :----- | :----------------------------------- | :--------------------------------------------------------------------------------------------------------- |
-| Create | `add_manga`                          | `name`, `slug`, `statusId`; optional `author`, `artist`, `otherNames`, `releaseDate`, `summary`, `caution` |
-| Edit   | `edit_manga` or `edit_any_manga`     | `name`, `slug`, `statusId` (the only fields `UpdateMangaDto` accepts)                                      |
-| Delete | `delete_manga` or `delete_any_manga` | -                                                                                                          |
+`MangaFormDialog` has four tabs, the same for create and edit: **المعلومات** (name, slug, status, type, author, artist, other names, release year, summary), **التصنيفات**, **الغلاف** and **الإعدادات** (`caution`, and `hot` for `manage_hot_manga`). A submit with errors opens the first tab that holds one.
+
+| Action | Permission (backend)                 | Body                                                                                                                                                                                                |
+| :----- | :----------------------------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Create | `add_manga`                          | `multipart/form-data`: `name`, `slug`, `statusId`; optional `author`, `artist`, `otherNames`, `releaseDate`, `summary`, `caution`, `typeId`, `categoryIds`, `cover`; `hot` needs `manage_hot_manga` |
+| Edit   | `edit_manga` or `edit_any_manga`     | `multipart/form-data` with only the changed fields of the same list (an empty text clears a field; `cover=false` removes the cover). `hot` needs `manage_hot_manga`                                 |
+| Delete | `delete_manga` or `delete_any_manga` | -                                                                                                                                                                                                   |
+
+- **Type**: an existing comic type from `GET /comictypes`; there is no way to create one here.
+- **Categories**: any user with `add_manga` (or `edit_manga`) can select existing categories (`categoryIds`, sent as one JSON array; on edit the list replaces the old one). Users with `add_category` also see a form for new categories. They are created with `POST /categories` when the manga is saved, one by one, and then linked by id; a category that was created stays selected if a later step fails, so a retry does not repeat it.
+- **Cover**: one image per manga. The backend converts it to WebP and serves it at `/img/manga/{slug}/cover.webp` (`getCoverUrlFormat`). Covers that were never uploaded this way are redirected by the backend to the legacy host.
+- The form sends `FormData` built by `toMangaFormData` (`src/features/manga/utils`).
 
 The status list comes from `GET /manga/statuses`, which requires `read_manga_statuses`.
 
