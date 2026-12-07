@@ -27,7 +27,7 @@ const MangaCard = ({ manga }: { manga: Manga }) => {
       relative md:w-52 md:h-72 sm:w-48 sm:h-64 w-44 h-60 overflow-hidden rounded-md"
         >
           <Image
-            src={getCoverUrlFormat(slug, 'manga')}
+            src={getCoverUrlFormat(slug)}
             alt={`${name} cover`}
             fill
             className="object-cover"
