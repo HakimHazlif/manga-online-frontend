@@ -3,8 +3,11 @@ import { Responser } from '@/lib/api/fetcher';
 import { UserResponse } from '@/features/user/utils/userResponse.class';
 import { BioFormData } from '@/features/user/schemas/bioSchema';
 import { UserData } from '@/features/user/types/user';
-import { ThemeStatus } from '@/features/user/enums/user.enum';
+import { ThemeStatus, UserStatus } from '@/features/user/enums/user.enum';
 import { createAsyncThunk } from '@reduxjs/toolkit';
+import { ClientResponser } from '@/lib/api/clientResponse';
+import { USER_APIS } from '../apis/user.api';
+import { ManagedUser, ManagedUsersQuery } from '../types/userManagement';
 
 const URL_API = `${API_BASE}/users`;
 
@@ -103,4 +106,32 @@ export class UserApiService {
       }
     },
   );
+  // Dashboard management requests
+
+  static getManaged(query: ManagedUsersQuery) {
+    const { url, options } = USER_APIS.getManaged;
+
+    return new ClientResponser().fetchMany<ManagedUser>(url(query), {
+      options,
+      defaultErrorMsg: 'فشل الحصول على المستخدمين',
+    });
+  }
+
+  static updateStatus({ id, status }: { id: string; status: UserStatus }) {
+    const { url, options } = USER_APIS.updateStatus;
+
+    return new ClientResponser().fetchOne<ManagedUser>(url(id), {
+      options: options(status),
+      defaultErrorMsg: 'فشل تغيير حالة المستخدم',
+    });
+  }
+
+  static deleteCompletely(id: string) {
+    const { url, options } = USER_APIS.deleteCompletely;
+
+    return new ClientResponser().fetchOne<object>(url(id), {
+      options,
+      defaultErrorMsg: 'فشل حذف المستخدم',
+    });
+  }
 }
