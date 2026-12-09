@@ -55,7 +55,7 @@ export const dashboardNavs: DashboardPage[] = [
     label: 'المستخدمون',
     href: '/dashboard/users',
     Icon: LuUsers,
-    available: false,
-    permission: 'manage_users',
+    available: true,
+    permission: 'view_users', // TODO: change to manage_users when the permission is added to the seed and database
   },
 ];
