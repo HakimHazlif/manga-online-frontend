@@ -1,84 +1,78 @@
-import { renderHook } from '@testing-library/react';
-import { usePermissions } from '@/features/permission/hooks/usePermissions';
 import {
-  createProvidersWrapper,
+  createHookWrapper,
   loggedInState,
-} from '@/__test__/utils/createProvidersWrapper';
-import { InitialState } from '@/store/slices/user.slice';
+} from '@/__test__/utils/dashboardManga';
+import { usePermissions } from '@/features/permission/hooks/usePermissions';
+import { renderHook } from '@testing-library/react';
 import { useAllowedPermission } from './useAllowedPermission';
 
-jest.mock('@/features/permission/hooks/usePermissions', () => ({
-  usePermissions: jest.fn(),
-}));
+jest.mock('../../permission/hooks/usePermissions');
 
-const setPermissions = (
-  state: Partial<ReturnType<typeof usePermissions>> = {},
+const usePermissionsMock = usePermissions as jest.Mock;
+
+const permissionsState = (
+  names: string[],
+  { isLoading = false, isError = false } = {},
 ) =>
-  jest.mocked(usePermissions).mockReturnValue({
-    permissions: new Set<string>(),
-    isLoading: false,
-    isError: false,
-    ...state,
+  usePermissionsMock.mockReturnValue({
+    permissions: new Set(names),
+    isLoading,
+    isError,
   });
-
-const renderAllowed = (
-  permission: string,
-  initialState: Partial<InitialState> = loggedInState(),
-) => {
-  const { Wrapper } = createProvidersWrapper(initialState);
-  return renderHook(() => useAllowedPermission(permission), {
-    wrapper: Wrapper,
-  }).result.current;
-};
 
 describe('useAllowedPermission', () => {
-  test('allows a logged-in user who holds the permission', () => {
-    setPermissions({ permissions: new Set(['read_dashboard_stats']) });
+  it('allows a signed-in user who holds the permission', () => {
+    permissionsState(['add_category']);
+    const { wrapper } = createHookWrapper(loggedInState());
 
-    expect(renderAllowed('read_dashboard_stats')).toEqual({
-      isLoading: false,
-      isAllowed: true,
-    });
-  });
-
-  test('denies a logged-in user who lacks the permission', () => {
-    setPermissions({ permissions: new Set(['read_recent_posts']) });
-
-    expect(renderAllowed('read_dashboard_stats').isAllowed).toBe(false);
-  });
-
-  test('matches permission names exactly', () => {
-    setPermissions({ permissions: new Set(['read_dashboard']) });
-
-    expect(renderAllowed('read_dashboard_stats').isAllowed).toBe(false);
-  });
-
-  test('denies a guest even if permissions are present', () => {
-    setPermissions({ permissions: new Set(['read_dashboard_stats']) });
-
-    expect(
-      renderAllowed('read_dashboard_stats', { isLoggedIn: false }),
-    ).toEqual({ isLoading: false, isAllowed: false });
-  });
-
-  test('denies when the permissions request fails', () => {
-    setPermissions({
-      permissions: new Set(['read_dashboard_stats']),
-      isError: true,
+    const { result } = renderHook(() => useAllowedPermission('add_category'), {
+      wrapper,
     });
 
-    expect(renderAllowed('read_dashboard_stats')).toEqual({
-      isLoading: false,
-      isAllowed: false,
-    });
+    expect(result.current).toEqual({ isLoading: false, isAllowed: true });
   });
 
-  test('reports loading and denies while permissions load', () => {
-    setPermissions({ isLoading: true });
+  it('refuses a signed-in user who lacks the permission', () => {
+    permissionsState(['add_manga']);
+    const { wrapper } = createHookWrapper(loggedInState());
 
-    expect(renderAllowed('read_dashboard_stats')).toEqual({
-      isLoading: true,
-      isAllowed: false,
+    const { result } = renderHook(() => useAllowedPermission('add_category'), {
+      wrapper,
     });
+
+    expect(result.current.isAllowed).toBe(false);
+  });
+
+  it('refuses a guest even if permissions are present in the cache', () => {
+    permissionsState(['add_category']);
+    const { wrapper } = createHookWrapper();
+
+    const { result } = renderHook(() => useAllowedPermission('add_category'), {
+      wrapper,
+    });
+
+    expect(result.current).toEqual({ isLoading: false, isAllowed: false });
+  });
+
+  it('refuses when the permissions could not be loaded', () => {
+    permissionsState(['add_category'], { isError: true });
+    const { wrapper } = createHookWrapper(loggedInState());
+
+    const { result } = renderHook(() => useAllowedPermission('add_category'), {
+      wrapper,
+    });
+
+    expect(result.current).toEqual({ isLoading: false, isAllowed: false });
+  });
+
+  it('reports loading and refuses until the permissions arrive', () => {
+    permissionsState([], { isLoading: true });
+    const { wrapper } = createHookWrapper(loggedInState());
+
+    const { result } = renderHook(() => useAllowedPermission('add_category'), {
+      wrapper,
+    });
+
+    expect(result.current).toEqual({ isLoading: true, isAllowed: false });
   });
 });

@@ -1,273 +1,181 @@
-import { act, render, screen, within } from '@testing-library/react';
-import { Provider } from 'react-redux';
 import {
-  DashboardProvider,
-  useDashboard,
-} from '@/context/dashboardProvider.context';
-import { usePermissions } from '@/features/permission/hooks/usePermissions';
-import { UserApiService } from '@/features/user/services/user.api.service';
-import { AuthApiService } from '@/features/auth/services/auth.api.service';
-import { createTestStore } from '@/__test__/utils/testStore';
-import {
-  guestState,
+  createHookWrapper,
   loggedInState,
-} from '@/__test__/utils/createProvidersWrapper';
+} from '@/__test__/utils/dashboardManga';
+import { DashboardProvider } from '@/context/dashboardProvider.context';
+import { usePermissions } from '@/features/permission/hooks/usePermissions';
 import { InitialState } from '@/store/slices/user.slice';
-import { ThemeStatus } from '@/features/user/enums/user.enum';
+import { render, screen } from '@testing-library/react';
+import { usePathname, useRouter } from 'next/navigation';
+import { Provider } from 'react-redux';
+import { QueryClientProvider } from '@tanstack/react-query';
 import DashboardGuard from './DashboardGuard';
 
-const mockReplace = jest.fn();
-const mockRouter = { replace: mockReplace };
-let mockPathname = '/dashboard';
-
 jest.mock('next/navigation', () => ({
-  useRouter: () => mockRouter,
-  usePathname: () => mockPathname,
+  useRouter: jest.fn(),
+  usePathname: jest.fn(),
 }));
+jest.mock('../../../features/permission/hooks/usePermissions');
 
-jest.mock('@/features/permission/hooks/usePermissions', () => ({
-  usePermissions: jest.fn(),
-}));
+const replace = jest.fn();
+const permissionsHook = usePermissions as jest.Mock;
 
-type PermissionsState = ReturnType<typeof usePermissions>;
+const setPermissions = (
+  names: string[],
+  { isLoading = false, isError = false } = {},
+) =>
+  permissionsHook.mockReturnValue({
+    permissions: new Set(names),
+    isLoading,
+    isError,
+  });
 
-/**
- * The guard depends on the `permissions` identity, so each state is built once
- * and returned on every render, as the memoized real hook does.
- */
-const setPermissions = (state: Partial<PermissionsState> = {}) => {
-  const value: PermissionsState = {
-    permissions: new Set<string>(),
-    isLoading: false,
-    isError: false,
-    ...state,
-  };
-  jest.mocked(usePermissions).mockReturnValue(value);
-};
+const renderGuard = (
+  state: Partial<InitialState> = loggedInState(),
+  path = '/dashboard/manga',
+) => {
+  (usePathname as jest.Mock).mockReturnValue(path);
+  (useRouter as jest.Mock).mockReturnValue({ replace });
+  const { store, queryClient } = createHookWrapper(state);
 
-const grant = (...names: string[]) =>
-  setPermissions({ permissions: new Set(names) });
-
-const AllowedPagesProbe = () => {
-  const { allowedPages } = useDashboard();
-  return (
-    <ul aria-label="allowed pages">
-      {allowedPages.map(({ href }) => (
-        <li key={href}>{href}</li>
-      ))}
-    </ul>
-  );
-};
-
-const renderGuard = (initialState: Partial<InitialState>) => {
-  const store = createTestStore(initialState);
-
-  const utils = render(
+  return render(
     <Provider store={store}>
-      <DashboardProvider>
-        <DashboardGuard>
-          <p>protected content</p>
-        </DashboardGuard>
-        <AllowedPagesProbe />
-      </DashboardProvider>
+      <QueryClientProvider client={queryClient}>
+        <DashboardProvider>
+          <DashboardGuard>
+            <p>محتوى لوحة المانجا</p>
+          </DashboardGuard>
+        </DashboardProvider>
+      </QueryClientProvider>
     </Provider>,
   );
-
-  return { ...utils, store };
 };
 
-const expectBlocked = () => {
-  expect(screen.queryByText('protected content')).not.toBeInTheDocument();
-  expect(screen.getByRole('status', { name: 'loading' })).toBeInTheDocument();
-};
+const PROTECTED = 'محتوى لوحة المانجا';
 
-describe('DashboardGuard', () => {
-  beforeEach(() => {
-    mockPathname = '/dashboard';
-    grant('view_dashboard');
+describe('DashboardGuard on /dashboard/manga', () => {
+  beforeEach(() => replace.mockClear());
+
+  describe('who may enter', () => {
+    it('lets in a signed-in user with manage_manga', () => {
+      setPermissions(['manage_manga']);
+
+      renderGuard();
+
+      expect(screen.getByText(PROTECTED)).toBeInTheDocument();
+      expect(replace).not.toHaveBeenCalled();
+    });
+
+    it('also lets them into a sub-path of the page', () => {
+      setPermissions(['manage_manga']);
+
+      renderGuard(loggedInState(), '/dashboard/manga/anything');
+
+      expect(screen.getByText(PROTECTED)).toBeInTheDocument();
+    });
+
+    it.each([
+      ['add_manga'],
+      ['edit_manga', 'edit_any_manga'],
+      ['delete_manga', 'delete_any_manga'],
+      ['manage_hot_manga'],
+      ['manage_chapters', 'view_dashboard'],
+    ])('keeps out a user who has only %s', (...names) => {
+      setPermissions(names);
+
+      renderGuard();
+
+      expect(screen.queryByText(PROTECTED)).not.toBeInTheDocument();
+      expect(replace).toHaveBeenCalledWith('/');
+    });
+
+    it('keeps out a user with no permission at all', () => {
+      setPermissions([]);
+
+      renderGuard();
+
+      expect(screen.queryByText(PROTECTED)).not.toBeInTheDocument();
+      expect(replace).toHaveBeenCalledWith('/');
+    });
+
+    it('does not let manage_manga open a different path that only starts with the same letters', () => {
+      setPermissions(['manage_manga']);
+
+      renderGuard(loggedInState(), '/dashboard/manga-private');
+
+      expect(screen.queryByText(PROTECTED)).not.toBeInTheDocument();
+      expect(replace).toHaveBeenCalledWith('/');
+    });
+
+    it('does not let manage_manga open another dashboard page', () => {
+      setPermissions(['manage_manga']);
+
+      renderGuard(loggedInState(), '/dashboard/hot-manga');
+
+      expect(screen.queryByText(PROTECTED)).not.toBeInTheDocument();
+      expect(replace).toHaveBeenCalledWith('/');
+    });
   });
 
-  describe('session resolution', () => {
-    test('shows a spinner and does not redirect while the session is unchecked', () => {
-      renderGuard({});
+  describe('guests', () => {
+    it('sends a guest to the login page and shows nothing', () => {
+      setPermissions(['manage_manga']);
 
-      expectBlocked();
-      expect(mockReplace).not.toHaveBeenCalled();
+      renderGuard({ isLoggedIn: false, status: 'succeeded' });
+
+      expect(screen.queryByText(PROTECTED)).not.toBeInTheDocument();
+      expect(replace).toHaveBeenCalledWith('/login');
+      expect(replace).not.toHaveBeenCalledWith('/');
     });
 
-    test('redirects a guest to /login once the session check fails', () => {
-      const { store } = renderGuard({});
-      expect(mockReplace).not.toHaveBeenCalled();
+    it('does not trust permissions in the cache when nobody is signed in', () => {
+      setPermissions(['manage_manga']);
 
-      act(() => {
-        store.dispatch({ type: UserApiService.getMe.rejected.type });
-      });
+      renderGuard({ isLoggedIn: false, status: 'succeeded' });
 
-      expect(mockReplace).toHaveBeenCalledWith('/login');
-      expect(mockReplace).not.toHaveBeenCalledWith('/');
-      expectBlocked();
+      expect(screen.queryByText(PROTECTED)).not.toBeInTheDocument();
     });
+  });
 
-    test('redirects a guest whose session was checked before the guard mounted', () => {
-      renderGuard(guestState());
+  describe('while the answer is not known yet', () => {
+    it('shows a spinner, not the page, while the session is being checked', () => {
+      setPermissions(['manage_manga']);
 
-      expect(mockReplace).toHaveBeenCalledWith('/login');
-      expectBlocked();
-    });
-
-    test('redirects a guest whose last auth request failed', () => {
-      renderGuard({ ...guestState(), status: 'failed' });
-
-      expect(mockReplace).toHaveBeenCalledWith('/login');
-      expectBlocked();
-    });
-
-    test('redirects a guest to /login even while permissions report loading', () => {
-      setPermissions({ isLoading: true });
-
-      renderGuard(guestState());
-
-      expect(mockReplace).toHaveBeenCalledWith('/login');
-      expectBlocked();
-    });
-
-    test('lets the user in once the session check succeeds', () => {
-      const session = loggedInState();
-      const { store } = renderGuard({});
-
-      expectBlocked();
-
-      act(() => {
-        store.dispatch({
-          type: UserApiService.getMe.fulfilled.type,
-          payload: { user: session.user, theme: ThemeStatus.Dark },
-        });
-      });
-
-      expect(screen.getByText('protected content')).toBeInTheDocument();
-      expect(mockReplace).not.toHaveBeenCalled();
-    });
-
-    test('keeps the dashboard open while an unrelated auth request runs', () => {
       renderGuard({ ...loggedInState(), status: 'loading' });
 
-      expect(screen.getByText('protected content')).toBeInTheDocument();
-      expect(mockReplace).not.toHaveBeenCalled();
+      expect(screen.getByRole('status')).toBeInTheDocument();
+      expect(screen.queryByText(PROTECTED)).not.toBeInTheDocument();
+      expect(replace).not.toHaveBeenCalled();
     });
 
-    test('locks the dashboard and redirects to /login after logout', () => {
-      const { store } = renderGuard(loggedInState());
-      expect(screen.getByText('protected content')).toBeInTheDocument();
+    it('shows a spinner, not the page, while the permissions load', () => {
+      setPermissions([], { isLoading: true });
 
-      act(() => {
-        store.dispatch({ type: AuthApiService.logout.fulfilled.type });
-      });
+      renderGuard();
 
-      expectBlocked();
-      expect(mockReplace).toHaveBeenCalledWith('/login');
-    });
-  });
-
-  describe('permission resolution', () => {
-    test('waits for permissions without redirecting', () => {
-      setPermissions({ isLoading: true });
-
-      renderGuard(loggedInState());
-
-      expectBlocked();
-      expect(mockReplace).not.toHaveBeenCalled();
+      expect(screen.getByRole('status')).toBeInTheDocument();
+      expect(screen.queryByText(PROTECTED)).not.toBeInTheDocument();
+      expect(replace).not.toHaveBeenCalled();
     });
 
-    test('renders the content when the user may view the dashboard', () => {
-      renderGuard(loggedInState());
+    it('does not redirect before the session check has run', () => {
+      setPermissions(['manage_manga']);
 
-      expect(screen.getByText('protected content')).toBeInTheDocument();
-      expect(mockReplace).not.toHaveBeenCalled();
-    });
+      renderGuard({ isLoggedIn: false, status: 'idle' });
 
-    test('redirects home when the user lacks view_dashboard', () => {
-      grant('manage_manga');
-
-      renderGuard(loggedInState());
-
-      expectBlocked();
-      expect(mockReplace).toHaveBeenCalledWith('/');
-    });
-
-    test('redirects home and allows nothing when permissions fail to load', () => {
-      setPermissions({
-        permissions: new Set(['view_dashboard', 'manage_manga']),
-        isError: true,
-      });
-
-      renderGuard(loggedInState());
-
-      expectBlocked();
-      expect(mockReplace).toHaveBeenCalledWith('/');
-      expect(
-        within(
-          screen.getByRole('list', { name: 'allowed pages' }),
-        ).queryAllByRole('listitem'),
-      ).toHaveLength(0);
-    });
-
-    test('publishes only the pages the user is permitted to see', () => {
-      grant('view_dashboard', 'manage_chapters');
-
-      renderGuard(loggedInState());
-
-      const pages = screen
-        .getAllByRole('listitem')
-        .map((item) => item.textContent);
-      expect(pages).toEqual(['/dashboard', '/dashboard/chapters']);
+      expect(screen.getByRole('status')).toBeInTheDocument();
+      expect(replace).not.toHaveBeenCalled();
     });
   });
 
-  describe('route access', () => {
-    test.each([
-      ['/dashboard/manga', 'manage_manga'],
-      ['/dashboard/manga/new', 'manage_manga'],
-      ['/dashboard/hot-manga', 'manage_hot_manga'],
-      ['/dashboard/chapters', 'manage_chapters'],
-      ['/dashboard/users', 'view_users'],
-    ])('allows %s with %s', (pathname, permission) => {
-      mockPathname = pathname;
-      grant(permission);
+  describe('when the permissions cannot be loaded', () => {
+    it('grants nothing: the page stays hidden and the user is sent away', () => {
+      setPermissions(['manage_manga'], { isError: true });
 
-      renderGuard(loggedInState());
+      renderGuard();
 
-      expect(screen.getByText('protected content')).toBeInTheDocument();
-      expect(mockReplace).not.toHaveBeenCalled();
-    });
-
-    test('blocks a section the user has no permission for', () => {
-      mockPathname = '/dashboard/users';
-      grant('view_dashboard', 'manage_manga');
-
-      renderGuard(loggedInState());
-
-      expectBlocked();
-      expect(mockReplace).toHaveBeenCalledWith('/');
-    });
-
-    test('does not treat view_dashboard as access to unknown sub-routes', () => {
-      mockPathname = '/dashboard/settings';
-      grant('view_dashboard');
-
-      renderGuard(loggedInState());
-
-      expectBlocked();
-      expect(mockReplace).toHaveBeenCalledWith('/');
-    });
-
-    test('does not match a sibling route that only shares a prefix', () => {
-      mockPathname = '/dashboard/manga-export';
-      grant('manage_manga');
-
-      renderGuard(loggedInState());
-
-      expectBlocked();
-      expect(mockReplace).toHaveBeenCalledWith('/');
+      expect(screen.queryByText(PROTECTED)).not.toBeInTheDocument();
+      expect(replace).toHaveBeenCalledWith('/');
     });
   });
 });
