@@ -33,6 +33,8 @@ export type InitialState = {
   currentEmail: string;
   status: string;
   isLoggedIn: boolean;
+  /** True once the session is known: `getMe` has settled or the user signed in. */
+  sessionChecked: boolean;
   isOAuth: boolean;
   theme: ThemeStatus;
   errors: {
@@ -73,6 +75,7 @@ export const initialState: InitialState = {
   currentEmail: '',
   status: 'idle',
   isLoggedIn: false,
+  sessionChecked: false,
   isOAuth: false,
   theme: getInitialTheme(),
   errors: {
@@ -107,6 +110,7 @@ const authSlice = createSlice({
       })
       .addCase(getMe.rejected, (state) => {
         state.isLoggedIn = false;
+        state.sessionChecked = true;
         state.status = 'idle';
         state.errors = initialState.errors;
       });
@@ -168,6 +172,7 @@ const authSlice = createSlice({
           state.status = 'succeeded';
           state.user = action.payload.user;
           state.isLoggedIn = true;
+          state.sessionChecked = true;
           state.theme = action.payload.theme;
           localStorage.setItem('theme', action.payload.theme);
           state.errors = initialState.errors;
@@ -235,9 +240,18 @@ const user = (state: RootState) => state.user.user;
 const authStatus = (state: RootState) => state.user.status;
 const authError = (state: RootState) => state.user.errors;
 const isLoggedIn = (state: RootState) => state.user.isLoggedIn;
+const isSessionChecked = (state: RootState) => state.user.sessionChecked;
 const theme = (state: RootState) => state.user.theme;
 const isOAuth = (state: RootState) => state.user.isOAuth;
 
-export { user, authError, authStatus, isLoggedIn, theme, isOAuth };
+export {
+  user,
+  authError,
+  authStatus,
+  isLoggedIn,
+  isSessionChecked,
+  theme,
+  isOAuth,
+};
 export const { themeToggleByGuest } = authSlice.actions;
 export default authSlice.reducer;
