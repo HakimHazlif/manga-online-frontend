@@ -1,36 +1,24 @@
 'use client';
 
-import { isLoggedIn, authStatus } from '@/store/slices/user.slice';
+import { isLoggedIn, isSessionChecked } from '@/store/slices/user.slice';
 import { useAppSelector } from '@/hooks/globalState.hook';
 import { usePathname, useRouter } from 'next/navigation';
-import { ReactNode, useEffect, useRef, useState } from 'react';
+import { ReactNode, useEffect, useState } from 'react';
 import Spinner from '@/components/ui/loading/Spinner';
 import { useDashboard } from '@/context/dashboardProvider.context';
 import { dashboardNavs } from '@/constants/dashboardNavs';
 import { usePermissions } from '@/features/permission/hooks/usePermissions';
 
-// TODO: When the user is not logged in, the loading state stays without direcation. Fix it
 const DashboardGuard = ({ children }: { children: ReactNode }) => {
   const { allowedPages, setAllowedPages } = useDashboard();
   const { permissions, isLoading, isError } = usePermissions();
   const router = useRouter();
   const pathname = usePathname();
   const isLoggedInState = useAppSelector(isLoggedIn);
-  const status = useAppSelector(authStatus);
-  const hasSeenSessionRequest = useRef(false);
-  const [sessionResolved, setSessionResolved] = useState(false);
+  // `status` is shared by every auth request and is `idle` both before and
+  // after a failed `getMe`, so it cannot tell a guest from an unchecked session.
+  const sessionChecked = useAppSelector(isSessionChecked);
   const [permissionsResolved, setPermissionsResolved] = useState(false);
-
-  useEffect(() => {
-    if (status === 'loading') {
-      hasSeenSessionRequest.current = true;
-      return;
-    }
-
-    if (status === 'succeeded' || hasSeenSessionRequest.current) {
-      setSessionResolved(true);
-    }
-  }, [status]);
 
   useEffect(() => {
     if (isLoading) {
@@ -55,14 +43,14 @@ const DashboardGuard = ({ children }: { children: ReactNode }) => {
   });
 
   useEffect(() => {
-    if (!sessionResolved || status === 'loading' || isLoading) return;
+    if (!sessionChecked) return;
 
     if (!isLoggedInState) {
       router.replace('/login');
       return;
     }
 
-    if (permissionsResolved && !isPathAllowed) {
+    if (!isLoading && permissionsResolved && !isPathAllowed) {
       router.replace('/');
     }
   }, [
@@ -70,14 +58,12 @@ const DashboardGuard = ({ children }: { children: ReactNode }) => {
     isPathAllowed,
     permissionsResolved,
     router,
-    sessionResolved,
-    status,
+    sessionChecked,
     isLoading,
   ]);
 
   if (
-    !sessionResolved ||
-    status === 'loading' ||
+    !sessionChecked ||
     isLoading ||
     !isLoggedInState ||
     !permissionsResolved ||
