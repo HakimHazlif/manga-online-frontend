@@ -3,6 +3,7 @@ import {
   LuBookOpen,
   LuFlame,
   LuLayoutDashboard,
+  LuTags,
   LuUsers,
 } from 'react-icons/lu';
 import { MdOutlineMenuBook } from 'react-icons/md';
@@ -45,6 +46,13 @@ export const dashboardNavs: DashboardPage[] = [
     permission: 'manage_chapters',
   },
   {
+    label: 'التصنيفات',
+    href: '/dashboard/categories',
+    Icon: LuTags,
+    available: true,
+    permission: 'manage_categories',
+  },
+  {
     label: 'الصفحات',
     href: '/dashboard/pages',
     Icon: MdOutlineMenuBook,
@@ -55,7 +63,7 @@ export const dashboardNavs: DashboardPage[] = [
     label: 'المستخدمون',
     href: '/dashboard/users',
     Icon: LuUsers,
-    available: true,
-    permission: 'view_users', // TODO: change to manage_users when the permission is added to the seed and database
+    available: false,
+    permission: 'manage_users',
   },
 ];
