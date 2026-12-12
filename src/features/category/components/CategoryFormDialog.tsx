@@ -10,6 +10,8 @@ import { CATEGORY_NAME_LENGTH } from '@/features/manga/schema/manga.schema';
 import { Form, Formik } from 'formik';
 import { useId } from 'react';
 import { Category, UpdateCategoryBody } from '../types/category';
+import { useCategoryMutations } from '../hooks/useCategoryMutations';
+import { CategoryFormData, categorySchema } from '../schema/category.schema';
 
 type CategoryFormDialogProps = {
   /** Omitted when a new category is created. */
