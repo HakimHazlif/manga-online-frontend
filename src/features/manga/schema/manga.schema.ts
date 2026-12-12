@@ -38,7 +38,8 @@ export const mangaSchema = yup.object({
       'استخدم أحرفا إنجليزية صغيرة وأرقاما تفصل بينها شرطة (-)',
     ),
   statusId: yup.string().required('اختر حالة المانجا'),
-  typeId: yup.string().defined(),
+  // Optional: Formik validates an empty select as `undefined`.
+  typeId: yup.string(),
   author: optionalText(2, 250),
   artist: optionalText(2, 250),
   otherNames: optionalText(2, 250),

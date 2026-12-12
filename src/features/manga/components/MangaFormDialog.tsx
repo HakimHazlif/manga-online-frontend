@@ -13,6 +13,7 @@ import { Form, Formik, FormikErrors, FormikHelpers } from 'formik';
 import { useEffect, useId, useRef, useState } from 'react';
 import toast from 'react-hot-toast';
 
+import { useCoverDraft } from '../hooks/useCoverDraft';
 import { useMangaMutations } from '../hooks/useMangaMutations';
 import {
   MangaFormData,
@@ -27,7 +28,6 @@ import CoverTab from './form/CoverTab';
 import DialogTabs, { DialogTab, panelId, tabId } from './form/DialogTabs';
 import InfoTab from './form/InfoTab';
 import SettingsTab from './form/SettingsTab';
-import { useCoverDraft } from '../hooks/useCoverDraft';
 
 type MangaFormDialogProps = {
   manga?: Manga;
@@ -141,25 +141,30 @@ const firstTabWithErrors = (
     ),
   )?.id;
 
-/** Moves to the first tab that holds an error when a submit is refused. */
+/**
+ * Moves to the first tab that holds an error when a submit is refused.
+ * Formik counts the attempt before it has validated, so the jump waits for
+ * the submit to end (`isSubmitting` goes back to false) with errors left.
+ */
 const JumpToInvalidTab = ({
   errors,
-  submitCount,
-  isValid,
+  isSubmitting,
   onJump,
 }: {
   errors: FormikErrors<MangaFormData>;
-  submitCount: number;
-  isValid: boolean;
+  isSubmitting: boolean;
   onJump: (tab: MangaFormTab) => void;
 }) => {
+  const wasSubmitting = useRef(false);
+
   useEffect(() => {
-    if (submitCount === 0 || isValid) return;
+    const refused = wasSubmitting.current && !isSubmitting;
+    wasSubmitting.current = isSubmitting;
+    if (!refused) return;
+
     const tab = firstTabWithErrors(errors);
     if (tab) onJump(tab);
-    // Only a new submit attempt moves the tab, not every keystroke.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [submitCount]);
+  }, [isSubmitting, errors, onJump]);
 
   return null;
 };
@@ -304,7 +309,7 @@ const MangaFormDialog = ({ manga, onClose }: MangaFormDialogProps) => {
             validationSchema={mangaSchema}
             onSubmit={handleSubmit}
           >
-            {({ errors, submitCount, isValid }) => {
+            {({ errors, submitCount, isSubmitting }) => {
               const tabs: DialogTab<MangaFormTab>[] = TABS.map(
                 ({ id, label }) => ({
                   id,
@@ -321,8 +326,7 @@ const MangaFormDialog = ({ manga, onClose }: MangaFormDialogProps) => {
                 <Form className="flex flex-col gap-4 text-sm" noValidate>
                   <JumpToInvalidTab
                     errors={errors}
-                    submitCount={submitCount}
-                    isValid={isValid}
+                    isSubmitting={isSubmitting}
                     onJump={setActiveTab}
                   />
 
