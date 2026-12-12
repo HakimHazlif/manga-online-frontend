@@ -11,13 +11,15 @@ import { UpdateUsernameFormData } from '@/features/auth/schemas/updateUsername.s
 import { PasswordFormData } from '@/features/auth/schemas/passwordsSchema';
 import { MangaFormData } from '@/features/manga/schema/manga.schema';
 import { ChapterFormData } from '@/features/chapter/schema/chapter.schema';
+import { ComictypeFormData } from '@/features/comictype/schema/comictype.schema';
 
 type FormId = keyof (LoginFormData &
   SignupFormData &
   UpdateUsernameFormData &
   PasswordFormData &
   MangaFormData &
-  ChapterFormData);
+  ChapterFormData &
+  ComictypeFormData);
 
 type InputProps = {
   id: FormId;
@@ -46,7 +48,8 @@ const InputField = ({
       UpdateUsernameFormData &
       PasswordFormData &
       MangaFormData &
-      ChapterFormData
+      ChapterFormData &
+      ComictypeFormData
   >();
 
   const error = errors[id];
