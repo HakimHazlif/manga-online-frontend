@@ -40,8 +40,7 @@ const config: Config = {
     // https://jestjs.io/docs/webpack#handling-static-assets
     '^.+\\.(png|jpg|jpeg|gif|webp|avif|ico|bmp|svg)$': `<rootDir>/src/__mocks__/fileMock.js`,
 
-    // Handle module aliases (mirrors the `@/*` path in tsconfig.json, so
-    // `jest.mock('@/...')` resolves to the same module as the imports)
+    // Handle module aliases (tsconfig `@/*` -> `src/*`), also inside jest.mock()
     '^@/(.*)$': '<rootDir>/src/$1',
 
     // Handle @next/font
