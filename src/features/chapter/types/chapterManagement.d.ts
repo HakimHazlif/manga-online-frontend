@@ -2,7 +2,7 @@ import { Manga } from '@/features/manga/types/manga';
 import { Chapter, PageTypes } from './chapter';
 
 /** A chapter row returned by `GET /chapters/mine`. */
-export type ManagedChapter = Chapter & {
+export type ManagedChapter = Omit<Chapter, 'manga' | 'pages'> & {
   manga: Pick<Manga, 'id' | 'slug' | 'name'>;
 };
 
