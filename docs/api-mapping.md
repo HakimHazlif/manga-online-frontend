@@ -54,30 +54,29 @@ The `/dashboard/manga` page lists manga with `GET /manga/mine` and creates, edit
 | Edit   | `edit_manga` or `edit_any_manga`     | `multipart/form-data` with only the changed fields of the same list (an empty text clears a field; `cover=false` removes the cover). `hot` needs `manage_hot_manga`                                 |
 | Delete | `delete_manga` or `delete_any_manga` | -                                                                                                                                                                                                   |
 
-- **Type**: an existing comic type from `GET /comictypes`; there is no way to create one here.
+- **Type**: an existing comic type from `GET /comictypes`; types are managed on `/dashboard/comictypes`.
 - **Categories**: any user with `add_manga` (or `edit_manga`) can select existing categories (`categoryIds`, sent as one JSON array; on edit the list replaces the old one). Users with `add_category` also see a form for new categories. They are created with `POST /categories` when the manga is saved, one by one, and then linked by id; a category that was created stays selected if a later step fails, so a retry does not repeat it.
 - **Cover**: one image per manga. The backend converts it to WebP and serves it at `/img/manga/{slug}/cover.webp` (`getCoverUrlFormat`). Covers that were never uploaded this way are redirected by the backend to the legacy host.
 - The form sends `FormData` built by `toMangaFormData` (`src/features/manga/utils`).
+
+### Dashboard comic type management
+
+The `/dashboard/comictypes` page is shown to users with `manage_comictypes`. Buttons are shown according to the permissions below. The label has 2 to 250 characters.
+
+| Action | Request                       | Permission          | Body        |
+| :----- | :---------------------------- | :------------------ | :---------- |
+| List   | `GET /comictypes/manage?page` | `manage_comictypes` | -           |
+| Create | `POST /comictypes`            | `add_comictype`     | `{ label }` |
+| Edit   | `PATCH /comictypes/{id}`      | `edit_comictype`    | `{ label }` |
+| Delete | `DELETE /comictypes/{id}`     | `delete_comictype`  | -           |
+
+Each listed type has a `mangaCount`. The delete button is disabled while it is above `0`, and the backend answers `409` to such a delete.
 
 The status list comes from `GET /manga/statuses`, which requires `read_manga_statuses`.
 
 The `/dashboard/hot-manga` page is shown to users with the `manage_hot_manga` permission. It lists `GET /manga?hot=true`, searches with `GET /manga/search?q={query}`, and adds or removes a manga with `PATCH /manga/{id}` and body `{ hot: boolean }`.
 
 Only `manage_hot_manga` may send `hot`, on any manga; that permission cannot change other fields. `edit_manga` and `edit_any_manga` cannot change `hot`.
-
-### Dashboard category management
-
-The `/dashboard/categories` page is shown to users with the `manage_categories` permission. Each button needs its own permission. Form rules are in `src/features/category/schema/category.schema.ts`.
-
-| Action | Endpoint                  | Permission          | Body                    |
-| :----- | :------------------------ | :------------------ | :---------------------- |
-| List   | `GET /categories/manage`  | `manage_categories` | -                       |
-| Create | `POST /categories`        | `add_category`      | `{ name, slug }`        |
-| Edit   | `PATCH /categories/{id}`  | `edit_category`     | Only the changed fields |
-| Delete | `DELETE /categories/{id}` | `delete_category`   | -                       |
-
-- The list is paginated (`page`, 20 per page, sorted by name) and each item has `mangaCount`.
-- A category bound to a manga cannot be deleted: its delete button is disabled, and the backend answers `409`.
 
 ## 📖 Chapters (`/chapters`)
 
