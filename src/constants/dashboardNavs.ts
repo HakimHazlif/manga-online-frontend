@@ -3,6 +3,7 @@ import {
   LuBookOpen,
   LuFlame,
   LuLayoutDashboard,
+  LuShapes,
   LuTags,
   LuUsers,
 } from 'react-icons/lu';
@@ -51,6 +52,13 @@ export const dashboardNavs: DashboardPage[] = [
     Icon: LuTags,
     available: true,
     permission: 'manage_categories',
+  },
+  {
+    label: 'أنواع المانجا',
+    href: '/dashboard/comictypes',
+    Icon: LuShapes,
+    available: true,
+    permission: 'manage_comictypes',
   },
   {
     label: 'الصفحات',
