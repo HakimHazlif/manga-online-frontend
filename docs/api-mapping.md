@@ -65,6 +65,20 @@ The `/dashboard/hot-manga` page is shown to users with the `manage_hot_manga` pe
 
 Only `manage_hot_manga` may send `hot`, on any manga; that permission cannot change other fields. `edit_manga` and `edit_any_manga` cannot change `hot`.
 
+### Dashboard category management
+
+The `/dashboard/categories` page is shown to users with the `manage_categories` permission. Each button needs its own permission. Form rules are in `src/features/category/schema/category.schema.ts`.
+
+| Action | Endpoint                  | Permission          | Body                    |
+| :----- | :------------------------ | :------------------ | :---------------------- |
+| List   | `GET /categories/manage`  | `manage_categories` | -                       |
+| Create | `POST /categories`        | `add_category`      | `{ name, slug }`        |
+| Edit   | `PATCH /categories/{id}`  | `edit_category`     | Only the changed fields |
+| Delete | `DELETE /categories/{id}` | `delete_category`   | -                       |
+
+- The list is paginated (`page`, 20 per page, sorted by name) and each item has `mangaCount`.
+- A category bound to a manga cannot be deleted: its delete button is disabled, and the backend answers `409`.
+
 ## 📖 Chapters (`/chapters`)
 
 | Method | Endpoint                                         | Description                            | Params/Body                |
