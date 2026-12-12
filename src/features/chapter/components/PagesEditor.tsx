@@ -7,8 +7,8 @@ import {
   LuImagePlus,
   LuTrash2,
 } from 'react-icons/lu';
-import { PageDraft } from '../types/chapterManagement';
 import { PAGE_IMAGE_TYPES } from '../hooks/usePageDrafts';
+import { PageDraft } from '../types/chapterManagement';
 
 const ICON_BUTTON =
   'flex size-8 cursor-pointer items-center justify-center rounded-md bg-surface-1/90 text-color-2 shadow-sm transition-colors hover:bg-surface-hover focus-visible:outline-2 focus-visible:outline-primary-400 disabled:cursor-not-allowed disabled:opacity-40';

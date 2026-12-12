@@ -7,8 +7,17 @@ import Popup from '@/components/ui/containers/Popup';
 import InputField from '@/components/ui/inputs/InputField';
 import Spinner from '@/components/ui/loading/Spinner';
 import PanelMessage from '@/features/dashboard/components/PanelMessage';
+import { getStoredPageImageURL } from '@/features/page/utils/getPageImageUrl';
 import { Form, Formik } from 'formik';
 import { useId } from 'react';
+import { useChapterMutations } from '../hooks/useChapterMutations';
+import { useChapterPages } from '../hooks/useMyChapters';
+import { usePageDrafts } from '../hooks/usePageDrafts';
+import {
+  ChapterFormData,
+  createChapterSchema,
+  updateChapterSchema,
+} from '../schema/chapter.schema';
 import {
   ManagedChapter,
   ManagedPage,
@@ -16,17 +25,8 @@ import {
   PageOrderEntry,
   UpdateChapterBody,
 } from '../types/chapterManagement';
-import { getStoredPageImageURL } from '@/features/page/utils/getPageImageUrl';
-import {
-  ChapterFormData,
-  createChapterSchema,
-  updateChapterSchema,
-} from '../schema/chapter.schema';
-import { useChapterMutations } from '../hooks/useChapterMutations';
-import { usePageDrafts } from '../hooks/usePageDrafts';
 import MangaPicker from './MangaPicker';
 import PagesEditor from './PagesEditor';
-import { useChapterPages } from '../hooks/useMyChapters';
 
 const NO_PAGES_ERROR = 'أضف صفحة واحدة على الأقل';
 

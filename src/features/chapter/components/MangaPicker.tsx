@@ -3,12 +3,12 @@
 import { useMangaSearchResults } from '@/features/manga/hooks/useMangaSearchResults';
 import { Manga } from '@/features/manga/types/manga';
 import { useAppSelector } from '@/hooks/globalState.hook';
+import { useDebouncedValue } from '@/hooks/useDebouncedValue';
 import { user } from '@/store/slices/user.slice';
 import { useFormikContext } from 'formik';
 import { useId, useState } from 'react';
 import { LuSearch, LuX } from 'react-icons/lu';
 import { ChapterFormData } from '../schema/chapter.schema';
-import { useDebouncedValue } from '@/hooks/useDebouncedValue';
 
 type MangaPickerProps = {
   /** Without it, only the user's own manga can be picked. */
